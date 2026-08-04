@@ -40,7 +40,7 @@ export default async function PricingPage() {
     <div className="container-shell space-y-10 py-16">
       <SectionHeading
         eyebrow="Pricing"
-        title="Flexible pricing across courses, modules, bundles, subscriptions, and team licences."
+        title="Flexible pricing for course and module enrolments."
         description="Choose a product and pay online with PayPal or create a bank-transfer order for admin approval."
       />
       <div className="grid gap-6 lg:grid-cols-3">
