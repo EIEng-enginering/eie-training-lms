@@ -3,10 +3,14 @@ import { prisma } from "./prisma";
 async function getUserRole(userId: string) {
   const user = await prisma.user.findUnique({
     where: { id: userId },
-    select: { role: true },
+    select: { role: true, accountStatus: true, emailVerifiedAt: true },
   });
 
-  return user?.role;
+  if (!user || user.accountStatus !== "ACTIVE" || !user.emailVerifiedAt) {
+    return null;
+  }
+
+  return user.role;
 }
 
 export async function canAccessCourse(userId: string, courseId: string) {
@@ -25,6 +29,7 @@ export async function canAccessCourse(userId: string, courseId: string) {
     where: {
       userId,
       courseId,
+      moduleId: null,
       status: "ACTIVE",
       OR: [{ startsAt: null }, { startsAt: { lte: now } }],
       AND: [{ OR: [{ endsAt: null }, { endsAt: { gt: now } }] }],
@@ -109,6 +114,55 @@ export async function canAccessModule(userId: string, moduleId: string) {
     });
 
     return Boolean(assignment);
+  }
+
+  return false;
+}
+
+export async function canAccessExam(userId: string, examId: string) {
+  const role = await getUserRole(userId);
+
+  if (!role) {
+    return false;
+  }
+
+  if (role === "ADMIN" || role === "SUPER_ADMIN") {
+    return true;
+  }
+
+  const exam = await prisma.exam.findUnique({
+    where: { id: examId },
+    select: {
+      status: true,
+      courseId: true,
+      moduleId: true,
+      course: { select: { status: true } },
+      module: { select: { status: true, courseId: true } },
+    },
+  });
+
+  if (!exam || exam.status !== "PUBLISHED") {
+    return false;
+  }
+
+  if (exam.moduleId) {
+    if (exam.module?.status !== "PUBLISHED") {
+      return false;
+    }
+
+    return canAccessModule(userId, exam.moduleId);
+  }
+
+  if (exam.courseId) {
+    if (exam.course?.status !== "PUBLISHED") {
+      return false;
+    }
+
+    return canAccessCourse(userId, exam.courseId);
+  }
+
+  if (role === "TRAINER") {
+    return false;
   }
 
   return false;

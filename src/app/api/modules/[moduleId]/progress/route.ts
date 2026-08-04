@@ -1,20 +1,20 @@
 import { NextResponse } from "next/server";
-import { auth } from "@/auth";
 import { canAccessModule } from "@/lib/access";
 import { prisma } from "@/lib/prisma";
+import { getActiveSessionUser } from "@/lib/session";
 
 export async function POST(
   request: Request,
   { params }: { params: Promise<{ moduleId: string }> },
 ) {
-  const session = await auth();
+  const user = await getActiveSessionUser();
 
-  if (!session?.user) {
+  if (!user) {
     return NextResponse.json({ error: "Unauthorised" }, { status: 401 });
   }
 
   const { moduleId } = await params;
-  const canAccess = await canAccessModule(session.user.id, moduleId);
+  const canAccess = await canAccessModule(user.id, moduleId);
 
   if (!canAccess) {
     return NextResponse.json({ error: "Forbidden" }, { status: 403 });
@@ -32,7 +32,7 @@ export async function POST(
 
   await prisma.slideProgress.create({
     data: {
-      userId: session.user.id,
+      userId: user.id,
       moduleId,
       slideNumber: payload.slideNumber,
       timeSpentSeconds: payload.timeSpentSeconds ?? 0,
@@ -42,7 +42,7 @@ export async function POST(
   const existing = await prisma.moduleProgress.findUnique({
     where: {
       userId_moduleId: {
-        userId: session.user.id,
+        userId: user.id,
         moduleId,
       },
     },
@@ -57,7 +57,7 @@ export async function POST(
   await prisma.moduleProgress.upsert({
     where: {
       userId_moduleId: {
-        userId: session.user.id,
+        userId: user.id,
         moduleId,
       },
     },
@@ -69,7 +69,7 @@ export async function POST(
       completedAt: completed ? new Date() : null,
     },
     create: {
-      userId: session.user.id,
+      userId: user.id,
       moduleId,
       lastSlideViewed: payload.slideNumber,
       viewedSlidesJson: viewedSlides,

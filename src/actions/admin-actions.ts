@@ -26,6 +26,7 @@ import { partitionCourseDeletionProducts, removeCourseStoragePaths } from "@/lib
 import { prepareCourseFormValues } from "@/lib/course-form";
 import { buildWholeCourseProductData } from "@/lib/course-products";
 import { issueCertificateForExamAttempt } from "@/lib/certificates";
+import { canAccessExam } from "@/lib/access";
 import {
   regeneratePublishedExamsForModule,
   regeneratePublishedQuestionSetForExam,
@@ -641,6 +642,10 @@ export async function approveExamAttemptAction(formData: FormData) {
 
   if (!attempt || !attempt.submittedAt) {
     redirect(`/admin/exams/${examId}?error=attempt_not_ready`);
+  }
+
+  if (!(await canAccessExam(attempt.userId, attempt.examId))) {
+    redirect(`/admin/exams/${examId}?error=learner_access_required`);
   }
 
   await prisma.examAttempt.update({

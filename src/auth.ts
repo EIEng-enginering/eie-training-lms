@@ -78,6 +78,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
           role: user.role,
           firstName: user.firstName,
           lastName: user.lastName,
+          authVersion: user.authVersion,
         };
       },
     }),
@@ -89,6 +90,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
         token.role = user.role;
         token.firstName = user.firstName || "";
         token.lastName = user.lastName || "";
+        token.authVersion = user.authVersion || 0;
       }
 
       return token;
@@ -99,6 +101,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
         session.user.role = (token.role as Role | undefined) || Role.STUDENT;
         session.user.firstName = typeof token.firstName === "string" ? token.firstName : "";
         session.user.lastName = typeof token.lastName === "string" ? token.lastName : "";
+        session.user.authVersion = typeof token.authVersion === "number" ? token.authVersion : 0;
       }
 
       return session;

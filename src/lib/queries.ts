@@ -35,6 +35,9 @@ export async function getCourseBySlug(slug: string) {
       modules: {
         where: { status: "PUBLISHED" },
         include: {
+          products: {
+            where: { status: "ACTIVE" },
+          },
           lessonAssets: {
             orderBy: { createdAt: "desc" },
             take: 1,

@@ -215,6 +215,7 @@ export async function resetPasswordAction(formData: FormData) {
       where: { id: tokenRecord.userId },
       data: {
         passwordHash,
+        authVersion: { increment: 1 },
         accountStatus:
           tokenRecord.user.accountStatus === "INVITED" ? "ACTIVE" : tokenRecord.user.accountStatus,
       },

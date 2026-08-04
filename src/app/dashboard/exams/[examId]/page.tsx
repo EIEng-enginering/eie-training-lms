@@ -1,6 +1,7 @@
 import { notFound, redirect } from "next/navigation";
 import { submitExamAttemptAction } from "@/actions/student-actions";
 import { SubmitButton } from "@/components/submit-button";
+import { canAccessExam } from "@/lib/access";
 import { createExamAttemptSnapshot } from "@/lib/exams";
 import { manualExamReviewNotice } from "@/lib/exam-management";
 import { prisma } from "@/lib/prisma";
@@ -44,6 +45,10 @@ export default async function DashboardExamPage({
     exam.course?.status === "DRAFT" ||
     exam.course?.status === "ARCHIVED"
   ) {
+    notFound();
+  }
+
+  if (!(await canAccessExam(user.id, exam.id))) {
     notFound();
   }
 

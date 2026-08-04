@@ -1,4 +1,5 @@
 import { QuestionType } from "@prisma/client";
+import { canAccessExam } from "./access";
 import { prisma } from "./prisma";
 
 type QuestionSnapshot = {
@@ -31,6 +32,10 @@ function shuffleArray<T>(items: T[]) {
 }
 
 export async function createExamAttemptSnapshot(userId: string, examId: string) {
+  if (!(await canAccessExam(userId, examId))) {
+    throw new Error("You do not have access to this exam.");
+  }
+
   const exam = await prisma.exam.findUnique({
     where: { id: examId },
     include: {
@@ -109,6 +114,10 @@ export async function submitExamAttempt(input: {
 
   if (!attempt || attempt.userId !== input.userId) {
     throw new Error("Exam attempt not found.");
+  }
+
+  if (!(await canAccessExam(input.userId, attempt.examId))) {
+    throw new Error("You do not have access to this exam.");
   }
 
   if (attempt.submittedAt) {

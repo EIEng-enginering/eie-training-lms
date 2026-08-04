@@ -1,9 +1,9 @@
 import fs from "node:fs/promises";
 import { NextResponse } from "next/server";
-import { auth } from "@/auth";
 import { canAccessModule } from "@/lib/access";
 import { loadRenderedSlides, resolveRenderedSlideImagePath } from "@/lib/pptx";
 import { prisma } from "@/lib/prisma";
+import { getActiveSessionUser } from "@/lib/session";
 
 export async function GET(
   _request: Request,
@@ -13,7 +13,7 @@ export async function GET(
     params: Promise<{ moduleId: string; slideNumber: string }>;
   },
 ) {
-  const session = await auth();
+  const user = await getActiveSessionUser();
   const { moduleId, slideNumber } = await params;
   const slideIndex = Number.parseInt(slideNumber, 10);
 
@@ -34,11 +34,11 @@ export async function GET(
   }
 
   if (!moduleRecord.isPreview) {
-    if (!session?.user) {
+    if (!user) {
       return NextResponse.json({ error: "Unauthorised" }, { status: 401 });
     }
 
-    const access = await canAccessModule(session.user.id, moduleId);
+    const access = await canAccessModule(user.id, moduleId);
 
     if (!access) {
       return NextResponse.json({ error: "Forbidden" }, { status: 403 });

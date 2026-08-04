@@ -8,6 +8,7 @@ declare module "next-auth" {
       role: Role;
       firstName: string;
       lastName: string;
+      authVersion: number;
     };
   }
 
@@ -15,6 +16,7 @@ declare module "next-auth" {
     role: Role;
     firstName?: string;
     lastName?: string;
+    authVersion?: number;
   }
 }
 
@@ -24,5 +26,6 @@ declare module "next-auth/jwt" {
     role?: Role;
     firstName?: string;
     lastName?: string;
+    authVersion?: number;
   }
 }

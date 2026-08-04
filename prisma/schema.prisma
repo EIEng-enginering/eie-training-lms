@@ -184,6 +184,7 @@ model User {
   lastName           String
   role               Role                     @default(STUDENT)
   accountStatus      AccountStatus            @default(ACTIVE)
+  authVersion         Int                      @default(0)
   emailVerifiedAt    DateTime?
   lastLoginAt        DateTime?
   createdAt          DateTime                 @default(now())
@@ -427,6 +428,7 @@ model SubscriptionPlan {
 model TeamLicence {
   id              String              @id @default(cuid())
   purchaserUserId String
+  sourceOrderId   String?             @unique
   companyName     String
   seatLimit       Int
   startDate       DateTime

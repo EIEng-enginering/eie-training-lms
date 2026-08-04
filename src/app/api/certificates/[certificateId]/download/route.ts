@@ -1,14 +1,14 @@
 import fs from "node:fs/promises";
-import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
+import { getActiveSessionUser } from "@/lib/session";
 
 export async function GET(
   _request: Request,
   { params }: { params: Promise<{ certificateId: string }> },
 ) {
-  const session = await auth();
+  const user = await getActiveSessionUser();
 
-  if (!session?.user) {
+  if (!user) {
     return new Response("Unauthorised", { status: 401 });
   }
 
@@ -22,8 +22,8 @@ export async function GET(
   }
 
   if (
-    certificate.userId !== session.user.id &&
-    !["ADMIN", "SUPER_ADMIN", "TRAINER"].includes(session.user.role)
+    certificate.userId !== user.id &&
+    !["ADMIN", "SUPER_ADMIN", "TRAINER"].includes(user.role)
   ) {
     return new Response("Forbidden", { status: 403 });
   }

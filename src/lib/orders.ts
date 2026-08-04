@@ -16,6 +16,8 @@ import { prisma } from "./prisma";
 import { sendBankTransferApprovedEmail, sendPurchaseEmail } from "./email";
 import { decimalToNumber } from "./utils";
 
+type OrderDb = Prisma.TransactionClient;
+
 export function calculateTaxInclusiveTotals(priceAud: number) {
   const gst = Number((priceAud / 11).toFixed(2));
   const subtotal = Number((priceAud - gst).toFixed(2));
@@ -137,7 +139,9 @@ export async function createOrderForProduct(input: {
   return order;
 }
 
-async function ensureEnrolment(input: {
+async function ensureEnrolment(
+  db: OrderDb,
+  input: {
   userId: string;
   courseId?: string | null;
   moduleId?: string | null;
@@ -145,12 +149,15 @@ async function ensureEnrolment(input: {
   sourceOrderId: string;
   startsAt?: Date;
   endsAt?: Date;
-}) {
-  const existing = await prisma.enrolment.findFirst({
+  },
+) {
+  const courseId = input.accessType === EnrolmentAccessType.MODULE ? null : (input.courseId ?? null);
+  const moduleId = input.accessType === EnrolmentAccessType.COURSE ? null : (input.moduleId ?? null);
+  const existing = await db.enrolment.findFirst({
     where: {
       userId: input.userId,
-      courseId: input.courseId ?? null,
-      moduleId: input.moduleId ?? null,
+      courseId,
+      moduleId,
       accessType: input.accessType,
       status: EnrolmentStatus.ACTIVE,
     },
@@ -160,22 +167,42 @@ async function ensureEnrolment(input: {
     return existing;
   }
 
-  return prisma.enrolment.create({
-    data: {
-      userId: input.userId,
-      courseId: input.courseId ?? undefined,
-      moduleId: input.moduleId ?? undefined,
-      accessType: input.accessType,
-      sourceOrderId: input.sourceOrderId,
-      startsAt: input.startsAt,
-      endsAt: input.endsAt,
-      status: EnrolmentStatus.ACTIVE,
-    },
-  });
+  try {
+    return await db.enrolment.create({
+      data: {
+        userId: input.userId,
+        courseId,
+        moduleId,
+        accessType: input.accessType,
+        sourceOrderId: input.sourceOrderId,
+        startsAt: input.startsAt,
+        endsAt: input.endsAt,
+        status: EnrolmentStatus.ACTIVE,
+      },
+    });
+  } catch (error) {
+    if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2002") {
+      const createdByConcurrentRequest = await db.enrolment.findFirst({
+        where: {
+          userId: input.userId,
+          courseId,
+          moduleId,
+          accessType: input.accessType,
+          status: EnrolmentStatus.ACTIVE,
+        },
+      });
+
+      if (createdByConcurrentRequest) {
+        return createdByConcurrentRequest;
+      }
+    }
+
+    throw error;
+  }
 }
 
-async function grantBundleEnrolments(userId: string, bundleId: string, sourceOrderId: string) {
-  const bundle = await prisma.bundle.findUnique({
+async function grantBundleEnrolments(db: OrderDb, userId: string, bundleId: string, sourceOrderId: string) {
+  const bundle = await db.bundle.findUnique({
     where: { id: bundleId },
     include: {
       items: true,
@@ -188,7 +215,7 @@ async function grantBundleEnrolments(userId: string, bundleId: string, sourceOrd
 
   await Promise.all(
     bundle.items.map((item) =>
-      ensureEnrolment({
+      ensureEnrolment(db, {
         userId,
         courseId: item.courseId,
         moduleId: item.moduleId,
@@ -199,8 +226,8 @@ async function grantBundleEnrolments(userId: string, bundleId: string, sourceOrd
   );
 }
 
-async function grantSubscriptionAccess(userId: string, subscriptionPlanId: string, sourceOrderId: string) {
-  const subscription = await prisma.subscriptionPlan.findUnique({
+async function grantSubscriptionAccess(db: OrderDb, userId: string, subscriptionPlanId: string, sourceOrderId: string) {
+  const subscription = await db.subscriptionPlan.findUnique({
     where: { id: subscriptionPlanId },
   });
 
@@ -208,7 +235,7 @@ async function grantSubscriptionAccess(userId: string, subscriptionPlanId: strin
     return;
   }
 
-  const publishedCourses = await prisma.course.findMany({
+  const publishedCourses = await db.course.findMany({
     where: { status: "PUBLISHED" },
     select: { id: true },
   });
@@ -217,7 +244,7 @@ async function grantSubscriptionAccess(userId: string, subscriptionPlanId: strin
 
   await Promise.all(
     publishedCourses.map((course) =>
-      ensureEnrolment({
+      ensureEnrolment(db, {
         userId,
         courseId: course.id,
         accessType: EnrolmentAccessType.SUBSCRIPTION,
@@ -229,29 +256,37 @@ async function grantSubscriptionAccess(userId: string, subscriptionPlanId: strin
   );
 }
 
-async function grantTeamLicence(orderId: string, userId: string, product: { seatCount: number | null; accessDurationDays: number | null }) {
+async function grantTeamLicence(
+  db: OrderDb,
+  orderId: string,
+  userId: string,
+  product: { seatCount: number | null; accessDurationDays: number | null },
+) {
   const endsAt = addDays(new Date(), product.accessDurationDays ?? 365);
 
-  await prisma.teamLicence.create({
-    data: {
+  await db.teamLicence.upsert({
+    where: { sourceOrderId: orderId },
+    update: {},
+    create: {
       purchaserUserId: userId,
       companyName: "Team Licence Purchaser",
       seatLimit: product.seatCount ?? 10,
       startDate: new Date(),
       endDate: endsAt,
       status: TeamLicenceStatus.ACTIVE,
+      sourceOrderId: orderId,
     },
   });
 
-  await ensureEnrolment({
+  await ensureEnrolment(db, {
     userId,
     accessType: EnrolmentAccessType.TEAM_LICENCE,
     sourceOrderId: orderId,
   });
 }
 
-export async function grantAccessForOrder(orderId: string) {
-  const order = await prisma.order.findUnique({
+export async function grantAccessForOrder(orderId: string, db: OrderDb = prisma) {
+  const order = await db.order.findUnique({
     where: { id: orderId },
     include: {
       items: {
@@ -271,7 +306,7 @@ export async function grantAccessForOrder(orderId: string) {
 
     switch (product.type) {
       case ProductType.COURSE:
-        await ensureEnrolment({
+        await ensureEnrolment(db, {
           userId: order.userId,
           courseId: product.courseId,
           accessType: EnrolmentAccessType.COURSE,
@@ -279,26 +314,25 @@ export async function grantAccessForOrder(orderId: string) {
         });
         break;
       case ProductType.MODULE:
-        await ensureEnrolment({
+        await ensureEnrolment(db, {
           userId: order.userId,
           moduleId: product.moduleId,
-          courseId: product.courseId,
           accessType: EnrolmentAccessType.MODULE,
           sourceOrderId: order.id,
         });
         break;
       case ProductType.BUNDLE:
         if (product.bundleId) {
-          await grantBundleEnrolments(order.userId, product.bundleId, order.id);
+          await grantBundleEnrolments(db, order.userId, product.bundleId, order.id);
         }
         break;
       case ProductType.SUBSCRIPTION:
         if (product.subscriptionPlanId) {
-          await grantSubscriptionAccess(order.userId, product.subscriptionPlanId, order.id);
+          await grantSubscriptionAccess(db, order.userId, product.subscriptionPlanId, order.id);
         }
         break;
       case ProductType.TEAM_LICENCE:
-        await grantTeamLicence(order.id, order.userId, product);
+        await grantTeamLicence(db, order.id, order.userId, product);
         break;
     }
   }
@@ -323,6 +357,7 @@ export async function markOrderPaid(input: {
     }
 
     if (existing.status === OrderStatus.PAID && existing.payment.status === PaymentStatus.PAID) {
+      await grantAccessForOrder(existing.id, tx);
       return existing;
     }
 
@@ -334,7 +369,7 @@ export async function markOrderPaid(input: {
       throw new Error("Order cannot be marked paid from its current state.");
     }
 
-    return tx.order.update({
+    const paidOrder = await tx.order.update({
       where: { id: input.orderId },
       data: {
         status: OrderStatus.PAID,
@@ -351,9 +386,12 @@ export async function markOrderPaid(input: {
         },
       },
     });
+
+    await grantAccessForOrder(paidOrder.id, tx);
+
+    return paidOrder;
   });
 
-  await grantAccessForOrder(order.id);
   return order;
 }
 

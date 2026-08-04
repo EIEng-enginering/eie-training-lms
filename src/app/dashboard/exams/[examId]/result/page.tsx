@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { canAccessExam } from "@/lib/access";
 import { linesFromJsonValue, manualExamReviewNotice } from "@/lib/exam-management";
 import { prisma } from "@/lib/prisma";
 import { requireUser } from "@/lib/session";
@@ -34,6 +35,10 @@ export default async function DashboardExamResultPage({
   });
 
   if (!attempt || attempt.userId !== user.id || attempt.examId !== examId) {
+    notFound();
+  }
+
+  if (!(await canAccessExam(user.id, attempt.examId))) {
     notFound();
   }
 
