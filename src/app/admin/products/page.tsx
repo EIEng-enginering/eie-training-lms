@@ -18,7 +18,7 @@ export default async function AdminProductsPage() {
       <SectionHeading
         eyebrow="Products"
         title="Pricing and commerce products"
-        description="Manage course, module, bundle, subscription, and team licence products that students can purchase."
+        description="Manage supported course and module products for public checkout. Bundle, subscription, and team licence products should stay archived until those workflows are complete."
       />
       <div className="grid gap-4">
         {products.map((product) => (
@@ -36,9 +36,6 @@ export default async function AdminProductsPage() {
           <select name="type" className="rounded-2xl border border-[color:var(--border)] px-4 py-3">
             <option value="COURSE">Course</option>
             <option value="MODULE">Module</option>
-            <option value="BUNDLE">Bundle</option>
-            <option value="SUBSCRIPTION">Subscription</option>
-            <option value="TEAM_LICENCE">Team licence</option>
           </select>
           <textarea name="description" placeholder="Description" className="rounded-2xl border border-[color:var(--border)] px-4 py-3 md:col-span-2" />
           <input name="priceAud" placeholder="Price AUD" className="rounded-2xl border border-[color:var(--border)] px-4 py-3" />

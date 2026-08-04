@@ -17,6 +17,22 @@ import { sendBankTransferApprovedEmail, sendPurchaseEmail } from "./email";
 import { decimalToNumber } from "./utils";
 
 type OrderDb = Prisma.TransactionClient;
+type SupportedCheckoutProduct = {
+  id: string;
+  type: ProductType;
+  title: string;
+  priceAud: Prisma.Decimal;
+  gstMode: GstMode;
+  status: ProductStatus;
+  accessDurationDays: number | null;
+  seatCount: number | null;
+  courseId: string | null;
+  moduleId: string | null;
+  bundleId: string | null;
+  subscriptionPlanId: string | null;
+  course?: { status: string } | null;
+  module?: { status: string; courseId: string } | null;
+};
 
 export function calculateTaxInclusiveTotals(priceAud: number) {
   const gst = Number((priceAud / 11).toFixed(2));
@@ -63,6 +79,97 @@ export function getInitialOrderState(paymentMethod: PaymentMethod) {
   }
 }
 
+function assertProductCanBePurchased(product: SupportedCheckoutProduct) {
+  if (product.status !== ProductStatus.ACTIVE) {
+    throw new Error("Product is not available for purchase.");
+  }
+
+  if (product.type === ProductType.COURSE) {
+    if (!product.courseId || product.moduleId || product.bundleId || product.subscriptionPlanId) {
+      throw new Error("Course product is not configured correctly.");
+    }
+
+    if (!product.course || product.course.status !== "PUBLISHED") {
+      throw new Error("Course is not available for purchase.");
+    }
+
+    return;
+  }
+
+  if (product.type === ProductType.MODULE) {
+    if (!product.moduleId || product.courseId || product.bundleId || product.subscriptionPlanId) {
+      throw new Error("Module product is not configured correctly.");
+    }
+
+    if (!product.module || product.module.status !== "PUBLISHED") {
+      throw new Error("Module is not available for purchase.");
+    }
+
+    return;
+  }
+
+  throw new Error("This product type is not available for public checkout yet.");
+}
+
+function getAccessWindow(accessDurationDays: number | null | undefined) {
+  if (!accessDurationDays) {
+    return {};
+  }
+
+  const startsAt = new Date();
+  return {
+    startsAt,
+    endsAt: addDays(startsAt, accessDurationDays),
+  };
+}
+
+async function assertUserCanPurchaseProduct(userId: string, product: SupportedCheckoutProduct) {
+  const now = new Date();
+
+  if (product.type === ProductType.COURSE && product.courseId) {
+    const existing = await prisma.enrolment.findFirst({
+      where: {
+        userId,
+        courseId: product.courseId,
+        moduleId: null,
+        status: EnrolmentStatus.ACTIVE,
+        OR: [{ startsAt: null }, { startsAt: { lte: now } }],
+        AND: [{ OR: [{ endsAt: null }, { endsAt: { gt: now } }] }],
+      },
+      select: { id: true },
+    });
+
+    if (existing) {
+      throw new Error("You already have active access to this course.");
+    }
+  }
+
+  if (product.type === ProductType.MODULE && product.moduleId && product.module?.courseId) {
+    const existing = await prisma.enrolment.findFirst({
+      where: {
+        userId,
+        status: EnrolmentStatus.ACTIVE,
+        OR: [
+          { moduleId: product.moduleId },
+          {
+            courseId: product.module.courseId,
+            moduleId: null,
+          },
+        ],
+        AND: [
+          { OR: [{ startsAt: null }, { startsAt: { lte: now } }] },
+          { OR: [{ endsAt: null }, { endsAt: { gt: now } }] },
+        ],
+      },
+      select: { id: true },
+    });
+
+    if (existing) {
+      throw new Error("You already have active access to this module.");
+    }
+  }
+}
+
 export async function createOrderForProduct(input: {
   userId: string;
   productId: string;
@@ -72,7 +179,7 @@ export async function createOrderForProduct(input: {
     where: { id: input.productId },
     include: {
       course: { select: { status: true } },
-      module: { select: { status: true } },
+      module: { select: { status: true, courseId: true } },
     },
   });
 
@@ -80,17 +187,8 @@ export async function createOrderForProduct(input: {
     throw new Error("Product not found.");
   }
 
-  if (product.status !== ProductStatus.ACTIVE) {
-    throw new Error("Product is not available for purchase.");
-  }
-
-  if (product.course && product.course.status !== "PUBLISHED") {
-    throw new Error("Course is not available for purchase.");
-  }
-
-  if (product.module && product.module.status !== "PUBLISHED") {
-    throw new Error("Module is not available for purchase.");
-  }
+  assertProductCanBePurchased(product);
+  await assertUserCanPurchaseProduct(input.userId, product);
 
   const priceAud = decimalToNumber(product.priceAud);
   const totals = calculateProductTotals(priceAud, product.gstMode);
@@ -113,6 +211,14 @@ export async function createOrderForProduct(input: {
           gstAud: new Prisma.Decimal(totals.gst),
           totalAud: new Prisma.Decimal(totals.total),
           productTitle: product.title,
+          productTypeSnapshot: product.type,
+          gstModeSnapshot: product.gstMode,
+          courseIdSnapshot: product.courseId,
+          moduleIdSnapshot: product.moduleId,
+          bundleIdSnapshot: product.bundleId,
+          subscriptionPlanIdSnapshot: product.subscriptionPlanId,
+          accessDurationDaysSnapshot: product.accessDurationDays,
+          seatCountSnapshot: product.seatCount,
         },
       },
       payment: {
@@ -142,15 +248,16 @@ export async function createOrderForProduct(input: {
 async function ensureEnrolment(
   db: OrderDb,
   input: {
-  userId: string;
-  courseId?: string | null;
-  moduleId?: string | null;
-  accessType: EnrolmentAccessType;
-  sourceOrderId: string;
-  startsAt?: Date;
-  endsAt?: Date;
+    userId: string;
+    courseId?: string | null;
+    moduleId?: string | null;
+    accessType: EnrolmentAccessType;
+    sourceOrderId: string;
+    startsAt?: Date;
+    endsAt?: Date;
   },
 ) {
+  const now = new Date();
   const courseId = input.accessType === EnrolmentAccessType.MODULE ? null : (input.courseId ?? null);
   const moduleId = input.accessType === EnrolmentAccessType.COURSE ? null : (input.moduleId ?? null);
   const existing = await db.enrolment.findFirst({
@@ -164,6 +271,17 @@ async function ensureEnrolment(
   });
 
   if (existing) {
+    if (existing.endsAt && existing.endsAt <= now) {
+      return db.enrolment.update({
+        where: { id: existing.id },
+        data: {
+          sourceOrderId: input.sourceOrderId,
+          startsAt: input.startsAt ?? null,
+          endsAt: input.endsAt ?? null,
+        },
+      });
+    }
+
     return existing;
   }
 
@@ -288,13 +406,7 @@ async function grantTeamLicence(
 export async function grantAccessForOrder(orderId: string, db: OrderDb = prisma) {
   const order = await db.order.findUnique({
     where: { id: orderId },
-    include: {
-      items: {
-        include: {
-          product: true,
-        },
-      },
-    },
+    include: { items: true },
   });
 
   if (!order) {
@@ -302,37 +414,50 @@ export async function grantAccessForOrder(orderId: string, db: OrderDb = prisma)
   }
 
   for (const item of order.items) {
-    const { product } = item;
+    const accessWindow = getAccessWindow(item.accessDurationDaysSnapshot);
 
-    switch (product.type) {
+    switch (item.productTypeSnapshot) {
       case ProductType.COURSE:
+        if (!item.courseIdSnapshot) {
+          throw new Error("Paid course order item is missing its entitlement snapshot.");
+        }
+
         await ensureEnrolment(db, {
           userId: order.userId,
-          courseId: product.courseId,
+          courseId: item.courseIdSnapshot,
           accessType: EnrolmentAccessType.COURSE,
           sourceOrderId: order.id,
+          ...accessWindow,
         });
         break;
       case ProductType.MODULE:
+        if (!item.moduleIdSnapshot) {
+          throw new Error("Paid module order item is missing its entitlement snapshot.");
+        }
+
         await ensureEnrolment(db, {
           userId: order.userId,
-          moduleId: product.moduleId,
+          moduleId: item.moduleIdSnapshot,
           accessType: EnrolmentAccessType.MODULE,
           sourceOrderId: order.id,
+          ...accessWindow,
         });
         break;
       case ProductType.BUNDLE:
-        if (product.bundleId) {
-          await grantBundleEnrolments(db, order.userId, product.bundleId, order.id);
+        if (item.bundleIdSnapshot) {
+          await grantBundleEnrolments(db, order.userId, item.bundleIdSnapshot, order.id);
         }
         break;
       case ProductType.SUBSCRIPTION:
-        if (product.subscriptionPlanId) {
-          await grantSubscriptionAccess(db, order.userId, product.subscriptionPlanId, order.id);
+        if (item.subscriptionPlanIdSnapshot) {
+          await grantSubscriptionAccess(db, order.userId, item.subscriptionPlanIdSnapshot, order.id);
         }
         break;
       case ProductType.TEAM_LICENCE:
-        await grantTeamLicence(db, order.id, order.userId, product);
+        await grantTeamLicence(db, order.id, order.userId, {
+          seatCount: item.seatCountSnapshot,
+          accessDurationDays: item.accessDurationDaysSnapshot,
+        });
         break;
     }
   }
@@ -404,22 +529,56 @@ export async function recordProviderOrderId(input: { orderId: string; providerOr
   });
 }
 
-export async function cancelPendingPayPalOrder(input: { orderId: string; userId: string }) {
-  return prisma.order.updateMany({
-    where: {
-      id: input.orderId,
-      userId: input.userId,
-      status: OrderStatus.PENDING_PAYMENT,
-      paymentMethod: PaymentMethod.PAYPAL,
+export async function markOrderFailed(input: { orderId: string; reason: string }) {
+  return prisma.order.update({
+    where: { id: input.orderId },
+    data: {
+      status: OrderStatus.FAILED,
       payment: {
-        is: {
-          status: PaymentStatus.PENDING,
+        update: {
+          status: PaymentStatus.FAILED,
+          rawMetadata: {
+            failureReason: input.reason,
+            failedAt: new Date().toISOString(),
+          },
         },
       },
     },
-    data: {
-      status: OrderStatus.CANCELLED,
-    },
+  });
+}
+
+export async function cancelPendingPayPalOrder(input: { orderId: string; userId: string }) {
+  return prisma.$transaction(async (tx) => {
+    const order = await tx.order.findFirst({
+      where: {
+        id: input.orderId,
+        userId: input.userId,
+        status: OrderStatus.PENDING_PAYMENT,
+        paymentMethod: PaymentMethod.PAYPAL,
+        payment: {
+          is: {
+            status: PaymentStatus.PENDING,
+          },
+        },
+      },
+      select: { id: true },
+    });
+
+    if (!order) {
+      return { count: 0 };
+    }
+
+    await tx.payment.update({
+      where: { orderId: order.id },
+      data: { status: PaymentStatus.CANCELLED },
+    });
+
+    await tx.order.update({
+      where: { id: order.id },
+      data: { status: OrderStatus.CANCELLED },
+    });
+
+    return { count: 1 };
   });
 }
 

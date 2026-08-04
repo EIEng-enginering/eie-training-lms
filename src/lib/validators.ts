@@ -78,20 +78,53 @@ export const moduleSchema = z.object({
   estimatedMinutes: z.coerce.number().int().min(1),
 });
 
-export const productSchema = z.object({
-  title: z.string().min(3).max(160),
-  description: z.string().min(20),
-  type: z.nativeEnum(ProductType),
-  priceAud: z.coerce.number().min(0),
-  gstMode: z.enum(["INCLUSIVE", "EXCLUSIVE", "EXEMPT"]),
-  status: z.enum(["DRAFT", "ACTIVE", "ARCHIVED"]),
-  courseId: z.string().optional(),
-  moduleId: z.string().optional(),
-  bundleId: z.string().optional(),
-  subscriptionPlanId: z.string().optional(),
-  accessDurationDays: z.coerce.number().int().optional(),
-  seatCount: z.coerce.number().int().optional(),
-});
+export const productSchema = z
+  .object({
+    title: z.string().min(3).max(160),
+    description: z.string().min(20),
+    type: z.nativeEnum(ProductType),
+    priceAud: z.coerce.number().min(0),
+    gstMode: z.enum(["INCLUSIVE", "EXCLUSIVE", "EXEMPT"]),
+    status: z.enum(["DRAFT", "ACTIVE", "ARCHIVED"]),
+    courseId: z.string().optional(),
+    moduleId: z.string().optional(),
+    bundleId: z.string().optional(),
+    subscriptionPlanId: z.string().optional(),
+    accessDurationDays: z.coerce.number().int().positive().optional(),
+    seatCount: z.coerce.number().int().positive().optional(),
+  })
+  .superRefine((value, ctx) => {
+    const relatedTargets = [
+      value.courseId,
+      value.moduleId,
+      value.bundleId,
+      value.subscriptionPlanId,
+    ].filter(Boolean);
+
+    if (value.status === "ACTIVE" && value.type !== ProductType.COURSE && value.type !== ProductType.MODULE) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["status"],
+        message: "Only course and module products can be active until the other workflows are complete.",
+      });
+    }
+
+    if (value.type === ProductType.COURSE && (value.courseId ? relatedTargets.length !== 1 : true)) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["courseId"],
+        message: "Course products must target one course only.",
+      });
+    }
+
+    if (value.type === ProductType.MODULE && (value.moduleId ? relatedTargets.length !== 1 : true)) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["moduleId"],
+        message: "Module products must target one module only.",
+      });
+    }
+  });
 
 export const couponSchema = z.object({
   code: z.string().min(3).max(50).transform((value) => value.trim().toUpperCase()),

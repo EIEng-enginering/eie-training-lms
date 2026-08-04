@@ -1,7 +1,13 @@
 import { NextResponse } from "next/server";
+import { z } from "zod";
 import { canAccessModule } from "@/lib/access";
 import { prisma } from "@/lib/prisma";
 import { getActiveSessionUser } from "@/lib/session";
+
+const progressPayloadSchema = z.object({
+  slideNumber: z.coerce.number().int().min(1),
+  timeSpentSeconds: z.coerce.number().int().min(0).max(8 * 60 * 60).default(0),
+});
 
 export async function POST(
   request: Request,
@@ -20,22 +26,29 @@ export async function POST(
     return NextResponse.json({ error: "Forbidden" }, { status: 403 });
   }
 
-  const payload = (await request.json()) as {
-    slideNumber: number;
-    timeSpentSeconds?: number;
-  };
+  const parsedPayload = progressPayloadSchema.safeParse(await request.json());
+
+  if (!parsedPayload.success) {
+    return NextResponse.json({ error: "Invalid progress payload." }, { status: 400 });
+  }
+
+  const payload = parsedPayload.data;
 
   const latestAsset = await prisma.lessonAsset.findFirst({
-    where: { moduleId },
+    where: { moduleId, status: "READY" },
     orderBy: { createdAt: "desc" },
   });
+
+  if (!latestAsset?.slideCount || payload.slideNumber > latestAsset.slideCount) {
+    return NextResponse.json({ error: "Slide number is outside the current lesson deck." }, { status: 400 });
+  }
 
   await prisma.slideProgress.create({
     data: {
       userId: user.id,
       moduleId,
       slideNumber: payload.slideNumber,
-      timeSpentSeconds: payload.timeSpentSeconds ?? 0,
+      timeSpentSeconds: payload.timeSpentSeconds,
     },
   });
 
@@ -52,7 +65,7 @@ export async function POST(
     ? (existing?.viewedSlidesJson as number[])
     : [];
   const viewedSlides = Array.from(new Set([...currentViewed, payload.slideNumber])).sort((a, b) => a - b);
-  const completed = latestAsset?.slideCount ? viewedSlides.length >= latestAsset.slideCount : false;
+  const completed = viewedSlides.length >= latestAsset.slideCount;
 
   await prisma.moduleProgress.upsert({
     where: {
@@ -64,7 +77,7 @@ export async function POST(
     update: {
       lastSlideViewed: payload.slideNumber,
       viewedSlidesJson: viewedSlides,
-      timeSpentSeconds: (existing?.timeSpentSeconds ?? 0) + (payload.timeSpentSeconds ?? 0),
+      timeSpentSeconds: (existing?.timeSpentSeconds ?? 0) + payload.timeSpentSeconds,
       status: completed ? "COMPLETED" : "IN_PROGRESS",
       completedAt: completed ? new Date() : null,
     },
@@ -73,7 +86,7 @@ export async function POST(
       moduleId,
       lastSlideViewed: payload.slideNumber,
       viewedSlidesJson: viewedSlides,
-      timeSpentSeconds: payload.timeSpentSeconds ?? 0,
+      timeSpentSeconds: payload.timeSpentSeconds,
       status: completed ? "COMPLETED" : "IN_PROGRESS",
       completedAt: completed ? new Date() : null,
     },

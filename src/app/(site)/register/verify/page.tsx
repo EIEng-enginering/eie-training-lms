@@ -17,30 +17,43 @@ export default async function VerifyRegistrationPage({
       where: { token: hashToken(token) },
     });
 
-    if (tokenRecord && tokenRecord.expiresAt > new Date() && !tokenRecord.consumedAt) {
+    if (tokenRecord) {
       const now = new Date();
-      await prisma.$transaction([
-        prisma.user.update({
+      const result = await prisma.$transaction(async (tx) => {
+        const consumed = await tx.emailVerificationToken.updateMany({
+          where: {
+            id: tokenRecord.id,
+            consumedAt: null,
+            expiresAt: { gt: now },
+          },
+          data: { consumedAt: now },
+        });
+
+        if (consumed.count !== 1) {
+          return false;
+        }
+
+        await tx.user.update({
           where: { id: tokenRecord.userId },
           data: {
             accountStatus: "ACTIVE",
             emailVerifiedAt: now,
           },
-        }),
-        prisma.emailVerificationToken.update({
-          where: { id: tokenRecord.id },
-          data: { consumedAt: now },
-        }),
-        prisma.emailVerificationToken.updateMany({
+        });
+
+        await tx.emailVerificationToken.updateMany({
           where: {
             userId: tokenRecord.userId,
             id: { not: tokenRecord.id },
             consumedAt: null,
           },
           data: { consumedAt: now },
-        }),
-      ]);
-      verified = true;
+        });
+
+        return true;
+      });
+
+      verified = result;
     }
   }
 

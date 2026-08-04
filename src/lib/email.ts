@@ -45,10 +45,23 @@ function getTransport() {
   });
 }
 
+function escapeHtml(value: string) {
+  return value
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#39;");
+}
+
 export async function sendEmail(input: MailInput) {
   const transport = getTransport();
 
   if (!transport) {
+    if (process.env.NODE_ENV === "production") {
+      throw new Error("SMTP is not configured.");
+    }
+
     await sendToDevMailbox(input);
     return;
   }
@@ -102,10 +115,13 @@ export async function sendBankTransferApprovedEmail(recipient: string, orderId: 
 }
 
 export async function sendAnnouncementEmail(recipient: string, title: string, body: string) {
+  const safeTitle = escapeHtml(title);
+  const safeBody = escapeHtml(body).replace(/\n/g, "<br />");
+
   await sendEmail({
     to: recipient,
     subject: `${siteConfig.name}: ${title}`,
     text: body,
-    html: `<h1>${title}</h1><p>${body.replace(/\n/g, "<br />")}</p>`,
+    html: `<h1>${safeTitle}</h1><p>${safeBody}</p>`,
   });
 }

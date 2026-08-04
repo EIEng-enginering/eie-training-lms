@@ -87,4 +87,22 @@ describe("access checks", () => {
 
     await expect(canAccessExam("user-1", "exam-1")).resolves.toBe(false);
   });
+
+  it("does not let preview-module access unlock a certifying module exam", async () => {
+    vi.mocked(prisma.exam.findUnique).mockResolvedValue({
+      status: "PUBLISHED",
+      courseId: null,
+      moduleId: "module-1",
+      course: null,
+      module: { status: "PUBLISHED", courseId: "course-1" },
+    } as never);
+    vi.mocked(prisma.module.findUnique).mockResolvedValue({
+      courseId: "course-1",
+      isPreview: true,
+    } as never);
+    vi.mocked(prisma.enrolment.findFirst).mockResolvedValue(null);
+
+    await expect(canAccessModule("user-1", "module-1")).resolves.toBe(true);
+    await expect(canAccessExam("user-1", "exam-1")).resolves.toBe(false);
+  });
 });

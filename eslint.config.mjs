@@ -12,6 +12,7 @@ const eslintConfig = defineConfig([
     ".azure-artifacts/**",
     ".local-installers/**",
     ".local-postgres/**",
+    "review-exports/**",
     "out/**",
     "build/**",
     "next-env.d.ts",

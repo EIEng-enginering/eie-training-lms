@@ -46,9 +46,9 @@ export default async function AdminCourseDetailPage({
             <form action={deleteCourseAction}>
               <input type="hidden" name="courseId" value={course.id} />
               <ConfirmSubmitButton
-                label="Delete course"
-                pendingLabel="Deleting..."
-                confirmMessage={`Delete the course \"${course.title}\"? This will remove its modules and lesson files. Historical product records will be archived where needed.`}
+                label="Archive course"
+                pendingLabel="Archiving..."
+                confirmMessage={`Archive the course \"${course.title}\"? This will remove it from public sale and learning lists while preserving customer history.`}
               />
             </form>
           ) : null

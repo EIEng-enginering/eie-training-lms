@@ -1,6 +1,6 @@
 import { PaymentMethod } from "@prisma/client";
 import { siteConfig } from "./site";
-import { createOrderForProduct, markOrderPaid, recordProviderOrderId } from "./orders";
+import { createOrderForProduct, markOrderFailed, markOrderPaid, recordProviderOrderId } from "./orders";
 import { prisma } from "./prisma";
 import { decimalToNumber } from "./utils";
 
@@ -42,68 +42,77 @@ export async function beginPayPalCheckout(input: { userId: string; productId: st
     paymentMethod: PaymentMethod.PAYPAL,
   });
 
-  const accessToken = await getPayPalAccessToken();
-  const total = decimalToNumber(order.totalAud);
-  const response = await fetch(`${getPayPalBaseUrl()}/v2/checkout/orders`, {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${accessToken}`,
-      "Content-Type": "application/json",
-      "PayPal-Request-Id": `create-${order.id}`,
-    },
-    body: JSON.stringify({
-      intent: "CAPTURE",
-      purchase_units: [
-        {
-          reference_id: order.id,
-          custom_id: order.id,
-          invoice_id: order.id,
-          amount: {
-            currency_code: "AUD",
-            value: total.toFixed(2),
-          },
-          description: `${siteConfig.name} order ${order.id}`,
-        },
-      ],
-      payment_source: {
-        paypal: {
-          experience_context: {
-            brand_name: siteConfig.name,
-            shipping_preference: "NO_SHIPPING",
-            user_action: "PAY_NOW",
-            return_url: `${siteConfig.url}/dashboard/purchases/paypal/success?orderId=${order.id}`,
-            cancel_url: `${siteConfig.url}/dashboard/purchases/paypal/cancel?orderId=${order.id}`,
-          },
-        },
+  try {
+    const accessToken = await getPayPalAccessToken();
+    const total = decimalToNumber(order.totalAud);
+    const response = await fetch(`${getPayPalBaseUrl()}/v2/checkout/orders`, {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${accessToken}`,
+        "Content-Type": "application/json",
+        "PayPal-Request-Id": `create-${order.id}`,
       },
-    }),
-  });
+      body: JSON.stringify({
+        intent: "CAPTURE",
+        purchase_units: [
+          {
+            reference_id: order.id,
+            custom_id: order.id,
+            invoice_id: order.id,
+            amount: {
+              currency_code: "AUD",
+              value: total.toFixed(2),
+            },
+            description: `${siteConfig.name} order ${order.id}`,
+          },
+        ],
+        payment_source: {
+          paypal: {
+            experience_context: {
+              brand_name: siteConfig.name,
+              shipping_preference: "NO_SHIPPING",
+              user_action: "PAY_NOW",
+              return_url: `${siteConfig.url}/dashboard/purchases/paypal/success?orderId=${order.id}`,
+              cancel_url: `${siteConfig.url}/dashboard/purchases/paypal/cancel?orderId=${order.id}`,
+            },
+          },
+        },
+      }),
+    });
 
-  if (!response.ok) {
-    throw new Error("Unable to create PayPal checkout session.");
+    if (!response.ok) {
+      throw new Error("Unable to create PayPal checkout session.");
+    }
+
+    const payload = (await response.json()) as {
+      id: string;
+      links?: Array<{ href: string; rel: string }>;
+    };
+
+    const approveLink = payload.links?.find((link) => link.rel === "payer-action")?.href;
+
+    if (!approveLink) {
+      throw new Error("PayPal approval link was not returned.");
+    }
+
+    await recordProviderOrderId({
+      orderId: order.id,
+      providerOrderId: payload.id,
+    });
+
+    return {
+      localOrderId: order.id,
+      payPalOrderId: payload.id,
+      approveLink,
+    };
+  } catch (error) {
+    await markOrderFailed({
+      orderId: order.id,
+      reason: error instanceof Error ? error.message : "Unable to create PayPal checkout session.",
+    });
+
+    throw error;
   }
-
-  const payload = (await response.json()) as {
-    id: string;
-    links?: Array<{ href: string; rel: string }>;
-  };
-
-  const approveLink = payload.links?.find((link) => link.rel === "payer-action")?.href;
-
-  if (!approveLink) {
-    throw new Error("PayPal approval link was not returned.");
-  }
-
-  await recordProviderOrderId({
-    orderId: order.id,
-    providerOrderId: payload.id,
-  });
-
-  return {
-    localOrderId: order.id,
-    payPalOrderId: payload.id,
-    approveLink,
-  };
 }
 
 type PayPalCapturePayload = {
@@ -113,6 +122,10 @@ type PayPalCapturePayload = {
   purchase_units?: Array<{
     reference_id?: string;
     custom_id?: string;
+    payee?: {
+      merchant_id?: string;
+      email_address?: string;
+    };
     amount?: {
       currency_code?: string;
       value?: string;
@@ -121,6 +134,10 @@ type PayPalCapturePayload = {
       captures?: Array<{
         id?: string;
         status?: string;
+        payee?: {
+          merchant_id?: string;
+          email_address?: string;
+        };
         amount?: {
           currency_code?: string;
           value?: string;
@@ -165,8 +182,18 @@ function assertPayPalCaptureMatchesLocalOrder(payload: PayPalCapturePayload, exp
     throw new Error("PayPal amount did not match the local order.");
   }
 
+  const expectedMerchantId = process.env.PAYPAL_MERCHANT_ID;
+  const actualMerchantId = capture.payee?.merchant_id ?? unit.payee?.merchant_id;
+
+  if (expectedMerchantId && actualMerchantId !== expectedMerchantId) {
+    throw new Error("PayPal merchant did not match the configured merchant.");
+  }
+
   return {
     captureId: capture.id,
+    merchantId: actualMerchantId ?? null,
+    currency: amount.currency_code,
+    amount: actualTotal.toFixed(2),
   };
 }
 
@@ -218,7 +245,16 @@ export async function capturePayPalCheckout(input: {
     providerOrderId: input.payPalOrderId,
     providerPaymentId: verified.captureId,
     payerEmail: payload.payer?.email_address ?? null,
-    rawMetadata: payload,
+    rawMetadata: {
+      provider: "PAYPAL",
+      providerOrderId: input.payPalOrderId,
+      captureId: verified.captureId,
+      merchantId: verified.merchantId,
+      currency: verified.currency,
+      amount: verified.amount,
+      capturedAt: new Date().toISOString(),
+      payerEmailPresent: Boolean(payload.payer?.email_address),
+    },
   });
 
   return payload;

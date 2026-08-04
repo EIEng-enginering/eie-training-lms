@@ -33,7 +33,15 @@ export async function GET(
     return NextResponse.json({ error: "Module not found." }, { status: 404 });
   }
 
-  if (!moduleRecord.isPreview) {
+  if (moduleRecord.isPreview) {
+    const hasFullAccess = user
+      ? await canAccessModule(user.id, moduleId, { allowPreview: false })
+      : false;
+
+    if (!hasFullAccess && slideIndex > 1) {
+      return NextResponse.json({ error: "Preview slide is not available." }, { status: 403 });
+    }
+  } else {
     if (!user) {
       return NextResponse.json({ error: "Unauthorised" }, { status: 401 });
     }

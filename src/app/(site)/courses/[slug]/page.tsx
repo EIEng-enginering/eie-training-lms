@@ -22,7 +22,14 @@ export default async function CourseDetailPage({
   }
 
   const previewModules = course.modules.filter((module) => module.isPreview);
-  const courseProduct = course.products.find((product) => product.type === "COURSE");
+  const courseProduct = course.products.find(
+    (product) =>
+      product.type === "COURSE" &&
+      product.courseId === course.id &&
+      !product.moduleId &&
+      !product.bundleId &&
+      !product.subscriptionPlanId,
+  );
   const coursePath = `/courses/${course.slug}`;
 
   return (
@@ -41,7 +48,14 @@ export default async function CourseDetailPage({
             </h2>
             <div className="mt-6 grid gap-4">
               {course.modules.map((module, index) => {
-                const moduleProduct = module.products.find((product) => product.type === "MODULE");
+                const moduleProduct = module.products.find(
+                  (product) =>
+                    product.type === "MODULE" &&
+                    product.moduleId === module.id &&
+                    !product.courseId &&
+                    !product.bundleId &&
+                    !product.subscriptionPlanId,
+                );
                 return (
                   <div
                     key={module.id}

@@ -38,7 +38,7 @@ describe("exam generation helpers", () => {
     expect(points.some((point) => point.sourceReference === "Slide 1: Hazard Identification")).toBe(true);
   });
 
-  it("creates a mixed published question set with five options for multiple choice", () => {
+  it("creates a mixed draft question set with five options for multiple choice", () => {
     const points = buildKnowledgePointsFromDeck(sampleDeck, "Process Safety");
     const questions = buildQuestionSet({
       points,
@@ -50,7 +50,7 @@ describe("exam generation helpers", () => {
     expect(
       questions.filter((question) => question.type === QuestionType.MULTIPLE_CHOICE).every((question) => question.optionsJson?.length === 5),
     ).toBe(true);
-    expect(questions.every((question) => question.status === "PUBLISHED")).toBe(true);
+    expect(questions.every((question) => question.status === "DRAFT")).toBe(true);
   });
 
   it("keeps module exams at a minimum of twenty questions and course exams larger", () => {

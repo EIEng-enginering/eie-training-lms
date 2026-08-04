@@ -30,11 +30,17 @@ async function completeTestCheckout(userId: string, productId: string) {
     redirect("/courses?error=missing_product");
   }
 
-  const order = await createOrderForProduct({
-    userId,
-    productId,
-    paymentMethod: PaymentMethod.MANUAL,
-  });
+  let order: Awaited<ReturnType<typeof createOrderForProduct>>;
+
+  try {
+    order = await createOrderForProduct({
+      userId,
+      productId,
+      paymentMethod: PaymentMethod.MANUAL,
+    });
+  } catch {
+    redirect("/pricing?error=checkout_unavailable");
+  }
 
   await markOrderPaid({
     orderId: order.id,
@@ -59,11 +65,17 @@ export async function startBankTransferOrderAction(formData: FormData) {
     await completeTestCheckout(user.id, productId);
   }
 
-  const order = await createOrderForProduct({
-    userId: user.id,
-    productId,
-    paymentMethod: PaymentMethod.BANK_TRANSFER,
-  });
+  let order: Awaited<ReturnType<typeof createOrderForProduct>>;
+
+  try {
+    order = await createOrderForProduct({
+      userId: user.id,
+      productId,
+      paymentMethod: PaymentMethod.BANK_TRANSFER,
+    });
+  } catch {
+    redirect("/pricing?error=checkout_unavailable");
+  }
 
   redirect(`/dashboard/purchases?bankTransfer=${order.id}`);
 }
@@ -80,10 +92,16 @@ export async function startPayPalCheckoutAction(formData: FormData) {
     await completeTestCheckout(user.id, productId);
   }
 
-  const checkout = await beginPayPalCheckout({
-    userId: user.id,
-    productId,
-  });
+  let checkout: Awaited<ReturnType<typeof beginPayPalCheckout>>;
+
+  try {
+    checkout = await beginPayPalCheckout({
+      userId: user.id,
+      productId,
+    });
+  } catch {
+    redirect("/pricing?error=checkout_unavailable");
+  }
 
   redirect(checkout.approveLink);
 }

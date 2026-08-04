@@ -38,7 +38,7 @@ export default async function PreviewPage() {
             continue;
           }
 
-          if (slides.length >= 2) {
+          if (slides.length >= 1) {
             break;
           }
         }
@@ -61,14 +61,12 @@ export default async function PreviewPage() {
     <div className="container-shell space-y-10 py-16">
       <SectionHeading
         eyebrow="Guest Preview"
-        title="Preview sample modules, lesson content, and example exam questions."
+        title="Preview sample module lesson content."
         description="Guests can review selected sample material before creating an account or purchasing access."
       />
       <div className="grid gap-8">
         {previewModules.length ? (
           previewModules.map(({ module, slides, imageWidth, imageHeight }) => {
-            const sampleQuestions = module.exams.flatMap((exam) => exam.questions);
-
             return (
               <article
                 key={module.id}
@@ -107,43 +105,17 @@ export default async function PreviewPage() {
                             <li key={point}>• {point}</li>
                           ))}
                         </ul>
-                        {slide.notes.length ? (
-                          <div className="mt-4 rounded-2xl border border-slate-200 bg-white p-4 text-sm leading-7 text-slate-700">
-                            <p className="text-xs font-semibold uppercase tracking-[0.24em] text-slate-500">
-                              Speaker notes
-                            </p>
-                            <div className="mt-3 space-y-3">
-                              {slide.notes.slice(0, 2).map((note, index) => (
-                                <p key={`${slide.slideNumber}-preview-note-${index}`}>{note}</p>
-                              ))}
-                            </div>
-                          </div>
-                        ) : null}
                       </div>
                     ))}
                   </div>
                 </div>
                 <div className="space-y-4">
-                  <p className="eyebrow">Sample Assessment</p>
-                  {sampleQuestions.length ? (
-                    sampleQuestions.map((question) => (
-                      <div
-                        key={question.id}
-                        className="rounded-3xl border border-[color:var(--border)] bg-white p-6"
-                      >
-                        <p className="text-sm font-semibold text-slate-900">
-                          {question.text}
-                        </p>
-                        <p className="mt-2 text-sm text-slate-500">
-                          {question.explanation}
-                        </p>
-                      </div>
-                    ))
-                  ) : (
-                    <div className="rounded-3xl border border-dashed border-[color:var(--border)] bg-slate-50 p-6 text-sm text-slate-500">
-                      Sample questions will appear here once published for preview.
-                    </div>
-                  )}
+                  <p className="eyebrow">Assessment Access</p>
+                  <div className="rounded-3xl border border-dashed border-[color:var(--border)] bg-slate-50 p-6 text-sm leading-7 text-slate-600">
+                    Certifying exams are available after the relevant course or
+                    module has been purchased. Preview access does not unlock
+                    paid assessments or certificates.
+                  </div>
                 </div>
               </article>
             );

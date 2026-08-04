@@ -131,8 +131,8 @@ export async function resendVerificationAction(formData: FormData) {
     where: { email },
   });
 
-  if (!user || user.emailVerifiedAt) {
-    redirect("/login?message=verification_not_needed");
+  if (!user || user.emailVerifiedAt || user.accountStatus !== "PENDING_VERIFICATION") {
+    redirect("/login?verification_sent=1");
   }
 
   await prisma.emailVerificationToken.deleteMany({
@@ -151,7 +151,7 @@ export async function resendVerificationAction(formData: FormData) {
 
   await sendVerificationEmail(user.email, token);
 
-  redirect(`/login?verification_sent=1&email=${encodeURIComponent(email)}`);
+  redirect("/login?verification_sent=1");
 }
 
 export async function requestPasswordResetAction(formData: FormData) {
@@ -204,14 +204,28 @@ export async function resetPasswordAction(formData: FormData) {
     include: { user: true },
   });
 
-  if (!tokenRecord || tokenRecord.expiresAt < new Date() || tokenRecord.consumedAt) {
+  if (!tokenRecord) {
     redirect("/forgot-password?error=expired_token");
   }
 
   const passwordHash = await hashPassword(parsed.data.password);
+  const now = new Date();
 
-  await prisma.$transaction([
-    prisma.user.update({
+  const reset = await prisma.$transaction(async (tx) => {
+    const consumed = await tx.passwordResetToken.updateMany({
+      where: {
+        id: tokenRecord.id,
+        consumedAt: null,
+        expiresAt: { gt: now },
+      },
+      data: { consumedAt: now },
+    });
+
+    if (consumed.count !== 1) {
+      return false;
+    }
+
+    await tx.user.update({
       where: { id: tokenRecord.userId },
       data: {
         passwordHash,
@@ -219,20 +233,23 @@ export async function resetPasswordAction(formData: FormData) {
         accountStatus:
           tokenRecord.user.accountStatus === "INVITED" ? "ACTIVE" : tokenRecord.user.accountStatus,
       },
-    }),
-    prisma.passwordResetToken.update({
-      where: { id: tokenRecord.id },
-      data: { consumedAt: new Date() },
-    }),
-    prisma.passwordResetToken.updateMany({
+    });
+
+    await tx.passwordResetToken.updateMany({
       where: {
         userId: tokenRecord.userId,
         id: { not: tokenRecord.id },
         consumedAt: null,
       },
-      data: { consumedAt: new Date() },
-    }),
-  ]);
+      data: { consumedAt: now },
+    });
+
+    return true;
+  });
+
+  if (!reset) {
+    redirect("/forgot-password?error=expired_token");
+  }
 
   redirect("/login?reset=1");
 }

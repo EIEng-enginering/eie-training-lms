@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ProductType } from "@prisma/client";
 import { startBankTransferOrderAction, startPayPalCheckoutAction } from "@/actions/student-actions";
 import { prisma } from "@/lib/prisma";
 import { getCurrentSession } from "@/lib/session";
@@ -11,6 +12,24 @@ export default async function PricingPage() {
   const products = await prisma.product.findMany({
     where: {
       status: "ACTIVE",
+      OR: [
+        {
+          type: ProductType.COURSE,
+          courseId: { not: null },
+          moduleId: null,
+          bundleId: null,
+          subscriptionPlanId: null,
+          course: { status: "PUBLISHED" },
+        },
+        {
+          type: ProductType.MODULE,
+          courseId: null,
+          moduleId: { not: null },
+          bundleId: null,
+          subscriptionPlanId: null,
+          module: { status: "PUBLISHED" },
+        },
+      ],
     },
     orderBy: {
       createdAt: "asc",

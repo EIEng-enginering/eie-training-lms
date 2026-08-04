@@ -20,17 +20,12 @@ export async function getPublishedCourses() {
 }
 
 export async function getCourseBySlug(slug: string) {
-  return prisma.course.findUnique({
-    where: { slug },
+  return prisma.course.findFirst({
+    where: { slug, status: CourseStatus.PUBLISHED },
     include: {
       exams: {
         where: { status: ExamStatus.PUBLISHED },
-        include: {
-          questions: {
-            where: { status: "PUBLISHED" },
-            take: 3,
-          },
-        },
+        select: { id: true, title: true, passMark: true, timeLimitMinutes: true },
       },
       modules: {
         where: { status: "PUBLISHED" },
@@ -44,12 +39,7 @@ export async function getCourseBySlug(slug: string) {
           },
           exams: {
             where: { status: ExamStatus.PUBLISHED },
-            include: {
-              questions: {
-                where: { status: "PUBLISHED" },
-                take: 3,
-              },
-            },
+            select: { id: true, title: true, passMark: true, timeLimitMinutes: true },
           },
         },
         orderBy: { sortOrder: "asc" },
@@ -66,6 +56,9 @@ export async function getPreviewModules() {
     where: {
       isPreview: true,
       status: "PUBLISHED",
+      course: {
+        status: CourseStatus.PUBLISHED,
+      },
     },
     include: {
       course: true,
@@ -75,12 +68,7 @@ export async function getPreviewModules() {
       },
       exams: {
         where: { status: ExamStatus.PUBLISHED },
-        include: {
-          questions: {
-            where: { status: "PUBLISHED" },
-            take: 3,
-          },
-        },
+        select: { id: true, title: true, passMark: true, timeLimitMinutes: true },
       },
     },
     orderBy: { sortOrder: "asc" },

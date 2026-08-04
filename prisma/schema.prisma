@@ -473,17 +473,25 @@ model Order {
 }
 
 model OrderItem {
-  id           String   @id @default(cuid())
-  orderId      String
-  productId    String
-  quantity     Int      @default(1)
-  unitPriceAud Decimal  @db.Decimal(10, 2)
-  gstAud       Decimal  @db.Decimal(10, 2)
-  totalAud     Decimal  @db.Decimal(10, 2)
-  productTitle String
-  createdAt    DateTime @default(now())
-  order        Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
-  product      Product  @relation(fields: [productId], references: [id], onDelete: Restrict)
+  id                         String      @id @default(cuid())
+  orderId                    String
+  productId                  String
+  quantity                   Int         @default(1)
+  unitPriceAud               Decimal     @db.Decimal(10, 2)
+  gstAud                     Decimal     @db.Decimal(10, 2)
+  totalAud                   Decimal     @db.Decimal(10, 2)
+  productTitle               String
+  productTypeSnapshot        ProductType
+  gstModeSnapshot            GstMode
+  courseIdSnapshot           String?
+  moduleIdSnapshot           String?
+  bundleIdSnapshot           String?
+  subscriptionPlanIdSnapshot String?
+  accessDurationDaysSnapshot Int?
+  seatCountSnapshot          Int?
+  createdAt                  DateTime    @default(now())
+  order                      Order       @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  product                    Product     @relation(fields: [productId], references: [id], onDelete: Restrict)
 }
 
 model Payment {

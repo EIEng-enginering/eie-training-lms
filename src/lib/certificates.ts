@@ -1,7 +1,9 @@
 import fs from "node:fs/promises";
 import path from "node:path";
+import { Prisma } from "@prisma/client";
 import { PDFDocument, StandardFonts, rgb } from "pdf-lib";
 import QRCode from "qrcode";
+import { canAccessExam } from "./access";
 import { prisma } from "./prisma";
 import { getCertificateStorageDir } from "./storage";
 import { siteConfig } from "./site";
@@ -12,7 +14,7 @@ async function ensureCertificateDirectory() {
 }
 
 function createCertificateNumber() {
-  return `EIE-${new Date().getFullYear()}-${Math.random().toString().slice(2, 8)}`;
+  return `EIE-${new Date().getFullYear()}-${createToken().slice(0, 10).toUpperCase()}`;
 }
 
 export async function issueCertificateForExamAttempt(attemptId: string) {
@@ -29,8 +31,14 @@ export async function issueCertificateForExamAttempt(attemptId: string) {
     },
   });
 
-  if (!attempt || !attempt.passed) {
+  if (!attempt || !attempt.passed || !attempt.submittedAt) {
     throw new Error("Certificates can only be issued for passed attempts.");
+  }
+
+  const hasEntitlement = await canAccessExam(attempt.userId, attempt.examId);
+
+  if (!hasEntitlement) {
+    throw new Error("Certificates can only be issued for entitled exam attempts.");
   }
 
   const existing = await prisma.certificate.findFirst({
@@ -63,16 +71,35 @@ export async function issueCertificateForExamAttempt(attemptId: string) {
 
   await fs.writeFile(pdfPath, pdfBytes);
 
-  return prisma.certificate.create({
-    data: {
-      userId: attempt.userId,
-      courseId: attempt.exam.courseId ?? undefined,
-      moduleId: attempt.exam.moduleId ?? undefined,
-      certificateNumber,
-      pdfPath,
-      verificationToken,
-    },
-  });
+  try {
+    return await prisma.certificate.create({
+      data: {
+        userId: attempt.userId,
+        courseId: attempt.exam.courseId ?? undefined,
+        moduleId: attempt.exam.moduleId ?? undefined,
+        certificateNumber,
+        pdfPath,
+        verificationToken,
+      },
+    });
+  } catch (error) {
+    if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2002") {
+      const createdByConcurrentRequest = await prisma.certificate.findFirst({
+        where: {
+          userId: attempt.userId,
+          courseId: attempt.exam.courseId ?? undefined,
+          moduleId: attempt.exam.moduleId ?? undefined,
+          revokedAt: null,
+        },
+      });
+
+      if (createdByConcurrentRequest) {
+        return createdByConcurrentRequest;
+      }
+    }
+
+    throw error;
+  }
 }
 
 export async function buildCertificatePdf(input: {

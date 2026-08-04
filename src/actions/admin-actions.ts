@@ -22,7 +22,6 @@ import { storeModulePptx } from "@/lib/pptx";
 import { approveBankTransfer } from "@/lib/orders";
 import { generateExamFromModule } from "@/lib/openai";
 import { sendAnnouncementEmail } from "@/lib/email";
-import { partitionCourseDeletionProducts, removeCourseStoragePaths } from "@/lib/course-deletion";
 import { prepareCourseFormValues } from "@/lib/course-form";
 import { buildWholeCourseProductData } from "@/lib/course-products";
 import { issueCertificateForExamAttempt } from "@/lib/certificates";
@@ -146,19 +145,9 @@ export async function deleteCourseAction(formData: FormData) {
       modules: {
         select: {
           id: true,
-          lessonAssets: {
-            select: {
-              originalPrivatePath: true,
-              renderedAssetPath: true,
-            },
-          },
           products: {
             select: {
               id: true,
-              orderItems: {
-                select: { id: true },
-                take: 1,
-              },
             },
           },
         },
@@ -166,10 +155,6 @@ export async function deleteCourseAction(formData: FormData) {
       products: {
         select: {
           id: true,
-          orderItems: {
-            select: { id: true },
-            take: 1,
-          },
         },
       },
     },
@@ -189,13 +174,6 @@ export async function deleteCourseAction(formData: FormData) {
   if (moduleIds.length) {
     couponWhere.push({ moduleId: { in: moduleIds } });
   }
-
-  const { deletableProductIds, archivalProductIds } = partitionCourseDeletionProducts(
-    productRecords.map((product) => ({
-      id: product.id,
-      hasOrderHistory: product.orderItems.length > 0,
-    })),
-  );
 
   const productIds = productRecords.map((product) => product.id);
 
@@ -225,57 +203,53 @@ export async function deleteCourseAction(formData: FormData) {
       },
     });
 
-    if (deletableProductIds.length) {
-      await tx.product.deleteMany({
-        where: {
-          id: {
-            in: deletableProductIds,
-          },
-        },
-      });
-    }
-
-    if (archivalProductIds.length) {
+    if (productIds.length) {
       await tx.product.updateMany({
         where: {
           id: {
-            in: archivalProductIds,
+            in: productIds,
           },
         },
         data: {
           status: ProductStatus.ARCHIVED,
-          courseId: null,
-          moduleId: null,
         },
       });
     }
 
-    await tx.course.delete({
+    await tx.module.updateMany({
+      where: { courseId: course.id },
+      data: { status: ModuleStatus.ARCHIVED },
+    });
+
+    await tx.exam.updateMany({
+      where: {
+        OR: [{ courseId: course.id }, { moduleId: { in: moduleIds } }],
+      },
+      data: { status: "ARCHIVED" },
+    });
+
+    await tx.course.update({
       where: { id: course.id },
+      data: { status: CourseStatus.ARCHIVED },
     });
 
     await tx.auditLog.create({
       data: {
         actorUserId: actor.id,
-        action: "course.deleted",
+        action: "course.archived",
         entityType: "Course",
         entityId: course.id,
         metadata: {
           title: course.title,
-          archivedProductIds: archivalProductIds,
-          deletedProductIds: deletableProductIds,
+          archivedProductIds: productIds,
+          archivedModuleIds: moduleIds,
         },
       },
     });
   });
 
-  await removeCourseStoragePaths({
-    courseSlug: course.slug,
-    moduleIds,
-  });
-
   revalidatePath("/admin/courses");
-  redirect("/admin/courses?deleted=1");
+  redirect("/admin/courses?archived=1");
 }
 
 export async function saveModuleAction(formData: FormData) {

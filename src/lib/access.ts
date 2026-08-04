@@ -56,7 +56,11 @@ export async function canAccessCourse(userId: string, courseId: string) {
   return false;
 }
 
-export async function canAccessModule(userId: string, moduleId: string) {
+export async function canAccessModule(
+  userId: string,
+  moduleId: string,
+  options: { allowPreview?: boolean } = {},
+) {
   const role = await getUserRole(userId);
 
   if (!role) {
@@ -76,7 +80,7 @@ export async function canAccessModule(userId: string, moduleId: string) {
     return false;
   }
 
-  if (moduleRecord.isPreview) {
+  if (options.allowPreview !== false && moduleRecord.isPreview) {
     return true;
   }
 
@@ -150,7 +154,7 @@ export async function canAccessExam(userId: string, examId: string) {
       return false;
     }
 
-    return canAccessModule(userId, exam.moduleId);
+    return canAccessModule(userId, exam.moduleId, { allowPreview: false });
   }
 
   if (exam.courseId) {

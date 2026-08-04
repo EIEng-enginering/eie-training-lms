@@ -37,9 +37,9 @@ export default async function AdminCoursesPage({
           </Link>
         }
       />
-      {query.deleted ? (
+      {query.archived ? (
         <div className="surface-card border-emerald-200 bg-emerald-50/90 p-5 text-sm text-emerald-700">
-          Course deleted. Historical product records were archived where they needed to be kept.
+          Course archived. Customer history, payments, progress, attempts, and certificates were preserved.
         </div>
       ) : null}
       {query.error ? (

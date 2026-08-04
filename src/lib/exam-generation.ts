@@ -159,7 +159,7 @@ function buildMultipleChoiceQuestion(points: KnowledgePoint[], index: number) {
     explanation: `${point.sourceReference} explains that ${withPeriod(point.statement)}`,
     sourceReference: point.sourceReference,
     difficulty: point.difficulty,
-    status: QuestionStatus.PUBLISHED,
+    status: QuestionStatus.DRAFT,
   } satisfies GeneratedQuestion;
 }
 
@@ -180,7 +180,7 @@ function buildTrueFalseQuestion(points: KnowledgePoint[], index: number) {
     explanation: `${point.sourceReference} shows that ${withPeriod(point.statement)}`,
     sourceReference: point.sourceReference,
     difficulty: point.difficulty,
-    status: QuestionStatus.PUBLISHED,
+    status: QuestionStatus.DRAFT,
   } satisfies GeneratedQuestion;
 }
 
@@ -345,7 +345,7 @@ export async function regeneratePublishedQuestionSetForExam(examId: string) {
       data: {
         title: generatedTitle,
         instructions,
-        status: "PUBLISHED",
+        status: "DRAFT",
       },
     });
 
