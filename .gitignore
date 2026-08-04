@@ -23,6 +23,8 @@
 /.publish/
 /deployments/
 *.zip
+/.local-installers/
+/.local-postgres/
 
 # misc
 .DS_Store

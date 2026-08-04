@@ -83,6 +83,21 @@ Example `DATABASE_URL`:
 DATABASE_URL=postgresql://eie_training:eie_training@localhost:5432/eie_training?schema=public
 ```
 
+## Local Portable PostgreSQL
+
+This offline workspace can also run a portable PostgreSQL instance from `.local-postgres/`, which is ignored by Git:
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\start-local-postgres.ps1
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\stop-local-postgres.ps1
+```
+
+The local `.env` can point to:
+
+```env
+DATABASE_URL=postgresql://eie_training:eie_training@localhost:5432/eie_training?schema=public
+```
+
 ## Seed accounts
 
 - Super-admin: `superadmin@eietraining.local` / `ChangeMe123!`
@@ -113,6 +128,16 @@ npm run lint
 npm run test
 npm run build
 ```
+
+On local Windows filesystems that cannot create the junctions used by Next.js standalone output, use this compile check instead:
+
+```powershell
+$env:NEXT_OUTPUT_MODE = "default"
+npm.cmd run build
+Remove-Item Env:\NEXT_OUTPUT_MODE
+```
+
+Keep the normal `npm run build` path for Azure packaging because `scripts/build-azure-package.ps1` expects `.next/standalone`.
 
 ## Azure App Service deployment
 

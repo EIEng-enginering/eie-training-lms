@@ -10,6 +10,8 @@ const eslintConfig = defineConfig([
     // Default ignores of eslint-config-next:
     ".next/**",
     ".azure-artifacts/**",
+    ".local-installers/**",
+    ".local-postgres/**",
     "out/**",
     "build/**",
     "next-env.d.ts",
