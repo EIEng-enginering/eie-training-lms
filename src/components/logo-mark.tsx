@@ -1,0 +1,32 @@
+import Image from "next/image";
+import Link from "next/link";
+import { cn } from "@/lib/utils";
+
+type LogoMarkProps = {
+  className?: string;
+  compact?: boolean;
+};
+
+export function LogoMark({ className, compact = false }: LogoMarkProps) {
+  return (
+    <Link href="/" className={cn("flex items-center gap-3", className)}>
+      <Image
+        src="/eie-logo.jpg"
+        alt="Enhance Integration Engineering Pty Ltd logo"
+        width={compact ? 44 : 56}
+        height={compact ? 44 : 56}
+        className="rounded-2xl bg-white object-cover shadow-sm"
+      />
+      <div>
+        <p className="font-[family-name:var(--font-display)] text-xl font-bold tracking-[0.12em] text-[color:var(--primary)]">
+          EIE TRAINING
+        </p>
+        {!compact ? (
+          <p className="text-sm font-medium text-slate-500">
+            Enhance Integration Engineering Pty Ltd
+          </p>
+        ) : null}
+      </div>
+    </Link>
+  );
+}

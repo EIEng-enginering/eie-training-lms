@@ -1,0 +1,141 @@
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { SectionHeading } from "@/components/section-heading";
+import { StatusBadge } from "@/components/status-badge";
+import { getCourseBySlug } from "@/lib/queries";
+import { getCurrentSession } from "@/lib/session";
+import { siteConfig } from "@/lib/site";
+
+export default async function CourseDetailPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await params;
+  const course = await getCourseBySlug(slug);
+  const session = await getCurrentSession();
+
+  if (!course) {
+    notFound();
+  }
+
+  const previewModules = course.modules.filter((module) => module.isPreview);
+
+  return (
+    <div className="container-shell space-y-12 py-16">
+      <SectionHeading
+        eyebrow="Course Details"
+        title={course.title}
+        description={course.description}
+      />
+
+      <div className="grid gap-8 lg:grid-cols-[1.2fr_0.8fr]">
+        <section className="space-y-6">
+          <article className="surface-card p-8">
+            <h2 className="font-[family-name:var(--font-display)] text-2xl font-bold text-slate-900">
+              Course outline
+            </h2>
+            <div className="mt-6 grid gap-4">
+              {course.modules.map((module, index) => (
+                <div
+                  key={module.id}
+                  className="flex items-start justify-between gap-4 rounded-2xl border border-[color:var(--border)] bg-slate-50 p-5"
+                >
+                  <div>
+                    <p className="text-xs font-semibold uppercase tracking-[0.24em] text-slate-500">
+                      Module {index + 1}
+                    </p>
+                    <h3 className="mt-2 text-lg font-semibold text-slate-900">{module.title}</h3>
+                    <p className="mt-2 text-sm leading-7 text-slate-600">{module.description}</p>
+                  </div>
+                  <div className="flex flex-col items-end gap-2">
+                    {module.isPreview ? <StatusBadge label="Preview" variant="success" /> : null}
+                    <p className="text-sm font-semibold text-[color:var(--primary)]">
+                      {siteConfig.temporaryPricingMessage}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </article>
+
+          <article className="surface-card p-8">
+            <h2 className="font-[family-name:var(--font-display)] text-2xl font-bold text-slate-900">
+              Guest preview available
+            </h2>
+            <p className="mt-4 text-sm leading-7 text-slate-600">
+              Selected preview modules include sample slide content and sample exam
+              questions so prospective students can review the learning style before
+              purchasing access.
+            </p>
+            <div className="mt-6 flex flex-wrap gap-4">
+              {previewModules.map((module) => (
+                <Link
+                  key={module.id}
+                  href="/preview"
+                  className="rounded-full border border-[color:var(--border)] bg-white px-4 py-2 text-sm font-semibold text-slate-700 transition hover:border-[color:var(--primary)] hover:text-[color:var(--primary)]"
+                >
+                  {module.title}
+                </Link>
+              ))}
+            </div>
+          </article>
+        </section>
+
+        <aside className="space-y-6">
+          <article className="surface-card p-8">
+            <p className="text-xs font-semibold uppercase tracking-[0.24em] text-slate-500">Whole Course</p>
+            <p className="mt-4 font-[family-name:var(--font-display)] text-5xl font-bold text-[color:var(--primary)]">
+              {siteConfig.temporaryPricingMessage}
+            </p>
+            <p className="mt-4 text-sm leading-7 text-slate-600">
+              Pricing is temporarily being handled directly by EIE. Enquire with our
+              sales team using the contact details for course access, bundle
+              options, subscriptions, or team licences.
+            </p>
+            <div className="mt-8 grid gap-3">
+              <p className="rounded-2xl bg-slate-50 px-4 py-3 text-sm text-slate-600">
+                Enquire with EIE directly for the current commercial arrangement
+                for this course.
+              </p>
+              {session?.user ? (
+                <Link
+                  href={`/dashboard/courses/${course.slug}`}
+                  className="w-full rounded-full border border-[color:var(--border)] px-5 py-3 text-center text-sm font-semibold text-slate-700 transition hover:border-[color:var(--primary)] hover:text-[color:var(--primary)]"
+                >
+                  Open training area
+                </Link>
+              ) : (
+                <Link
+                  href={`/login?redirectTo=${encodeURIComponent(`/dashboard/courses/${course.slug}`)}`}
+                  className="w-full rounded-full border border-[color:var(--border)] px-5 py-3 text-center text-sm font-semibold text-slate-700 transition hover:border-[color:var(--primary)] hover:text-[color:var(--primary)]"
+                >
+                  Sign in to access training
+                </Link>
+              )}
+              <a
+                href={`mailto:${siteConfig.supportEmail}`}
+                className="w-full rounded-full bg-[color:var(--primary)] px-5 py-3 text-center text-sm font-semibold text-white transition hover:bg-[color:var(--primary-strong)]"
+              >
+                Email sales
+              </a>
+            </div>
+          </article>
+
+          <article className="surface-card p-8">
+            <h2 className="font-[family-name:var(--font-display)] text-2xl font-bold text-slate-900">
+              Included in Phase 1
+            </h2>
+            <ul className="mt-5 space-y-3 text-sm text-slate-600">
+              <li>Secure web-based slide viewing</li>
+              <li>Progress tracking and resume</li>
+              <li>Multiple choice and true/false exams</li>
+              <li>Branded PDF certificates</li>
+              <li>PayPal and manual bank transfer workflow</li>
+            </ul>
+          </article>
+        </aside>
+      </div>
+    </div>
+  );
+}

@@ -1,0 +1,677 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  STUDENT
+  TRAINER
+  ADMIN
+  SUPER_ADMIN
+}
+
+enum CourseStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+}
+
+enum ModuleStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+}
+
+enum ProductType {
+  COURSE
+  MODULE
+  BUNDLE
+  SUBSCRIPTION
+  TEAM_LICENCE
+}
+
+enum ProductStatus {
+  DRAFT
+  ACTIVE
+  ARCHIVED
+}
+
+enum BundleStatus {
+  DRAFT
+  ACTIVE
+  ARCHIVED
+}
+
+enum SubscriptionStatus {
+  DRAFT
+  ACTIVE
+  ARCHIVED
+}
+
+enum TeamLicenceStatus {
+  PENDING
+  ACTIVE
+  EXPIRED
+  REVOKED
+}
+
+enum GstMode {
+  INCLUSIVE
+  EXCLUSIVE
+  EXEMPT
+}
+
+enum AssetType {
+  PPTX
+  TEXT_SLIDES
+  PDF
+  SLIDE_IMAGES
+}
+
+enum AssetStatus {
+  UPLOADED
+  PROCESSING
+  READY
+  FAILED
+}
+
+enum OrderStatus {
+  DRAFT
+  PENDING_PAYMENT
+  PENDING_BANK_TRANSFER
+  PAID
+  CANCELLED
+  FAILED
+  REFUNDED
+}
+
+enum PaymentMethod {
+  PAYPAL
+  BANK_TRANSFER
+  MANUAL
+}
+
+enum PaymentProvider {
+  PAYPAL
+  BANK_TRANSFER
+  MANUAL
+}
+
+enum PaymentStatus {
+  PENDING
+  PAID
+  FAILED
+  CANCELLED
+  REFUNDED
+  REQUIRES_REVIEW
+}
+
+enum EnrolmentAccessType {
+  COURSE
+  MODULE
+  BUNDLE
+  SUBSCRIPTION
+  TEAM_LICENCE
+  ADMIN_GRANT
+}
+
+enum EnrolmentStatus {
+  ACTIVE
+  PENDING
+  EXPIRED
+  REVOKED
+}
+
+enum ExamStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+}
+
+enum QuestionType {
+  MULTIPLE_CHOICE
+  TRUE_FALSE
+}
+
+enum QuestionStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+}
+
+enum Difficulty {
+  FOUNDATION
+  INTERMEDIATE
+  ADVANCED
+}
+
+enum CouponType {
+  PERCENTAGE
+  FIXED_AUD
+}
+
+enum ModuleProgressStatus {
+  NOT_STARTED
+  IN_PROGRESS
+  COMPLETED
+}
+
+enum AnnouncementAudience {
+  ALL_USERS
+  PAID_STUDENTS
+  COURSE_STUDENTS
+  MODULE_STUDENTS
+  TEAM_LICENCE_MEMBERS
+}
+
+model User {
+  id                 String               @id @default(cuid())
+  email              String               @unique
+  passwordHash       String
+  firstName          String
+  lastName           String
+  role               Role                 @default(STUDENT)
+  emailVerifiedAt    DateTime?
+  createdAt          DateTime             @default(now())
+  updatedAt          DateTime             @updatedAt
+  profile            Profile?
+  accounts           Account[]
+  sessions           Session[]
+  emailTokens        EmailVerificationToken[]
+  passwordTokens     PasswordResetToken[]
+  orders             Order[]
+  paymentsApproved   Payment[]            @relation("PaymentApprover")
+  enrolments         Enrolment[]
+  slideProgress      SlideProgress[]
+  moduleProgress     ModuleProgress[]
+  examAttempts       ExamAttempt[]
+  examAnswers        ExamAnswer[]
+  certificates       Certificate[]
+  refundsProcessed   Refund[]             @relation("RefundProcessor")
+  announcementsSent  Announcement[]       @relation("AnnouncementSender")
+  teamLicences       TeamLicence[]        @relation("TeamLicencePurchaser")
+  managedTeamSeats   TeamLicenceMember[]
+  trainerAssignments TrainerAssignment[]
+  auditLogs          AuditLog[]           @relation("AuditActor")
+}
+
+model Profile {
+  userId    String   @id
+  phone     String?
+  company   String?
+  jobTitle  String?
+  country   String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Account {
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String? @db.Text
+  access_token      String? @db.Text
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String? @db.Text
+  session_state     String?
+  user              User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([provider, providerAccountId])
+}
+
+model Session {
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model VerificationToken {
+  identifier String
+  token      String   @unique
+  expires    DateTime
+
+  @@id([identifier, token])
+}
+
+model EmailVerificationToken {
+  id        String   @id @default(cuid())
+  userId    String
+  token     String   @unique
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model PasswordResetToken {
+  id        String   @id @default(cuid())
+  userId    String
+  token     String   @unique
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Course {
+  id                 String              @id @default(cuid())
+  title              String
+  slug               String              @unique
+  shortDescription   String              @db.Text
+  description        String              @db.Text
+  featuredImage      String?
+  status             CourseStatus        @default(DRAFT)
+  priceAud           Decimal             @db.Decimal(10, 2)
+  gstMode            GstMode             @default(INCLUSIVE)
+  createdAt          DateTime            @default(now())
+  updatedAt          DateTime            @updatedAt
+  modules            Module[]
+  products           Product[]
+  bundleItems        BundleItem[]
+  enrolments         Enrolment[]
+  exams              Exam[]
+  certificates       Certificate[]
+  coupons            Coupon[]
+  trainerAssignments TrainerAssignment[]
+}
+
+model Module {
+  id                 String              @id @default(cuid())
+  courseId           String
+  title              String
+  slug               String              @unique
+  description        String              @db.Text
+  sortOrder          Int                 @default(0)
+  isPreview          Boolean             @default(false)
+  priceAud           Decimal             @db.Decimal(10, 2)
+  status             ModuleStatus        @default(DRAFT)
+  estimatedMinutes   Int                 @default(30)
+  createdAt          DateTime            @default(now())
+  updatedAt          DateTime            @updatedAt
+  course             Course              @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  lessonAssets       LessonAsset[]
+  products           Product[]
+  bundleItems        BundleItem[]
+  enrolments         Enrolment[]
+  exams              Exam[]
+  certificates       Certificate[]
+  coupons            Coupon[]
+  slideProgress      SlideProgress[]
+  moduleProgress     ModuleProgress[]
+  trainerAssignments TrainerAssignment[]
+}
+
+model LessonAsset {
+  id                  String      @id @default(cuid())
+  moduleId            String
+  originalFileName    String
+  originalPrivatePath String
+  renderedAssetPath   String?
+  extractedTextJson   Json?
+  assetType           AssetType   @default(PPTX)
+  slideCount          Int         @default(0)
+  status              AssetStatus @default(UPLOADED)
+  createdAt           DateTime    @default(now())
+  updatedAt           DateTime    @updatedAt
+  module              Module      @relation(fields: [moduleId], references: [id], onDelete: Cascade)
+}
+
+model SlideProgress {
+  id               String   @id @default(cuid())
+  userId           String
+  moduleId         String
+  slideNumber      Int
+  viewedAt         DateTime @default(now())
+  timeSpentSeconds Int      @default(0)
+  user             User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  module           Module   @relation(fields: [moduleId], references: [id], onDelete: Cascade)
+
+  @@index([userId, moduleId])
+}
+
+model ModuleProgress {
+  id               String               @id @default(cuid())
+  userId           String
+  moduleId         String
+  lastSlideViewed  Int                  @default(1)
+  viewedSlidesJson Json?
+  timeSpentSeconds Int                  @default(0)
+  status           ModuleProgressStatus @default(NOT_STARTED)
+  completedAt      DateTime?
+  updatedAt        DateTime             @updatedAt
+  user             User                 @relation(fields: [userId], references: [id], onDelete: Cascade)
+  module           Module               @relation(fields: [moduleId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, moduleId])
+}
+
+model Product {
+  id                 String            @id @default(cuid())
+  type               ProductType
+  title              String
+  description        String            @db.Text
+  priceAud           Decimal           @db.Decimal(10, 2)
+  gstMode            GstMode           @default(INCLUSIVE)
+  status             ProductStatus     @default(DRAFT)
+  accessDurationDays Int?
+  seatCount          Int?
+  courseId           String?
+  moduleId           String?
+  bundleId           String?
+  subscriptionPlanId String?
+  createdAt          DateTime          @default(now())
+  updatedAt          DateTime          @updatedAt
+  course             Course?           @relation(fields: [courseId], references: [id], onDelete: SetNull)
+  module             Module?           @relation(fields: [moduleId], references: [id], onDelete: SetNull)
+  bundle             Bundle?           @relation(fields: [bundleId], references: [id], onDelete: SetNull)
+  subscriptionPlan   SubscriptionPlan? @relation(fields: [subscriptionPlanId], references: [id], onDelete: SetNull)
+  orderItems         OrderItem[]
+}
+
+model Bundle {
+  id          String       @id @default(cuid())
+  title       String
+  description String       @db.Text
+  priceAud    Decimal      @db.Decimal(10, 2)
+  status      BundleStatus @default(DRAFT)
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+  items       BundleItem[]
+  products    Product[]
+  coupons     Coupon[]
+}
+
+model BundleItem {
+  id       String  @id @default(cuid())
+  bundleId String
+  courseId String?
+  moduleId String?
+  bundle   Bundle  @relation(fields: [bundleId], references: [id], onDelete: Cascade)
+  course   Course? @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  module   Module? @relation(fields: [moduleId], references: [id], onDelete: Cascade)
+}
+
+model SubscriptionPlan {
+  id               String             @id @default(cuid())
+  title            String
+  description      String             @db.Text
+  priceAud         Decimal            @db.Decimal(10, 2)
+  billingPeriod    String
+  status           SubscriptionStatus @default(DRAFT)
+  accessAllCourses Boolean            @default(true)
+  durationDays     Int                @default(365)
+  createdAt        DateTime           @default(now())
+  updatedAt        DateTime           @updatedAt
+  products         Product[]
+}
+
+model TeamLicence {
+  id              String            @id @default(cuid())
+  purchaserUserId String
+  companyName     String
+  seatLimit       Int
+  startDate       DateTime
+  endDate         DateTime
+  status          TeamLicenceStatus @default(PENDING)
+  createdAt       DateTime          @default(now())
+  updatedAt       DateTime          @updatedAt
+  purchaserUser   User              @relation("TeamLicencePurchaser", fields: [purchaserUserId], references: [id], onDelete: Cascade)
+  members         TeamLicenceMember[]
+}
+
+model TeamLicenceMember {
+  id           String      @id @default(cuid())
+  teamLicenceId String
+  userId       String?
+  invitedEmail String?
+  seatStatus   String      @default("reserved")
+  createdAt    DateTime    @default(now())
+  updatedAt    DateTime    @updatedAt
+  teamLicence  TeamLicence @relation(fields: [teamLicenceId], references: [id], onDelete: Cascade)
+  user         User?       @relation(fields: [userId], references: [id], onDelete: SetNull)
+}
+
+model Order {
+  id            String        @id @default(cuid())
+  userId        String
+  status        OrderStatus   @default(DRAFT)
+  paymentMethod PaymentMethod
+  subtotalAud   Decimal       @db.Decimal(10, 2)
+  gstAud        Decimal       @db.Decimal(10, 2)
+  totalAud      Decimal       @db.Decimal(10, 2)
+  currency      String        @default("AUD")
+  couponId      String?
+  note          String?
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+  user          User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  coupon        Coupon?       @relation(fields: [couponId], references: [id], onDelete: SetNull)
+  items         OrderItem[]
+  payment       Payment?
+  enrolments    Enrolment[]
+}
+
+model OrderItem {
+  id           String   @id @default(cuid())
+  orderId      String
+  productId    String
+  quantity     Int      @default(1)
+  unitPriceAud Decimal  @db.Decimal(10, 2)
+  gstAud       Decimal  @db.Decimal(10, 2)
+  totalAud     Decimal  @db.Decimal(10, 2)
+  productTitle String
+  createdAt    DateTime @default(now())
+  order        Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  product      Product  @relation(fields: [productId], references: [id], onDelete: Restrict)
+}
+
+model Payment {
+  id                String          @id @default(cuid())
+  orderId           String          @unique
+  provider          PaymentProvider
+  providerPaymentId String?
+  status            PaymentStatus   @default(PENDING)
+  amountAud         Decimal         @db.Decimal(10, 2)
+  payerEmail        String?
+  rawMetadata       Json?
+  approvedByAdminId String?
+  approvedAt        DateTime?
+  createdAt         DateTime        @default(now())
+  updatedAt         DateTime        @updatedAt
+  order             Order           @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  approvedByAdmin   User?           @relation("PaymentApprover", fields: [approvedByAdminId], references: [id], onDelete: SetNull)
+  refunds           Refund[]
+}
+
+model Enrolment {
+  id            String               @id @default(cuid())
+  userId        String
+  courseId      String?
+  moduleId      String?
+  accessType    EnrolmentAccessType
+  sourceOrderId String?
+  startsAt      DateTime?
+  endsAt        DateTime?
+  status        EnrolmentStatus      @default(ACTIVE)
+  createdAt     DateTime             @default(now())
+  updatedAt     DateTime             @updatedAt
+  user          User                 @relation(fields: [userId], references: [id], onDelete: Cascade)
+  course        Course?              @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  module        Module?              @relation(fields: [moduleId], references: [id], onDelete: Cascade)
+  sourceOrder   Order?               @relation(fields: [sourceOrderId], references: [id], onDelete: SetNull)
+
+  @@index([userId, courseId, moduleId])
+}
+
+model Exam {
+  id                     String     @id @default(cuid())
+  courseId               String?
+  moduleId               String?
+  title                  String
+  instructions           String     @db.Text
+  passMark               Int
+  timeLimitMinutes       Int?
+  retakeLimit            Int?
+  randomizeQuestionOrder Boolean    @default(true)
+  randomizeAnswerOrder   Boolean    @default(false)
+  status                 ExamStatus @default(DRAFT)
+  createdAt              DateTime   @default(now())
+  updatedAt              DateTime   @updatedAt
+  course                 Course?    @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  module                 Module?    @relation(fields: [moduleId], references: [id], onDelete: Cascade)
+  questions              Question[]
+  attempts               ExamAttempt[]
+}
+
+model Question {
+  id                String         @id @default(cuid())
+  examId            String
+  type              QuestionType
+  text              String         @db.Text
+  optionsJson       Json?
+  correctAnswerJson Json
+  explanation       String         @db.Text
+  sourceReference   String?
+  difficulty        Difficulty     @default(FOUNDATION)
+  status            QuestionStatus @default(DRAFT)
+  createdAt         DateTime       @default(now())
+  updatedAt         DateTime       @updatedAt
+  exam              Exam           @relation(fields: [examId], references: [id], onDelete: Cascade)
+  answers           ExamAnswer[]
+}
+
+model ExamAttempt {
+  id            String      @id @default(cuid())
+  examId        String
+  userId        String
+  startedAt     DateTime    @default(now())
+  submittedAt   DateTime?
+  score         Float?
+  passed        Boolean?
+  attemptNumber Int
+  snapshotJson  Json?
+  resultJson    Json?
+  createdAt     DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
+  exam          Exam        @relation(fields: [examId], references: [id], onDelete: Cascade)
+  user          User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  answers       ExamAnswer[]
+
+  @@index([examId, userId])
+}
+
+model ExamAnswer {
+  id         String      @id @default(cuid())
+  attemptId  String
+  questionId String
+  userId     String
+  answerJson Json?
+  isCorrect  Boolean?
+  createdAt  DateTime    @default(now())
+  attempt    ExamAttempt @relation(fields: [attemptId], references: [id], onDelete: Cascade)
+  question   Question    @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  user       User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Certificate {
+  id                String    @id @default(cuid())
+  userId            String
+  courseId          String?
+  moduleId          String?
+  certificateNumber String    @unique
+  issuedAt          DateTime  @default(now())
+  expiresAt         DateTime?
+  pdfPath           String
+  revokedAt         DateTime?
+  verificationToken String    @unique
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+  user              User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  course            Course?   @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  module            Module?   @relation(fields: [moduleId], references: [id], onDelete: Cascade)
+}
+
+model Coupon {
+  id         String      @id @default(cuid())
+  code       String      @unique
+  type       CouponType
+  value      Decimal     @db.Decimal(10, 2)
+  courseId   String?
+  moduleId   String?
+  bundleId   String?
+  productId  String?
+  expiresAt  DateTime?
+  usageLimit Int?
+  active     Boolean     @default(true)
+  createdAt  DateTime    @default(now())
+  updatedAt  DateTime    @updatedAt
+  course     Course?     @relation(fields: [courseId], references: [id], onDelete: SetNull)
+  module     Module?     @relation(fields: [moduleId], references: [id], onDelete: SetNull)
+  bundle     Bundle?     @relation(fields: [bundleId], references: [id], onDelete: SetNull)
+  orders     Order[]
+}
+
+model Refund {
+  id                 String   @id @default(cuid())
+  paymentId          String
+  amountAud          Decimal  @db.Decimal(10, 2)
+  reason             String   @db.Text
+  processedByAdminId String
+  processedAt        DateTime @default(now())
+  revokeAccess       Boolean  @default(false)
+  payment            Payment  @relation(fields: [paymentId], references: [id], onDelete: Cascade)
+  processedByAdmin   User     @relation("RefundProcessor", fields: [processedByAdminId], references: [id], onDelete: Restrict)
+}
+
+model Announcement {
+  id            String               @id @default(cuid())
+  title         String
+  body          String               @db.Text
+  audienceType  AnnouncementAudience
+  courseId      String?
+  moduleId      String?
+  teamLicenceId String?
+  sentByAdminId String
+  sentAt        DateTime?
+  createdAt     DateTime             @default(now())
+  updatedAt     DateTime             @updatedAt
+  sentByAdmin   User                 @relation("AnnouncementSender", fields: [sentByAdminId], references: [id], onDelete: Restrict)
+}
+
+model Settings {
+  id        String   @id @default(cuid())
+  key       String   @unique
+  valueJson Json
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model TrainerAssignment {
+  id        String   @id @default(cuid())
+  userId    String
+  courseId  String?
+  moduleId  String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  course    Course?  @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  module    Module?  @relation(fields: [moduleId], references: [id], onDelete: Cascade)
+}
+
+model AuditLog {
+  id          String   @id @default(cuid())
+  actorUserId String?
+  action      String
+  entityType  String
+  entityId    String?
+  metadata    Json?
+  createdAt   DateTime @default(now())
+  actor       User?    @relation("AuditActor", fields: [actorUserId], references: [id], onDelete: SetNull)
+}
