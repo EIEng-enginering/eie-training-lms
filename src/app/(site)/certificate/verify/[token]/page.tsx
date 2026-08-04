@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { SectionHeading } from "@/components/section-heading";
 import { prisma } from "@/lib/prisma";
+import { checkRateLimit } from "@/lib/rate-limit";
 import { dateFormatter } from "@/lib/utils";
 
 export default async function CertificateVerifyPage({
@@ -9,6 +10,16 @@ export default async function CertificateVerifyPage({
   params: Promise<{ token: string }>;
 }) {
   const { token } = await params;
+  const rateLimit = checkRateLimit({
+    key: `certificate-verify:${token.slice(0, 12)}`,
+    limit: 20,
+    windowMs: 15 * 60 * 1000,
+  });
+
+  if (!rateLimit.allowed) {
+    notFound();
+  }
+
   const certificate = await prisma.certificate.findUnique({
     where: { verificationToken: token },
     include: {

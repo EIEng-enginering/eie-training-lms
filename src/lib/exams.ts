@@ -1,4 +1,5 @@
 import { QuestionType } from "@prisma/client";
+import { Prisma } from "@prisma/client";
 import { canAccessExam } from "./access";
 import { prisma } from "./prisma";
 
@@ -62,6 +63,10 @@ export async function createExamAttemptSnapshot(userId: string, examId: string) 
     },
   });
 
+  if (exam.retakeLimit && previousAttempts >= exam.retakeLimit) {
+    throw new Error("The retake limit has been reached for this exam.");
+  }
+
   let questions = exam.questions.map((question) => {
     const options = Array.isArray(question.optionsJson) ? (question.optionsJson as string[]) : [];
 
@@ -90,14 +95,34 @@ export async function createExamAttemptSnapshot(userId: string, examId: string) 
     questions,
   };
 
-  return prisma.examAttempt.create({
-    data: {
-      examId,
-      userId,
-      attemptNumber: previousAttempts + 1,
-      snapshotJson: snapshot,
-    },
-  });
+  for (let retry = 0; retry < 3; retry += 1) {
+    const attemptNumber =
+      (await prisma.examAttempt.count({
+        where: {
+          examId,
+          userId,
+        },
+      })) + 1;
+
+    try {
+      return await prisma.examAttempt.create({
+        data: {
+          examId,
+          userId,
+          attemptNumber,
+          snapshotJson: snapshot,
+        },
+      });
+    } catch (error) {
+      if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2002") {
+        continue;
+      }
+
+      throw error;
+    }
+  }
+
+  throw new Error("Unable to create a unique exam attempt. Try again.");
 }
 
 export async function submitExamAttempt(input: {
@@ -124,6 +149,16 @@ export async function submitExamAttempt(input: {
     return attempt;
   }
 
+  if (attempt.exam.timeLimitMinutes) {
+    const latestAllowedSubmission = new Date(
+      attempt.startedAt.getTime() + (attempt.exam.timeLimitMinutes + 1) * 60 * 1000,
+    );
+
+    if (new Date() > latestAllowedSubmission) {
+      throw new Error("The time limit for this exam attempt has expired.");
+    }
+  }
+
   const snapshot = attempt.snapshotJson as AttemptSnapshot | null;
 
   if (!snapshot) {
@@ -133,6 +168,11 @@ export async function submitExamAttempt(input: {
   const answersToCreate = snapshot.questions.map((question) => {
     const submittedValue = input.answers[question.questionId];
     const selected = submittedValue ? [submittedValue] : [];
+
+    if (submittedValue && question.options.length && !question.options.includes(submittedValue)) {
+      throw new Error("Submitted answer was not valid for the question snapshot.");
+    }
+
     const isCorrect = question.correctAnswer.join("||") === selected.join("||");
 
     return {
@@ -151,26 +191,43 @@ export async function submitExamAttempt(input: {
     ((answersToCreate.filter((answer) => answer.isCorrect).length / snapshot.questions.length) * 100).toFixed(2),
   );
 
-  await prisma.examAnswer.createMany({
-    data: answersToCreate.map((answer) => ({
-      attemptId: attempt.id,
-      ...answer,
-    })),
-  });
-
-  const updatedAttempt = await prisma.examAttempt.update({
-    where: { id: attempt.id },
-    data: {
-      submittedAt: new Date(),
-      score,
-      passed: null,
-      resultJson: {
+  const updatedAttempt = await prisma.$transaction(async (tx) => {
+    const submitted = await tx.examAttempt.updateMany({
+      where: {
+        id: attempt.id,
+        userId: input.userId,
+        submittedAt: null,
+      },
+      data: {
+        submittedAt: new Date(),
         score,
         passed: null,
-        awaitingAdminReview: true,
-        answers: answersToCreate,
+        resultJson: {
+          score,
+          passed: null,
+          awaitingAdminReview: true,
+          answers: answersToCreate,
+        },
       },
-    },
+    });
+
+    if (submitted.count !== 1) {
+      return tx.examAttempt.findUniqueOrThrow({
+        where: { id: attempt.id },
+      });
+    }
+
+    await tx.examAnswer.createMany({
+      data: answersToCreate.map((answer) => ({
+        attemptId: attempt.id,
+        ...answer,
+      })),
+      skipDuplicates: true,
+    });
+
+    return tx.examAttempt.findUniqueOrThrow({
+      where: { id: attempt.id },
+    });
   });
 
   return updatedAttempt;

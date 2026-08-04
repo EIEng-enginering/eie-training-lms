@@ -1,4 +1,5 @@
 import {
+  BankTransferReviewStatus,
   EnrolmentAccessType,
   EnrolmentStatus,
   GstMode,
@@ -11,12 +12,29 @@ import {
   ProductType,
   TeamLicenceStatus,
 } from "@prisma/client";
-import { addDays } from "date-fns";
+import { randomBytes } from "node:crypto";
+import { addDays, addMinutes } from "date-fns";
 import { prisma } from "./prisma";
-import { sendBankTransferApprovedEmail, sendPurchaseEmail } from "./email";
+import {
+  sendBankTransferApprovedEmail,
+  sendBankTransferRejectedEmail,
+  sendPaymentCompletedEmail,
+  sendPurchaseEmail,
+} from "./email";
 import { decimalToNumber } from "./utils";
 
 type OrderDb = Prisma.TransactionClient;
+type OrderWithDetails = Prisma.OrderGetPayload<{
+  include: {
+    payment: true;
+    user: true;
+    items: {
+      include: {
+        product: true;
+      };
+    };
+  };
+}>;
 type SupportedCheckoutProduct = {
   id: string;
   type: ProductType;
@@ -31,8 +49,11 @@ type SupportedCheckoutProduct = {
   bundleId: string | null;
   subscriptionPlanId: string | null;
   course?: { status: string } | null;
-  module?: { status: string; courseId: string } | null;
+  module?: { status: string; courseId: string; course?: { status: string } | null } | null;
 };
+
+const PAYPAL_ORDER_EXPIRY_MINUTES = 60;
+const BANK_TRANSFER_ORDER_EXPIRY_DAYS = 7;
 
 export function calculateTaxInclusiveTotals(priceAud: number) {
   const gst = Number((priceAud / 11).toFixed(2));
@@ -79,6 +100,115 @@ export function getInitialOrderState(paymentMethod: PaymentMethod) {
   }
 }
 
+function getOrderExpiry(paymentMethod: PaymentMethod) {
+  const now = new Date();
+
+  if (paymentMethod === PaymentMethod.BANK_TRANSFER) {
+    return addDays(now, BANK_TRANSFER_ORDER_EXPIRY_DAYS);
+  }
+
+  return addMinutes(now, PAYPAL_ORDER_EXPIRY_MINUTES);
+}
+
+function getOrderReference() {
+  return `EIE-${Date.now().toString(36).toUpperCase()}-${randomBytes(3).toString("hex").toUpperCase()}`;
+}
+
+function getPurchaseKey(userId: string, product: SupportedCheckoutProduct) {
+  if (product.type === ProductType.COURSE && product.courseId) {
+    return `${userId}:course:${product.courseId}`;
+  }
+
+  if (product.type === ProductType.MODULE && product.moduleId) {
+    return `${userId}:module:${product.moduleId}`;
+  }
+
+  throw new Error("Product does not have a supported entitlement target.");
+}
+
+function getExistingOrderQuery(activePurchaseKey: string) {
+  return {
+    where: {
+      activePurchaseKey,
+      status: {
+        in: [OrderStatus.PENDING_PAYMENT, OrderStatus.PENDING_BANK_TRANSFER],
+      },
+      payment: {
+        is: {
+          status: PaymentStatus.PENDING,
+        },
+      },
+    },
+    include: {
+      payment: true,
+      user: true,
+      items: {
+        include: {
+          product: true,
+        },
+      },
+    },
+  } satisfies Prisma.OrderFindFirstArgs;
+}
+
+async function expireStalePendingPurchase(db: OrderDb, activePurchaseKey: string, now: Date) {
+  const staleOrders = await db.order.findMany({
+    where: {
+      activePurchaseKey,
+      status: {
+        in: [OrderStatus.PENDING_PAYMENT, OrderStatus.PENDING_BANK_TRANSFER],
+      },
+      expiresAt: {
+        lte: now,
+      },
+    },
+    select: { id: true },
+  });
+
+  if (!staleOrders.length) {
+    return;
+  }
+
+  const staleOrderIds = staleOrders.map((order) => order.id);
+
+  await db.payment.updateMany({
+    where: {
+      orderId: { in: staleOrderIds },
+      status: PaymentStatus.PENDING,
+    },
+    data: {
+      status: PaymentStatus.FAILED,
+      rawMetadata: {
+        failureReason: "Pending order expired before payment.",
+        failedAt: now.toISOString(),
+      },
+    },
+  });
+
+  await db.order.updateMany({
+    where: { id: { in: staleOrderIds } },
+    data: {
+      status: OrderStatus.FAILED,
+      activePurchaseKey: null,
+    },
+  });
+}
+
+function assertExistingPendingOrderCanBeReused(
+  existing: OrderWithDetails,
+  requestedPaymentMethod: PaymentMethod,
+) {
+  if (existing.paymentMethod === requestedPaymentMethod) {
+    return;
+  }
+
+  if (existing.paymentMethod === PaymentMethod.BANK_TRANSFER) {
+    throw new Error("A bank-transfer order already exists for this item.");
+  }
+
+  throw new Error("A payment attempt already exists for this item.");
+}
+
 function assertProductCanBePurchased(product: SupportedCheckoutProduct) {
   if (product.status !== ProductStatus.ACTIVE) {
     throw new Error("Product is not available for purchase.");
@@ -101,7 +231,7 @@ function assertProductCanBePurchased(product: SupportedCheckoutProduct) {
       throw new Error("Module product is not configured correctly.");
     }
 
-    if (!product.module || product.module.status !== "PUBLISHED") {
+    if (!product.module || product.module.status !== "PUBLISHED" || product.module.course?.status !== "PUBLISHED") {
       throw new Error("Module is not available for purchase.");
     }
 
@@ -123,11 +253,15 @@ function getAccessWindow(accessDurationDays: number | null | undefined) {
   };
 }
 
-async function assertUserCanPurchaseProduct(userId: string, product: SupportedCheckoutProduct) {
+async function assertUserCanPurchaseProduct(
+  db: OrderDb,
+  userId: string,
+  product: SupportedCheckoutProduct,
+) {
   const now = new Date();
 
   if (product.type === ProductType.COURSE && product.courseId) {
-    const existing = await prisma.enrolment.findFirst({
+    const existing = await db.enrolment.findFirst({
       where: {
         userId,
         courseId: product.courseId,
@@ -145,7 +279,7 @@ async function assertUserCanPurchaseProduct(userId: string, product: SupportedCh
   }
 
   if (product.type === ProductType.MODULE && product.moduleId && product.module?.courseId) {
-    const existing = await prisma.enrolment.findFirst({
+    const existing = await db.enrolment.findFirst({
       where: {
         userId,
         status: EnrolmentStatus.ACTIVE,
@@ -175,74 +309,123 @@ export async function createOrderForProduct(input: {
   productId: string;
   paymentMethod: PaymentMethod;
 }) {
-  const product = await prisma.product.findUnique({
-    where: { id: input.productId },
-    include: {
-      course: { select: { status: true } },
-      module: { select: { status: true, courseId: true } },
-    },
-  });
+  const result = await prisma.$transaction(async (tx) => {
+    const product = await tx.product.findUnique({
+      where: { id: input.productId },
+      include: {
+        course: { select: { status: true } },
+        module: {
+          select: {
+            status: true,
+            courseId: true,
+            course: { select: { status: true } },
+          },
+        },
+      },
+    });
 
-  if (!product) {
-    throw new Error("Product not found.");
-  }
+    if (!product) {
+      throw new Error("Product not found.");
+    }
 
-  assertProductCanBePurchased(product);
-  await assertUserCanPurchaseProduct(input.userId, product);
+    assertProductCanBePurchased(product);
+    await assertUserCanPurchaseProduct(tx, input.userId, product);
 
-  const priceAud = decimalToNumber(product.priceAud);
-  const totals = calculateProductTotals(priceAud, product.gstMode);
-  const { orderStatus, provider } = getInitialOrderState(input.paymentMethod);
+    const activePurchaseKey = getPurchaseKey(input.userId, product);
+    const now = new Date();
 
-  const order = await prisma.order.create({
-    data: {
-      userId: input.userId,
-      status: orderStatus,
-      paymentMethod: input.paymentMethod,
-      subtotalAud: new Prisma.Decimal(totals.subtotal),
-      gstAud: new Prisma.Decimal(totals.gst),
-      totalAud: new Prisma.Decimal(totals.total),
-      currency: "AUD",
-      items: {
-        create: {
-          productId: product.id,
-          quantity: 1,
-          unitPriceAud: product.priceAud,
+    await expireStalePendingPurchase(tx, activePurchaseKey, now);
+
+    const existing = await tx.order.findFirst(getExistingOrderQuery(activePurchaseKey));
+
+    if (existing) {
+      assertExistingPendingOrderCanBeReused(existing, input.paymentMethod);
+
+      return { order: existing, created: false };
+    }
+
+    const priceAud = decimalToNumber(product.priceAud);
+    const totals = calculateProductTotals(priceAud, product.gstMode);
+    const { orderStatus, provider } = getInitialOrderState(input.paymentMethod);
+    const orderReference = getOrderReference();
+
+    try {
+      const order = await tx.order.create({
+        data: {
+          orderReference,
+          userId: input.userId,
+          status: orderStatus,
+          paymentMethod: input.paymentMethod,
+          subtotalAud: new Prisma.Decimal(totals.subtotal),
           gstAud: new Prisma.Decimal(totals.gst),
           totalAud: new Prisma.Decimal(totals.total),
-          productTitle: product.title,
-          productTypeSnapshot: product.type,
-          gstModeSnapshot: product.gstMode,
-          courseIdSnapshot: product.courseId,
-          moduleIdSnapshot: product.moduleId,
-          bundleIdSnapshot: product.bundleId,
-          subscriptionPlanIdSnapshot: product.subscriptionPlanId,
-          accessDurationDaysSnapshot: product.accessDurationDays,
-          seatCountSnapshot: product.seatCount,
+          currency: "AUD",
+          activePurchaseKey,
+          expiresAt: getOrderExpiry(input.paymentMethod),
+          items: {
+            create: {
+              productId: product.id,
+              quantity: 1,
+              unitPriceAud: product.priceAud,
+              gstAud: new Prisma.Decimal(totals.gst),
+              totalAud: new Prisma.Decimal(totals.total),
+              productTitle: product.title,
+              productTypeSnapshot: product.type,
+              gstModeSnapshot: product.gstMode,
+              courseIdSnapshot: product.courseId,
+              moduleIdSnapshot: product.moduleId,
+              bundleIdSnapshot: product.bundleId,
+              subscriptionPlanIdSnapshot: product.subscriptionPlanId,
+              accessDurationDaysSnapshot: product.accessDurationDays,
+              seatCountSnapshot: product.seatCount,
+            },
+          },
+          payment: {
+            create: {
+              provider,
+              status: PaymentStatus.PENDING,
+              amountAud: new Prisma.Decimal(totals.total),
+              bankReference: input.paymentMethod === PaymentMethod.BANK_TRANSFER ? orderReference : undefined,
+              amountExpectedAud:
+                input.paymentMethod === PaymentMethod.BANK_TRANSFER
+                  ? new Prisma.Decimal(totals.total)
+                  : undefined,
+              reviewStatus:
+                input.paymentMethod === PaymentMethod.BANK_TRANSFER ? "PENDING" : "NOT_REQUIRED",
+            },
+          },
         },
-      },
-      payment: {
-        create: {
-          provider,
-          status: PaymentStatus.PENDING,
-          amountAud: new Prisma.Decimal(totals.total),
-        },
-      },
-    },
-    include: {
-      payment: true,
-      user: true,
-      items: {
         include: {
-          product: true,
+          payment: true,
+          user: true,
+          items: {
+            include: {
+              product: true,
+            },
+          },
         },
-      },
-    },
+      });
+
+      return { order, created: true };
+    } catch (error) {
+      if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2002") {
+        const createdByConcurrentRequest = await tx.order.findFirst(getExistingOrderQuery(activePurchaseKey));
+
+        if (createdByConcurrentRequest) {
+          assertExistingPendingOrderCanBeReused(createdByConcurrentRequest, input.paymentMethod);
+          return { order: createdByConcurrentRequest, created: false };
+        }
+      }
+
+      throw error;
+    }
   });
 
-  await sendPurchaseEmail(order.user.email, order.id);
+  if (result.created) {
+    await sendPurchaseEmail(result.order.user.email, result.order.orderReference);
+  }
 
-  return order;
+  return result.order;
 }
 
 async function ensureEnrolment(
@@ -471,10 +654,10 @@ export async function markOrderPaid(input: {
   rawMetadata?: Prisma.JsonValue;
   approvedByAdminId?: string;
 }) {
-  const order = await prisma.$transaction(async (tx) => {
+  const result = await prisma.$transaction(async (tx) => {
     const existing = await tx.order.findUnique({
       where: { id: input.orderId },
-      include: { payment: true },
+      include: { payment: true, user: true },
     });
 
     if (!existing || !existing.payment) {
@@ -483,7 +666,7 @@ export async function markOrderPaid(input: {
 
     if (existing.status === OrderStatus.PAID && existing.payment.status === PaymentStatus.PAID) {
       await grantAccessForOrder(existing.id, tx);
-      return existing;
+      return { order: existing, transitioned: false };
     }
 
     if (
@@ -494,30 +677,62 @@ export async function markOrderPaid(input: {
       throw new Error("Order cannot be marked paid from its current state.");
     }
 
-    const paidOrder = await tx.order.update({
-      where: { id: input.orderId },
-      data: {
-        status: OrderStatus.PAID,
-        payment: {
-          update: {
-            providerOrderId: input.providerOrderId ?? undefined,
-            providerPaymentId: input.providerPaymentId ?? undefined,
-            status: PaymentStatus.PAID,
-            payerEmail: input.payerEmail ?? undefined,
-            rawMetadata: input.rawMetadata ?? undefined,
-            approvedByAdminId: input.approvedByAdminId ?? undefined,
-            approvedAt: input.approvedByAdminId ? new Date() : undefined,
-          },
+    const transitioned = await tx.order.updateMany({
+      where: {
+        id: input.orderId,
+        status: {
+          in: [OrderStatus.PENDING_PAYMENT, OrderStatus.PENDING_BANK_TRANSFER, OrderStatus.DRAFT],
         },
       },
+      data: {
+        status: OrderStatus.PAID,
+        activePurchaseKey: null,
+      },
+    });
+
+    if (transitioned.count !== 1) {
+      const current = await tx.order.findUnique({
+        where: { id: input.orderId },
+        include: { payment: true, user: true },
+      });
+
+      if (current?.status === OrderStatus.PAID && current.payment?.status === PaymentStatus.PAID) {
+        await grantAccessForOrder(current.id, tx);
+        return { order: current, transitioned: false };
+      }
+
+      throw new Error("Order could not be marked paid from its current state.");
+    }
+
+    await tx.payment.update({
+      where: { orderId: input.orderId },
+      data: {
+        providerOrderId: input.providerOrderId ?? undefined,
+        providerPaymentId: input.providerPaymentId ?? undefined,
+        status: PaymentStatus.PAID,
+        payerEmail: input.payerEmail ?? undefined,
+        rawMetadata: input.rawMetadata ?? undefined,
+        approvedByAdminId: input.approvedByAdminId ?? undefined,
+        approvedAt: input.approvedByAdminId ? new Date() : undefined,
+      },
+    });
+
+    const paidOrder = await tx.order.update({
+      where: { id: input.orderId },
+      data: {},
+      include: { payment: true, user: true },
     });
 
     await grantAccessForOrder(paidOrder.id, tx);
 
-    return paidOrder;
+    return { order: paidOrder, transitioned: true };
   });
 
-  return order;
+  if (result.transitioned) {
+    await sendPaymentCompletedEmail(result.order.user.email, result.order.orderReference);
+  }
+
+  return result.order;
 }
 
 export async function recordProviderOrderId(input: { orderId: string; providerOrderId: string }) {
@@ -534,6 +749,7 @@ export async function markOrderFailed(input: { orderId: string; reason: string }
     where: { id: input.orderId },
     data: {
       status: OrderStatus.FAILED,
+      activePurchaseKey: null,
       payment: {
         update: {
           status: PaymentStatus.FAILED,
@@ -575,46 +791,167 @@ export async function cancelPendingPayPalOrder(input: { orderId: string; userId:
 
     await tx.order.update({
       where: { id: order.id },
-      data: { status: OrderStatus.CANCELLED },
+      data: { status: OrderStatus.CANCELLED, activePurchaseKey: null },
     });
 
     return { count: 1 };
   });
 }
 
-export async function approveBankTransfer(orderId: string, adminUserId: string) {
-  const existing = await prisma.order.findUnique({
-    where: { id: orderId },
-    include: { payment: true },
+export async function approveBankTransfer(input: {
+  orderId: string;
+  adminUserId: string;
+  amountReceivedAud?: number | null;
+  customerBankReference?: string | null;
+  paymentDate?: Date | null;
+  adminNote?: string | null;
+}) {
+  const result = await prisma.$transaction(async (tx) => {
+    const existing = await tx.order.findUnique({
+      where: { id: input.orderId },
+      include: { payment: true, user: true },
+    });
+
+    if (!existing || existing.paymentMethod !== PaymentMethod.BANK_TRANSFER || !existing.payment) {
+      throw new Error("Bank-transfer order not found.");
+    }
+
+    if (existing.status === OrderStatus.PAID && existing.payment.status === PaymentStatus.PAID) {
+      return { order: existing, transitioned: false };
+    }
+
+    const transitioned = await tx.order.updateMany({
+      where: {
+        id: input.orderId,
+        status: OrderStatus.PENDING_BANK_TRANSFER,
+        payment: {
+          is: {
+            status: PaymentStatus.PENDING,
+          },
+        },
+      },
+      data: {
+        status: OrderStatus.PAID,
+        activePurchaseKey: null,
+      },
+    });
+
+    if (transitioned.count !== 1) {
+      const current = await tx.order.findUnique({
+        where: { id: input.orderId },
+        include: { payment: true, user: true },
+      });
+
+      return { order: current ?? existing, transitioned: false };
+    }
+
+    await tx.payment.update({
+      where: { orderId: input.orderId },
+      data: {
+        status: PaymentStatus.PAID,
+        amountReceivedAud:
+          input.amountReceivedAud === undefined || input.amountReceivedAud === null
+            ? existing.totalAud
+            : new Prisma.Decimal(input.amountReceivedAud),
+        customerBankReference: input.customerBankReference || undefined,
+        paymentDate: input.paymentDate || undefined,
+        reviewStatus: BankTransferReviewStatus.APPROVED,
+        reviewedByAdminId: input.adminUserId,
+        reviewedAt: new Date(),
+        approvedByAdminId: input.adminUserId,
+        approvedAt: new Date(),
+        adminNote: input.adminNote || undefined,
+        rawMetadata: {
+          approvedManually: true,
+          approvedAt: new Date().toISOString(),
+        },
+      },
+    });
+
+    const paidOrder = await tx.order.findUniqueOrThrow({
+      where: { id: input.orderId },
+      include: { payment: true, user: true },
+    });
+
+    await grantAccessForOrder(paidOrder.id, tx);
+
+    return { order: paidOrder, transitioned: true };
   });
 
-  if (!existing || existing.paymentMethod !== PaymentMethod.BANK_TRANSFER || !existing.payment) {
-    throw new Error("Bank-transfer order not found.");
+  if (result.transitioned) {
+    await sendBankTransferApprovedEmail(result.order.user.email, result.order.orderReference);
   }
 
-  const wasAlreadyPaid = existing.status === OrderStatus.PAID && existing.payment.status === PaymentStatus.PAID;
+  return result;
+}
 
-  const order = await markOrderPaid({
-    orderId,
-    approvedByAdminId: adminUserId,
-    rawMetadata: {
-      approvedManually: true,
-      approvedAt: new Date().toISOString(),
-    },
+export async function rejectBankTransfer(input: {
+  orderId: string;
+  adminUserId: string;
+  rejectionReason: string;
+  adminNote?: string | null;
+}) {
+  const result = await prisma.$transaction(async (tx) => {
+    const existing = await tx.order.findUnique({
+      where: { id: input.orderId },
+      include: { payment: true, user: true },
+    });
+
+    if (!existing || existing.paymentMethod !== PaymentMethod.BANK_TRANSFER || !existing.payment) {
+      throw new Error("Bank-transfer order not found.");
+    }
+
+    const transitioned = await tx.order.updateMany({
+      where: {
+        id: input.orderId,
+        status: OrderStatus.PENDING_BANK_TRANSFER,
+        payment: {
+          is: {
+            status: PaymentStatus.PENDING,
+          },
+        },
+      },
+      data: {
+        status: OrderStatus.FAILED,
+        activePurchaseKey: null,
+      },
+    });
+
+    if (transitioned.count !== 1) {
+      return { order: existing, transitioned: false };
+    }
+
+    await tx.payment.update({
+      where: { orderId: input.orderId },
+      data: {
+        status: PaymentStatus.FAILED,
+        reviewStatus: BankTransferReviewStatus.REJECTED,
+        reviewedByAdminId: input.adminUserId,
+        reviewedAt: new Date(),
+        rejectionReason: input.rejectionReason,
+        adminNote: input.adminNote || undefined,
+        rawMetadata: {
+          rejectedManually: true,
+          rejectedAt: new Date().toISOString(),
+        },
+      },
+    });
+
+    const rejectedOrder = await tx.order.findUniqueOrThrow({
+      where: { id: input.orderId },
+      include: { payment: true, user: true },
+    });
+
+    return { order: rejectedOrder, transitioned: true };
   });
 
-  if (wasAlreadyPaid) {
-    return order;
+  if (result.transitioned) {
+    await sendBankTransferRejectedEmail(
+      result.order.user.email,
+      result.order.orderReference,
+      input.rejectionReason,
+    );
   }
 
-  const orderWithUser = await prisma.order.findUnique({
-    where: { id: order.id },
-    include: { user: true },
-  });
-
-  if (orderWithUser) {
-    await sendBankTransferApprovedEmail(orderWithUser.user.email, order.id);
-  }
-
-  return order;
+  return result;
 }

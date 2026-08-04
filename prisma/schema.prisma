@@ -118,6 +118,20 @@ enum PaymentStatus {
   REQUIRES_REVIEW
 }
 
+enum BankTransferReviewStatus {
+  NOT_REQUIRED
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+enum ProviderEventProcessingStatus {
+  RECEIVED
+  PROCESSED
+  IGNORED
+  FAILED
+}
+
 enum EnrolmentAccessType {
   COURSE
   MODULE
@@ -194,6 +208,7 @@ model User {
   sessions           Session[]
   emailTokens        EmailVerificationToken[]
   passwordTokens     PasswordResetToken[]
+  invitationTokens   UserInvitationToken[]
   orders             Order[]
   paymentsApproved   Payment[]                @relation("PaymentApprover")
   enrolments         Enrolment[]
@@ -264,6 +279,16 @@ model EmailVerificationToken {
 }
 
 model PasswordResetToken {
+  id         String    @id @default(cuid())
+  userId     String
+  token      String    @unique
+  expiresAt  DateTime
+  consumedAt DateTime?
+  createdAt  DateTime  @default(now())
+  user       User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model UserInvitationToken {
   id         String    @id @default(cuid())
   userId     String
   token      String    @unique
@@ -454,6 +479,7 @@ model TeamLicenceMember {
 
 model Order {
   id            String        @id @default(cuid())
+  orderReference String       @unique
   userId        String
   status        OrderStatus   @default(DRAFT)
   paymentMethod PaymentMethod
@@ -463,6 +489,8 @@ model Order {
   currency      String        @default("AUD")
   couponId      String?
   note          String?
+  activePurchaseKey String?   @unique
+  expiresAt     DateTime?
   createdAt     DateTime      @default(now())
   updatedAt     DateTime      @updatedAt
   user          User          @relation(fields: [userId], references: [id], onDelete: Cascade)
@@ -504,6 +532,18 @@ model Payment {
   amountAud         Decimal         @db.Decimal(10, 2)
   payerEmail        String?
   rawMetadata       Json?
+  bankReference     String?         @unique
+  customerBankReference String?
+  amountExpectedAud Decimal?        @db.Decimal(10, 2)
+  amountReceivedAud Decimal?        @db.Decimal(10, 2)
+  paymentDate       DateTime?
+  submittedAt       DateTime?
+  receiptPrivatePath String?
+  reviewStatus      BankTransferReviewStatus @default(NOT_REQUIRED)
+  reviewedByAdminId String?
+  reviewedAt        DateTime?
+  rejectionReason   String?         @db.Text
+  adminNote         String?         @db.Text
   approvedByAdminId String?
   approvedAt        DateTime?
   createdAt         DateTime        @default(now())
@@ -513,6 +553,21 @@ model Payment {
   refunds           Refund[]
 
   @@unique([provider, providerPaymentId])
+}
+
+model ProviderEvent {
+  id               String                        @id @default(cuid())
+  provider         PaymentProvider
+  providerEventId  String
+  eventType        String
+  receivedAt       DateTime                      @default(now())
+  processedAt      DateTime?
+  processingStatus ProviderEventProcessingStatus @default(RECEIVED)
+  orderId          String?
+  sanitizedMetadata Json?
+
+  @@unique([provider, providerEventId])
+  @@index([orderId])
 }
 
 model Enrolment {
@@ -589,7 +644,7 @@ model ExamAttempt {
   user          User         @relation(fields: [userId], references: [id], onDelete: Cascade)
   answers       ExamAnswer[]
 
-  @@index([examId, userId])
+  @@unique([examId, userId, attemptNumber])
 }
 
 model ExamAnswer {
@@ -603,6 +658,8 @@ model ExamAnswer {
   attempt    ExamAttempt @relation(fields: [attemptId], references: [id], onDelete: Cascade)
   question   Question    @relation(fields: [questionId], references: [id], onDelete: Cascade)
   user       User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([attemptId, questionId])
 }
 
 model Certificate {

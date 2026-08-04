@@ -73,10 +73,19 @@ export async function canAccessModule(
 
   const moduleRecord = await prisma.module.findUnique({
     where: { id: moduleId },
-    select: { courseId: true, isPreview: true },
+    select: {
+      courseId: true,
+      isPreview: true,
+      status: true,
+      course: {
+        select: {
+          status: true,
+        },
+      },
+    },
   });
 
-  if (!moduleRecord) {
+  if (!moduleRecord || moduleRecord.status !== "PUBLISHED" || moduleRecord.course.status !== "PUBLISHED") {
     return false;
   }
 
@@ -141,7 +150,7 @@ export async function canAccessExam(userId: string, examId: string) {
       courseId: true,
       moduleId: true,
       course: { select: { status: true } },
-      module: { select: { status: true, courseId: true } },
+      module: { select: { status: true, courseId: true, course: { select: { status: true } } } },
     },
   });
 
@@ -150,7 +159,7 @@ export async function canAccessExam(userId: string, examId: string) {
   }
 
   if (exam.moduleId) {
-    if (exam.module?.status !== "PUBLISHED") {
+    if (exam.module?.status !== "PUBLISHED" || exam.module.course.status !== "PUBLISHED") {
       return false;
     }
 

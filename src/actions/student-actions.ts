@@ -6,6 +6,7 @@ import { getPostPurchaseRedirectPath, isTestCheckoutEnabled } from "@/lib/checko
 import { beginPayPalCheckout } from "@/lib/paypal";
 import { createOrderForProduct, markOrderPaid } from "@/lib/orders";
 import { prisma } from "@/lib/prisma";
+import { checkRateLimit } from "@/lib/rate-limit";
 import { submitExamAttempt } from "@/lib/exams";
 import { requireUser } from "@/lib/session";
 
@@ -53,6 +54,18 @@ async function completeTestCheckout(userId: string, productId: string) {
   redirect(getPostPurchaseRedirectPath(product));
 }
 
+function enforceCheckoutRateLimit(userId: string, productId: string, method: string) {
+  const result = checkRateLimit({
+    key: `checkout:${method}:${userId}:${productId}`,
+    limit: 5,
+    windowMs: 10 * 60 * 1000,
+  });
+
+  if (!result.allowed) {
+    redirect(`/pricing?error=rate_limited&retryAfter=${result.retryAfterSeconds}`);
+  }
+}
+
 export async function startBankTransferOrderAction(formData: FormData) {
   const user = await requireUser();
   const productId = String(formData.get("productId") || "");
@@ -60,6 +73,8 @@ export async function startBankTransferOrderAction(formData: FormData) {
   if (!productId) {
     redirect("/courses?error=missing_product");
   }
+
+  enforceCheckoutRateLimit(user.id, productId, "bank-transfer");
 
   if (isTestCheckoutEnabled()) {
     await completeTestCheckout(user.id, productId);
@@ -73,7 +88,11 @@ export async function startBankTransferOrderAction(formData: FormData) {
       productId,
       paymentMethod: PaymentMethod.BANK_TRANSFER,
     });
-  } catch {
+  } catch (error) {
+    if (error instanceof Error && error.message.includes("bank-transfer order already exists")) {
+      redirect("/dashboard/purchases?existingBankTransfer=1");
+    }
+
     redirect("/pricing?error=checkout_unavailable");
   }
 
@@ -87,6 +106,8 @@ export async function startPayPalCheckoutAction(formData: FormData) {
   if (!productId) {
     redirect("/courses?error=missing_product");
   }
+
+  enforceCheckoutRateLimit(user.id, productId, "paypal");
 
   if (isTestCheckoutEnabled()) {
     await completeTestCheckout(user.id, productId);

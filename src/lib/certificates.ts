@@ -35,10 +35,54 @@ export async function issueCertificateForExamAttempt(attemptId: string) {
     throw new Error("Certificates can only be issued for passed attempts.");
   }
 
+  if (attempt.exam.status !== "PUBLISHED") {
+    throw new Error("Certificates can only be issued for published examinations.");
+  }
+
   const hasEntitlement = await canAccessExam(attempt.userId, attempt.examId);
 
   if (!hasEntitlement) {
     throw new Error("Certificates can only be issued for entitled exam attempts.");
+  }
+
+  if (attempt.exam.moduleId) {
+    const completion = await prisma.moduleProgress.findUnique({
+      where: {
+        userId_moduleId: {
+          userId: attempt.userId,
+          moduleId: attempt.exam.moduleId,
+        },
+      },
+      select: { status: true },
+    });
+
+    if (completion?.status !== "COMPLETED") {
+      throw new Error("Certificates require the module to be completed.");
+    }
+  }
+
+  if (attempt.exam.courseId && !attempt.exam.moduleId) {
+    const modules = await prisma.module.findMany({
+      where: {
+        courseId: attempt.exam.courseId,
+        status: "PUBLISHED",
+      },
+      select: { id: true },
+    });
+
+    if (modules.length) {
+      const completedModules = await prisma.moduleProgress.count({
+        where: {
+          userId: attempt.userId,
+          moduleId: { in: modules.map((moduleRecord) => moduleRecord.id) },
+          status: "COMPLETED",
+        },
+      });
+
+      if (completedModules !== modules.length) {
+        throw new Error("Certificates require all published course modules to be completed.");
+      }
+    }
   }
 
   const existing = await prisma.certificate.findFirst({
@@ -94,6 +138,7 @@ export async function issueCertificateForExamAttempt(attemptId: string) {
       });
 
       if (createdByConcurrentRequest) {
+        await fs.unlink(pdfPath).catch(() => {});
         return createdByConcurrentRequest;
       }
     }

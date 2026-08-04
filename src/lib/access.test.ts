@@ -56,6 +56,8 @@ describe("access checks", () => {
     vi.mocked(prisma.module.findUnique).mockResolvedValue({
       courseId: "course-1",
       isPreview: false,
+      status: "PUBLISHED",
+      course: { status: "PUBLISHED" },
     } as never);
     vi.mocked(prisma.enrolment.findFirst).mockResolvedValue({ id: "enrolment-1" } as never);
 
@@ -77,11 +79,13 @@ describe("access checks", () => {
       courseId: null,
       moduleId: "module-1",
       course: null,
-      module: { status: "PUBLISHED", courseId: "course-1" },
+      module: { status: "PUBLISHED", courseId: "course-1", course: { status: "PUBLISHED" } },
     } as never);
     vi.mocked(prisma.module.findUnique).mockResolvedValue({
       courseId: "course-1",
       isPreview: false,
+      status: "PUBLISHED",
+      course: { status: "PUBLISHED" },
     } as never);
     vi.mocked(prisma.enrolment.findFirst).mockResolvedValue(null);
 
@@ -94,15 +98,28 @@ describe("access checks", () => {
       courseId: null,
       moduleId: "module-1",
       course: null,
-      module: { status: "PUBLISHED", courseId: "course-1" },
+      module: { status: "PUBLISHED", courseId: "course-1", course: { status: "PUBLISHED" } },
     } as never);
     vi.mocked(prisma.module.findUnique).mockResolvedValue({
       courseId: "course-1",
       isPreview: true,
+      status: "PUBLISHED",
+      course: { status: "PUBLISHED" },
     } as never);
     vi.mocked(prisma.enrolment.findFirst).mockResolvedValue(null);
 
     await expect(canAccessModule("user-1", "module-1")).resolves.toBe(true);
     await expect(canAccessExam("user-1", "exam-1")).resolves.toBe(false);
+  });
+
+  it("does not expose a published preview module when its parent course is archived", async () => {
+    vi.mocked(prisma.module.findUnique).mockResolvedValue({
+      courseId: "course-1",
+      isPreview: true,
+      status: "PUBLISHED",
+      course: { status: "ARCHIVED" },
+    } as never);
+
+    await expect(canAccessModule("user-1", "module-1")).resolves.toBe(false);
   });
 });

@@ -6,15 +6,31 @@ import { prisma } from "@/lib/prisma";
 import { getDefaultRedirectForRole } from "@/lib/auth-redirects";
 import { sendPasswordResetEmail, sendVerificationEmail } from "@/lib/email";
 import { hashPassword } from "@/lib/passwords";
+import { checkRateLimit } from "@/lib/rate-limit";
 import { createSecureToken, hashToken } from "@/lib/tokens";
 import {
   forgotPasswordSchema,
+  invitationAcceptSchema,
   loginSchema,
   registerSchema,
   resetPasswordSchema,
 } from "@/lib/validators";
 import { safeRedirect } from "@/lib/utils";
 import { signIn } from "@/auth";
+
+function enforceActionRateLimit(
+  key: string,
+  redirectPath: string,
+  limit = 5,
+  windowMs = 15 * 60 * 1000,
+) {
+  const result = checkRateLimit({ key, limit, windowMs });
+
+  if (!result.allowed) {
+    const separator = redirectPath.includes("?") ? "&" : "?";
+    redirect(`${redirectPath}${separator}error=rate_limited&retryAfter=${result.retryAfterSeconds}`);
+  }
+}
 
 export async function loginAction(formData: FormData) {
   const parsed = loginSchema.safeParse({
@@ -26,6 +42,8 @@ export async function loginAction(formData: FormData) {
   if (!parsed.success) {
     redirect("/login?error=invalid_input");
   }
+
+  enforceActionRateLimit(`login:${parsed.data.email.toLowerCase()}`, "/login");
 
   const user = await prisma.user.findUnique({
     where: {
@@ -78,6 +96,8 @@ export async function registerAction(formData: FormData) {
     redirect("/register?error=invalid_input");
   }
 
+  enforceActionRateLimit(`register:${parsed.data.email.toLowerCase()}`, "/register", 3, 60 * 60 * 1000);
+
   const existing = await prisma.user.findUnique({
     where: { email: parsed.data.email },
   });
@@ -127,6 +147,8 @@ export async function resendVerificationAction(formData: FormData) {
     redirect("/login?error=missing_email");
   }
 
+  enforceActionRateLimit(`verify-resend:${email}`, "/login", 3, 60 * 60 * 1000);
+
   const user = await prisma.user.findUnique({
     where: { email },
   });
@@ -163,6 +185,13 @@ export async function requestPasswordResetAction(formData: FormData) {
     redirect("/forgot-password?error=invalid_email");
   }
 
+  enforceActionRateLimit(
+    `forgot-password:${parsed.data.email.toLowerCase()}`,
+    "/forgot-password",
+    3,
+    60 * 60 * 1000,
+  );
+
   const user = await prisma.user.findUnique({
     where: { email: parsed.data.email.toLowerCase() },
   });
@@ -198,6 +227,13 @@ export async function resetPasswordAction(formData: FormData) {
   if (!parsed.success) {
     redirect(`/reset-password?token=${encodeURIComponent(String(formData.get("token") || ""))}&error=invalid_input`);
   }
+
+  enforceActionRateLimit(
+    `reset-password:${hashToken(parsed.data.token)}`,
+    `/reset-password?token=${encodeURIComponent(parsed.data.token)}`,
+    5,
+    60 * 60 * 1000,
+  );
 
   const tokenRecord = await prisma.passwordResetToken.findUnique({
     where: { token: hashToken(parsed.data.token) },
@@ -252,4 +288,78 @@ export async function resetPasswordAction(formData: FormData) {
   }
 
   redirect("/login?reset=1");
+}
+
+export async function acceptInvitationAction(formData: FormData) {
+  const parsed = invitationAcceptSchema.safeParse({
+    token: formData.get("token"),
+    password: formData.get("password"),
+    confirmPassword: formData.get("confirmPassword"),
+  });
+
+  if (!parsed.success) {
+    redirect(`/invite/accept?token=${encodeURIComponent(String(formData.get("token") || ""))}&error=invalid_input`);
+  }
+
+  enforceActionRateLimit(
+    `invite-accept:${hashToken(parsed.data.token)}`,
+    `/invite/accept?token=${encodeURIComponent(parsed.data.token)}`,
+    5,
+    60 * 60 * 1000,
+  );
+
+  const tokenHash = hashToken(parsed.data.token);
+  const tokenRecord = await prisma.userInvitationToken.findUnique({
+    where: { token: tokenHash },
+    include: { user: true },
+  });
+
+  if (!tokenRecord) {
+    redirect("/login?error=expired_invitation");
+  }
+
+  const passwordHash = await hashPassword(parsed.data.password);
+  const now = new Date();
+
+  const accepted = await prisma.$transaction(async (tx) => {
+    const consumed = await tx.userInvitationToken.updateMany({
+      where: {
+        id: tokenRecord.id,
+        consumedAt: null,
+        expiresAt: { gt: now },
+      },
+      data: { consumedAt: now },
+    });
+
+    if (consumed.count !== 1) {
+      return false;
+    }
+
+    await tx.user.update({
+      where: { id: tokenRecord.userId },
+      data: {
+        passwordHash,
+        accountStatus: "ACTIVE",
+        emailVerifiedAt: now,
+        authVersion: { increment: 1 },
+      },
+    });
+
+    await tx.userInvitationToken.updateMany({
+      where: {
+        userId: tokenRecord.userId,
+        id: { not: tokenRecord.id },
+        consumedAt: null,
+      },
+      data: { consumedAt: now },
+    });
+
+    return true;
+  });
+
+  if (!accepted) {
+    redirect("/login?error=expired_invitation");
+  }
+
+  redirect("/login?invitation_accepted=1");
 }

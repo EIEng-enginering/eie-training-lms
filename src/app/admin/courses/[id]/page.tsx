@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Role } from "@prisma/client";
-import { deleteCourseAction, saveCourseAction, saveModuleAction } from "@/actions/admin-actions";
+import { archiveCourseAction, saveCourseAction, saveModuleAction } from "@/actions/admin-actions";
 import { ConfirmSubmitButton } from "@/components/confirm-submit-button";
 import { SectionHeading } from "@/components/section-heading";
 import { SubmitButton } from "@/components/submit-button";
@@ -43,7 +43,7 @@ export default async function AdminCourseDetailPage({
         description="Update course settings, then add or manage modules from the list below."
         action={
           actor.role === Role.SUPER_ADMIN ? (
-            <form action={deleteCourseAction}>
+            <form action={archiveCourseAction}>
               <input type="hidden" name="courseId" value={course.id} />
               <ConfirmSubmitButton
                 label="Archive course"
@@ -82,7 +82,7 @@ export default async function AdminCourseDetailPage({
           <select name="status" defaultValue={course.status} className="rounded-2xl border border-[color:var(--border)] px-4 py-3">
             <option value="DRAFT">Draft</option>
             <option value="PUBLISHED">Published</option>
-            <option value="ARCHIVED">Archived</option>
+            {course.status === "ARCHIVED" ? <option value="ARCHIVED">Archived</option> : null}
           </select>
           <select name="gstMode" defaultValue={course.gstMode} className="rounded-2xl border border-[color:var(--border)] px-4 py-3">
             <option value="INCLUSIVE">GST Inclusive</option>

@@ -19,9 +19,10 @@ import { requireRole } from "@/lib/session";
 import { hashPassword } from "@/lib/passwords";
 import { slugify } from "@/lib/utils";
 import { storeModulePptx } from "@/lib/pptx";
-import { approveBankTransfer } from "@/lib/orders";
+import { approveBankTransfer, rejectBankTransfer } from "@/lib/orders";
 import { generateExamFromModule } from "@/lib/openai";
-import { sendAnnouncementEmail } from "@/lib/email";
+import { sendAnnouncementEmail, sendInvitationEmail } from "@/lib/email";
+import { createSecureToken, hashToken } from "@/lib/tokens";
 import { prepareCourseFormValues } from "@/lib/course-form";
 import { buildWholeCourseProductData } from "@/lib/course-products";
 import { issueCertificateForExamAttempt } from "@/lib/certificates";
@@ -73,6 +74,12 @@ export async function saveCourseAction(formData: FormData) {
 
   if (!parsed.success) {
     redirect(`${returnTo}?error=invalid_course`);
+  }
+
+  if (parsed.data.id && parsed.data.status === CourseStatus.ARCHIVED) {
+    const archiveForm = new FormData();
+    archiveForm.set("courseId", parsed.data.id);
+    await archiveCourseAction(archiveForm);
   }
 
   let course;
@@ -131,7 +138,7 @@ export async function saveCourseAction(formData: FormData) {
   redirect(`/admin/courses/${course.id}?saved=1`);
 }
 
-export async function deleteCourseAction(formData: FormData) {
+export async function archiveCourseAction(formData: FormData) {
   const actor = await requireRole(Role.SUPER_ADMIN);
   const courseId = String(formData.get("courseId") || "");
 
@@ -384,6 +391,38 @@ export async function saveProductAction(formData: FormData) {
 
   if (!parsed.success) {
     redirect("/admin/products?error=invalid_product");
+  }
+
+  if (parsed.data.status === ProductStatus.ACTIVE && parsed.data.courseId) {
+    const course = await prisma.course.findUnique({
+      where: { id: parsed.data.courseId },
+      select: { status: true },
+    });
+
+    if (course?.status !== CourseStatus.PUBLISHED) {
+      redirect("/admin/products?error=target_not_published");
+    }
+  }
+
+  if (parsed.data.status === ProductStatus.ACTIVE && parsed.data.moduleId) {
+    const moduleRecord = await prisma.module.findUnique({
+      where: { id: parsed.data.moduleId },
+      select: {
+        status: true,
+        course: {
+          select: {
+            status: true,
+          },
+        },
+      },
+    });
+
+    if (
+      moduleRecord?.status !== ModuleStatus.PUBLISHED ||
+      moduleRecord.course.status !== CourseStatus.PUBLISHED
+    ) {
+      redirect("/admin/products?error=target_not_published");
+    }
   }
 
   const product = await prisma.product.create({
@@ -677,22 +716,75 @@ export async function generateAiExamAction(formData: FormData) {
 export async function approveBankTransferAction(formData: FormData) {
   const actor = await requireRole(Role.ADMIN, Role.SUPER_ADMIN);
   const orderId = String(formData.get("orderId") || "");
+  const amountReceived = String(formData.get("amountReceivedAud") || "").trim();
+  const customerBankReference = String(formData.get("customerBankReference") || "").trim();
+  const paymentDateValue = String(formData.get("paymentDate") || "").trim();
+  const adminNote = String(formData.get("adminNote") || "").trim();
 
   if (!orderId) {
     redirect("/admin/bank-transfers?error=missing_order");
   }
 
-  await approveBankTransfer(orderId, actor.id);
+  const parsedAmountReceived = amountReceived ? Number(amountReceived) : undefined;
+  if (parsedAmountReceived !== undefined && (!Number.isFinite(parsedAmountReceived) || parsedAmountReceived < 0)) {
+    redirect("/admin/bank-transfers?error=invalid_amount");
+  }
 
-  await recordAudit({
-    actorUserId: actor.id,
-    action: "bank_transfer.approved",
-    entityType: "Order",
-    entityId: orderId,
+  const parsedPaymentDate = paymentDateValue ? new Date(paymentDateValue) : undefined;
+  if (parsedPaymentDate && Number.isNaN(parsedPaymentDate.getTime())) {
+    redirect("/admin/bank-transfers?error=invalid_date");
+  }
+
+  const result = await approveBankTransfer({
+    orderId,
+    adminUserId: actor.id,
+    amountReceivedAud: parsedAmountReceived,
+    customerBankReference: customerBankReference || undefined,
+    paymentDate: parsedPaymentDate,
+    adminNote: adminNote || undefined,
   });
 
+  if (result.transitioned) {
+    await recordAudit({
+      actorUserId: actor.id,
+      action: "bank_transfer.approved",
+      entityType: "Order",
+      entityId: orderId,
+    });
+  }
+
   revalidatePath("/admin/bank-transfers");
-  redirect("/admin/bank-transfers?approved=1");
+  redirect(result.transitioned ? "/admin/bank-transfers?approved=1" : "/admin/bank-transfers?alreadyProcessed=1");
+}
+
+export async function rejectBankTransferAction(formData: FormData) {
+  const actor = await requireRole(Role.ADMIN, Role.SUPER_ADMIN);
+  const orderId = String(formData.get("orderId") || "");
+  const rejectionReason = String(formData.get("rejectionReason") || "").trim();
+  const adminNote = String(formData.get("adminNote") || "").trim();
+
+  if (!orderId || !rejectionReason) {
+    redirect("/admin/bank-transfers?error=missing_rejection");
+  }
+
+  const result = await rejectBankTransfer({
+    orderId,
+    adminUserId: actor.id,
+    rejectionReason,
+    adminNote: adminNote || undefined,
+  });
+
+  if (result.transitioned) {
+    await recordAudit({
+      actorUserId: actor.id,
+      action: "bank_transfer.rejected",
+      entityType: "Order",
+      entityId: orderId,
+    });
+  }
+
+  revalidatePath("/admin/bank-transfers");
+  redirect(result.transitioned ? "/admin/bank-transfers?rejected=1" : "/admin/bank-transfers?alreadyProcessed=1");
 }
 
 export async function createCouponAction(formData: FormData) {
@@ -794,7 +886,6 @@ export async function createUserAction(formData: FormData) {
     lastName: formData.get("lastName"),
     email: formData.get("email"),
     role: formData.get("role"),
-    password: formData.get("password"),
   });
 
   if (!parsed.success) {
@@ -806,19 +897,25 @@ export async function createUserAction(formData: FormData) {
   }
 
   let user;
+  const invitationToken = createSecureToken();
 
   try {
     user = await prisma.user.create({
       data: {
         email: parsed.data.email,
-        passwordHash: await hashPassword(parsed.data.password),
+        passwordHash: await hashPassword(createSecureToken()),
         firstName: parsed.data.firstName,
         lastName: parsed.data.lastName,
         role: parsed.data.role,
-        accountStatus: "ACTIVE",
-        emailVerifiedAt: new Date(),
+        accountStatus: "INVITED",
         profile: {
           create: {},
+        },
+        invitationTokens: {
+          create: {
+            token: hashToken(invitationToken),
+            expiresAt: new Date(Date.now() + 1000 * 60 * 60 * 24 * 7),
+          },
         },
       },
     });
@@ -832,11 +929,198 @@ export async function createUserAction(formData: FormData) {
 
   await recordAudit({
     actorUserId: actor.id,
-    action: "user.created",
+    action: "user.invited",
+    entityType: "User",
+    entityId: user.id,
+  });
+
+  await sendInvitationEmail(user.email, invitationToken);
+
+  revalidatePath("/admin/users");
+  redirect("/admin/users?invited=1");
+}
+
+async function ensureUserManagementAllowed(actor: { id: string; role: Role }, targetRole: Role) {
+  if (actor.role === Role.SUPER_ADMIN) {
+    return;
+  }
+
+  if (targetRole !== Role.STUDENT) {
+    redirect("/admin/users?error=insufficient_role");
+  }
+}
+
+async function ensureNotFinalActiveSuperAdmin(targetUserId: string) {
+  const target = await prisma.user.findUnique({
+    where: { id: targetUserId },
+    select: {
+      role: true,
+      accountStatus: true,
+    },
+  });
+
+  if (target?.role !== Role.SUPER_ADMIN || target.accountStatus !== "ACTIVE") {
+    return;
+  }
+
+  const activeSuperAdmins = await prisma.user.count({
+    where: {
+      role: Role.SUPER_ADMIN,
+      accountStatus: "ACTIVE",
+      id: { not: targetUserId },
+    },
+  });
+
+  if (activeSuperAdmins === 0) {
+    redirect("/admin/users?error=final_super_admin");
+  }
+}
+
+export async function resendInvitationAction(formData: FormData) {
+  const actor = await requireRole(Role.ADMIN, Role.SUPER_ADMIN);
+  const userId = String(formData.get("userId") || "");
+
+  const user = await prisma.user.findUnique({
+    where: { id: userId },
+  });
+
+  if (!user || user.accountStatus !== "INVITED") {
+    redirect("/admin/users?error=invite_not_available");
+  }
+
+  await ensureUserManagementAllowed(actor, user.role);
+
+  const invitationToken = createSecureToken();
+
+  await prisma.$transaction(async (tx) => {
+    await tx.userInvitationToken.updateMany({
+      where: {
+        userId: user.id,
+        consumedAt: null,
+      },
+      data: {
+        consumedAt: new Date(),
+      },
+    });
+
+    await tx.userInvitationToken.create({
+      data: {
+        userId: user.id,
+        token: hashToken(invitationToken),
+        expiresAt: new Date(Date.now() + 1000 * 60 * 60 * 24 * 7),
+      },
+    });
+  });
+
+  await sendInvitationEmail(user.email, invitationToken);
+
+  await recordAudit({
+    actorUserId: actor.id,
+    action: "user.invitation_resent",
     entityType: "User",
     entityId: user.id,
   });
 
   revalidatePath("/admin/users");
-  redirect("/admin/users?saved=1");
+  redirect("/admin/users?invitationResent=1");
+}
+
+export async function setUserStatusAction(formData: FormData) {
+  const actor = await requireRole(Role.ADMIN, Role.SUPER_ADMIN);
+  const userId = String(formData.get("userId") || "");
+  const status = String(formData.get("status") || "");
+
+  if (!["ACTIVE", "SUSPENDED", "DISABLED"].includes(status)) {
+    redirect("/admin/users?error=invalid_status");
+  }
+
+  const user = await prisma.user.findUnique({
+    where: { id: userId },
+    select: {
+      id: true,
+      role: true,
+    },
+  });
+
+  if (!user) {
+    redirect("/admin/users?error=user_not_found");
+  }
+
+  await ensureUserManagementAllowed(actor, user.role);
+
+  if (user.id === actor.id && status !== "ACTIVE") {
+    redirect("/admin/users?error=self_status");
+  }
+
+  if (status !== "ACTIVE") {
+    await ensureNotFinalActiveSuperAdmin(user.id);
+  }
+
+  await prisma.user.update({
+    where: { id: user.id },
+    data: {
+      accountStatus: status as "ACTIVE" | "SUSPENDED" | "DISABLED",
+      authVersion: { increment: 1 },
+    },
+  });
+
+  await recordAudit({
+    actorUserId: actor.id,
+    action: "user.status_changed",
+    entityType: "User",
+    entityId: user.id,
+    metadata: { status },
+  });
+
+  revalidatePath("/admin/users");
+  redirect("/admin/users?statusUpdated=1");
+}
+
+export async function changeUserRoleAction(formData: FormData) {
+  const actor = await requireRole(Role.SUPER_ADMIN);
+  const userId = String(formData.get("userId") || "");
+  const role = String(formData.get("role") || "") as Role;
+
+  if (!Object.values(Role).includes(role)) {
+    redirect("/admin/users?error=invalid_role");
+  }
+
+  const user = await prisma.user.findUnique({
+    where: { id: userId },
+    select: {
+      id: true,
+      role: true,
+    },
+  });
+
+  if (!user) {
+    redirect("/admin/users?error=user_not_found");
+  }
+
+  if (user.id === actor.id && role !== user.role) {
+    redirect("/admin/users?error=self_role");
+  }
+
+  if (user.role === Role.SUPER_ADMIN && role !== Role.SUPER_ADMIN) {
+    await ensureNotFinalActiveSuperAdmin(user.id);
+  }
+
+  await prisma.user.update({
+    where: { id: user.id },
+    data: {
+      role,
+      authVersion: { increment: 1 },
+    },
+  });
+
+  await recordAudit({
+    actorUserId: actor.id,
+    action: "user.role_changed",
+    entityType: "User",
+    entityId: user.id,
+    metadata: { role },
+  });
+
+  revalidatePath("/admin/users");
+  redirect("/admin/users?roleUpdated=1");
 }

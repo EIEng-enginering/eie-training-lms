@@ -31,6 +31,21 @@ Current app characteristics:
 - Server-side LMS, checkout, exam, certificate, and admin workflows
 - `next.config.ts` uses `output: "standalone"`
 
+## Owner Functional Testing Status
+
+The offline LMS is being prepared for owner browser testing only. Public checkout is intentionally limited to course and module products. Bundles, subscriptions, team licences, coupons, and refund initiation must remain unavailable for public customer operation until they are completed and separately tested.
+
+Owner testing should use:
+
+- local registration and verification emails in `storage/dev-emails/` with `ENABLE_DEV_EMAIL=true`
+- invited admin-created users who set their own password
+- PayPal sandbox credentials and `PAYPAL_WEBHOOK_ID` when testing PayPal
+- manual bank-transfer order creation plus admin approval/rejection
+- private runtime storage outside `public/`
+- standalone validation with `node .next\standalone\server.js` after build/package preparation
+
+Do not use `next start` as the final standalone validation for this project.
+
 The attached company website handoff describes a different static export project with:
 
 - `output: "export"`

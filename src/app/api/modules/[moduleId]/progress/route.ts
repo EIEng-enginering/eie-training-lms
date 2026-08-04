@@ -64,8 +64,21 @@ export async function POST(
   const currentViewed = Array.isArray(existing?.viewedSlidesJson)
     ? (existing?.viewedSlidesJson as number[])
     : [];
+  const maxViewed = currentViewed.length ? Math.max(...currentViewed) : 0;
+
+  if (payload.slideNumber > maxViewed + 1) {
+    return NextResponse.json(
+      { error: "Progress must be recorded in normal slide order." },
+      { status: 409 },
+    );
+  }
+
   const viewedSlides = Array.from(new Set([...currentViewed, payload.slideNumber])).sort((a, b) => a - b);
-  const completed = viewedSlides.length >= latestAsset.slideCount;
+  const totalTimeSpentSeconds = (existing?.timeSpentSeconds ?? 0) + payload.timeSpentSeconds;
+  const sequentialSlidesViewed =
+    viewedSlides.length >= latestAsset.slideCount &&
+    viewedSlides.every((slideNumber, index) => slideNumber === index + 1);
+  const completed = sequentialSlidesViewed && totalTimeSpentSeconds >= latestAsset.slideCount * 5;
 
   await prisma.moduleProgress.upsert({
     where: {
@@ -77,7 +90,7 @@ export async function POST(
     update: {
       lastSlideViewed: payload.slideNumber,
       viewedSlidesJson: viewedSlides,
-      timeSpentSeconds: (existing?.timeSpentSeconds ?? 0) + payload.timeSpentSeconds,
+      timeSpentSeconds: totalTimeSpentSeconds,
       status: completed ? "COMPLETED" : "IN_PROGRESS",
       completedAt: completed ? new Date() : null,
     },

@@ -27,7 +27,12 @@ export default async function PricingPage() {
           moduleId: { not: null },
           bundleId: null,
           subscriptionPlanId: null,
-          module: { status: "PUBLISHED" },
+          module: {
+            status: "PUBLISHED",
+            course: {
+              status: "PUBLISHED",
+            },
+          },
         },
       ],
     },

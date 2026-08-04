@@ -158,8 +158,18 @@ export const userCreateSchema = z.object({
   lastName: trimmedName,
   email: normalizedEmail,
   role: z.nativeEnum(Role),
-  password: strongPassword,
 });
+
+export const invitationAcceptSchema = z
+  .object({
+    token: z.string().min(10),
+    password: strongPassword,
+    confirmPassword: z.string().min(12),
+  })
+  .refine((value) => value.password === value.confirmPassword, {
+    path: ["confirmPassword"],
+    message: "Passwords do not match.",
+  });
 
 export const examSchema = z.object({
   id: z.string().optional(),

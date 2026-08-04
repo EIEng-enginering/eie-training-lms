@@ -31,7 +31,7 @@ EIE Training is a professional LMS for Enhance Integration Engineering Pty Ltd. 
 
 1. Copy `.env.example` to `.env`.
 2. Set `DATABASE_URL` to a PostgreSQL database.
-3. Optionally set SMTP, PayPal, and OpenAI keys.
+3. Optionally set SMTP, PayPal sandbox, PayPal webhook, and OpenAI keys.
 4. Install dependencies:
 
 ```bash
@@ -108,16 +108,17 @@ Change these immediately outside local development.
 
 ## Environment notes
 
-- If SMTP is not configured, outbound emails are written to `storage/dev-emails/`.
+- In local development, outbound emails are written to `storage/dev-emails/` only when `ENABLE_DEV_EMAIL=true`. In production, missing SMTP fails closed and does not write token links to local files.
 - Uploaded PowerPoint files are stored under `PRIVATE_UPLOAD_DIR`.
 - Certificate PDFs are stored under `CERTIFICATE_STORAGE_DIR`.
-- PayPal checkout requires sandbox or live credentials.
+- PayPal checkout requires sandbox or live credentials. PayPal webhook reconciliation also requires `PAYPAL_WEBHOOK_ID`; do not set `PAYPAL_WEBHOOK_VERIFICATION_BYPASS=true` outside isolated local tests.
 - AI exam generation falls back to draft placeholder questions if `OPENAI_API_KEY` is not set.
 - Server Action uploads are configured to allow PowerPoint uploads up to 50 MB.
 - `TEST_CHECKOUT_BYPASS=true` marks local purchases as paid immediately and grants access without PayPal or bank transfer approval. It is now disabled by default and is ignored in production.
-- Customer registration creates a pending account until the verification email link is used. Local verification and password-reset emails are written to `DEV_EMAIL_OUTPUT_DIR` when SMTP is not configured.
-- PayPal development should use sandbox credentials with `PAYPAL_ENV=sandbox`, `PAYPAL_CLIENT_ID`, `PAYPAL_CLIENT_SECRET`, `PAYPAL_MERCHANT_ID`, and `PAYPAL_CURRENCY=AUD`.
-- The customer payment hardening migration adds account states, consumed token tracking, and provider payment identifiers. Run `npm run prisma:migrate` against the local development database before manual testing these flows.
+- Customer registration creates a pending account until the verification email link is used. Admin-created users are invited and must set their own password from a single-use invitation link.
+- PayPal development should use sandbox credentials with `PAYPAL_ENV=sandbox`, `PAYPAL_CLIENT_ID`, `PAYPAL_CLIENT_SECRET`, `PAYPAL_MERCHANT_ID`, `PAYPAL_WEBHOOK_ID`, and `PAYPAL_CURRENCY=AUD`.
+- Public checkout currently supports active course and module products only. Bundles, subscriptions, team licences, coupons, and refund initiation remain disabled for public operation until those workflows are separately completed and tested.
+- The customer payment hardening migrations add account states, consumed token tracking, provider payment identifiers, provider events, bank-transfer review fields, pending-purchase idempotency, and invitation tokens. Run `npm run prisma:migrate` against the local development database before manual testing these flows.
 
 ## Tests and verification
 
@@ -138,6 +139,14 @@ Remove-Item Env:\NEXT_OUTPUT_MODE
 ```
 
 Keep the normal `npm run build` path for Azure packaging because `scripts/build-azure-package.ps1` expects `.next/standalone`.
+
+For final local standalone validation, build normally, copy `.next/static` and `public` as required by the packaging process, then run:
+
+```powershell
+node .next\standalone\server.js
+```
+
+Do not use `next start` as the final standalone validation because this project uses `output: "standalone"`.
 
 ## Azure App Service deployment
 
@@ -207,7 +216,7 @@ What it does:
 - generates text-backed slide images for each module so the lesson viewer works immediately
 - creates an active whole-course product and active module products
 - automatically provisions a course exam plus module exams for every imported module
-- generates published question sets from slide text and teacher notes so the assessments open immediately
+- generates draft question sets from slide text and teacher notes; an administrator must review and publish questions before students can use the assessment
 
 ### Import from `.pptx`
 
@@ -233,7 +242,7 @@ What it does:
 - keeps the source `.pptx` private while exposing only the protected lesson viewer routes
 - creates an active whole-course product and active module products
 - automatically provisions a course exam plus module exams for every imported module
-- generates published question sets from slide text and teacher notes so the assessments open immediately
+- generates draft question sets from slide text and teacher notes; an administrator must review and publish questions before students can use the assessment
 
 ### Import additional `.pptx` chapter decks into an existing course
 
@@ -276,7 +285,7 @@ This sync now does two things:
 - The Phase 1 upload pipeline accepts Office Open XML `.pptx` presentations only. Legacy `.ppt` files must be converted before upload.
 - Local checkout bypass is intended for testing only and should be disabled in production.
 - The structured AI exam generator in the admin area still saves AI-generated questions as draft for review.
-- Imported/uploaded lesson content can also produce immediately published question sets from the extracted slide text and teacher notes, with admin regeneration available per exam.
+- Imported/uploaded lesson content can also produce draft question sets from the extracted slide text and teacher notes, with admin review and publication required before students see the assessment.
 - The Phase 1 lesson rendering pipeline keeps the original PPTX private and serves protected rendered slide images plus extracted slide notes through private JSON-backed lesson content.
 - Bank transfer orders stay pending until an admin approves the payment.
 - Exam scores are recorded automatically, explanations are shown after submission, and certificates are only issued after an admin approves an attempt.

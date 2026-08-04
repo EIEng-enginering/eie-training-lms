@@ -8,7 +8,14 @@ export default async function AdminProductsPage() {
   const [products, courses, modules, bundles, subscriptions] = await Promise.all([
     prisma.product.findMany({ orderBy: { createdAt: "desc" } }),
     prisma.course.findMany({ where: { status: "PUBLISHED" } }),
-    prisma.module.findMany({ where: { status: "PUBLISHED" } }),
+    prisma.module.findMany({
+      where: {
+        status: "PUBLISHED",
+        course: {
+          status: "PUBLISHED",
+        },
+      },
+    }),
     prisma.bundle.findMany(),
     prisma.subscriptionPlan.findMany(),
   ]);

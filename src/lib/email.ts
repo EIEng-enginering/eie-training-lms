@@ -11,6 +11,10 @@ type MailInput = {
 };
 
 function getDevMailboxDir() {
+  if (process.env.ENABLE_DEV_EMAIL !== "true" && process.env.NODE_ENV !== "test") {
+    throw new Error("Development email output is not enabled.");
+  }
+
   return path.join(
     /* turbopackIgnore: true */ process.cwd(),
     process.env.DEV_EMAIL_OUTPUT_DIR || path.join("storage", "dev-emails"),
@@ -99,9 +103,31 @@ export async function sendPurchaseEmail(recipient: string, orderId: string) {
 
   await sendEmail({
     to: recipient,
-    subject: `${siteConfig.name}: Purchase confirmation`,
-    text: `Your order ${orderId} has been recorded. Review your purchases at ${url}.`,
-    html: `<p>Your order <strong>${orderId}</strong> has been recorded.</p><p>You can review purchases and invoices at <a href="${url}">${url}</a>.</p>`,
+    subject: `${siteConfig.name}: Order created - payment pending`,
+    text: `Your order ${orderId} has been created and is awaiting payment. Review your purchases at ${url}.`,
+    html: `<p>Your order <strong>${orderId}</strong> has been created and is awaiting payment.</p><p>You can review purchases and invoices at <a href="${url}">${url}</a>.</p>`,
+  });
+}
+
+export async function sendPaymentCompletedEmail(recipient: string, orderId: string) {
+  const url = `${siteConfig.url}/dashboard/purchases`;
+
+  await sendEmail({
+    to: recipient,
+    subject: `${siteConfig.name}: Payment completed - access granted`,
+    text: `Your payment for order ${orderId} has been completed and access has been granted. Review your purchases at ${url}.`,
+    html: `<p>Your payment for order <strong>${orderId}</strong> has been completed and access has been granted.</p><p>You can review purchases and invoices at <a href="${url}">${url}</a>.</p>`,
+  });
+}
+
+export async function sendInvitationEmail(recipient: string, token: string) {
+  const url = `${siteConfig.url}/invite/accept?token=${token}`;
+
+  await sendEmail({
+    to: recipient,
+    subject: `${siteConfig.name}: Set your account password`,
+    text: `An EIE Training account has been created for you. Set your password by visiting ${url}`,
+    html: `<p>An <strong>${siteConfig.name}</strong> account has been created for you.</p><p>Set your password using the secure link below:</p><p><a href="${url}">${url}</a></p>`,
   });
 }
 
@@ -111,6 +137,17 @@ export async function sendBankTransferApprovedEmail(recipient: string, orderId: 
     subject: `${siteConfig.name}: Bank transfer approved`,
     text: `Your bank transfer for order ${orderId} has been approved and access has been granted.`,
     html: `<p>Your bank transfer for order <strong>${orderId}</strong> has been approved and access has been granted.</p>`,
+  });
+}
+
+export async function sendBankTransferRejectedEmail(recipient: string, orderId: string, reason?: string | null) {
+  await sendEmail({
+    to: recipient,
+    subject: `${siteConfig.name}: Bank transfer requires attention`,
+    text: `Your bank transfer for order ${orderId} was not approved.${reason ? ` Reason: ${reason}` : ""}`,
+    html: `<p>Your bank transfer for order <strong>${orderId}</strong> was not approved.</p>${
+      reason ? `<p>Reason: ${escapeHtml(reason)}</p>` : ""
+    }`,
   });
 }
 
