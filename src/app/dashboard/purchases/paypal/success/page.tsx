@@ -1,5 +1,6 @@
 import { redirect } from "next/navigation";
 import { capturePayPalCheckout } from "@/lib/paypal";
+import { requireUser } from "@/lib/session";
 
 export default async function PayPalSuccessPage({
   searchParams,
@@ -7,6 +8,7 @@ export default async function PayPalSuccessPage({
   searchParams: Promise<Record<string, string | undefined>>;
 }) {
   const query = await searchParams;
+  const user = await requireUser();
   const orderId = query.orderId;
   const token = query.token;
 
@@ -18,6 +20,7 @@ export default async function PayPalSuccessPage({
     await capturePayPalCheckout({
       localOrderId: orderId,
       payPalOrderId: token,
+      userId: user.id,
     });
     redirect("/dashboard/purchases?paypal=success");
   } catch {

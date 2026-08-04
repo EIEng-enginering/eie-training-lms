@@ -14,6 +14,14 @@ enum Role {
   SUPER_ADMIN
 }
 
+enum AccountStatus {
+  PENDING_VERIFICATION
+  INVITED
+  ACTIVE
+  SUSPENDED
+  DISABLED
+}
+
 enum CourseStatus {
   DRAFT
   PUBLISHED
@@ -169,34 +177,36 @@ enum AnnouncementAudience {
 }
 
 model User {
-  id                 String               @id @default(cuid())
-  email              String               @unique
+  id                 String                   @id @default(cuid())
+  email              String                   @unique
   passwordHash       String
   firstName          String
   lastName           String
-  role               Role                 @default(STUDENT)
+  role               Role                     @default(STUDENT)
+  accountStatus      AccountStatus            @default(ACTIVE)
   emailVerifiedAt    DateTime?
-  createdAt          DateTime             @default(now())
-  updatedAt          DateTime             @updatedAt
+  lastLoginAt        DateTime?
+  createdAt          DateTime                 @default(now())
+  updatedAt          DateTime                 @updatedAt
   profile            Profile?
   accounts           Account[]
   sessions           Session[]
   emailTokens        EmailVerificationToken[]
   passwordTokens     PasswordResetToken[]
   orders             Order[]
-  paymentsApproved   Payment[]            @relation("PaymentApprover")
+  paymentsApproved   Payment[]                @relation("PaymentApprover")
   enrolments         Enrolment[]
   slideProgress      SlideProgress[]
   moduleProgress     ModuleProgress[]
   examAttempts       ExamAttempt[]
   examAnswers        ExamAnswer[]
   certificates       Certificate[]
-  refundsProcessed   Refund[]             @relation("RefundProcessor")
-  announcementsSent  Announcement[]       @relation("AnnouncementSender")
-  teamLicences       TeamLicence[]        @relation("TeamLicencePurchaser")
+  refundsProcessed   Refund[]                 @relation("RefundProcessor")
+  announcementsSent  Announcement[]           @relation("AnnouncementSender")
+  teamLicences       TeamLicence[]            @relation("TeamLicencePurchaser")
   managedTeamSeats   TeamLicenceMember[]
   trainerAssignments TrainerAssignment[]
-  auditLogs          AuditLog[]           @relation("AuditActor")
+  auditLogs          AuditLog[]               @relation("AuditActor")
 }
 
 model Profile {
@@ -243,21 +253,23 @@ model VerificationToken {
 }
 
 model EmailVerificationToken {
-  id        String   @id @default(cuid())
-  userId    String
-  token     String   @unique
-  expiresAt DateTime
-  createdAt DateTime @default(now())
-  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  id         String    @id @default(cuid())
+  userId     String
+  token      String    @unique
+  expiresAt  DateTime
+  consumedAt DateTime?
+  createdAt  DateTime  @default(now())
+  user       User      @relation(fields: [userId], references: [id], onDelete: Cascade)
 }
 
 model PasswordResetToken {
-  id        String   @id @default(cuid())
-  userId    String
-  token     String   @unique
-  expiresAt DateTime
-  createdAt DateTime @default(now())
-  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  id         String    @id @default(cuid())
+  userId     String
+  token      String    @unique
+  expiresAt  DateTime
+  consumedAt DateTime?
+  createdAt  DateTime  @default(now())
+  user       User      @relation(fields: [userId], references: [id], onDelete: Cascade)
 }
 
 model Course {
@@ -413,29 +425,29 @@ model SubscriptionPlan {
 }
 
 model TeamLicence {
-  id              String            @id @default(cuid())
+  id              String              @id @default(cuid())
   purchaserUserId String
   companyName     String
   seatLimit       Int
   startDate       DateTime
   endDate         DateTime
-  status          TeamLicenceStatus @default(PENDING)
-  createdAt       DateTime          @default(now())
-  updatedAt       DateTime          @updatedAt
-  purchaserUser   User              @relation("TeamLicencePurchaser", fields: [purchaserUserId], references: [id], onDelete: Cascade)
+  status          TeamLicenceStatus   @default(PENDING)
+  createdAt       DateTime            @default(now())
+  updatedAt       DateTime            @updatedAt
+  purchaserUser   User                @relation("TeamLicencePurchaser", fields: [purchaserUserId], references: [id], onDelete: Cascade)
   members         TeamLicenceMember[]
 }
 
 model TeamLicenceMember {
-  id           String      @id @default(cuid())
+  id            String      @id @default(cuid())
   teamLicenceId String
-  userId       String?
-  invitedEmail String?
-  seatStatus   String      @default("reserved")
-  createdAt    DateTime    @default(now())
-  updatedAt    DateTime    @updatedAt
-  teamLicence  TeamLicence @relation(fields: [teamLicenceId], references: [id], onDelete: Cascade)
-  user         User?       @relation(fields: [userId], references: [id], onDelete: SetNull)
+  userId        String?
+  invitedEmail  String?
+  seatStatus    String      @default("reserved")
+  createdAt     DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
+  teamLicence   TeamLicence @relation(fields: [teamLicenceId], references: [id], onDelete: Cascade)
+  user          User?       @relation(fields: [userId], references: [id], onDelete: SetNull)
 }
 
 model Order {
@@ -476,6 +488,7 @@ model Payment {
   id                String          @id @default(cuid())
   orderId           String          @unique
   provider          PaymentProvider
+  providerOrderId   String?         @unique
   providerPaymentId String?
   status            PaymentStatus   @default(PENDING)
   amountAud         Decimal         @db.Decimal(10, 2)
@@ -488,10 +501,12 @@ model Payment {
   order             Order           @relation(fields: [orderId], references: [id], onDelete: Cascade)
   approvedByAdmin   User?           @relation("PaymentApprover", fields: [approvedByAdminId], references: [id], onDelete: SetNull)
   refunds           Refund[]
+
+  @@unique([provider, providerPaymentId])
 }
 
 model Enrolment {
-  id            String               @id @default(cuid())
+  id            String              @id @default(cuid())
   userId        String
   courseId      String?
   moduleId      String?
@@ -499,33 +514,33 @@ model Enrolment {
   sourceOrderId String?
   startsAt      DateTime?
   endsAt        DateTime?
-  status        EnrolmentStatus      @default(ACTIVE)
-  createdAt     DateTime             @default(now())
-  updatedAt     DateTime             @updatedAt
-  user          User                 @relation(fields: [userId], references: [id], onDelete: Cascade)
-  course        Course?              @relation(fields: [courseId], references: [id], onDelete: Cascade)
-  module        Module?              @relation(fields: [moduleId], references: [id], onDelete: Cascade)
-  sourceOrder   Order?               @relation(fields: [sourceOrderId], references: [id], onDelete: SetNull)
+  status        EnrolmentStatus     @default(ACTIVE)
+  createdAt     DateTime            @default(now())
+  updatedAt     DateTime            @updatedAt
+  user          User                @relation(fields: [userId], references: [id], onDelete: Cascade)
+  course        Course?             @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  module        Module?             @relation(fields: [moduleId], references: [id], onDelete: Cascade)
+  sourceOrder   Order?              @relation(fields: [sourceOrderId], references: [id], onDelete: SetNull)
 
   @@index([userId, courseId, moduleId])
 }
 
 model Exam {
-  id                     String     @id @default(cuid())
+  id                     String        @id @default(cuid())
   courseId               String?
   moduleId               String?
   title                  String
-  instructions           String     @db.Text
+  instructions           String        @db.Text
   passMark               Int
   timeLimitMinutes       Int?
   retakeLimit            Int?
-  randomizeQuestionOrder Boolean    @default(true)
-  randomizeAnswerOrder   Boolean    @default(false)
-  status                 ExamStatus @default(DRAFT)
-  createdAt              DateTime   @default(now())
-  updatedAt              DateTime   @updatedAt
-  course                 Course?    @relation(fields: [courseId], references: [id], onDelete: Cascade)
-  module                 Module?    @relation(fields: [moduleId], references: [id], onDelete: Cascade)
+  randomizeQuestionOrder Boolean       @default(true)
+  randomizeAnswerOrder   Boolean       @default(false)
+  status                 ExamStatus    @default(DRAFT)
+  createdAt              DateTime      @default(now())
+  updatedAt              DateTime      @updatedAt
+  course                 Course?       @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  module                 Module?       @relation(fields: [moduleId], references: [id], onDelete: Cascade)
   questions              Question[]
   attempts               ExamAttempt[]
 }
@@ -548,20 +563,20 @@ model Question {
 }
 
 model ExamAttempt {
-  id            String      @id @default(cuid())
+  id            String       @id @default(cuid())
   examId        String
   userId        String
-  startedAt     DateTime    @default(now())
+  startedAt     DateTime     @default(now())
   submittedAt   DateTime?
   score         Float?
   passed        Boolean?
   attemptNumber Int
   snapshotJson  Json?
   resultJson    Json?
-  createdAt     DateTime    @default(now())
-  updatedAt     DateTime    @updatedAt
-  exam          Exam        @relation(fields: [examId], references: [id], onDelete: Cascade)
-  user          User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt     DateTime     @default(now())
+  updatedAt     DateTime     @updatedAt
+  exam          Exam         @relation(fields: [examId], references: [id], onDelete: Cascade)
+  user          User         @relation(fields: [userId], references: [id], onDelete: Cascade)
   answers       ExamAnswer[]
 
   @@index([examId, userId])
@@ -599,22 +614,22 @@ model Certificate {
 }
 
 model Coupon {
-  id         String      @id @default(cuid())
-  code       String      @unique
+  id         String     @id @default(cuid())
+  code       String     @unique
   type       CouponType
-  value      Decimal     @db.Decimal(10, 2)
+  value      Decimal    @db.Decimal(10, 2)
   courseId   String?
   moduleId   String?
   bundleId   String?
   productId  String?
   expiresAt  DateTime?
   usageLimit Int?
-  active     Boolean     @default(true)
-  createdAt  DateTime    @default(now())
-  updatedAt  DateTime    @updatedAt
-  course     Course?     @relation(fields: [courseId], references: [id], onDelete: SetNull)
-  module     Module?     @relation(fields: [moduleId], references: [id], onDelete: SetNull)
-  bundle     Bundle?     @relation(fields: [bundleId], references: [id], onDelete: SetNull)
+  active     Boolean    @default(true)
+  createdAt  DateTime   @default(now())
+  updatedAt  DateTime   @updatedAt
+  course     Course?    @relation(fields: [courseId], references: [id], onDelete: SetNull)
+  module     Module?    @relation(fields: [moduleId], references: [id], onDelete: SetNull)
+  bundle     Bundle?    @relation(fields: [bundleId], references: [id], onDelete: SetNull)
   orders     Order[]
 }
 

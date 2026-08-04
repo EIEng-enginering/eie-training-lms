@@ -6,13 +6,14 @@ import { prisma } from "@/lib/prisma";
 import { getDefaultRedirectForRole } from "@/lib/auth-redirects";
 import { sendPasswordResetEmail, sendVerificationEmail } from "@/lib/email";
 import { hashPassword } from "@/lib/passwords";
+import { createSecureToken, hashToken } from "@/lib/tokens";
 import {
   forgotPasswordSchema,
   loginSchema,
   registerSchema,
   resetPasswordSchema,
 } from "@/lib/validators";
-import { createToken, safeRedirect } from "@/lib/utils";
+import { safeRedirect } from "@/lib/utils";
 import { signIn } from "@/auth";
 
 export async function loginAction(formData: FormData) {
@@ -31,13 +32,18 @@ export async function loginAction(formData: FormData) {
       email: parsed.data.email.toLowerCase(),
     },
     select: {
+      accountStatus: true,
       emailVerifiedAt: true,
       role: true,
     },
   });
 
-  if (user && !user.emailVerifiedAt) {
+  if (user && user.accountStatus === "PENDING_VERIFICATION") {
     redirect(`/login?error=email_not_verified&email=${encodeURIComponent(parsed.data.email)}`);
+  }
+
+  if (user && user.accountStatus !== "ACTIVE") {
+    redirect("/login?error=account_inactive");
   }
 
   try {
@@ -65,6 +71,7 @@ export async function registerAction(formData: FormData) {
     email: formData.get("email"),
     password: formData.get("password"),
     confirmPassword: formData.get("confirmPassword"),
+    termsAccepted: formData.get("termsAccepted") === "on",
   });
 
   if (!parsed.success) {
@@ -72,7 +79,7 @@ export async function registerAction(formData: FormData) {
   }
 
   const existing = await prisma.user.findUnique({
-    where: { email: parsed.data.email.toLowerCase() },
+    where: { email: parsed.data.email },
   });
 
   if (existing) {
@@ -86,6 +93,8 @@ export async function registerAction(formData: FormData) {
       passwordHash,
       firstName: parsed.data.firstName,
       lastName: parsed.data.lastName,
+      role: "STUDENT",
+      accountStatus: "PENDING_VERIFICATION",
       profile: {
         create: {},
       },
@@ -96,12 +105,12 @@ export async function registerAction(formData: FormData) {
     where: { userId: user.id },
   });
 
-  const token = createToken();
+  const token = createSecureToken();
 
   await prisma.emailVerificationToken.create({
     data: {
       userId: user.id,
-      token,
+      token: hashToken(token),
       expiresAt: new Date(Date.now() + 1000 * 60 * 60 * 24),
     },
   });
@@ -112,7 +121,7 @@ export async function registerAction(formData: FormData) {
 }
 
 export async function resendVerificationAction(formData: FormData) {
-  const email = String(formData.get("email") || "").toLowerCase();
+  const email = String(formData.get("email") || "").trim().toLowerCase();
 
   if (!email) {
     redirect("/login?error=missing_email");
@@ -130,12 +139,12 @@ export async function resendVerificationAction(formData: FormData) {
     where: { userId: user.id },
   });
 
-  const token = createToken();
+  const token = createSecureToken();
 
   await prisma.emailVerificationToken.create({
     data: {
       userId: user.id,
-      token,
+      token: hashToken(token),
       expiresAt: new Date(Date.now() + 1000 * 60 * 60 * 24),
     },
   });
@@ -163,13 +172,13 @@ export async function requestPasswordResetAction(formData: FormData) {
       where: { userId: user.id },
     });
 
-    const token = createToken();
+    const token = createSecureToken();
 
     await prisma.passwordResetToken.create({
       data: {
         userId: user.id,
-        token,
-        expiresAt: new Date(Date.now() + 1000 * 60 * 30),
+        token: hashToken(token),
+        expiresAt: new Date(Date.now() + 1000 * 60 * 60),
       },
     });
 
@@ -191,24 +200,38 @@ export async function resetPasswordAction(formData: FormData) {
   }
 
   const tokenRecord = await prisma.passwordResetToken.findUnique({
-    where: { token: parsed.data.token },
+    where: { token: hashToken(parsed.data.token) },
     include: { user: true },
   });
 
-  if (!tokenRecord || tokenRecord.expiresAt < new Date()) {
+  if (!tokenRecord || tokenRecord.expiresAt < new Date() || tokenRecord.consumedAt) {
     redirect("/forgot-password?error=expired_token");
   }
 
   const passwordHash = await hashPassword(parsed.data.password);
 
-  await prisma.user.update({
-    where: { id: tokenRecord.userId },
-    data: { passwordHash },
-  });
-
-  await prisma.passwordResetToken.delete({
-    where: { id: tokenRecord.id },
-  });
+  await prisma.$transaction([
+    prisma.user.update({
+      where: { id: tokenRecord.userId },
+      data: {
+        passwordHash,
+        accountStatus:
+          tokenRecord.user.accountStatus === "INVITED" ? "ACTIVE" : tokenRecord.user.accountStatus,
+      },
+    }),
+    prisma.passwordResetToken.update({
+      where: { id: tokenRecord.id },
+      data: { consumedAt: new Date() },
+    }),
+    prisma.passwordResetToken.updateMany({
+      where: {
+        userId: tokenRecord.userId,
+        id: { not: tokenRecord.id },
+        consumedAt: null,
+      },
+      data: { consumedAt: new Date() },
+    }),
+  ]);
 
   redirect("/login?reset=1");
 }

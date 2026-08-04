@@ -99,7 +99,10 @@ Change these immediately outside local development.
 - PayPal checkout requires sandbox or live credentials.
 - AI exam generation falls back to draft placeholder questions if `OPENAI_API_KEY` is not set.
 - Server Action uploads are configured to allow PowerPoint uploads up to 50 MB.
-- `TEST_CHECKOUT_BYPASS=true` marks local purchases as paid immediately and grants access without PayPal or bank transfer approval. When unset, local development defaults to bypass mode.
+- `TEST_CHECKOUT_BYPASS=true` marks local purchases as paid immediately and grants access without PayPal or bank transfer approval. It is now disabled by default and is ignored in production.
+- Customer registration creates a pending account until the verification email link is used. Local verification and password-reset emails are written to `DEV_EMAIL_OUTPUT_DIR` when SMTP is not configured.
+- PayPal development should use sandbox credentials with `PAYPAL_ENV=sandbox`, `PAYPAL_CLIENT_ID`, `PAYPAL_CLIENT_SECRET`, `PAYPAL_MERCHANT_ID`, and `PAYPAL_CURRENCY=AUD`.
+- The customer payment hardening migration adds account states, consumed token tracking, and provider payment identifiers. Run `npm run prisma:migrate` against the local development database before manual testing these flows.
 
 ## Tests and verification
 

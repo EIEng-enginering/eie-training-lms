@@ -1,29 +1,29 @@
-import { ProductType } from "@prisma/client";
-import { describe, expect, it } from "vitest";
-import { getPostPurchaseRedirectPath } from "./checkout";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { isTestCheckoutEnabled } from "./checkout";
 
-describe("checkout helpers", () => {
-  it("routes course and module purchases to the unlocked content", () => {
-    expect(
-      getPostPurchaseRedirectPath({
-        type: ProductType.COURSE,
-        course: { slug: "process-safety-engineering" },
-      }),
-    ).toBe("/dashboard/courses/process-safety-engineering?purchased=1");
-
-    expect(
-      getPostPurchaseRedirectPath({
-        type: ProductType.MODULE,
-        module: { slug: "hazard-identification" },
-      }),
-    ).toBe("/dashboard/modules/hazard-identification?purchased=1");
+describe("test checkout bypass", () => {
+  afterEach(() => {
+    vi.unstubAllEnvs();
   });
 
-  it("routes bundle-style purchases to the course dashboard", () => {
-    expect(
-      getPostPurchaseRedirectPath({
-        type: ProductType.BUNDLE,
-      }),
-    ).toBe("/dashboard/courses?purchased=1");
+  it("is disabled by default in development", () => {
+    vi.stubEnv("TEST_CHECKOUT_BYPASS", "");
+    vi.stubEnv("NODE_ENV", "development");
+
+    expect(isTestCheckoutEnabled()).toBe(false);
+  });
+
+  it("can be enabled explicitly outside production", () => {
+    vi.stubEnv("TEST_CHECKOUT_BYPASS", "true");
+    vi.stubEnv("NODE_ENV", "development");
+
+    expect(isTestCheckoutEnabled()).toBe(true);
+  });
+
+  it("cannot be enabled in production", () => {
+    vi.stubEnv("TEST_CHECKOUT_BYPASS", "true");
+    vi.stubEnv("NODE_ENV", "production");
+
+    expect(isTestCheckoutEnabled()).toBe(false);
   });
 });

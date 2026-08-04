@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
+import { hashToken } from "@/lib/tokens";
 import { SectionHeading } from "@/components/section-heading";
 
 export default async function VerifyRegistrationPage({
@@ -13,19 +14,32 @@ export default async function VerifyRegistrationPage({
 
   if (token) {
     const tokenRecord = await prisma.emailVerificationToken.findUnique({
-      where: { token },
+      where: { token: hashToken(token) },
     });
 
-    if (tokenRecord && tokenRecord.expiresAt > new Date()) {
-      await prisma.user.update({
-        where: { id: tokenRecord.userId },
-        data: {
-          emailVerifiedAt: new Date(),
-        },
-      });
-      await prisma.emailVerificationToken.delete({
-        where: { id: tokenRecord.id },
-      });
+    if (tokenRecord && tokenRecord.expiresAt > new Date() && !tokenRecord.consumedAt) {
+      const now = new Date();
+      await prisma.$transaction([
+        prisma.user.update({
+          where: { id: tokenRecord.userId },
+          data: {
+            accountStatus: "ACTIVE",
+            emailVerifiedAt: now,
+          },
+        }),
+        prisma.emailVerificationToken.update({
+          where: { id: tokenRecord.id },
+          data: { consumedAt: now },
+        }),
+        prisma.emailVerificationToken.updateMany({
+          where: {
+            userId: tokenRecord.userId,
+            id: { not: tokenRecord.id },
+            consumedAt: null,
+          },
+          data: { consumedAt: now },
+        }),
+      ]);
       verified = true;
     }
   }

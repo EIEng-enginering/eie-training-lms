@@ -822,19 +822,34 @@ export async function createUserAction(formData: FormData) {
     redirect("/admin/users?error=invalid_user");
   }
 
-  const user = await prisma.user.create({
-    data: {
-      email: parsed.data.email.toLowerCase(),
-      passwordHash: await hashPassword(parsed.data.password),
-      firstName: parsed.data.firstName,
-      lastName: parsed.data.lastName,
-      role: parsed.data.role,
-      emailVerifiedAt: new Date(),
-      profile: {
-        create: {},
+  if (actor.role !== Role.SUPER_ADMIN && parsed.data.role !== Role.STUDENT) {
+    redirect("/admin/users?error=insufficient_role");
+  }
+
+  let user;
+
+  try {
+    user = await prisma.user.create({
+      data: {
+        email: parsed.data.email,
+        passwordHash: await hashPassword(parsed.data.password),
+        firstName: parsed.data.firstName,
+        lastName: parsed.data.lastName,
+        role: parsed.data.role,
+        accountStatus: "ACTIVE",
+        emailVerifiedAt: new Date(),
+        profile: {
+          create: {},
+        },
       },
-    },
-  });
+    });
+  } catch (error) {
+    if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2002") {
+      redirect("/admin/users?error=email_exists");
+    }
+
+    redirect("/admin/users?error=user_save_failed");
+  }
 
   await recordAudit({
     actorUserId: actor.id,

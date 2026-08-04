@@ -11,7 +11,10 @@ type MailInput = {
 };
 
 function getDevMailboxDir() {
-  return path.join(/* turbopackIgnore: true */ process.cwd(), "storage", "dev-emails");
+  return path.join(
+    /* turbopackIgnore: true */ process.cwd(),
+    process.env.DEV_EMAIL_OUTPUT_DIR || path.join("storage", "dev-emails"),
+  );
 }
 
 async function sendToDevMailbox(input: MailInput) {
@@ -22,10 +25,10 @@ async function sendToDevMailbox(input: MailInput) {
 }
 
 function getTransport() {
-  const host = process.env.EMAIL_SERVER_HOST;
-  const port = Number(process.env.EMAIL_SERVER_PORT || "0");
-  const user = process.env.EMAIL_SERVER_USER;
-  const pass = process.env.EMAIL_SERVER_PASSWORD;
+  const host = process.env.SMTP_HOST || process.env.EMAIL_SERVER_HOST;
+  const port = Number(process.env.SMTP_PORT || process.env.EMAIL_SERVER_PORT || "0");
+  const user = process.env.SMTP_USER || process.env.EMAIL_SERVER_USER;
+  const pass = process.env.SMTP_PASSWORD || process.env.EMAIL_SERVER_PASSWORD;
 
   if (!host || !port || !user || !pass) {
     return null;
@@ -51,7 +54,7 @@ export async function sendEmail(input: MailInput) {
   }
 
   await transport.sendMail({
-    from: process.env.EMAIL_FROM || `${siteConfig.name} <no-reply@localhost>`,
+    from: process.env.SMTP_FROM || process.env.EMAIL_FROM || `${siteConfig.name} <no-reply@localhost>`,
     ...input,
   });
 }

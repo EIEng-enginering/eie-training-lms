@@ -1,38 +1,51 @@
 import { CouponType, Difficulty, ModuleStatus, ProductType, QuestionType, Role } from "@prisma/client";
 import { z } from "zod";
 
+const normalizedEmail = z.string().trim().toLowerCase().pipe(z.email());
+const trimmedName = z.string().trim().min(1).max(80);
+const strongPassword = z
+  .string()
+  .min(12, "Use at least 12 characters.")
+  .regex(/[A-Z]/, "Include an uppercase letter.")
+  .regex(/[a-z]/, "Include a lowercase letter.")
+  .regex(/[0-9]/, "Include a number.");
+
 export const loginSchema = z.object({
-  email: z.email(),
+  email: normalizedEmail,
   password: z.string().min(8),
   redirectTo: z.string().optional(),
 });
 
 export const registerSchema = z
   .object({
-    firstName: z.string().min(2).max(80),
-    lastName: z.string().min(2).max(80),
-    email: z.email(),
-    password: z
-      .string()
-      .min(12, "Use at least 12 characters.")
-      .regex(/[A-Z]/, "Include an uppercase letter.")
-      .regex(/[a-z]/, "Include a lowercase letter.")
-      .regex(/[0-9]/, "Include a number."),
+    firstName: trimmedName,
+    lastName: trimmedName,
+    email: normalizedEmail,
+    password: strongPassword,
     confirmPassword: z.string().min(12),
+    termsAccepted: z.coerce.boolean().optional(),
   })
   .refine((value) => value.password === value.confirmPassword, {
     path: ["confirmPassword"],
     message: "Passwords do not match.",
+  })
+  .refine((value) => value.password.toLowerCase() !== value.email, {
+    path: ["password"],
+    message: "Password cannot match the email address.",
+  })
+  .refine((value) => value.termsAccepted === true, {
+    path: ["termsAccepted"],
+    message: "Terms and privacy policy acceptance is required.",
   });
 
 export const forgotPasswordSchema = z.object({
-  email: z.email(),
+  email: normalizedEmail,
 });
 
 export const resetPasswordSchema = z
   .object({
     token: z.string().min(10),
-    password: z.string().min(12),
+    password: strongPassword,
     confirmPassword: z.string().min(12),
   })
   .refine((value) => value.password === value.confirmPassword, {
@@ -108,11 +121,11 @@ export const announcementSchema = z.object({
 });
 
 export const userCreateSchema = z.object({
-  firstName: z.string().min(2).max(80),
-  lastName: z.string().min(2).max(80),
-  email: z.email(),
+  firstName: trimmedName,
+  lastName: trimmedName,
+  email: normalizedEmail,
   role: z.nativeEnum(Role),
-  password: z.string().min(12),
+  password: strongPassword,
 });
 
 export const examSchema = z.object({

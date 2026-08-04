@@ -7,6 +7,10 @@ type PurchaseRedirectProduct = {
 };
 
 export function isTestCheckoutEnabled() {
+  if (process.env.NODE_ENV === "production") {
+    return false;
+  }
+
   if (process.env.TEST_CHECKOUT_BYPASS === "true") {
     return true;
   }
@@ -15,7 +19,7 @@ export function isTestCheckoutEnabled() {
     return false;
   }
 
-  return process.env.NODE_ENV !== "production";
+  return false;
 }
 
 export function getPostPurchaseRedirectPath(product: PurchaseRedirectProduct) {

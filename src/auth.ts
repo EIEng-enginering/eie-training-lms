@@ -1,5 +1,5 @@
 import { PrismaAdapter } from "@auth/prisma-adapter";
-import { Role } from "@prisma/client";
+import { AccountStatus, Role } from "@prisma/client";
 import NextAuth, { CredentialsSignin } from "next-auth";
 import Credentials from "next-auth/providers/credentials";
 import { prisma } from "@/lib/prisma";
@@ -8,6 +8,10 @@ import { loginSchema } from "@/lib/validators";
 
 class UnverifiedEmailError extends CredentialsSignin {
   code = "email_not_verified";
+}
+
+class InactiveAccountError extends CredentialsSignin {
+  code = "account_inactive";
 }
 
 export const { handlers, auth, signIn, signOut } = NextAuth({
@@ -34,7 +38,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
 
         const user = await prisma.user.findUnique({
           where: {
-            email: parsed.data.email.toLowerCase(),
+            email: parsed.data.email,
           },
         });
 
@@ -48,9 +52,24 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
           return null;
         }
 
+        if (user.accountStatus !== AccountStatus.ACTIVE) {
+          if (user.accountStatus === AccountStatus.PENDING_VERIFICATION) {
+            throw new UnverifiedEmailError();
+          }
+
+          throw new InactiveAccountError();
+        }
+
         if (!user.emailVerifiedAt) {
           throw new UnverifiedEmailError();
         }
+
+        prisma.user
+          .update({
+            where: { id: user.id },
+            data: { lastLoginAt: new Date() },
+          })
+          .catch(() => undefined);
 
         return {
           id: user.id,
