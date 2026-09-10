@@ -26,6 +26,8 @@ EIE Training is a professional LMS for Enhance Integration Engineering Pty Ltd. 
 - Secure PPTX upload storage with extracted slide text rendering for Phase 1
 - Branded certificate PDF generation and public certificate verification route
 - Seed data for initial users, Process Safety Engineering course, modules, products, and sample exam
+- AI-Assisted FDS Fire CFD module (`/calculations/fds-cfd`, trainers/admins only): AI case assistant, deterministic
+  scenario validation, official NIST FDS execution via a separate worker process. See `docs/fds/ARCHITECTURE.md`.
 
 ## Local setup
 
@@ -152,6 +154,13 @@ node .next\standalone\server.js
 ```
 
 Do not use `next start` as the final standalone validation because this project uses `output: "standalone"`.
+
+For the FDS CFD module's Python test suite (separate from `calculations/requirements.txt` -- see
+`docs/fds/ARCHITECTURE.md`):
+
+```powershell
+npm run fds:test
+```
 
 ## Azure App Service deployment
 
