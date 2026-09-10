@@ -72,7 +72,7 @@ def run_fds(
             stderr=stderr_handle,
             stdin=subprocess.DEVNULL,
             shell=False,
-            env=_minimal_env(),
+            env=_minimal_env(executable),
             creationflags=creationflags,
             **popen_kwargs,
         )
@@ -112,12 +112,35 @@ def run_fds(
             time.sleep(1.0)
 
 
-def _minimal_env() -> dict:
+def _minimal_env(executable: Path) -> dict:
     """A restricted environment for the FDS child process (audit item: process
-    security). Keep only what FDS/MPI genuinely need; never inherit LMS
-    secrets (DATABASE_URL, API keys, session secrets) into the solver process."""
-    keep = ("PATH", "SYSTEMROOT", "SYSTEMDRIVE", "TEMP", "TMP", "COMSPEC", "OMP_NUM_THREADS")
-    return {k: v for k, v in os.environ.items() if k.upper() in keep}
+    security). Keep only what the OS/OpenMP genuinely need; never inherit LMS
+    secrets (DATABASE_URL, API keys, session secrets) into the solver process.
+
+    FDS on Windows dynamically loads the Intel MPI runtime (impi.dll and
+    friends) from a `mpi/` subdirectory next to fds.exe -- confirmed against
+    a real FDS 6.11.1 installation: running fds.exe with an environment that
+    has PATH but not that directory fails immediately with exit code
+    0xC0000135 (STATUS_DLL_NOT_FOUND), even though bin/mpi is a subdirectory
+    of the executable's own directory (Windows does not search
+    subdirectories of the exe's directory automatically). This mirrors what
+    the vendor's own fdsinit.bat/fdspath.bat scripts do
+    (SET I_MPI_ROOT=%~dp0\\mpi; PATH=%I_MPI_ROOT%;%PATH%).
+    """
+    keep = ("SYSTEMROOT", "SYSTEMDRIVE", "TEMP", "TMP", "COMSPEC", "OMP_NUM_THREADS")
+    env = {k: v for k, v in os.environ.items() if k.upper() in keep}
+
+    exe_dir = executable.parent
+    mpi_dir = exe_dir / "mpi"
+    path_entries = [str(exe_dir)]
+    if mpi_dir.is_dir():
+        path_entries.append(str(mpi_dir))
+        env["I_MPI_ROOT"] = str(mpi_dir)
+    if os.name == "nt":
+        windir = os.environ.get("SYSTEMROOT", r"C:\Windows")
+        path_entries.append(os.path.join(windir, "System32"))
+    env["PATH"] = os.pathsep.join(path_entries)
+    return env
 
 
 def _terminate_process_tree(proc: subprocess.Popen) -> None:

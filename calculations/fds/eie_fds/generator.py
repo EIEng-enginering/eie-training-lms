@@ -52,7 +52,15 @@ def generate_fds(
         f"&HEAD CHID='{fds_string(chid)}', TITLE='{fds_string(scenario.title)}' /",
         _mesh_line(scenario.domain, mesh),
         f"&TIME T_END={fmt(scenario.simulation.t_end_s)} /",
-        f"&DUMP DT_HRR={fmt(scenario.simulation.dt_hrr_s)}, DT_DEVC={fmt(scenario.simulation.dt_devc_s)} /",
+        # SMOKE3D=.FALSE.: V1 only parses HRR/device CSV output (postprocess.py),
+        # never smoke3d (.s3d/.s3d.sz) data, and leaving smoke3d dumps enabled
+        # both inflates output volume for no benefit and was observed to crash
+        # FDS 6.11.1 on a real run (forrtl severe (29): file not found, unit
+        # 110, ..._1_1.s3d.sz) on a larger domain where the default smoke3d
+        # dump frequency did not reproduce on a smaller one. Revisit only if
+        # slice/contour visualization (docs/fds/KNOWN_LIMITATIONS_AND_TODOS.md,
+        # V1.5/V2) is implemented.
+        f"&DUMP DT_HRR={fmt(scenario.simulation.dt_hrr_s)}, DT_DEVC={fmt(scenario.simulation.dt_devc_s)}, SMOKE3D=.FALSE. /",
         _reaction_line(scenario),
     ]
 
