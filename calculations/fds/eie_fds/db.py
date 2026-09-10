@@ -47,7 +47,11 @@ class FdsJobDb:
                     '''
                     WITH candidate AS (
                         SELECT "id" FROM "FdsJob"
-                        WHERE ("status" = 'QUEUED' AND "approvedScenarioHash" IS NOT NULL)
+                        WHERE (
+                                "status" = 'QUEUED'
+                                AND "approvedScenarioHash" IS NOT NULL
+                                AND "cancellationRequestedAt" IS NULL
+                              )
                            OR (
                                 "status" IN ('VALIDATING', 'RUNNING', 'POSTPROCESSING')
                                 AND "leaseExpiresAt" IS NOT NULL
