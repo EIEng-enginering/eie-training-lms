@@ -69,6 +69,78 @@ the same commit that added the test. This is exactly the kind of thing the
 master prompt's "no fake completion" section is about — recorded here rather
 than quietly folded into "tests pass."
 
+## Real FDS 6.11.1 execution (added after the user provided a real install)
+
+The user supplied a real FDS 6.11.1 installation
+(`C:\Program Files\firemodels\FDS6\bin\fds.exe`; confirmed revision
+`FDS-6.11.1-0-gff928db-release`, matching this module's target version)
+partway through this integration. Running it surfaced three real bugs the
+unit test suite could not have caught, in order of discovery:
+
+1. **`fds.exe` requires its sibling `mpi/` directory on `PATH`** to load
+   `impi.dll` (Intel MPI). `runner.py::_minimal_env()`'s security-hardened
+   environment allowlist didn't know this and launching FDS under it failed
+   immediately with `STATUS_DLL_NOT_FOUND` (exit code `0xC0000135`) — even
+   though the same call worked fine with an unrestricted environment.
+   Windows does not search subdirectories of an executable's own directory,
+   so this had to be added explicitly. Fixed by having `_minimal_env()`
+   locate `<fds.exe's directory>/mpi` and prepend it to `PATH`, mirroring
+   the vendor's own `fdsinit.bat`/`fdspath.bat` scripts. Confirmed against
+   the real binary both from the FDS bin directory and from an isolated job
+   directory as `cwd` (matching how the real worker runs it).
+2. **`SMOKE3D` (the FDS default of writing `.s3d`/`.s3d.sz` smoke-density
+   dump files) crashed FDS 6.11.1** on the portal's own example scenario
+   (8125 cells) a few seconds into a real run:
+   `forrtl: severe (29): file not found, unit 110, file
+   ..._1_1.s3d.sz`. A tiny 64-cell test case did not reproduce it. Fixed by
+   setting `SMOKE3D=.FALSE.` in the generated `&DUMP` line — V1 never
+   parses smoke3d data anyway (`postprocess.py` only reads HRR/device
+   CSVs), so this also reduces output volume for free.
+3. **The same scenario then crashed on a different file**
+   (`..._1_1.sf.bnd`, a slice boundary file) with the identical error
+   class. Measuring the exact failing path length gave **261 characters** —
+   one over Windows' classic 260-character `MAX_PATH`. Confirmed
+   conclusively by rerunning the byte-identical scenario from a 41-character
+   path: it completed in full (121s wall-clock, exit 0, `COMPLETE`). Fixed
+   by having `storage.py::job_paths()` reject a configured `EIE_FDS_JOB_ROOT`
+   that would risk crossing the limit, with a clear error naming the actual
+   problem, rather than letting FDS fail with a cryptic Fortran crash three
+   stack frames deep. The real repo's own default job root
+   (`./storage/fds-jobs`, itself nested under a long OneDrive path) was then
+   checked and sits at 155 characters for a job's output directory —
+   comfortably under the new 190-character guard threshold, confirmed by
+   calculation rather than assumed safe.
+
+### Full end-to-end verification, once all three were fixed
+
+A real, approved `FdsJob` row was inserted into the local dev database
+(owned by the seeded `trainer@eietraining.local` account), then the
+module's actual production code path ran it — not a bypass:
+`db.py::FdsJobDb.claim_next()`'s real SQL claimed it, and
+`worker.py::_process_job()` re-validated the stored canonical scenario,
+re-hashed it, regenerated the `.fds` input, and launched the real FDS 6.11.1
+solver. Result:
+
+```
+status: COMPLETE
+fdsVersion: 6.11.1
+fdsExecutableSha256: 1dd7468130e403f18b9a45ec5134662fe9738ea6a12b0f600c5f91c16428312f
+exitCode: 0
+elapsedWallSeconds: 121.09
+peakHrr: 506.5693  (prescribed fire: 500 kW/m^2 x 1m^2 = 500 kW target)
+artifactCount: 15
+events: CREATED -> CLAIMED -> EXECUTION_STARTED -> POSTPROCESSING_STARTED -> COMPLETED
+```
+
+Every row and file this test created was deleted afterward; the local dev
+database was queried and confirmed to hold zero rows from it. This is a
+genuine, if manual and one-off, "INTEGRATION TESTED" + "FDS TESTED" result
+— see `ACCEPTANCE_MATRIX.md` for exactly which rows changed status because
+of it, and `KNOWN_LIMITATIONS_AND_TODOS.md` for what real FDS testing still
+has *not* been done (Tests C–F, a real run through the browser UI with the
+worker as its own process, concurrent load, Smokeview review, an actual
+worker-crash test).
+
 ## A real bug found by live-schema verification, not by unit tests
 
 `calculations/fds/eie_fds/db.py` connects to PostgreSQL with `psycopg`
@@ -93,12 +165,20 @@ against this exact database on its very first connection attempt.
 - `npx eslint` on every new/changed path: pass.
 - `npm run build`: pass; all new routes registered in the build output.
 - `npm test`: 151/151 passing (115 pre-existing unaffected, 36 new).
-- `npm run fds:test` (Python): 35/36 passing, 1 skipped by design (Windows
-  fake-executable harness — needs a real target-runtime run).
+- `npm run fds:test` (Python): 41/42 passing, 1 skipped by design (the
+  POSIX-only fake-executable harness — superseded in practice by the real
+  FDS runs below, but left in place since it exercises different code, the
+  runner's cross-platform process-tree handling, which this Windows machine
+  can't test).
 - Live read-only SQL smoke test of `db.py` against the real schema: passed
   after the `psycopg` URL fix above.
-- Real FDS 6.11.1 execution: **not performed** — no installation was
-  available in this environment. See `KNOWN_LIMITATIONS_AND_TODOS.md`.
+- **Real FDS 6.11.1 execution: performed**, after the user supplied a real
+  install partway through this session. Two standalone acceptance tests
+  (a minimal synthetic case, and the portal's own example fixture) both
+  completed successfully, and one full manual end-to-end integration run
+  (real DB row -> real worker claim -> real FDS run -> COMPLETE -> cleanup)
+  also succeeded. See the dedicated section above and
+  `docs/fds/ACCEPTANCE_MATRIX.md` for exactly what was and wasn't covered.
 
 ## Git
 
@@ -111,6 +191,8 @@ order:
 4. `fds: add UI, portal entry point, and TypeScript test suite`
 5. `fds: fix psycopg DATABASE_URL parsing, add worker/test scripts and env vars`
 6. `fds: add documentation (architecture, runbook, limitations, acceptance matrix)`
+7. `fds: fix three real bugs found by actually running FDS 6.11.1`
+8. `fds: update documentation to reflect real FDS execution results`
 
 Working tree is clean at the end of this pass except for `.env` (gitignored,
 carries only placeholder/local values, never committed).
