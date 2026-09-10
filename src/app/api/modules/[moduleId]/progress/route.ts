@@ -9,6 +9,13 @@ const progressPayloadSchema = z.object({
   timeSpentSeconds: z.coerce.number().int().min(0).max(8 * 60 * 60).default(0),
 });
 
+class ProgressSequenceError extends Error {
+  constructor() {
+    super("Progress must be recorded in normal slide order.");
+    this.name = "ProgressSequenceError";
+  }
+}
+
 export async function POST(
   request: Request,
   { params }: { params: Promise<{ moduleId: string }> },
@@ -43,67 +50,77 @@ export async function POST(
     return NextResponse.json({ error: "Slide number is outside the current lesson deck." }, { status: 400 });
   }
 
-  await prisma.slideProgress.create({
-    data: {
-      userId: user.id,
-      moduleId,
-      slideNumber: payload.slideNumber,
-      timeSpentSeconds: payload.timeSpentSeconds,
-    },
-  });
+  try {
+    await prisma.$transaction(async (tx) => {
+      const existing = await tx.moduleProgress.findUnique({
+        where: {
+          userId_moduleId: {
+            userId: user.id,
+            moduleId,
+          },
+        },
+      });
 
-  const existing = await prisma.moduleProgress.findUnique({
-    where: {
-      userId_moduleId: {
-        userId: user.id,
-        moduleId,
-      },
-    },
-  });
+      const currentViewed = Array.isArray(existing?.viewedSlidesJson)
+        ? (existing?.viewedSlidesJson as number[])
+        : [];
+      const maxViewed = currentViewed.length ? Math.max(...currentViewed) : 0;
 
-  const currentViewed = Array.isArray(existing?.viewedSlidesJson)
-    ? (existing?.viewedSlidesJson as number[])
-    : [];
-  const maxViewed = currentViewed.length ? Math.max(...currentViewed) : 0;
+      if (payload.slideNumber > maxViewed + 1) {
+        throw new ProgressSequenceError();
+      }
 
-  if (payload.slideNumber > maxViewed + 1) {
-    return NextResponse.json(
-      { error: "Progress must be recorded in normal slide order." },
-      { status: 409 },
-    );
+      await tx.slideProgress.create({
+        data: {
+          userId: user.id,
+          moduleId,
+          slideNumber: payload.slideNumber,
+          timeSpentSeconds: payload.timeSpentSeconds,
+        },
+      });
+
+      const viewedSlides = Array.from(new Set([...currentViewed, payload.slideNumber])).sort((a, b) => a - b);
+      const totalTimeSpentSeconds = (existing?.timeSpentSeconds ?? 0) + payload.timeSpentSeconds;
+      const sequentialSlidesViewed =
+        viewedSlides.length >= latestAsset.slideCount &&
+        viewedSlides.every((slideNumber, index) => slideNumber === index + 1);
+      const completed = sequentialSlidesViewed && totalTimeSpentSeconds >= latestAsset.slideCount * 5;
+      const completedAt = completed ? new Date() : null;
+
+      await tx.moduleProgress.upsert({
+        where: {
+          userId_moduleId: {
+            userId: user.id,
+            moduleId,
+          },
+        },
+        update: {
+          lastSlideViewed: payload.slideNumber,
+          viewedSlidesJson: viewedSlides,
+          timeSpentSeconds: totalTimeSpentSeconds,
+          status: completed ? "COMPLETED" : "IN_PROGRESS",
+          completedAt,
+        },
+        create: {
+          userId: user.id,
+          moduleId,
+          lastSlideViewed: payload.slideNumber,
+          viewedSlidesJson: viewedSlides,
+          timeSpentSeconds: payload.timeSpentSeconds,
+          status: completed ? "COMPLETED" : "IN_PROGRESS",
+          completedAt,
+        },
+      });
+    });
+  } catch (error) {
+    if (error instanceof ProgressSequenceError) {
+      return NextResponse.json(
+        { error: error.message },
+        { status: 409 },
+      );
+    }
+    return NextResponse.json({ error: "Progress was not saved." }, { status: 500 });
   }
-
-  const viewedSlides = Array.from(new Set([...currentViewed, payload.slideNumber])).sort((a, b) => a - b);
-  const totalTimeSpentSeconds = (existing?.timeSpentSeconds ?? 0) + payload.timeSpentSeconds;
-  const sequentialSlidesViewed =
-    viewedSlides.length >= latestAsset.slideCount &&
-    viewedSlides.every((slideNumber, index) => slideNumber === index + 1);
-  const completed = sequentialSlidesViewed && totalTimeSpentSeconds >= latestAsset.slideCount * 5;
-
-  await prisma.moduleProgress.upsert({
-    where: {
-      userId_moduleId: {
-        userId: user.id,
-        moduleId,
-      },
-    },
-    update: {
-      lastSlideViewed: payload.slideNumber,
-      viewedSlidesJson: viewedSlides,
-      timeSpentSeconds: totalTimeSpentSeconds,
-      status: completed ? "COMPLETED" : "IN_PROGRESS",
-      completedAt: completed ? new Date() : null,
-    },
-    create: {
-      userId: user.id,
-      moduleId,
-      lastSlideViewed: payload.slideNumber,
-      viewedSlidesJson: viewedSlides,
-      timeSpentSeconds: payload.timeSpentSeconds,
-      status: completed ? "COMPLETED" : "IN_PROGRESS",
-      completedAt: completed ? new Date() : null,
-    },
-  });
 
   return NextResponse.json({ ok: true });
 }

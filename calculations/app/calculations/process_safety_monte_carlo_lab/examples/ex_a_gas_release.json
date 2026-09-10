@@ -1,0 +1,8 @@
+{
+  "project": {"project_name": "PSMCL Demonstration", "case_name": "EX-A - Methane-like Choked Gas Release", "case_purpose": "Demonstrate compressible gas regime selection and source-strength calculation."},
+  "basis": {"basis_notes": "Illustrative single-phase gas orifice screening case from the v0.1.0 specification.", "assumption_notes": "Constant gamma and Z; short equivalent opening."},
+  "calculation_type": "release",
+  "release": {"release_phase": "gas", "orifice_diameter_m": 0.01, "discharge_coefficient": 0.62, "upstream_pressure_abs_pa": 5000000.0, "downstream_pressure_abs_pa": 101325.0, "upstream_temperature_k": 298.15, "molecular_weight_kg_per_mol": 0.01604, "heat_capacity_ratio": 1.3, "compressibility_factor": 1.0, "duration_s": 60.0},
+  "uncertainty": {"enabled": false},
+  "governance": {"input_status": "draft", "method_config_version": "psmcl-config-v0.1.0", "development_status_ack": true}
+}

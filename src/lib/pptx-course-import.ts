@@ -44,6 +44,18 @@ function truncateText(input: string, maxLength: number) {
   return `${normalised.slice(0, Math.max(0, maxLength - 3)).trimEnd()}...`;
 }
 
+function cleanDescriptionSegment(input: string) {
+  return normaliseWhitespace(
+    input
+      .replaceAll("&lt;", "<")
+      .replaceAll("&gt;", ">")
+      .replaceAll("&quot;", '"')
+      .replaceAll("&apos;", "'")
+      .replaceAll("&amp;", "&")
+      .replace(/<[^>]+>/gu, " "),
+  );
+}
+
 function stripBoundaryPrefix(title: string) {
   return normaliseWhitespace(
     title.replace(
@@ -249,8 +261,9 @@ function buildCourseDescription(courseTitle: string, moduleTitles: string[]) {
 function buildModuleDescriptions(title: string, slides: ExtractedSlideDeck["slides"]) {
   const contentSegments = slides
     .flatMap((slide) => [slide.title, ...slide.bulletPoints, ...slide.notes])
-    .map((segment) => normaliseWhitespace(segment))
+    .map((segment) => cleanDescriptionSegment(segment))
     .filter(Boolean)
+    .filter((segment) => !/[<>]/u.test(segment))
     .filter((segment) => !BOUNDARY_PATTERN.test(segment))
     .filter((segment) => !isMetaLine(segment))
     .filter((segment) => !/^[-*•]\s*/u.test(segment))
@@ -307,12 +320,6 @@ export function buildCourseFromPptxDeck(input: {
     });
   });
 
-  if (!filteredBoundaryIndexes.length) {
-    throw new Error(
-      "The PowerPoint deck does not contain any top-level chapter or section divider slides that can be used as modules.",
-    );
-  }
-
   const boundaryGroups = filteredBoundaryIndexes.reduce<
     Array<{ startBoundaryIndex: number; boundaryIndexes: number[]; key: string }>
   >((groups, boundaryIndex) => {
@@ -345,20 +352,29 @@ export function buildCourseFromPptxDeck(input: {
     return groups;
   }, []);
 
-  const moduleRanges = boundaryGroups.map((group, index) => ({
-    startIndex: index === 0 ? 0 : group.startBoundaryIndex,
-    boundaryIndex: group.startBoundaryIndex,
-    endIndex:
-      index < boundaryGroups.length - 1
-        ? boundaryGroups[index + 1]!.startBoundaryIndex - 1
-        : input.deck.slides.length - 1,
-  }));
+  const usesSingleModuleFallback = boundaryGroups.length === 0;
+  const moduleRanges = boundaryGroups.length
+    ? boundaryGroups.map((group, index) => ({
+        startIndex: index === 0 ? 0 : group.startBoundaryIndex,
+        boundaryIndex: group.startBoundaryIndex,
+        endIndex:
+          index < boundaryGroups.length - 1
+            ? boundaryGroups[index + 1]!.startBoundaryIndex - 1
+            : input.deck.slides.length - 1,
+      }))
+    : [
+        {
+          startIndex: 0,
+          boundaryIndex: 0,
+          endIndex: input.deck.slides.length - 1,
+        },
+      ];
 
   const courseSlug = input.courseSlug || slugify(courseTitle);
   const modules: ImportedPptxModule[] = moduleRanges.map((range) => {
     const boundarySlide = input.deck.slides[range.boundaryIndex];
     const sourceSlides = input.deck.slides.slice(range.startIndex, range.endIndex + 1);
-    const title = buildModuleTitle(boundarySlide);
+    const title = usesSingleModuleFallback ? courseTitle : buildModuleTitle(boundarySlide);
     const moduleSlides = sourceSlides.map((slide, index) => ({
       ...slide,
       slideNumber: index + 1,

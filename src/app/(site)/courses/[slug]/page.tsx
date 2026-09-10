@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { startBankTransferOrderAction, startPayPalCheckoutAction } from "@/actions/student-actions";
 import { SectionHeading } from "@/components/section-heading";
 import { StatusBadge } from "@/components/status-badge";
+import { applyCurrentPricingReduction, currentPricingOffer, hasCurrentPricingReduction } from "@/lib/pricing";
 import { getCourseBySlug } from "@/lib/queries";
 import { getCurrentSession } from "@/lib/session";
 import { siteConfig } from "@/lib/site";
@@ -31,6 +32,9 @@ export default async function CourseDetailPage({
       !product.subscriptionPlanId,
   );
   const coursePath = `/courses/${course.slug}`;
+  const courseBasePriceAud = courseProduct ? decimalToNumber(courseProduct.priceAud) : null;
+  const courseCurrentPriceAud =
+    courseBasePriceAud === null ? null : applyCurrentPricingReduction(courseBasePriceAud);
 
   return (
     <div className="container-shell space-y-12 py-16">
@@ -72,9 +76,28 @@ export default async function CourseDetailPage({
                       {module.isPreview ? <StatusBadge label="Preview" variant="success" /> : null}
                       {moduleProduct ? (
                         <>
-                          <p className="text-sm font-semibold text-[color:var(--primary)]">
-                            {currencyFormatter(decimalToNumber(moduleProduct.priceAud))}
-                          </p>
+                          {(() => {
+                            const moduleBasePriceAud = decimalToNumber(moduleProduct.priceAud);
+                            const moduleCurrentPriceAud = applyCurrentPricingReduction(moduleBasePriceAud);
+
+                            return (
+                              <div className="text-right">
+                                {hasCurrentPricingReduction() ? (
+                                  <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[color:var(--accent)]">
+                                    {currentPricingOffer.label}
+                                  </p>
+                                ) : null}
+                                <p className="text-sm font-semibold text-[color:var(--primary)]">
+                                  {currencyFormatter(moduleCurrentPriceAud)}
+                                </p>
+                                {hasCurrentPricingReduction() ? (
+                                  <p className="text-xs text-slate-500">
+                                    Standard {currencyFormatter(moduleBasePriceAud)}
+                                  </p>
+                                ) : null}
+                              </div>
+                            );
+                          })()}
                           {session?.user ? (
                             <div className="grid w-44 gap-2">
                               <form action={startPayPalCheckoutAction}>
@@ -143,13 +166,26 @@ export default async function CourseDetailPage({
         <aside className="space-y-6">
           <article className="surface-card p-8">
             <p className="text-xs font-semibold uppercase tracking-[0.24em] text-slate-500">Whole Course</p>
+            {courseProduct && hasCurrentPricingReduction() ? (
+              <p className="mt-4 text-xs font-semibold uppercase tracking-[0.24em] text-[color:var(--accent)]">
+                {currentPricingOffer.label}
+              </p>
+            ) : null}
             <p className="mt-4 font-[family-name:var(--font-display)] text-5xl font-bold text-[color:var(--primary)]">
-              {courseProduct ? currencyFormatter(decimalToNumber(courseProduct.priceAud)) : siteConfig.temporaryPricingMessage}
+              {courseCurrentPriceAud === null ? siteConfig.temporaryPricingMessage : currencyFormatter(courseCurrentPriceAud)}
             </p>
+            {courseBasePriceAud !== null && hasCurrentPricingReduction() ? (
+              <p className="mt-2 text-sm text-slate-500">
+                Standard price {currencyFormatter(courseBasePriceAud)}
+              </p>
+            ) : null}
             <p className="mt-4 text-sm leading-7 text-slate-600">
               Buy the full course online, create a bank-transfer order for admin
               approval, or contact EIE for bundle, subscription, and team licence
               options.
+            </p>
+            <p className="mt-3 text-sm leading-7 text-slate-500">
+              {currentPricingOffer.onsiteNote}
             </p>
             <div className="mt-8 grid gap-3">
               {courseProduct ? (

@@ -1,0 +1,57 @@
+[
+  {
+    "criterion_id": "ROUTE_THERMAL_001",
+    "target_type": "route",
+    "parameter": "thermal_kw_m2",
+    "limit_type": "threshold",
+    "limit_value": 4.7,
+    "unit": "kW/m2",
+    "exposure_duration_s": 60.0,
+    "source_ref": "EERA-TR-REV-A",
+    "active": true
+  },
+  {
+    "criterion_id": "ROUTE_VISIBILITY_001",
+    "target_type": "route",
+    "parameter": "visibility_m",
+    "limit_type": "threshold",
+    "limit_value": 10.0,
+    "unit": "m",
+    "exposure_duration_s": 120.0,
+    "source_ref": "EERA-TR-REV-A",
+    "active": true
+  },
+  {
+    "criterion_id": "TR_CO2_001",
+    "target_type": "TR",
+    "parameter": "co2_percent",
+    "limit_type": "threshold",
+    "limit_value": 3.0,
+    "unit": "percent",
+    "exposure_duration_s": 3600.0,
+    "source_ref": "HSE-PFEER",
+    "active": true
+  },
+  {
+    "criterion_id": "TR_CO_001",
+    "target_type": "TR",
+    "parameter": "co_ppm",
+    "limit_type": "threshold",
+    "limit_value": 1200.0,
+    "unit": "ppm",
+    "exposure_duration_s": 900.0,
+    "source_ref": "EERA-TR-REV-A",
+    "active": true
+  },
+  {
+    "criterion_id": "SCE_FIREWATER_001",
+    "target_type": "SCE",
+    "parameter": "availability",
+    "limit_type": "rating",
+    "limit_value": 1.0,
+    "unit": "fraction",
+    "exposure_duration_s": null,
+    "source_ref": "NOPSEMA-OPGGS-2024",
+    "active": true
+  }
+]

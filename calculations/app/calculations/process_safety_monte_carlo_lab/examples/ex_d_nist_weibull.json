@@ -1,0 +1,19 @@
+{
+  "project": {"project_name": "PSMCL Demonstration", "case_name": "EX-D - NIST Weibull Right-Censoring Benchmark", "case_purpose": "Verify right-censored two-parameter Weibull maximum-likelihood fitting."},
+  "basis": {"basis_notes": "Public NIST reliability handbook censored Weibull example."},
+  "calculation_type": "weibull",
+  "weibull": {
+    "time_unit": "h",
+    "population_basis": "NIST benchmark: ten failures and ten units right-censored at 500 h.",
+    "observations": [
+      {"observation_id":"f01","time_value":54,"event_observed":true},{"observation_id":"f02","time_value":187,"event_observed":true},{"observation_id":"f03","time_value":216,"event_observed":true},{"observation_id":"f04","time_value":240,"event_observed":true},{"observation_id":"f05","time_value":244,"event_observed":true},{"observation_id":"f06","time_value":335,"event_observed":true},{"observation_id":"f07","time_value":361,"event_observed":true},{"observation_id":"f08","time_value":373,"event_observed":true},{"observation_id":"f09","time_value":375,"event_observed":true},{"observation_id":"f10","time_value":386,"event_observed":true},
+      {"observation_id":"c01","time_value":500,"event_observed":false,"frequency_weight":10}
+    ],
+    "mission_time": 400,
+    "quantile_probabilities": [0.01,0.05,0.10,0.50,0.90],
+    "optimizer_multistart_count": 16,
+    "bootstrap_enabled": false
+  },
+  "uncertainty": {"enabled": false},
+  "governance": {"input_status": "draft", "method_config_version": "psmcl-config-v0.1.0", "development_status_ack": true}
+}

@@ -42,4 +42,15 @@ describe("slide viewer utilities", () => {
     );
     expect(getTeacherNotesNarration("Process Safety Engineering", 3, ["", "   "])).toBe("");
   });
+
+  it("uses reviewed narration ahead of raw notes for read aloud", () => {
+    expect(
+      getTeacherNotesNarration(
+        "Process Safety Engineering",
+        5,
+        ["Sources: internal workbook reference"],
+        "Explain the decision pathway.",
+      ),
+    ).toBe("Teacher notes for slide 5 in Process Safety Engineering. Explain the decision pathway.");
+  });
 });

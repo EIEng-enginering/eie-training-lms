@@ -1,0 +1,32 @@
+{
+  "configuration_version": "psmcl-config-v0.1.0",
+  "release": {
+    "max_orifice_diameter_m": 1.0,
+    "gas_temperature_min_k": 100.0,
+    "gas_temperature_max_k": 2000.0,
+    "molecular_weight_min_kg_per_mol": 0.002,
+    "molecular_weight_max_kg_per_mol": 0.300,
+    "gamma_min": 1.001,
+    "gamma_max": 2.0,
+    "z_min": 0.2,
+    "z_max": 2.0
+  },
+  "blowdown": {
+    "temperature_warning_k": 180.0,
+    "temperature_invalid_k": 70.0,
+    "mass_balance_soft_limit": 1e-5,
+    "mass_balance_hard_limit": 1e-3
+  },
+  "uncertainty": {
+    "sample_count_min": 100,
+    "sample_count_max": 100000,
+    "max_failed_fraction_default": 0.01,
+    "raw_sample_inline_limit_default": 5000
+  },
+  "sil_low_demand_pfd_bands": [
+    {"band": "SIL 1", "pfd_min_inclusive": 0.01, "pfd_max_exclusive": 0.1},
+    {"band": "SIL 2", "pfd_min_inclusive": 0.001, "pfd_max_exclusive": 0.01},
+    {"band": "SIL 3", "pfd_min_inclusive": 0.0001, "pfd_max_exclusive": 0.001},
+    {"band": "SIL 4", "pfd_min_inclusive": 0.00001, "pfd_max_exclusive": 0.0001}
+  ]
+}

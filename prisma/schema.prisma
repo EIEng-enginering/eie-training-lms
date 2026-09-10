@@ -87,6 +87,61 @@ enum AssetStatus {
   FAILED
 }
 
+enum CourseEnhancementStatus {
+  LEGACY
+  BOOK_PENDING
+  STRUCTURE_DRAFT
+  REVIEW_REQUIRED
+  READY
+  PUBLISHED
+}
+
+enum CourseBookStatus {
+  PENDING_UPLOAD
+  UPLOADED
+  PARSED
+  MATCHED
+  REVIEW_REQUIRED
+  READY
+  PUBLISHED
+}
+
+enum CourseReviewStatus {
+  DRAFT
+  GENERATED_REVIEW
+  ADMIN_REVIEW
+  APPROVED
+  PUBLISHED
+}
+
+enum LessonContentBlockType {
+  OVERVIEW
+  EXPLANATION
+  KEY_POINT
+  MISCONCEPTION
+  ACTIVITY
+  CASE_STUDY
+  SOURCE_NOTE
+  BOOK_EXCERPT
+  RESOURCE_PLACEHOLDER
+}
+
+enum LessonInteractionType {
+  PAUSE_REFLECTION
+  CHECK_YOUR_UNDERSTANDING
+  SCENARIO_PROMPT
+  WORKED_EXAMPLE
+  PRACTICE_TASK
+}
+
+enum LessonSourceOrigin {
+  POWERPOINT
+  SLIDE_NOTES
+  COURSE_BOOK
+  ADMIN
+  GENERATED
+}
+
 enum OrderStatus {
   DRAFT
   PENDING_PAYMENT
@@ -191,38 +246,49 @@ enum AnnouncementAudience {
 }
 
 model User {
-  id                 String                   @id @default(cuid())
-  email              String                   @unique
-  passwordHash       String
-  firstName          String
-  lastName           String
-  role               Role                     @default(STUDENT)
-  accountStatus      AccountStatus            @default(ACTIVE)
-  authVersion         Int                      @default(0)
-  emailVerifiedAt    DateTime?
-  lastLoginAt        DateTime?
-  createdAt          DateTime                 @default(now())
-  updatedAt          DateTime                 @updatedAt
-  profile            Profile?
-  accounts           Account[]
-  sessions           Session[]
-  emailTokens        EmailVerificationToken[]
-  passwordTokens     PasswordResetToken[]
-  invitationTokens   UserInvitationToken[]
-  orders             Order[]
-  paymentsApproved   Payment[]                @relation("PaymentApprover")
-  enrolments         Enrolment[]
-  slideProgress      SlideProgress[]
-  moduleProgress     ModuleProgress[]
-  examAttempts       ExamAttempt[]
-  examAnswers        ExamAnswer[]
-  certificates       Certificate[]
-  refundsProcessed   Refund[]                 @relation("RefundProcessor")
-  announcementsSent  Announcement[]           @relation("AnnouncementSender")
-  teamLicences       TeamLicence[]            @relation("TeamLicencePurchaser")
-  managedTeamSeats   TeamLicenceMember[]
-  trainerAssignments TrainerAssignment[]
-  auditLogs          AuditLog[]               @relation("AuditActor")
+  id                        String                     @id @default(cuid())
+  email                     String                     @unique
+  username                  String?                    @unique
+  passwordHash              String
+  firstName                 String
+  lastName                  String
+  role                      Role                       @default(STUDENT)
+  accountStatus             AccountStatus              @default(ACTIVE)
+  authVersion               Int                        @default(0)
+  emailVerifiedAt           DateTime?
+  lastLoginAt               DateTime?
+  createdAt                 DateTime                   @default(now())
+  updatedAt                 DateTime                   @updatedAt
+  profile                   Profile?
+  accounts                  Account[]
+  sessions                  Session[]
+  emailTokens               EmailVerificationToken[]
+  passwordTokens            PasswordResetToken[]
+  invitationTokens          UserInvitationToken[]
+  orders                    Order[]
+  paymentsApproved          Payment[]                  @relation("PaymentApprover")
+  enrolments                Enrolment[]
+  slideProgress             SlideProgress[]
+  moduleProgress            ModuleProgress[]
+  examAttempts              ExamAttempt[]
+  examAnswers               ExamAnswer[]
+  certificates              Certificate[]
+  refundsProcessed          Refund[]                   @relation("RefundProcessor")
+  announcementsSent         Announcement[]             @relation("AnnouncementSender")
+  teamLicences              TeamLicence[]              @relation("TeamLicencePurchaser")
+  managedTeamSeats          TeamLicenceMember[]
+  trainerAssignments        TrainerAssignment[]
+  lessonBookmarks           LearnerLessonBookmark[]
+  lessonNotes               LearnerLessonNote[]
+  auditLogs                 AuditLog[]                 @relation("AuditActor")
+  calculationProjectsOwned  CalculationProject[]       @relation("CalculationProjectOwner")
+  calculationCasesCreated   CalculationCase[]          @relation("CalculationCaseCreator")
+  calculationInputsSaved    CalculationInput[]         @relation("CalculationInputSaver")
+  calculationRunsTriggered  CalculationRun[]           @relation("CalculationRunTrigger")
+  calculationWorkflowEvents CalculationWorkflowEvent[] @relation("CalculationWorkflowActor")
+  calculationUploads        CalculationUpload[]        @relation("CalculationUploader")
+  calculationExports        CalculationExport[]        @relation("CalculationExporter")
+  calculationAuditEvents    CalculationAuditEvent[]    @relation("CalculationAuditActor")
 }
 
 model Profile {
@@ -299,17 +365,19 @@ model UserInvitationToken {
 }
 
 model Course {
-  id                 String              @id @default(cuid())
+  id                 String                  @id @default(cuid())
   title              String
-  slug               String              @unique
-  shortDescription   String              @db.Text
-  description        String              @db.Text
+  slug               String                  @unique
+  shortDescription   String                  @db.Text
+  description        String                  @db.Text
   featuredImage      String?
-  status             CourseStatus        @default(DRAFT)
-  priceAud           Decimal             @db.Decimal(10, 2)
-  gstMode            GstMode             @default(INCLUSIVE)
-  createdAt          DateTime            @default(now())
-  updatedAt          DateTime            @updatedAt
+  status             CourseStatus            @default(DRAFT)
+  enhancementStatus  CourseEnhancementStatus @default(LEGACY)
+  enhancementVersion Int                     @default(1)
+  priceAud           Decimal                 @db.Decimal(10, 2)
+  gstMode            GstMode                 @default(INCLUSIVE)
+  createdAt          DateTime                @default(now())
+  updatedAt          DateTime                @updatedAt
   modules            Module[]
   products           Product[]
   bundleItems        BundleItem[]
@@ -318,47 +386,244 @@ model Course {
   certificates       Certificate[]
   coupons            Coupon[]
   trainerAssignments TrainerAssignment[]
+  courseBookSource   CourseBookSource?
+  courseParts        CoursePart[]
+  courseChapters     CourseChapter[]
+  enhancedLessons    EnhancedLesson[]
+  glossaryTerms      CourseGlossaryTerm[]
 }
 
 model Module {
-  id                 String              @id @default(cuid())
-  courseId           String
-  title              String
-  slug               String              @unique
-  description        String              @db.Text
-  sortOrder          Int                 @default(0)
-  isPreview          Boolean             @default(false)
-  priceAud           Decimal             @db.Decimal(10, 2)
-  status             ModuleStatus        @default(DRAFT)
-  estimatedMinutes   Int                 @default(30)
-  createdAt          DateTime            @default(now())
-  updatedAt          DateTime            @updatedAt
-  course             Course              @relation(fields: [courseId], references: [id], onDelete: Cascade)
-  lessonAssets       LessonAsset[]
-  products           Product[]
-  bundleItems        BundleItem[]
-  enrolments         Enrolment[]
-  exams              Exam[]
-  certificates       Certificate[]
-  coupons            Coupon[]
-  slideProgress      SlideProgress[]
-  moduleProgress     ModuleProgress[]
-  trainerAssignments TrainerAssignment[]
+  id                   String                @id @default(cuid())
+  courseId             String
+  title                String
+  slug                 String                @unique
+  description          String                @db.Text
+  sortOrder            Int                   @default(0)
+  isPreview            Boolean               @default(false)
+  priceAud             Decimal               @db.Decimal(10, 2)
+  status               ModuleStatus          @default(DRAFT)
+  estimatedMinutes     Int                   @default(30)
+  createdAt            DateTime              @default(now())
+  updatedAt            DateTime              @updatedAt
+  course               Course                @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  lessonAssets         LessonAsset[]
+  products             Product[]
+  bundleItems          BundleItem[]
+  enrolments           Enrolment[]
+  exams                Exam[]
+  certificates         Certificate[]
+  coupons              Coupon[]
+  slideProgress        SlideProgress[]
+  moduleProgress       ModuleProgress[]
+  trainerAssignments   TrainerAssignment[]
+  enhancedLessons      EnhancedLesson[]
+  enhancedSlideAnchors EnhancedLessonSlide[]
 }
 
 model LessonAsset {
-  id                  String      @id @default(cuid())
-  moduleId            String
-  originalFileName    String
-  originalPrivatePath String
-  renderedAssetPath   String?
+  id                   String                @id @default(cuid())
+  moduleId             String
+  originalFileName     String
+  originalPrivatePath  String
+  renderedAssetPath    String?
+  extractedTextJson    Json?
+  assetType            AssetType             @default(PPTX)
+  slideCount           Int                   @default(0)
+  status               AssetStatus           @default(UPLOADED)
+  createdAt            DateTime              @default(now())
+  updatedAt            DateTime              @updatedAt
+  module               Module                @relation(fields: [moduleId], references: [id], onDelete: Cascade)
+  enhancedSlideAnchors EnhancedLessonSlide[]
+}
+
+model CourseBookSource {
+  id                  String           @id @default(cuid())
+  courseId            String           @unique
+  status              CourseBookStatus @default(PENDING_UPLOAD)
+  originalFileName    String?
+  originalPrivatePath String?
+  pdfPrivatePath      String?
+  pdfGeneratedAt      DateTime?
   extractedTextJson   Json?
-  assetType           AssetType   @default(PPTX)
-  slideCount          Int         @default(0)
-  status              AssetStatus @default(UPLOADED)
-  createdAt           DateTime    @default(now())
-  updatedAt           DateTime    @updatedAt
-  module              Module      @relation(fields: [moduleId], references: [id], onDelete: Cascade)
+  parsedStructureJson Json?
+  adminNote           String?          @db.Text
+  uploadedAt          DateTime?
+  createdAt           DateTime         @default(now())
+  updatedAt           DateTime         @updatedAt
+  course              Course           @relation(fields: [courseId], references: [id], onDelete: Cascade)
+}
+
+model CoursePart {
+  id           String             @id @default(cuid())
+  courseId     String
+  title        String
+  summary      String?            @db.Text
+  sortOrder    Int                @default(0)
+  reviewStatus CourseReviewStatus @default(DRAFT)
+  createdAt    DateTime           @default(now())
+  updatedAt    DateTime           @updatedAt
+  course       Course             @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  chapters     CourseChapter[]
+
+  @@index([courseId, sortOrder])
+}
+
+model CourseChapter {
+  id               String             @id @default(cuid())
+  courseId         String
+  partId           String?
+  title            String
+  summary          String?            @db.Text
+  sortOrder        Int                @default(0)
+  estimatedMinutes Int                @default(0)
+  reviewStatus     CourseReviewStatus @default(DRAFT)
+  createdAt        DateTime           @default(now())
+  updatedAt        DateTime           @updatedAt
+  course           Course             @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  part             CoursePart?        @relation(fields: [partId], references: [id], onDelete: SetNull)
+  lessons          EnhancedLesson[]
+
+  @@index([courseId, sortOrder])
+  @@index([partId, sortOrder])
+}
+
+model EnhancedLesson {
+  id                     String                  @id @default(cuid())
+  courseId               String
+  moduleId               String?
+  chapterId              String?
+  title                  String
+  summary                String?                 @db.Text
+  sortOrder              Int                     @default(0)
+  estimatedMinutes       Int                     @default(0)
+  learningObjectivesJson Json?
+  isPreview              Boolean                 @default(false)
+  reviewStatus           CourseReviewStatus      @default(DRAFT)
+  provenanceJson         Json?
+  createdAt              DateTime                @default(now())
+  updatedAt              DateTime                @updatedAt
+  course                 Course                  @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  module                 Module?                 @relation(fields: [moduleId], references: [id], onDelete: SetNull)
+  chapter                CourseChapter?          @relation(fields: [chapterId], references: [id], onDelete: SetNull)
+  slides                 EnhancedLessonSlide[]
+  contentBlocks          LessonContentBlock[]
+  interactions           LessonInteraction[]
+  bookmarks              LearnerLessonBookmark[]
+  learnerNotes           LearnerLessonNote[]
+
+  @@index([courseId, sortOrder])
+  @@index([moduleId, sortOrder])
+  @@index([chapterId, sortOrder])
+}
+
+model EnhancedLessonSlide {
+  id                String             @id @default(cuid())
+  lessonId          String
+  moduleId          String?
+  lessonAssetId     String?
+  sourceSlideNumber Int
+  title             String
+  nativeTextJson    Json?
+  narrationText     String?            @db.Text
+  pauseCue          String?            @db.Text
+  transitionText    String?            @db.Text
+  sourceNotesJson   Json?
+  originalNotesJson Json?
+  accessibilityText String?            @db.Text
+  sortOrder         Int                @default(0)
+  isPreview         Boolean            @default(false)
+  reviewStatus      CourseReviewStatus @default(DRAFT)
+  provenanceJson    Json?
+  createdAt         DateTime           @default(now())
+  updatedAt         DateTime           @updatedAt
+  lesson            EnhancedLesson     @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+  module            Module?            @relation(fields: [moduleId], references: [id], onDelete: SetNull)
+  lessonAsset       LessonAsset?       @relation(fields: [lessonAssetId], references: [id], onDelete: SetNull)
+
+  @@index([lessonId, sortOrder])
+  @@index([moduleId, sourceSlideNumber])
+}
+
+model LessonContentBlock {
+  id              String                 @id @default(cuid())
+  lessonId        String
+  type            LessonContentBlockType
+  content         String                 @db.Text
+  sortOrder       Int                    @default(0)
+  sourceOrigin    LessonSourceOrigin     @default(ADMIN)
+  sourceReference String?
+  reviewStatus    CourseReviewStatus     @default(DRAFT)
+  provenanceJson  Json?
+  createdAt       DateTime               @default(now())
+  updatedAt       DateTime               @updatedAt
+  lesson          EnhancedLesson         @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+
+  @@index([lessonId, sortOrder])
+}
+
+model LessonInteraction {
+  id                   String                @id @default(cuid())
+  lessonId             String
+  type                 LessonInteractionType
+  prompt               String                @db.Text
+  instructions         String?               @db.Text
+  optionsJson          Json?
+  answerJson           Json?
+  rationale            String?               @db.Text
+  sourceReferencesJson Json?
+  required             Boolean               @default(false)
+  graded               Boolean               @default(false)
+  sortOrder            Int                   @default(0)
+  reviewStatus         CourseReviewStatus    @default(DRAFT)
+  provenanceJson       Json?
+  createdAt            DateTime              @default(now())
+  updatedAt            DateTime              @updatedAt
+  lesson               EnhancedLesson        @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+
+  @@index([lessonId, sortOrder])
+}
+
+model CourseGlossaryTerm {
+  id              String             @id @default(cuid())
+  courseId        String
+  term            String
+  definition      String             @db.Text
+  sourceReference String?
+  reviewStatus    CourseReviewStatus @default(DRAFT)
+  createdAt       DateTime           @default(now())
+  updatedAt       DateTime           @updatedAt
+  course          Course             @relation(fields: [courseId], references: [id], onDelete: Cascade)
+
+  @@unique([courseId, term])
+}
+
+model LearnerLessonBookmark {
+  id        String         @id @default(cuid())
+  userId    String
+  lessonId  String
+  note      String?        @db.Text
+  createdAt DateTime       @default(now())
+  updatedAt DateTime       @updatedAt
+  user      User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  lesson    EnhancedLesson @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, lessonId])
+}
+
+model LearnerLessonNote {
+  id          String         @id @default(cuid())
+  userId      String
+  lessonId    String
+  slideNumber Int?
+  content     String         @db.Text
+  isPrivate   Boolean        @default(true)
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
+  user        User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  lesson      EnhancedLesson @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+
+  @@index([userId, lessonId])
 }
 
 model SlideProgress {
@@ -478,26 +743,26 @@ model TeamLicenceMember {
 }
 
 model Order {
-  id            String        @id @default(cuid())
-  orderReference String       @unique
-  userId        String
-  status        OrderStatus   @default(DRAFT)
-  paymentMethod PaymentMethod
-  subtotalAud   Decimal       @db.Decimal(10, 2)
-  gstAud        Decimal       @db.Decimal(10, 2)
-  totalAud      Decimal       @db.Decimal(10, 2)
-  currency      String        @default("AUD")
-  couponId      String?
-  note          String?
-  activePurchaseKey String?   @unique
-  expiresAt     DateTime?
-  createdAt     DateTime      @default(now())
-  updatedAt     DateTime      @updatedAt
-  user          User          @relation(fields: [userId], references: [id], onDelete: Cascade)
-  coupon        Coupon?       @relation(fields: [couponId], references: [id], onDelete: SetNull)
-  items         OrderItem[]
-  payment       Payment?
-  enrolments    Enrolment[]
+  id                String        @id @default(cuid())
+  orderReference    String        @unique
+  userId            String
+  status            OrderStatus   @default(DRAFT)
+  paymentMethod     PaymentMethod
+  subtotalAud       Decimal       @db.Decimal(10, 2)
+  gstAud            Decimal       @db.Decimal(10, 2)
+  totalAud          Decimal       @db.Decimal(10, 2)
+  currency          String        @default("AUD")
+  couponId          String?
+  note              String?
+  activePurchaseKey String?       @unique
+  expiresAt         DateTime?
+  createdAt         DateTime      @default(now())
+  updatedAt         DateTime      @updatedAt
+  user              User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  coupon            Coupon?       @relation(fields: [couponId], references: [id], onDelete: SetNull)
+  items             OrderItem[]
+  payment           Payment?
+  enrolments        Enrolment[]
 }
 
 model OrderItem {
@@ -523,47 +788,47 @@ model OrderItem {
 }
 
 model Payment {
-  id                String          @id @default(cuid())
-  orderId           String          @unique
-  provider          PaymentProvider
-  providerOrderId   String?         @unique
-  providerPaymentId String?
-  status            PaymentStatus   @default(PENDING)
-  amountAud         Decimal         @db.Decimal(10, 2)
-  payerEmail        String?
-  rawMetadata       Json?
-  bankReference     String?         @unique
+  id                    String                   @id @default(cuid())
+  orderId               String                   @unique
+  provider              PaymentProvider
+  providerOrderId       String?                  @unique
+  providerPaymentId     String?
+  status                PaymentStatus            @default(PENDING)
+  amountAud             Decimal                  @db.Decimal(10, 2)
+  payerEmail            String?
+  rawMetadata           Json?
+  bankReference         String?                  @unique
   customerBankReference String?
-  amountExpectedAud Decimal?        @db.Decimal(10, 2)
-  amountReceivedAud Decimal?        @db.Decimal(10, 2)
-  paymentDate       DateTime?
-  submittedAt       DateTime?
-  receiptPrivatePath String?
-  reviewStatus      BankTransferReviewStatus @default(NOT_REQUIRED)
-  reviewedByAdminId String?
-  reviewedAt        DateTime?
-  rejectionReason   String?         @db.Text
-  adminNote         String?         @db.Text
-  approvedByAdminId String?
-  approvedAt        DateTime?
-  createdAt         DateTime        @default(now())
-  updatedAt         DateTime        @updatedAt
-  order             Order           @relation(fields: [orderId], references: [id], onDelete: Cascade)
-  approvedByAdmin   User?           @relation("PaymentApprover", fields: [approvedByAdminId], references: [id], onDelete: SetNull)
-  refunds           Refund[]
+  amountExpectedAud     Decimal?                 @db.Decimal(10, 2)
+  amountReceivedAud     Decimal?                 @db.Decimal(10, 2)
+  paymentDate           DateTime?
+  submittedAt           DateTime?
+  receiptPrivatePath    String?
+  reviewStatus          BankTransferReviewStatus @default(NOT_REQUIRED)
+  reviewedByAdminId     String?
+  reviewedAt            DateTime?
+  rejectionReason       String?                  @db.Text
+  adminNote             String?                  @db.Text
+  approvedByAdminId     String?
+  approvedAt            DateTime?
+  createdAt             DateTime                 @default(now())
+  updatedAt             DateTime                 @updatedAt
+  order                 Order                    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  approvedByAdmin       User?                    @relation("PaymentApprover", fields: [approvedByAdminId], references: [id], onDelete: SetNull)
+  refunds               Refund[]
 
   @@unique([provider, providerPaymentId])
 }
 
 model ProviderEvent {
-  id               String                        @id @default(cuid())
-  provider         PaymentProvider
-  providerEventId  String
-  eventType        String
-  receivedAt       DateTime                      @default(now())
-  processedAt      DateTime?
-  processingStatus ProviderEventProcessingStatus @default(RECEIVED)
-  orderId          String?
+  id                String                        @id @default(cuid())
+  provider          PaymentProvider
+  providerEventId   String
+  eventType         String
+  receivedAt        DateTime                      @default(now())
+  processedAt       DateTime?
+  processingStatus  ProviderEventProcessingStatus @default(RECEIVED)
+  orderId           String?
   sanitizedMetadata Json?
 
   @@unique([provider, providerEventId])
@@ -756,4 +1021,177 @@ model AuditLog {
   metadata    Json?
   createdAt   DateTime @default(now())
   actor       User?    @relation("AuditActor", fields: [actorUserId], references: [id], onDelete: SetNull)
+}
+
+model CalculationProject {
+  id          Int               @id @default(autoincrement())
+  name        String
+  reference   String?
+  description String?           @db.Text
+  ownerUserId String
+  ownerEmail  String?
+  ownerName   String?
+  createdAt   DateTime          @default(now())
+  updatedAt   DateTime          @updatedAt
+  owner       User              @relation("CalculationProjectOwner", fields: [ownerUserId], references: [id], onDelete: Restrict)
+  cases       CalculationCase[]
+
+  @@index([ownerUserId, updatedAt])
+}
+
+model CalculationCase {
+  id                 Int                        @id @default(autoincrement())
+  projectId          Int
+  moduleKey          String
+  moduleSlug         String
+  moduleName         String
+  createdByUserId    String
+  createdByEmail     String?
+  createdByName      String?
+  clonedFromCaseId   Int?
+  title              String
+  workflowStatus     String                     @default("Draft")
+  notes              String?                    @db.Text
+  assumptions        String?                    @db.Text
+  latestInputVersion Int                        @default(0)
+  createdAt          DateTime                   @default(now())
+  updatedAt          DateTime                   @updatedAt
+  project            CalculationProject         @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  createdBy          User                       @relation("CalculationCaseCreator", fields: [createdByUserId], references: [id], onDelete: Restrict)
+  clonedFromCase     CalculationCase?           @relation("CalculationCaseClone", fields: [clonedFromCaseId], references: [id], onDelete: SetNull)
+  revisions          CalculationCase[]          @relation("CalculationCaseClone")
+  inputs             CalculationInput[]
+  runs               CalculationRun[]
+  results            CalculationResult[]
+  workflowEvents     CalculationWorkflowEvent[]
+  uploads            CalculationUpload[]
+  exports            CalculationExport[]
+  auditEvents        CalculationAuditEvent[]
+
+  @@index([projectId, updatedAt])
+  @@index([moduleSlug, updatedAt])
+}
+
+model CalculationInput {
+  id            Int             @id @default(autoincrement())
+  caseId        Int
+  savedByUserId String
+  savedByEmail  String?
+  version       Int
+  inputMethod   String          @default("manual")
+  payload       Json
+  createdAt     DateTime        @default(now())
+  case          CalculationCase @relation(fields: [caseId], references: [id], onDelete: Cascade)
+  savedBy       User            @relation("CalculationInputSaver", fields: [savedByUserId], references: [id], onDelete: Restrict)
+
+  @@unique([caseId, version])
+  @@index([caseId, createdAt])
+}
+
+model CalculationRun {
+  id                Int                 @id @default(autoincrement())
+  publicId          String              @unique
+  caseId            Int
+  moduleVersion     String
+  triggeredByUserId String
+  triggeredByEmail  String?
+  triggeredByName   String?
+  status            String              @default("completed")
+  requestPayload    Json
+  outputPayload     Json
+  logText           String              @db.Text
+  inputVersion      Int?
+  executedAt        DateTime
+  case              CalculationCase     @relation(fields: [caseId], references: [id], onDelete: Cascade)
+  triggeredBy       User                @relation("CalculationRunTrigger", fields: [triggeredByUserId], references: [id], onDelete: Restrict)
+  result            CalculationResult?
+  exports           CalculationExport[]
+
+  @@index([caseId, executedAt])
+}
+
+model CalculationResult {
+  id         Int                 @id @default(autoincrement())
+  caseId     Int
+  runId      Int                 @unique
+  summary    Json
+  chart      Json?
+  riskMatrix Json?
+  createdAt  DateTime
+  case       CalculationCase     @relation(fields: [caseId], references: [id], onDelete: Cascade)
+  run        CalculationRun      @relation(fields: [runId], references: [id], onDelete: Cascade)
+  exports    CalculationExport[]
+
+  @@index([caseId, createdAt])
+}
+
+model CalculationWorkflowEvent {
+  id          Int             @id @default(autoincrement())
+  caseId      Int
+  actorUserId String
+  actorEmail  String?
+  fromStatus  String
+  toStatus    String
+  note        String?         @db.Text
+  createdAt   DateTime
+  case        CalculationCase @relation(fields: [caseId], references: [id], onDelete: Cascade)
+  actor       User            @relation("CalculationWorkflowActor", fields: [actorUserId], references: [id], onDelete: Restrict)
+
+  @@index([caseId, createdAt])
+}
+
+model CalculationUpload {
+  id               Int             @id @default(autoincrement())
+  caseId           Int
+  uploadedByUserId String
+  uploadedByEmail  String?
+  originalName     String
+  storedName       String
+  contentType      String?
+  storageKey       String
+  createdAt        DateTime
+  case             CalculationCase @relation(fields: [caseId], references: [id], onDelete: Cascade)
+  uploadedBy       User            @relation("CalculationUploader", fields: [uploadedByUserId], references: [id], onDelete: Restrict)
+
+  @@index([caseId, createdAt])
+}
+
+model CalculationExport {
+  id               Int                @id @default(autoincrement())
+  caseId           Int
+  runId            Int?
+  resultId         Int?
+  exportedByUserId String
+  exportType       String
+  fileName         String
+  storageKey       String
+  note             String?            @db.Text
+  createdAt        DateTime
+  case             CalculationCase    @relation(fields: [caseId], references: [id], onDelete: Cascade)
+  run              CalculationRun?    @relation(fields: [runId], references: [id], onDelete: SetNull)
+  result           CalculationResult? @relation(fields: [resultId], references: [id], onDelete: SetNull)
+  exportedBy       User               @relation("CalculationExporter", fields: [exportedByUserId], references: [id], onDelete: Restrict)
+
+  @@index([caseId, createdAt])
+  @@index([runId])
+  @@index([resultId])
+}
+
+model CalculationAuditEvent {
+  id          Int              @id @default(autoincrement())
+  caseId      Int?
+  actorUserId String?
+  actorEmail  String?
+  actionType  String
+  objectType  String
+  objectId    String?
+  message     String?          @db.Text
+  previous    Json?
+  next        Json?
+  createdAt   DateTime
+  case        CalculationCase? @relation(fields: [caseId], references: [id], onDelete: Cascade)
+  actor       User?            @relation("CalculationAuditActor", fields: [actorUserId], references: [id], onDelete: SetNull)
+
+  @@index([caseId, createdAt])
+  @@index([objectType, objectId])
 }

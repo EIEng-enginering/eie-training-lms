@@ -1,0 +1,30 @@
+{
+  "version": "matched-metocean-contract-v0.4.0",
+  "status": "in_development_not_finalised",
+  "capability_keys": [
+    "matched-metocean-probability-analysis",
+    "metocean-atlas-selection"
+  ],
+  "implemented_scope": {
+    "matched_probability_records": true,
+    "matched_probability_sequences": false,
+    "current_tide_atlas_selection": false,
+    "harmonic_tide_reconstruction": false,
+    "local_data_import_manager": false
+  },
+  "matched_record_required_fields": [
+    "timestamp_utc",
+    "wind_speed_m_s or wind_u_m_s/wind_v_m_s",
+    "current_speed_m_s/current_direction_to_deg or current_u_m_s/current_v_m_s"
+  ],
+  "composition_rules": {
+    "wind_and_current_pairing": "sample complete same-record pairs; do not shuffle wind and current independently",
+    "record_tide": "record tide u/v is added to residual current and the deterministic sinusoidal tide is disabled for that member",
+    "double_counting": [
+      "reject separate tide when dataset flags contain tidal current",
+      "reject separate Stokes drift when dataset flags contain Stokes drift",
+      "reject oil wind drift when current is declared to already include wind-induced surface drift"
+    ]
+  },
+  "development_status_text": "The matched metocean and current/tide atlas capability is in development and has not been finalised. It provides preliminary engineering screening using locally imported wind, current and tidal data under the stated source, interpolation, matching and composition assumptions. The results do not constitute an operational forecast, emergency-response prediction, regulatory assessment or final environmental impact assessment."
+}

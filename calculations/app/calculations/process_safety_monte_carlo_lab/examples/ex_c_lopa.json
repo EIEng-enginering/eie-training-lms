@@ -1,0 +1,22 @@
+{
+  "project": {"project_name": "PSMCL Demonstration", "case_name": "EX-C - Reactor High-Pressure LOPA Training Example", "case_purpose": "Demonstrate transparent LOPA factor arithmetic."},
+  "basis": {"basis_notes": "Illustrative training frequencies/PFDs only."},
+  "calculation_type": "lopa_sis",
+  "lopa_sis": {
+    "scenario_description": "Illustrative process upset leading to hazardous overpressure consequence.",
+    "initiating_event_frequency_per_year": 0.1,
+    "target_frequency_per_year": 0.00001,
+    "enabling_conditions": [{"row_id": "ec-1", "name": "Operating mode present", "probability_or_pfd": 0.2, "enabled": true}],
+    "protection_layers": [
+      {"row_id": "ipl-1", "name": "Independent alarm/operator response", "probability_or_pfd": 0.1, "independence_confirmed": true, "independence_basis": "Illustrative independent training layer", "enabled": true},
+      {"row_id": "ipl-2", "name": "Independent protection layer", "probability_or_pfd": 0.1, "independence_confirmed": true, "independence_basis": "Illustrative independent training layer", "enabled": true}
+    ],
+    "conditional_modifiers": [],
+    "proposed_new_sif_enabled": true,
+    "sil_band_mapping_enabled": true,
+    "risk_criteria_basis": "Illustrative training target only.",
+    "frequency_data_basis": "Illustrative training frequencies/PFDs only."
+  },
+  "uncertainty": {"enabled": false},
+  "governance": {"input_status": "draft", "method_config_version": "psmcl-config-v0.1.0", "development_status_ack": true}
+}

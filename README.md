@@ -1,6 +1,6 @@
 # EIE Training
 
-This local project is the offline master source for the EIE Training website/LMS in `D:\Code\Website3`. Keep development offline until the owner explicitly asks to package, publish, push, or deploy changes. See `OFFLINE_MASTER.md` before doing any online update work.
+This local project is the offline master source for the EIE Training website/LMS in `C:\Users\Admin\OneDrive - Enhance Integration Engineering\Company\008 WebSite\03 Website training\Offline`. Keep development offline until the owner explicitly asks to package, publish, push, or deploy changes. See `OFFLINE_MASTER.md` before doing any online update work.
 
 EIE Training is a professional LMS for Enhance Integration Engineering Pty Ltd. This Phase 1 build uses Next.js App Router, TypeScript, Tailwind CSS, PostgreSQL, Prisma, Auth.js credentials authentication, PayPal checkout, manual bank transfer approval, AI-assisted exam generation, secure slide viewing, and branded PDF certificate generation.
 
@@ -108,17 +108,20 @@ Change these immediately outside local development.
 
 ## Environment notes
 
-- In local development, outbound emails are written to `storage/dev-emails/` only when `ENABLE_DEV_EMAIL=true`. In production, missing SMTP fails closed and does not write token links to local files.
+- Self-registration creates active student accounts with both an email address and a unique username. Registered users can sign in with either email address or username and are sent to the public front page after login. The registration page requires acceptance of the inline development-use terms and does not require program email verification.
+- Student calculation access shows the full calculation catalogue for awareness, but only the Jet Fire model can be opened and run. Trainers, admins, and super-admins retain the wider calculation catalogue according to their normal authorization rules.
+- In local development, outbound emails are written to `storage/dev-emails/` only when `ENABLE_DEV_EMAIL=true`. Production SMTP variables are still required for password reset, invitations, and any legacy verification-resend flows.
 - Uploaded PowerPoint files are stored under `PRIVATE_UPLOAD_DIR`.
 - Certificate PDFs are stored under `CERTIFICATE_STORAGE_DIR`.
 - PayPal checkout requires sandbox or live credentials. PayPal webhook reconciliation also requires `PAYPAL_WEBHOOK_ID`; do not set `PAYPAL_WEBHOOK_VERIFICATION_BYPASS=true` outside isolated local tests.
 - AI exam generation falls back to draft placeholder questions if `OPENAI_API_KEY` is not set.
 - Server Action uploads are configured to allow PowerPoint uploads up to 50 MB.
 - `TEST_CHECKOUT_BYPASS=true` marks local purchases as paid immediately and grants access without PayPal or bank transfer approval. It is now disabled by default and is ignored in production.
-- Customer registration creates a pending account until the verification email link is used. Admin-created users are invited and must set their own password from a single-use invitation link.
+- Admin-created users are invited and must set their own password from a single-use invitation link.
 - PayPal development should use sandbox credentials with `PAYPAL_ENV=sandbox`, `PAYPAL_CLIENT_ID`, `PAYPAL_CLIENT_SECRET`, `PAYPAL_MERCHANT_ID`, `PAYPAL_WEBHOOK_ID`, and `PAYPAL_CURRENCY=AUD`.
 - Public checkout currently supports active course and module products only. Bundles, subscriptions, team licences, coupons, and refund initiation remain disabled for public operation until those workflows are separately completed and tested.
 - The customer payment hardening migrations add account states, consumed token tracking, provider payment identifiers, provider events, bank-transfer review fields, pending-purchase idempotency, and invitation tokens. Run `npm run prisma:migrate` against the local development database before manual testing these flows.
+- Calculation routes require Python 3.12 with `calculations/requirements.txt` installed. Production must set `CALCULATION_PYTHON`; local development may leave it unset only when `python`/`python3` is available on PATH. Verify with `powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\test-calculation-runtime.ps1`.
 
 ## Tests and verification
 
@@ -130,7 +133,9 @@ npm run test
 npm run build
 ```
 
-On local Windows filesystems that cannot create the junctions used by Next.js standalone output, use this compile check instead:
+On local Windows filesystems, `npm run build` applies a small Next.js compatibility patch before building. The patch handles Windows `readlink` behaviour and normalises trace-exclusion paths so private `storage` content is not copied into `.next/standalone`.
+
+If you only need a compile check without standalone output, use:
 
 ```powershell
 $env:NEXT_OUTPUT_MODE = "default"
@@ -138,7 +143,7 @@ npm.cmd run build
 Remove-Item Env:\NEXT_OUTPUT_MODE
 ```
 
-Keep the normal `npm run build` path for Azure packaging because `scripts/build-azure-package.ps1` expects `.next/standalone`.
+Keep the normal `npm run build` path for Azure packaging because `scripts/build-azure-package.ps1` expects `.next/standalone`. The production build uses webpack for the current Windows packaging workflow.
 
 For final local standalone validation, build normally, copy `.next/static` and `public` as required by the packaging process, then run:
 
@@ -156,28 +161,79 @@ This training LMS is designed to run on Azure App Service with:
 - a Node runtime such as `NODE:22LTS`
 - a PostgreSQL database
 - persistent storage paths outside the deployed app package
+- a provisioned Python 3.12 calculation runtime when calculation routes are enabled
 
 Recommended App Service storage settings:
 
 ```env
 PRIVATE_UPLOAD_DIR=D:\home\data\eie-training\private
 CERTIFICATE_STORAGE_DIR=D:\home\data\eie-training\certificates
+CALCULATION_PYTHON=D:\home\python312\python.exe
 ```
+
+The application package stages `calculations/` source and dependency declarations, excluding virtual environments, caches, `.env` files, and local result storage. Before deployment, install `calculations/requirements.txt` into the interpreter referenced by `CALCULATION_PYTHON` and run:
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\test-calculation-runtime.ps1
+```
+
+For Windows App Service, the preferred deployed calculation runtime path is:
+
+```env
+CALCULATION_PYTHON=D:\home\data\eie-training\python312\python.exe
+```
+
+Create the runtime package from the verified local Python 3.12 calculation environment:
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\build-azure-python-runtime.ps1 `
+  -PythonPath "C:\Code\Website(cal)\.test-venv\Scripts\python.exe"
+```
+
+Upload and extract `.azure-artifacts\python-runtime\eie-training-python312.zip` into `D:\home\data\eie-training\python312`, then set `CALCULATION_PYTHON` to the path above.
 
 Build the Azure application package:
 
 ```powershell
+npm run db:deploy
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\build-azure-package.ps1 `
   -PrismaDatabaseUrl "postgresql://..."
 ```
 
-Build the Azure storage package with rewritten absolute slide paths:
+To deploy calculations as a self-contained Windows App Service package, build with the verified local Python 3.12 calculation environment included:
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\build-azure-package.ps1 `
+  -IncludePythonRuntime `
+  -PythonPath "C:\Code\Website(cal)\.test-venv\Scripts\python.exe" `
+  -PrismaDatabaseUrl "postgresql://..."
+```
+
+If the runtime has already been staged and verified, reuse it without rebuilding:
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\build-azure-package.ps1 `
+  -IncludePythonRuntime `
+  -PythonRuntimeSource ".azure-artifacts\python-runtime\stage"
+```
+
+For a one-package deployment where the Python runtime is included inside `wwwroot`, set the App Service setting:
+
+```env
+CALCULATION_PYTHON=D:\home\site\wwwroot\python312\python.exe
+```
+
+Use `npm run db:deploy` for production migrations. Do not run `prisma migrate dev` against production databases.
+
+Build the Azure storage package with rewritten absolute slide paths. By default this packages runtime private storage only: `modules`, `course-books`, `seed`, and certificates. Offline/source folders such as `storage/private/imports`, `storage/private/offline-backup`, and development emails are intentionally excluded to reduce upload size and hosting cost.
 
 ```powershell
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\build-azure-storage-package.ps1 `
   -TargetPrivateDir "D:\home\data\eie-training\private" `
   -TargetCertificateDir "D:\home\data\eie-training\certificates"
 ```
+
+To package every private source/import folder as well, add `-IncludeOfflineSourceStorage`. Use that only for a private archive, not for the normal production website upload.
 
 Clone the current Prisma data set into a new PostgreSQL database:
 

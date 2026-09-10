@@ -1,7 +1,8 @@
 param(
   [string]$TargetPrivateDir,
   [string]$TargetCertificateDir,
-  [string]$OutputZipPath = ".azure-artifacts\\storage\\eie-training-storage.zip"
+  [string]$OutputZipPath = ".azure-artifacts\\storage\\eie-training-storage.zip",
+  [switch]$IncludeOfflineSourceStorage
 )
 
 $ErrorActionPreference = "Stop"
@@ -32,8 +33,18 @@ New-Item -ItemType Directory -Path $privateStageDir -Force | Out-Null
 New-Item -ItemType Directory -Path $certificateStageDir -Force | Out-Null
 
 if (Test-Path $sourcePrivateDir) {
-  Get-ChildItem -LiteralPath $sourcePrivateDir -Force | ForEach-Object {
-    Copy-Item -LiteralPath $_.FullName -Destination $privateStageDir -Recurse -Force
+  if ($IncludeOfflineSourceStorage) {
+    Get-ChildItem -LiteralPath $sourcePrivateDir -Force | ForEach-Object {
+      Copy-Item -LiteralPath $_.FullName -Destination $privateStageDir -Recurse -Force
+    }
+  }
+  else {
+    @("modules", "course-books", "seed") | ForEach-Object {
+      $sourceRuntimeDir = Join-Path $sourcePrivateDir $_
+      if (Test-Path $sourceRuntimeDir) {
+        Copy-Item -LiteralPath $sourceRuntimeDir -Destination $privateStageDir -Recurse -Force
+      }
+    }
   }
 }
 
@@ -77,3 +88,6 @@ Add-Type -AssemblyName System.IO.Compression.FileSystem
 )
 
 Write-Host "Created Azure storage package at $outputZip"
+if (-not $IncludeOfflineSourceStorage) {
+  Write-Host "Packaged runtime private storage only. Offline source folders such as imports and offline-backup were excluded."
+}

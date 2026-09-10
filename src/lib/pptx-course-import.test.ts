@@ -545,23 +545,31 @@ describe("pptx course import helpers", () => {
     );
   });
 
-  it("throws when no section divider slides can be found", () => {
-    expect(() =>
-      buildCourseFromPptxDeck({
-        sourcePath: "C:/training/orphan-deck.pptx",
-        deck: {
-          slides: [
-            {
-              slideNumber: 1,
-              title: "Intro",
-              bulletPoints: ["Overview"],
-              notes: [],
-            },
-          ],
-        },
-      }),
-    ).toThrow(
-      "The PowerPoint deck does not contain any top-level chapter or section divider slides that can be used as modules.",
-    );
+  it("imports a deck with no section dividers as one short-course module", () => {
+    const imported = buildCourseFromPptxDeck({
+      sourcePath: "C:/training/introduction-to-alarp.pptx",
+      courseTitle: "Introduction to ALARP Demonstration",
+      deck: {
+        slides: [
+          {
+            slideNumber: 1,
+            title: "Introduction to",
+            bulletPoints: ["Build clearer, more defensible ALARP decisions."],
+            notes: ["Course opening note."],
+          },
+          {
+            slideNumber: 2,
+            title: "Evidence to decision pathway",
+            bulletPoints: ["Scenario evidence", "Option consideration", "ALARP judgement"],
+            notes: ["Explain the method."],
+          },
+        ],
+      },
+    });
+
+    expect(imported.modules).toHaveLength(1);
+    expect(imported.modules[0]?.title).toBe("Introduction to ALARP Demonstration");
+    expect(imported.modules[0]?.slug).toBe("introduction-to-alarp-demonstration");
+    expect(imported.modules[0]?.slides.map((slide) => slide.slideNumber)).toEqual([1, 2]);
   });
 });

@@ -1,0 +1,5 @@
+banner,DEMONSTRATION DATA ONLY - NOT FOR DESIGN USE.
+module_name,module_type,module_length_m,module_width_m,module_height_m,deck_elevation_m,number_of_open_sides,congestion_category,equipment_blockage_ratio,notes
+Open Pipe Deck,Open Pipe Deck,32,18,9,18,3,medium,0.22,Demonstration module
+Compression Train,Compression Module,24,16,10,22,1,high,0.35,Demonstration module
+Separator Module,Separator Module,18,12,8,20,2,medium,0.28,Demonstration module

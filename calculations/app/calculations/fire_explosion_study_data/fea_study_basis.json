@@ -1,0 +1,52 @@
+[
+  {
+    "field_id": "study_objective",
+    "label": "Study objective",
+    "default": "Identify representative fire and explosion scenarios, consequence screening outputs, existing barriers, and follow-up study actions for the facility basis of design using the portal's existing consequence methods."
+  },
+  {
+    "field_id": "study_scope",
+    "label": "Study scope",
+    "default": "Process topsides, utilities, turret/riser interface, flare/vent interface, offloading interface, accommodation/TR interfaces, and key escalation-sensitive external interfaces."
+  },
+  {
+    "field_id": "release_basis_mode",
+    "label": "Release basis mode",
+    "default": "reviewed_manual_or_calculated_source_terms"
+  },
+  {
+    "field_id": "include_dispersion",
+    "label": "Include gas dispersion screening",
+    "default": "yes"
+  },
+  {
+    "field_id": "include_jet_fire",
+    "label": "Include jet fire screening",
+    "default": "yes"
+  },
+  {
+    "field_id": "include_explosion_screening",
+    "label": "Include explosion screening",
+    "default": "yes"
+  },
+  {
+    "field_id": "authoritative_output_mode",
+    "label": "Authoritative output mode",
+    "default": "reviewed_scenarios_are_authoritative"
+  },
+  {
+    "field_id": "draft_generation_mode",
+    "label": "Draft generation mode",
+    "default": "source_assisted"
+  },
+  {
+    "field_id": "detailed_explosion_mode",
+    "label": "Detailed explosion mode",
+    "default": "screening_only_in_v0_1_0"
+  },
+  {
+    "field_id": "impairment_note",
+    "label": "Impairment note",
+    "default": "Impairment, TR survivability, evacuation timing, and structural response remain follow-up analyses outside this release."
+  }
+]

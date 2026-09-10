@@ -1,0 +1,136 @@
+{
+  "project_setup": {
+    "project_id": "HAZID-DEMO-001",
+    "study_title": "Koruha Deep FPSO HAZID Demonstration",
+    "facility_name": "FPSO Meridian Kestrel",
+    "facility_type": "fpso",
+    "jurisdiction": "Australia / NOPSEMA",
+    "lifecycle_stage": "feed",
+    "prepared_by": "Portal User",
+    "checked_by": "",
+    "approved_by": "",
+    "report_intent": "draft",
+    "workshop_reference": "T-004-26-03 Rev D"
+  },
+  "study_basis": {
+    "study_objective": "Prepare a multidisciplinary HAZID draft register from the end-FEED basis information.",
+    "study_scope": "FPSO topsides, turret/riser interface, offloading systems, escape and evacuation interfaces.",
+    "study_stage": "feed",
+    "facility_truth_status": "controlled_basis",
+    "include_simops": "yes",
+    "include_marine_offloading": "yes",
+    "include_escape_evacuation_interfaces": "yes",
+    "include_external_hazards": "yes",
+    "risk_matrix_basis": "default_eie_m1",
+    "draft_generation_mode": "structured_source_assist",
+    "authoritative_output_mode": "saved_reviewed_register_only",
+    "workshop_ready_basis": "draft_before_workshop",
+    "base_data_gap_notes": [
+      "Final vendor-specific equipment details remain pending at end-FEED.",
+      "Final evacuation equipment details remain subject to update."
+    ]
+  },
+  "uploaded_source_refs": [
+    {
+      "source_ref_id": "SRC-BOD-001",
+      "source_name": "EIE-26-02 Koruha Deep FPSO Basis of Design Rev A.docx",
+      "source_role": "basis_of_design",
+      "source_type": "docx",
+      "section_ref": "Executive Summary / Sections 9-13",
+      "evidence_snippet": "The major risk drivers are high-pressure gas export, gas compression, crude storage, weekly tandem offloading, cyclone exposure, riser/mooring interaction and temporary refuge/evacuation survivability.",
+      "selected_for_drafting": true
+    },
+    {
+      "source_ref_id": "SRC-MAP-001",
+      "source_name": "Forward flare appendix Rev B.docx",
+      "source_role": "layout_appendix",
+      "source_type": "docx",
+      "section_ref": "Map purpose / major hazards",
+      "evidence_snippet": "Personnel in process, compression, gas export, turret, riser, utility, and offloading areas escape primarily toward the accommodation / temporary refuge block.",
+      "selected_for_drafting": true
+    }
+  ],
+  "facility_areas": [
+    {
+      "area_id": "AREA-TUR",
+      "name": "Turret and Riser Balcony",
+      "area_type": "riser",
+      "module_or_deck": "Bow / Turret",
+      "notes": "Riser and pull-in interface."
+    },
+    {
+      "area_id": "AREA-GCX",
+      "name": "Gas Compression and Dehydration",
+      "area_type": "process",
+      "module_or_deck": "Process Deck",
+      "notes": "High-pressure gas handling."
+    },
+    {
+      "area_id": "AREA-OFL",
+      "name": "Stern Offloading Station",
+      "area_type": "offloading",
+      "module_or_deck": "Stern",
+      "notes": "Weekly tandem offloading interface."
+    },
+    {
+      "area_id": "AREA-TR",
+      "name": "Accommodation and Temporary Refuge",
+      "area_type": "accommodation",
+      "module_or_deck": "Accommodation",
+      "notes": "Primary TR and escape destination."
+    }
+  ],
+  "operating_modes": [
+    {
+      "mode_id": "MODE-NORMAL",
+      "name": "Normal operations",
+      "description": "Routine production mode."
+    },
+    {
+      "mode_id": "MODE-OFFLOAD",
+      "name": "Oil offloading",
+      "description": "Weekly tandem offloading operation."
+    },
+    {
+      "mode_id": "MODE-SIMOPS",
+      "name": "SIMOPS / temporary operations",
+      "description": "Concurrent operations and temporary systems."
+    }
+  ],
+  "activities_or_simops": [
+    {
+      "activity_id": "ACT-OFFLOAD",
+      "name": "Tandem offloading",
+      "category": "marine",
+      "description": "Shuttle tanker connection and cargo transfer.",
+      "active": true
+    },
+    {
+      "activity_id": "ACT-MAINT",
+      "name": "Maintenance and temporary systems",
+      "category": "simops",
+      "description": "Maintenance, overrides, and temporary arrangements.",
+      "active": true
+    }
+  ],
+  "hazard_categories": [
+    "hydrocarbon_release",
+    "riser_and_turret",
+    "offloading_interface",
+    "escape_tr_impairment",
+    "simops_and_non_routine",
+    "dropped_object_structural"
+  ],
+  "hazid_rows": [],
+  "risk_matrix": {},
+  "action_register": [],
+  "assumptions_and_limitations": [
+    "Draft generation is based on available end-FEED information and requires multidisciplinary review.",
+    "This build does not quantify frequency or consequence."
+  ],
+  "selected_references": [
+    "HAZID-TRAINING-GUIDE-REV-D",
+    "KORUHA-DEEP-BOD-REV-A",
+    "KORUHA-DEEP-FLARE-APPENDIX-REV-B"
+  ]
+}

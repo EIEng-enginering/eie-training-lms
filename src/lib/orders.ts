@@ -21,6 +21,7 @@ import {
   sendPaymentCompletedEmail,
   sendPurchaseEmail,
 } from "./email";
+import { applyCurrentPricingReduction } from "./pricing";
 import { decimalToNumber } from "./utils";
 
 type OrderDb = Prisma.TransactionClient;
@@ -344,7 +345,8 @@ export async function createOrderForProduct(input: {
       return { order: existing, created: false };
     }
 
-    const priceAud = decimalToNumber(product.priceAud);
+    const basePriceAud = decimalToNumber(product.priceAud);
+    const priceAud = applyCurrentPricingReduction(basePriceAud);
     const totals = calculateProductTotals(priceAud, product.gstMode);
     const { orderStatus, provider } = getInitialOrderState(input.paymentMethod);
     const orderReference = getOrderReference();
@@ -366,7 +368,7 @@ export async function createOrderForProduct(input: {
             create: {
               productId: product.id,
               quantity: 1,
-              unitPriceAud: product.priceAud,
+              unitPriceAud: new Prisma.Decimal(priceAud),
               gstAud: new Prisma.Decimal(totals.gst),
               totalAud: new Prisma.Decimal(totals.total),
               productTitle: product.title,

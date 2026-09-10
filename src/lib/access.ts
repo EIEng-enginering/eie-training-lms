@@ -6,7 +6,7 @@ async function getUserRole(userId: string) {
     select: { role: true, accountStatus: true, emailVerifiedAt: true },
   });
 
-  if (!user || user.accountStatus !== "ACTIVE" || !user.emailVerifiedAt) {
+  if (!user || user.accountStatus !== "ACTIVE") {
     return null;
   }
 

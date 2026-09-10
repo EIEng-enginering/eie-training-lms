@@ -2,7 +2,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SectionHeading } from "@/components/section-heading";
 import { canAccessCourse } from "@/lib/access";
-import { getCourseBySlug } from "@/lib/queries";
+import { isAdminRole } from "@/lib/permissions";
+import { getDashboardCourseBySlug } from "@/lib/queries";
 import { prisma } from "@/lib/prisma";
 import { requireUser } from "@/lib/session";
 import { dateFormatter } from "@/lib/utils";
@@ -17,7 +18,9 @@ export default async function DashboardCourseDetailPage({
   const user = await requireUser();
   const { courseSlug } = await params;
   const query = await searchParams;
-  const course = await getCourseBySlug(courseSlug);
+  const course = await getDashboardCourseBySlug(courseSlug, {
+    includeAllStatuses: isAdminRole(user.role),
+  });
 
   if (!course) {
     notFound();
@@ -30,6 +33,12 @@ export default async function DashboardCourseDetailPage({
   }
 
   const courseAssessment = course.exams[0] ?? null;
+  const courseBookLabel = course.courseBookSource
+    ? `Course book uploaded: ${course.courseBookSource.originalFileName ?? "Word course book"} (${course.courseBookSource.status.replaceAll("_", " ").toLowerCase()})`
+    : "Course book status: upload place prepared.";
+  const courseBookDetail = course.courseBookSource?.uploadedAt
+    ? `Uploaded ${dateFormatter(course.courseBookSource.uploadedAt)}. Course-book readings are shown inside the lesson Book tab.`
+    : "Course-book readings can be matched to lessons after upload.";
   const latestCourseAttempt = courseAssessment
     ? await prisma.examAttempt.findFirst({
         where: {
@@ -51,11 +60,38 @@ export default async function DashboardCourseDetailPage({
   return (
     <div className="space-y-6">
       <SectionHeading eyebrow="Course Access" title={course.title} description={course.description} />
+      {isAdminRole(user.role) ? (
+        <div className="surface-card border-sky-200 bg-sky-50/90 p-6 text-sm leading-7 text-sky-800">
+          Admin read access is active for this course. You can open the available
+          modules without buying the course; no purchase, payment, or enrolment
+          record is created by this view.
+        </div>
+      ) : null}
       {query.purchased ? (
         <div className="surface-card p-6 text-sm text-emerald-700">
           Purchase recorded. Your course access is active and the modules below are now available.
         </div>
       ) : null}
+      <article className="surface-card p-6">
+        <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,18rem)] lg:items-start">
+          <div className="min-w-0">
+            <h2 className="text-xl font-semibold text-slate-900">Learning roadmap</h2>
+            <p className="mt-3 text-sm leading-7 text-slate-600">
+              Each module opens in the enhanced lesson player: the rendered PowerPoint
+              slide remains the central visual reference, while the side panel separates
+              course-book reading, explanation, activity prompts, and source notes.
+              This keeps the existing PowerPoint content usable while adding the Word
+              course-book reading beside each slide.
+            </p>
+          </div>
+          <div className="min-w-0 rounded-2xl border border-sky-200 bg-sky-50 p-4 text-sm leading-7 text-sky-900">
+            <strong className="block break-words text-slate-950 [overflow-wrap:anywhere]">
+              {courseBookLabel}
+            </strong>
+            <span className="break-words [overflow-wrap:anywhere]">{courseBookDetail}</span>
+          </div>
+        </div>
+      </article>
       {courseAssessment ? (
         <article className="surface-card p-6">
           <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">

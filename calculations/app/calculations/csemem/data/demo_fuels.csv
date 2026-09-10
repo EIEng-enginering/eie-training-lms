@@ -1,0 +1,5 @@
+banner,DEMONSTRATION DATA ONLY - NOT FOR DESIGN USE.
+gas_type,gas_reactivity_category,combustion_energy_mj_m3,lower_heating_value_mj_kg,notes
+Methane,medium,3.50,50.0,Demonstration fuel row
+Propane,high,4.70,46.4,Demonstration fuel row
+Hydrogen,high,3.00,120.0,Demonstration fuel row

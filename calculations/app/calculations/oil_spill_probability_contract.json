@@ -1,0 +1,55 @@
+{
+  "version": "wind-probability-scientific-contract-v0.3.2",
+  "status": "in_development_not_finalised",
+  "interpretation": "Conditional probability results are conditional on the defined spill occurring and on the supplied local wind dataset.",
+  "intended_use": "preliminary_engineering_screening_only",
+  "sampling_modes": {
+    "exact_weighted_records": {
+      "description": "Each positive-weight selected wind record is run once and assigned weight / sum(positive weights). Zero-weight records are excluded.",
+      "default": true
+    },
+    "deterministic_stratified": {
+      "description": "Reserved for future controlled stratified allocation; not active in v0.3.2.",
+      "default": false
+    }
+  },
+  "calm_rule": {
+    "speed_below_threshold": "zero_wind_forcing",
+    "direction_without_vector": "not_assigned",
+    "observation_metadata": "original_speed_and_direction_are_preserved"
+  },
+  "speed_bin_rule": {
+    "default_edges_m_s": [0.5, 2.0, 4.0, 6.0, 8.0, 10.0],
+    "boundary_inclusivity": "lower_inclusive_upper_exclusive_except_last_open_ended",
+    "between_calm_and_first_edge": "explicit_low_noncalm_bin"
+  },
+  "grid_rule": {
+    "method": "swept_projected_geometry_intersection",
+    "default_cell_size_m": 1000.0,
+    "intersection_area_threshold_m2": 0.0,
+    "radius_flooring": "not_allowed",
+    "silent_coarsening": "not_allowed"
+  },
+  "hash_contract": {
+    "probability_scientific_hash_includes": [
+      "canonical_fixed_deterministic_inputs",
+      "probability_config",
+      "normalised_selected_wind_data",
+      "wind_rose",
+      "exact_member_plan_and_weights",
+      "member_summaries",
+      "probability_grid",
+      "deterministic_core_source_identity"
+    ],
+    "excluded_from_scientific_hash": [
+      "absolute_local_paths",
+      "actor_name",
+      "wall_clock_timestamp"
+    ]
+  },
+  "known_limitations": [
+    "v0.3.2 still uses steady wind records per member rather than a time-varying historical sequence.",
+    "Convergence controls and resume/checkpoint workflow remain development items.",
+    "The module is not finalised and is not a formal validation baseline."
+  ]
+}

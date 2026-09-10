@@ -23,6 +23,14 @@ export async function getCourseBySlug(slug: string) {
   return prisma.course.findFirst({
     where: { slug, status: CourseStatus.PUBLISHED },
     include: {
+      courseBookSource: {
+        select: {
+          status: true,
+          originalFileName: true,
+          pdfGeneratedAt: true,
+          pdfPrivatePath: true,
+        },
+      },
       exams: {
         where: { status: ExamStatus.PUBLISHED },
         select: { id: true, title: true, passMark: true, timeLimitMinutes: true },
@@ -48,6 +56,79 @@ export async function getCourseBySlug(slug: string) {
         where: { status: "ACTIVE" },
       },
     },
+  });
+}
+
+const dashboardCourseInclude = {
+  courseBookSource: {
+    select: {
+      status: true,
+      originalFileName: true,
+      pdfGeneratedAt: true,
+      pdfPrivatePath: true,
+      uploadedAt: true,
+    },
+  },
+  exams: {
+    where: { status: ExamStatus.PUBLISHED },
+    select: { id: true, title: true, passMark: true, timeLimitMinutes: true },
+  },
+  modules: {
+    include: {
+      products: {
+        where: { status: "ACTIVE" },
+      },
+      lessonAssets: {
+        orderBy: { createdAt: "desc" as Prisma.SortOrder },
+        take: 1,
+      },
+      exams: {
+        where: { status: ExamStatus.PUBLISHED },
+        select: { id: true, title: true, passMark: true, timeLimitMinutes: true },
+      },
+    },
+    orderBy: { sortOrder: "asc" as Prisma.SortOrder },
+  },
+  products: {
+    where: { status: "ACTIVE" },
+  },
+} satisfies Prisma.CourseInclude;
+
+export async function getDashboardCourseBySlug(slug: string, options: { includeAllStatuses?: boolean } = {}) {
+  return prisma.course.findFirst({
+    where: options.includeAllStatuses ? { slug } : { slug, status: CourseStatus.PUBLISHED },
+    include: options.includeAllStatuses
+      ? dashboardCourseInclude
+      : {
+          courseBookSource: dashboardCourseInclude.courseBookSource,
+          exams: {
+            where: { status: ExamStatus.PUBLISHED },
+            select: { id: true, title: true, passMark: true, timeLimitMinutes: true },
+          },
+          modules: {
+            where: { status: "PUBLISHED" },
+            include: dashboardCourseInclude.modules.include,
+            orderBy: { sortOrder: "asc" },
+          },
+          products: dashboardCourseInclude.products,
+        },
+  });
+}
+
+export async function getAdminDashboardCourses() {
+  return prisma.course.findMany({
+    include: {
+      modules: {
+        orderBy: { sortOrder: "asc" },
+        select: {
+          id: true,
+          title: true,
+          slug: true,
+          status: true,
+        },
+      },
+    },
+    orderBy: [{ status: "asc" }, { title: "asc" }],
   });
 }
 

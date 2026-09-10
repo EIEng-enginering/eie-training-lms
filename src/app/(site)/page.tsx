@@ -42,6 +42,13 @@ export default async function HomePage() {
               >
                 Preview sample material
               </Link>
+              <Link
+                href="/calculations"
+                className="rounded-full border border-[color:var(--primary)] bg-white px-6 py-4 text-sm font-semibold text-[color:var(--primary)] transition hover:bg-sky-50"
+              >
+                Calculations
+              </Link>
+
               {showSuperAdminButton ? (
                 <Link
                   href="/admin"
@@ -91,6 +98,71 @@ export default async function HomePage() {
               <p className="mt-4 text-sm leading-7 text-slate-600">{item.copy}</p>
             </article>
           ))}
+        </div>
+      </section>
+
+      <section className="container-shell">
+        <div className="surface-card grid gap-8 p-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
+          <div className="space-y-5">
+            <p className="eyebrow">EIE Short Courses</p>
+            <h2 className="font-[family-name:var(--font-display)] text-3xl font-bold uppercase leading-tight tracking-[0.04em] text-slate-900">
+              Tailored courses for industry needs.
+            </h2>
+            <p className="max-w-3xl text-sm leading-7 text-slate-600">
+              Mix and match proven modules to build practical training in process
+              safety, risk management and formal safety case for oil and gas,
+              LNG, petrochemical and chemical teams.
+            </p>
+            <div className="flex flex-wrap gap-4">
+              <Link
+                href="/short-courses"
+                className="rounded-full bg-[color:var(--primary)] px-6 py-4 text-sm font-semibold text-white transition hover:bg-[color:var(--primary-strong)]"
+              >
+                Explore short courses
+              </Link>
+              <a
+                href="/brochures/eie-short-course-brochure.pdf"
+                download
+                className="rounded-full border border-[color:var(--border)] bg-white/80 px-6 py-4 text-sm font-semibold text-slate-700 transition hover:border-[color:var(--primary)] hover:text-[color:var(--primary)]"
+              >
+                Download brochure
+              </a>
+            </div>
+          </div>
+          <div className="grid gap-4 sm:grid-cols-[1.1fr_0.9fr]">
+            <figure className="overflow-hidden rounded-md border border-[color:var(--border)] bg-white">
+              <img
+                src="/short-courses/front.png"
+                alt="EIE Short Courses promotional cover"
+                className="h-full max-h-[520px] w-full object-cover object-top"
+              />
+            </figure>
+            <div className="grid gap-4">
+              {[
+                {
+                  title: "Process safety",
+                  image: "/short-courses/process-safety.png",
+                },
+                {
+                  title: "HAZID",
+                  image: "/short-courses/hazid.png",
+                },
+                {
+                  title: "QRA",
+                  image: "/short-courses/qra.png",
+                },
+              ].map((item) => (
+                <figure key={item.title} className="overflow-hidden rounded-md border border-[color:var(--border)] bg-white">
+                  <img
+                    src={item.image}
+                    alt={`${item.title} short-course promotional sheet`}
+                    loading="lazy"
+                    className="h-32 w-full object-cover object-top"
+                  />
+                </figure>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
 

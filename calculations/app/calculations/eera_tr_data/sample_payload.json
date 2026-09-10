@@ -1,0 +1,94 @@
+{
+  "project_setup": {
+    "project_id": "EERATR-DEMO-001",
+    "project_name": "EERA TR Demonstration Project",
+    "facility_name": "North West Shelf Compression Platform",
+    "facility_type": "offshore_fixed",
+    "jurisdiction": "Australia / NOPSEMA",
+    "lifecycle_stage": "operations",
+    "prepared_by": "Portal User",
+    "checked_by": "",
+    "approved_by": "",
+    "maximum_credible_pob": 22,
+    "report_intent": "draft",
+    "study_reference": "006-26-07 Rev A"
+  },
+  "questionnaire": {
+    "questionnaire_version": "RevA",
+    "completed_by": "Portal User",
+    "answers": []
+  },
+  "areas": [
+    {
+      "area_id": "AREA-PROC-01",
+      "name": "Process Deck East",
+      "deck": "Process Deck",
+      "area_type": "process",
+      "capacity_persons": 24,
+      "normally_occupied": true,
+      "connected_route_nodes": ["NODE-PROC-01"]
+    },
+    {
+      "area_id": "AREA-TR-01",
+      "name": "Temporary Refuge",
+      "deck": "Accommodation Deck",
+      "area_type": "tr",
+      "capacity_persons": 70,
+      "normally_occupied": true,
+      "connected_route_nodes": ["NODE-TR-01"]
+    }
+  ],
+  "route_nodes": [
+    {"node_id": "NODE-PROC-01", "name": "Process corridor", "area_id": "AREA-PROC-01", "node_type": "corridor", "capacity_persons": 24},
+    {"node_id": "NODE-TR-01", "name": "TR access", "area_id": "AREA-TR-01", "node_type": "tr", "capacity_persons": 70}
+  ],
+  "route_edges": [
+    {"edge_id": "EDGE-001", "from_node": "NODE-PROC-01", "to_node": "NODE-TR-01", "length_m": 35.0, "width_m": 1.8, "route_type": "corridor", "capacity_persons_per_min": 32.0, "normally_available": true, "impairment_targets": ["primary_escape_route", "tr_access"]}
+  ],
+  "occupancy_groups": [
+    {"group_id": "OCC-001", "name": "Day operations crew", "count": 22, "start_area_id": "AREA-PROC-01", "operating_mode": "normal_operations", "mobility_class": "normal", "response_delay_profile_id": "DELAY-NORMAL"}
+  ],
+  "scenarios": [
+    {"scenario_id": "SCN-001", "title": "Gas release with smoke ingress concern", "hazard_type": "gas_release", "initiating_event": "Separator train release", "location_area_id": "AREA-PROC-01", "operating_mode": "normal_operations", "severity_class": "representative", "screened_in": true, "frequency_band": "credible", "consequence_dataset_ids": ["CONS-001"], "affected_targets": ["primary_escape_route", "tr"], "credited_barriers": ["gas_detection"], "degraded_barrier_cases": [], "common_cause_group": "GAS-001", "screening_reason": "Potential route impairment and TR smoke ingress."}
+  ],
+  "consequence_datasets": [
+    {"dataset_id": "CONS-001", "scenario_id": "SCN-001", "source_type": "imported", "model_tool": "PHAST", "model_version": "project_validated", "source_ref": "PHAST-STUDY-2026-01", "assumptions": ["Validated imported smoke ingress and thermal envelope data."], "target_values": [{"target_id": "TR-01", "parameter": "co_ppm", "value": 1200.0, "unit": "ppm"}]}
+  ],
+  "criteria_registry": [
+    {
+      "criterion_id": "ROUTE_THERMAL_001",
+      "target_type": "route",
+      "parameter": "thermal_kw_m2",
+      "limit_type": "threshold",
+      "limit_value": 4.7,
+      "unit": "kW/m2",
+      "exposure_duration_s": 60.0,
+      "source_ref": "EERA-TR-REV-A",
+      "active": true
+    },
+    {
+      "criterion_id": "ROUTE_VISIBILITY_001",
+      "target_type": "route",
+      "parameter": "visibility_m",
+      "limit_type": "threshold",
+      "limit_value": 10.0,
+      "unit": "m",
+      "exposure_duration_s": 120.0,
+      "source_ref": "EERA-TR-REV-A",
+      "active": true
+    },
+    {
+      "criterion_id": "TR_CO_001",
+      "target_type": "TR",
+      "parameter": "co_ppm",
+      "limit_type": "threshold",
+      "limit_value": 1200.0,
+      "unit": "ppm",
+      "exposure_duration_s": 900.0,
+      "source_ref": "EERA-TR-REV-A",
+      "active": true
+    }
+  ],
+  "selected_references": ["EERA-TR-REV-A", "NOPSEMA-OPGGS-2024", "HSE-PFEER"],
+  "notes_and_assumptions": ["Milestone 1 performs configuration, validation, and screening only.", "Downstream impairment, TR, evacuation, rescue, SCE, and ALARP calculations remain outside v0.1.1."]
+}

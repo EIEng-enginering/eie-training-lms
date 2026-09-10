@@ -28,8 +28,15 @@ export function getHashSlideNumber(hash: string, totalSlides: number) {
   return clampSlideNumber(Number(match[1]), totalSlides);
 }
 
-export function getTeacherNotesNarration(moduleTitle: string, slideNumber: number, notes: string[]) {
-  const cleanedNotes = notes.map((note) => note.trim()).filter(Boolean);
+export function getTeacherNotesNarration(
+  moduleTitle: string,
+  slideNumber: number,
+  notes: string[],
+  preferredNarration = "",
+) {
+  const cleanedNotes = preferredNarration.trim()
+    ? [preferredNarration.trim()]
+    : notes.map((note) => note.trim()).filter(Boolean);
 
   if (!cleanedNotes.length) {
     return "";

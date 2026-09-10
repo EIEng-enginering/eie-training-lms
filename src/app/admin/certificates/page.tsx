@@ -25,7 +25,7 @@ export default async function AdminCertificatesPage() {
                 {certificate.module?.title || certificate.course?.title} • {certificate.certificateNumber} • {dateFormatter(certificate.issuedAt)}
               </p>
             </div>
-            <Link href={`/api/certificates/${certificate.id}/download`} className="rounded-full border border-[color:var(--border)] px-4 py-2 text-sm font-semibold text-slate-700">
+            <Link href={`/api/certificate-download/${certificate.id}`} className="rounded-full border border-[color:var(--border)] px-4 py-2 text-sm font-semibold text-slate-700">
               Download
             </Link>
           </article>

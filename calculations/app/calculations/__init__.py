@@ -1,0 +1,1 @@
+"""Calculation module registry."""

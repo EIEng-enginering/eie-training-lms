@@ -3,7 +3,6 @@
 import { AuthError } from "next-auth";
 import { redirect } from "next/navigation";
 import { prisma } from "@/lib/prisma";
-import { getDefaultRedirectForRole } from "@/lib/auth-redirects";
 import { sendPasswordResetEmail, sendVerificationEmail } from "@/lib/email";
 import { hashPassword } from "@/lib/passwords";
 import { checkRateLimit } from "@/lib/rate-limit";
@@ -15,7 +14,6 @@ import {
   registerSchema,
   resetPasswordSchema,
 } from "@/lib/validators";
-import { safeRedirect } from "@/lib/utils";
 import { signIn } from "@/auth";
 
 function enforceActionRateLimit(
@@ -34,7 +32,7 @@ function enforceActionRateLimit(
 
 export async function loginAction(formData: FormData) {
   const parsed = loginSchema.safeParse({
-    email: formData.get("email"),
+    identifier: formData.get("identifier") ?? formData.get("email"),
     password: formData.get("password"),
     redirectTo: formData.get("redirectTo"),
   });
@@ -43,21 +41,22 @@ export async function loginAction(formData: FormData) {
     redirect("/login?error=invalid_input");
   }
 
-  enforceActionRateLimit(`login:${parsed.data.email.toLowerCase()}`, "/login");
+  const identifier = parsed.data.identifier;
 
-  const user = await prisma.user.findUnique({
+  enforceActionRateLimit(`login:${identifier}`, "/login");
+
+  const user = await prisma.user.findFirst({
     where: {
-      email: parsed.data.email.toLowerCase(),
+      OR: [{ email: identifier }, { username: identifier }],
     },
     select: {
+      email: true,
       accountStatus: true,
-      emailVerifiedAt: true,
-      role: true,
     },
   });
 
   if (user && user.accountStatus === "PENDING_VERIFICATION") {
-    redirect(`/login?error=email_not_verified&email=${encodeURIComponent(parsed.data.email)}`);
+    redirect(`/login?error=email_not_verified&email=${encodeURIComponent(user.email)}`);
   }
 
   if (user && user.accountStatus !== "ACTIVE") {
@@ -66,12 +65,9 @@ export async function loginAction(formData: FormData) {
 
   try {
     await signIn("credentials", {
-      email: parsed.data.email,
+      identifier,
       password: parsed.data.password,
-      redirectTo: safeRedirect(
-        parsed.data.redirectTo,
-        user ? getDefaultRedirectForRole(user.role) : "/dashboard",
-      ),
+      redirectTo: "/",
     });
   } catch (error) {
     if (error instanceof AuthError) {
@@ -87,6 +83,7 @@ export async function registerAction(formData: FormData) {
     firstName: formData.get("firstName"),
     lastName: formData.get("lastName"),
     email: formData.get("email"),
+    username: formData.get("username"),
     password: formData.get("password"),
     confirmPassword: formData.get("confirmPassword"),
     termsAccepted: formData.get("termsAccepted") === "on",
@@ -96,47 +93,77 @@ export async function registerAction(formData: FormData) {
     redirect("/register?error=invalid_input");
   }
 
-  enforceActionRateLimit(`register:${parsed.data.email.toLowerCase()}`, "/register", 3, 60 * 60 * 1000);
+  const email = parsed.data.email.toLowerCase();
+  const username = parsed.data.username.toLowerCase();
 
-  const existing = await prisma.user.findUnique({
-    where: { email: parsed.data.email },
+  enforceActionRateLimit(`register:${email}`, "/register", 3, 60 * 60 * 1000);
+  enforceActionRateLimit(`register-username:${username}`, "/register", 3, 60 * 60 * 1000);
+
+  const existing = await prisma.user.findFirst({
+    where: {
+      OR: [{ email }, { username }],
+    },
   });
 
   if (existing) {
+    if (existing.username === username && existing.email.toLowerCase() !== email) {
+      redirect("/register?error=username_exists");
+    }
+
+    if (
+      existing.accountStatus === "PENDING_VERIFICATION" &&
+      !existing.emailVerifiedAt
+    ) {
+      const passwordHash = await hashPassword(parsed.data.password);
+
+      await prisma.user.update({
+        where: { id: existing.id },
+        data: {
+          email,
+          username,
+          passwordHash,
+          firstName: parsed.data.firstName,
+          lastName: parsed.data.lastName,
+          accountStatus: "ACTIVE",
+          emailVerifiedAt: new Date(),
+          authVersion: { increment: 1 },
+          profile: {
+            upsert: {
+              create: {},
+              update: {},
+            },
+          },
+        },
+      });
+
+      await prisma.emailVerificationToken.deleteMany({
+        where: { userId: existing.id },
+      });
+
+      redirect("/login?registered=1");
+    }
+
     redirect("/register?error=email_exists");
   }
 
   const passwordHash = await hashPassword(parsed.data.password);
   const user = await prisma.user.create({
     data: {
-      email: parsed.data.email.toLowerCase(),
+      email,
+      username,
       passwordHash,
       firstName: parsed.data.firstName,
       lastName: parsed.data.lastName,
       role: "STUDENT",
-      accountStatus: "PENDING_VERIFICATION",
+      accountStatus: "ACTIVE",
+      emailVerifiedAt: new Date(),
       profile: {
         create: {},
       },
     },
   });
 
-  await prisma.emailVerificationToken.deleteMany({
-    where: { userId: user.id },
-  });
-
-  const token = createSecureToken();
-
-  await prisma.emailVerificationToken.create({
-    data: {
-      userId: user.id,
-      token: hashToken(token),
-      expiresAt: new Date(Date.now() + 1000 * 60 * 60 * 24),
-    },
-  });
-
-  await sendVerificationEmail(user.email, token);
-
+  await prisma.emailVerificationToken.deleteMany({ where: { userId: user.id } });
   redirect("/login?registered=1");
 }
 

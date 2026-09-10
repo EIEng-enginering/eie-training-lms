@@ -8,6 +8,7 @@ describe("registration validation", () => {
       firstName: "  Martin  ",
       lastName: "  Bardsley  ",
       email: "  CUSTOMER@Example.COM  ",
+      username: "  Demo.User_01  ",
       password: "StrongPassword123",
       confirmPassword: "StrongPassword123",
       termsAccepted: true,
@@ -16,6 +17,7 @@ describe("registration validation", () => {
     expect(parsed.firstName).toBe("Martin");
     expect(parsed.lastName).toBe("Bardsley");
     expect(parsed.email).toBe("customer@example.com");
+    expect(parsed.username).toBe("demo.user_01");
   });
 
   it("rejects missing terms acceptance", () => {
@@ -23,6 +25,7 @@ describe("registration validation", () => {
       firstName: "Martin",
       lastName: "Bardsley",
       email: "customer@example.com",
+      username: "martin",
       password: "StrongPassword123",
       confirmPassword: "StrongPassword123",
       termsAccepted: false,
@@ -36,12 +39,35 @@ describe("registration validation", () => {
       firstName: "Martin",
       lastName: "Bardsley",
       email: "strongpassword123@example.com",
+      username: "martin",
       password: "strongpassword123@example.com",
       confirmPassword: "strongpassword123@example.com",
       termsAccepted: true,
     });
 
     expect(parsed.success).toBe(false);
+  });
+
+  it("rejects invalid usernames and passwords matching usernames", () => {
+    expect(registerSchema.safeParse({
+      firstName: "Martin",
+      lastName: "Bardsley",
+      email: "customer@example.com",
+      username: "bad username",
+      password: "StrongPassword123",
+      confirmPassword: "StrongPassword123",
+      termsAccepted: true,
+    }).success).toBe(false);
+
+    expect(registerSchema.safeParse({
+      firstName: "Martin",
+      lastName: "Bardsley",
+      email: "customer@example.com",
+      username: "StrongPassword123",
+      password: "StrongPassword123",
+      confirmPassword: "StrongPassword123",
+      termsAccepted: true,
+    }).success).toBe(false);
   });
 });
 

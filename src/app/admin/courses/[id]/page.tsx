@@ -9,6 +9,7 @@ import { getCourseFormErrorMessage } from "@/lib/course-form";
 import { getModuleFormErrorMessage } from "@/lib/module-form";
 import { prisma } from "@/lib/prisma";
 import { requireRole } from "@/lib/session";
+import { dateFormatter } from "@/lib/utils";
 
 export default async function AdminCourseDetailPage({
   params,
@@ -23,6 +24,7 @@ export default async function AdminCourseDetailPage({
   const course = await prisma.course.findUnique({
     where: { id },
     include: {
+      courseBookSource: true,
       modules: {
         orderBy: { sortOrder: "asc" },
       },
@@ -34,6 +36,9 @@ export default async function AdminCourseDetailPage({
   }
 
   const errorMessage = getCourseFormErrorMessage(query.error) || getModuleFormErrorMessage(query.error);
+  const courseBookStatus = course.courseBookSource
+    ? `${course.courseBookSource.status.replaceAll("_", " ")} - ${course.courseBookSource.originalFileName ?? "Word course book"}`
+    : "Pending upload";
 
   return (
     <div className="space-y-8">
@@ -93,6 +98,41 @@ export default async function AdminCourseDetailPage({
             <SubmitButton label="Save course" pendingLabel="Saving..." />
           </div>
         </form>
+      </div>
+
+      <div className="surface-card p-8">
+        <h2 className="font-[family-name:var(--font-display)] text-2xl font-bold text-slate-900">
+          Enhanced course presentation
+        </h2>
+        <p className="mt-3 text-sm leading-7 text-slate-600">
+          The learner view now presents each PowerPoint slide as the visual anchor
+          with structured explanation, activity, source-note, and course-book areas.
+          The original PowerPoint remains private, and the Word course book upload
+          place is reserved for the next authoring step.
+        </p>
+        <div className="mt-5 grid gap-4 md:grid-cols-3">
+          <div className="rounded-2xl border border-sky-200 bg-sky-50 p-4 text-sm leading-7 text-sky-900">
+            <strong className="block text-slate-950">PowerPoint</strong>
+            Private source file with rendered secure slide images.
+          </div>
+          <div className="rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm leading-7 text-amber-950">
+            <strong className="block text-slate-950">Course book</strong>
+            {courseBookStatus}
+            {course.courseBookSource?.uploadedAt ? (
+              <span className="block">Uploaded {dateFormatter(course.courseBookSource.uploadedAt)}.</span>
+            ) : (
+              <span className="block">
+                Placeholder ready. Upload and matching workflow to be used when the
+                Word course books are available.
+              </span>
+            )}
+          </div>
+          <div className="rounded-2xl border border-emerald-200 bg-emerald-50 p-4 text-sm leading-7 text-emerald-950">
+            <strong className="block text-slate-950">Presentation</strong>
+            Course-book text is shown beside the PowerPoint slides and can be
+            downloaded as a PDF from the course front page when the PDF is generated.
+          </div>
+        </div>
       </div>
 
       <div className="surface-card p-8">

@@ -1,6 +1,12 @@
 import { notFound } from "next/navigation";
 import { SlideViewer } from "@/components/slide-viewer";
 import { canAccessModule } from "@/lib/access";
+import {
+  buildCourseBookSectionsFromJson,
+  buildEnhancedSlideContent,
+  matchCourseBookSectionToSlide,
+} from "@/lib/enhanced-course-content";
+import { isAdminRole } from "@/lib/permissions";
 import { loadRenderedSlides } from "@/lib/pptx";
 import { prisma } from "@/lib/prisma";
 import { requireUser } from "@/lib/session";
@@ -15,8 +21,21 @@ export default async function DashboardLearnPage({
   const moduleRecord = await prisma.module.findUnique({
     where: { slug: moduleSlug },
     include: {
-      course: true,
+      course: {
+        include: {
+          courseBookSource: {
+            select: {
+              extractedTextJson: true,
+              originalFileName: true,
+              status: true,
+            },
+          },
+        },
+      },
       lessonAssets: {
+        where: {
+          status: "READY",
+        },
         orderBy: { createdAt: "desc" },
         take: 1,
       },
@@ -27,7 +46,7 @@ export default async function DashboardLearnPage({
     notFound();
   }
 
-  if (moduleRecord.status !== "PUBLISHED" || moduleRecord.course.status !== "PUBLISHED") {
+  if (!isAdminRole(user.role) && (moduleRecord.status !== "PUBLISHED" || moduleRecord.course.status !== "PUBLISHED")) {
     notFound();
   }
 
@@ -69,6 +88,11 @@ export default async function DashboardLearnPage({
     );
   }
 
+  const courseBookSections = buildCourseBookSectionsFromJson(
+    moduleRecord.course.courseBookSource?.extractedTextJson,
+  );
+  const totalSlides = rendered.slides.length;
+
   return (
     <SlideViewer
       moduleId={moduleRecord.id}
@@ -80,6 +104,20 @@ export default async function DashboardLearnPage({
         bulletPoints: slide.bulletPoints,
         notes: slide.notes,
         hasImage: Boolean(slide.imagePath),
+        enhancedContent: buildEnhancedSlideContent({
+          moduleTitle: moduleRecord.title,
+          slideTitle: slide.title,
+          slideNumber: slide.slideNumber,
+          bulletPoints: slide.bulletPoints,
+          notes: slide.notes,
+          courseBookSection: matchCourseBookSectionToSlide({
+            sections: courseBookSections,
+            slideTitle: slide.title,
+            bulletPoints: slide.bulletPoints,
+            slideNumber: slide.slideNumber,
+            totalSlides,
+          }),
+        }),
       }))}
       initialSlide={progress?.lastSlideViewed || 1}
       imageWidth={rendered.imageWidth}

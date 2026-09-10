@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useEffectEvent, useMemo, useRef, useState } from "react";
+import type { EnhancedSlideContent } from "@/lib/enhanced-course-content";
 import {
   clampSlideNumber,
   getHashSlideNumber,
@@ -16,6 +17,7 @@ type Slide = {
   bulletPoints: string[];
   notes: string[];
   hasImage: boolean;
+  enhancedContent?: EnhancedSlideContent;
 };
 
 type SlideViewerProps = {
@@ -29,6 +31,7 @@ type SlideViewerProps = {
 };
 
 type ReadAloudState = "idle" | "speaking" | "paused";
+type SidePanelMode = "book" | "guide" | "notes" | "sources";
 
 function isEditingTarget(target: EventTarget | null) {
   if (!(target instanceof HTMLElement)) {
@@ -71,6 +74,7 @@ export function SlideViewer({
   );
   const [isBrowserFullscreen, setIsBrowserFullscreen] = useState(false);
   const [readAloudState, setReadAloudState] = useState<ReadAloudState>("idle");
+  const [sidePanelMode, setSidePanelMode] = useState<SidePanelMode>("book");
   const rootRef = useRef<HTMLDivElement | null>(null);
   const speechSynthesisRef = useRef<SpeechSynthesis | null>(null);
   const utteranceRef = useRef<SpeechSynthesisUtterance | null>(null);
@@ -86,9 +90,79 @@ export function SlideViewer({
     ? `/api/modules/${moduleId}/slides/${slide.slideNumber}`
     : `/api/modules/${moduleId}/slides/1`;
   const teacherNotesNarration = useMemo(
-    () => getTeacherNotesNarration(moduleTitle, slide.slideNumber, slide.notes),
-    [moduleTitle, slide.notes, slide.slideNumber],
+    () =>
+      getTeacherNotesNarration(
+        moduleTitle,
+        slide.slideNumber,
+        slide.notes,
+        slide.enhancedContent?.narrationText ?? "",
+      ),
+    [moduleTitle, slide.enhancedContent?.narrationText, slide.notes, slide.slideNumber],
   );
+  const sourceNotes = useMemo(
+    () => slide.enhancedContent?.sourceNotes ?? [],
+    [slide.enhancedContent?.sourceNotes],
+  );
+  const courseBook = slide.enhancedContent?.courseBook ?? null;
+  const visibleTabNarration = useMemo(() => {
+    if (sidePanelMode === "book") {
+      if (!courseBook) {
+        return "";
+      }
+
+      return [
+        `Course book section for slide ${slide.slideNumber}.`,
+        `Slide title. ${slide.title}`,
+        courseBook.title !== slide.title ? `Book chapter. ${courseBook.title}` : "",
+        ...courseBook.paragraphs,
+      ]
+        .map((item) => item.trim())
+        .filter(Boolean)
+        .join(" ");
+    }
+
+    if (sidePanelMode === "guide") {
+      return [
+        `Learning guide for slide ${slide.slideNumber}.`,
+        slide.enhancedContent?.keyIdea ? `Key idea. ${slide.enhancedContent.keyIdea}` : "",
+        slide.enhancedContent?.narrationText
+          ? `Explanation. ${slide.enhancedContent.narrationText}`
+          : "",
+        slide.enhancedContent?.activityPrompt
+          ? `Learner activity. ${slide.enhancedContent.activityPrompt}`
+          : "",
+        slide.enhancedContent?.misconceptionPrompt
+          ? `Boundary check. ${slide.enhancedContent.misconceptionPrompt}`
+          : "",
+        slide.enhancedContent?.transitionText
+          ? `Transition. ${slide.enhancedContent.transitionText}`
+          : "",
+      ]
+        .map((item) => item.trim())
+        .filter(Boolean)
+        .join(" ");
+    }
+
+    if (sidePanelMode === "sources") {
+      return sourceNotes.length
+        ? [`Source notes for slide ${slide.slideNumber}.`, ...sourceNotes].join(" ")
+        : "";
+    }
+
+    return teacherNotesNarration;
+  }, [
+    courseBook,
+    sidePanelMode,
+    slide.enhancedContent?.activityPrompt,
+    slide.enhancedContent?.keyIdea,
+    slide.enhancedContent?.misconceptionPrompt,
+    slide.enhancedContent?.narrationText,
+    slide.enhancedContent?.transitionText,
+    slide.slideNumber,
+    slide.title,
+    sourceNotes,
+    teacherNotesNarration,
+  ]);
 
   const goToIndex = (nextIndex: number) => {
     const maxIndex = Math.max(0, slides.length - 1);
@@ -212,14 +286,23 @@ export function SlideViewer({
   }, [slide]);
 
   useEffect(() => {
-    if (!slide) {
+    if (!slide || typeof window === "undefined") {
       return;
     }
 
     const startedAt = Date.now();
+    let persisted = false;
+    const progressTimer = window.setTimeout(() => {
+      persisted = true;
+      persistProgress(slide.slideNumber, startedAt);
+    }, 5000);
 
     return () => {
-      persistProgress(slide.slideNumber, startedAt);
+      window.clearTimeout(progressTimer);
+
+      if (!persisted) {
+        persistProgress(slide.slideNumber, startedAt);
+      }
     };
   }, [slide]);
 
@@ -231,6 +314,15 @@ export function SlideViewer({
       setReadAloudState("idle");
     }
   }, [slide.slideNumber]);
+
+  useEffect(() => {
+    if (spokenSlideRef.current !== null) {
+      speechSynthesisRef.current?.cancel();
+      utteranceRef.current = null;
+      spokenSlideRef.current = null;
+      setReadAloudState("idle");
+    }
+  }, [sidePanelMode]);
 
   useEffect(() => {
     if (typeof window === "undefined") {
@@ -311,13 +403,13 @@ export function SlideViewer({
   const startReadingTeacherNotes = () => {
     const synthesis = speechSynthesisRef.current;
 
-    if (!synthesis || !teacherNotesNarration) {
+    if (!synthesis || !visibleTabNarration) {
       return;
     }
 
     synthesis.cancel();
 
-    const utterance = new SpeechSynthesisUtterance(teacherNotesNarration);
+    const utterance = new SpeechSynthesisUtterance(visibleTabNarration);
     utterance.rate = 1;
     utterance.onstart = () => {
       setReadAloudState("speaking");
@@ -348,7 +440,7 @@ export function SlideViewer({
   const toggleTeacherNotesAudio = () => {
     const synthesis = speechSynthesisRef.current;
 
-    if (!synthesis || !teacherNotesNarration) {
+    if (!synthesis || !visibleTabNarration) {
       return;
     }
 
@@ -382,14 +474,14 @@ export function SlideViewer({
       : readAloudState === "paused"
         ? "Resume"
         : "Read aloud";
-  const isReadAloudDisabled = !teacherNotesNarration;
+  const isReadAloudDisabled = !visibleTabNarration;
   const readAloudTitle = isReadAloudDisabled
-    ? "No teacher notes are available for this slide"
+    ? "No readable text is available in the current tab"
     : readAloudState === "speaking"
-      ? "Pause reading the teacher notes"
+      ? "Pause reading the current tab"
       : readAloudState === "paused"
-        ? "Resume reading the teacher notes"
-        : "Read the teacher notes aloud";
+        ? "Resume reading the current tab"
+        : "Read the current tab aloud";
 
   return (
     <div ref={rootRef} className="fixed inset-0 z-50 overflow-hidden bg-slate-950 text-white">
@@ -421,9 +513,29 @@ export function SlideViewer({
                       className="bg-white object-contain"
                     />
                   ) : (
-                    <div className="grid min-h-[420px] place-items-center px-8 py-12 text-center text-sm leading-7 text-slate-500">
-                      This lesson asset does not yet include a rendered slide image. Re-upload the
-                      PowerPoint to generate the full visual lesson view.
+                    <div className="flex min-h-[420px] flex-col justify-center overflow-y-auto bg-white px-8 py-10 text-slate-900 sm:px-12">
+                      <div className="text-xs font-semibold uppercase tracking-[0.18em] text-[color:var(--primary)]">
+                        Slide {slide.slideNumber}
+                      </div>
+                      <h2 className="mt-4 max-w-4xl text-3xl font-bold leading-tight text-slate-950 sm:text-5xl">
+                        {slide.title}
+                      </h2>
+                      {slide.bulletPoints.length ? (
+                        <ul className="mt-8 max-w-4xl space-y-4 text-lg leading-8 text-slate-700 sm:text-xl">
+                          {slide.bulletPoints.map((point, index) => (
+                            <li key={`${slide.slideNumber}-fallback-point-${index}`} className="flex gap-3">
+                              <span className="mt-3 size-2 shrink-0 rounded-full bg-[color:var(--primary)]" />
+                              <span>{point}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      ) : (
+                        <p className="mt-8 max-w-3xl text-lg leading-8 text-slate-600">
+                          This text-only lesson asset does not include slide bullet content yet.
+                          Re-upload the PowerPoint from the admin dashboard to generate the full
+                          visual lesson view.
+                        </p>
+                      )}
                     </div>
                   )}
                 </div>
@@ -434,7 +546,12 @@ export function SlideViewer({
           <aside className="min-h-0">
             <section className="flex h-full min-h-0 flex-col rounded-[2rem] border border-white/10 bg-white/96 p-5 text-slate-900 shadow-[0_24px_48px_rgba(0,0,0,0.18)]">
               <div className="flex items-center justify-between gap-3">
-                <h3 className="text-xl font-bold text-slate-900">Teacher notes</h3>
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[color:var(--primary)]">
+                    Structured lesson
+                  </p>
+                  <h3 className="text-xl font-bold text-slate-900">Slide {slide.slideNumber}</h3>
+                </div>
                 <button
                   type="button"
                   onClick={toggleTeacherNotesAudio}
@@ -447,21 +564,171 @@ export function SlideViewer({
                 </button>
               </div>
 
+              <div className="mt-4 grid grid-cols-4 gap-2 rounded-full bg-slate-100 p-1 text-xs font-semibold">
+                {[
+                  ["book", "Book"],
+                  ["guide", "Guide"],
+                  ["notes", "Notes"],
+                  ["sources", "Sources"],
+                ].map(([mode, label]) => (
+                  <button
+                    key={mode}
+                    type="button"
+                    onClick={() => setSidePanelMode(mode as SidePanelMode)}
+                    className={`rounded-full px-3 py-2 transition ${
+                      sidePanelMode === mode
+                        ? "bg-white text-[color:var(--primary)] shadow-sm"
+                        : "text-slate-600 hover:text-slate-900"
+                    }`}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
+
               <div className="mt-5 min-h-0 space-y-4 overflow-y-auto pr-1">
-                {slide.notes.length ? (
-                  slide.notes.map((note, index) => (
-                    <div
-                      key={`${slide.slideNumber}-note-${index}`}
-                      className="rounded-[1.5rem] border border-slate-200 bg-slate-50 px-4 py-4 text-sm leading-7 text-slate-700"
-                    >
-                      {note}
+                {sidePanelMode === "book" ? (
+                  courseBook ? (
+                    <>
+                      <div className="rounded-[1.5rem] border border-sky-200 bg-sky-50 px-4 py-4">
+                        <div className="flex flex-wrap items-start justify-between gap-3">
+                          <div>
+                            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-sky-700">
+                              Course book section
+                            </p>
+                            <h4 className="mt-2 text-base font-bold leading-6 text-slate-950">
+                              {slide.title}
+                            </h4>
+                            {courseBook.title !== slide.title ? (
+                              <p className="mt-2 text-xs leading-5 text-sky-800">
+                                Book chapter: {courseBook.title}
+                              </p>
+                            ) : null}
+                          </div>
+                          <span className="rounded-full border border-sky-200 bg-white px-3 py-1 text-[0.68rem] font-semibold uppercase tracking-[0.12em] text-sky-800">
+                            {courseBook.matchStatus === "matched" ? "Matched" : "Suggested"}
+                          </span>
+                        </div>
+                        <p className="mt-3 text-xs leading-6 text-sky-950">
+                          {slide.enhancedContent?.bookPlaceholder}
+                        </p>
+                        <p className="mt-2 text-xs leading-6 text-sky-800">
+                          {courseBook.paragraphs.length} book paragraphs are shown for this slide.
+                        </p>
+                      </div>
+                      {courseBook.paragraphs.length ? (
+                        courseBook.paragraphs.map((paragraph, index) => (
+                          <p
+                            key={`${slide.slideNumber}-book-${courseBook.sortOrder}-${index}`}
+                            className="rounded-[1.25rem] border border-slate-200 bg-white px-4 py-4 text-sm leading-7 text-slate-700"
+                          >
+                            {paragraph}
+                          </p>
+                        ))
+                      ) : (
+                        <div className="rounded-[1.5rem] border border-dashed border-slate-300 bg-slate-50 px-4 py-4 text-sm leading-7 text-slate-500">
+                          This matched course-book heading does not contain paragraph text yet.
+                          Use the Guide tab for the slide explanation and activity.
+                        </div>
+                      )}
+                      <div className="rounded-[1.5rem] border border-slate-200 bg-slate-50 px-4 py-4 text-xs leading-6 text-slate-600">
+                        The course book PDF is available from the protected course module page for
+                        enrolled learners and authorised administrators.
+                      </div>
+                    </>
+                  ) : (
+                    <div className="rounded-[1.5rem] border border-dashed border-slate-300 bg-slate-50 px-4 py-4 text-sm leading-7 text-slate-500">
+                      No course-book section is available for this slide yet.
                     </div>
-                  ))
-                ) : (
-                  <div className="rounded-[1.5rem] border border-dashed border-slate-300 bg-slate-50 px-4 py-4 text-sm leading-7 text-slate-500">
-                    No teacher notes were found for this slide in the uploaded PowerPoint file.
-                  </div>
-                )}
+                  )
+                ) : null}
+
+                {sidePanelMode === "guide" ? (
+                  <>
+                    <div className="rounded-[1.5rem] border border-slate-200 bg-slate-50 px-4 py-4">
+                      <p className="text-xs font-semibold uppercase tracking-[0.16em] text-slate-500">
+                        Key idea
+                      </p>
+                      <p className="mt-2 text-sm leading-7 text-slate-800">
+                        {slide.enhancedContent?.keyIdea || slide.title}
+                      </p>
+                    </div>
+                    <div className="rounded-[1.5rem] border border-slate-200 bg-white px-4 py-4">
+                      <p className="text-xs font-semibold uppercase tracking-[0.16em] text-slate-500">
+                        Explanation
+                      </p>
+                      {slide.enhancedContent?.narrationText ? (
+                        <p className="mt-2 text-sm leading-7 text-slate-700">
+                          {slide.enhancedContent.narrationText}
+                        </p>
+                      ) : (
+                        <p className="mt-2 text-sm leading-7 text-slate-500">
+                          Use the Notes tab for the extracted PowerPoint speaker notes.
+                        </p>
+                      )}
+                    </div>
+                    <div className="rounded-[1.5rem] border border-orange-200 bg-orange-50 px-4 py-4">
+                      <p className="text-xs font-semibold uppercase tracking-[0.16em] text-orange-700">
+                        Learner activity
+                      </p>
+                      <p className="mt-2 text-sm leading-7 text-orange-950">
+                        {slide.enhancedContent?.activityPrompt}
+                      </p>
+                    </div>
+                    <div className="rounded-[1.5rem] border border-amber-200 bg-amber-50 px-4 py-4">
+                      <p className="text-xs font-semibold uppercase tracking-[0.16em] text-amber-700">
+                        Boundary check
+                      </p>
+                      <p className="mt-2 text-sm leading-7 text-amber-950">
+                        {slide.enhancedContent?.misconceptionPrompt}
+                      </p>
+                    </div>
+                    {slide.enhancedContent?.transitionText ? (
+                      <div className="rounded-[1.5rem] border border-slate-200 bg-slate-50 px-4 py-4">
+                        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-slate-500">
+                          Transition
+                        </p>
+                        <p className="mt-2 text-sm leading-7 text-slate-700">
+                          {slide.enhancedContent.transitionText}
+                        </p>
+                      </div>
+                    ) : null}
+                  </>
+                ) : null}
+
+                {sidePanelMode === "notes" ? (
+                  slide.notes.length ? (
+                    slide.notes.map((note, index) => (
+                      <div
+                        key={`${slide.slideNumber}-note-${index}`}
+                        className="rounded-[1.5rem] border border-slate-200 bg-slate-50 px-4 py-4 text-sm leading-7 text-slate-700"
+                      >
+                        {note}
+                      </div>
+                    ))
+                  ) : (
+                    <div className="rounded-[1.5rem] border border-dashed border-slate-300 bg-slate-50 px-4 py-4 text-sm leading-7 text-slate-500">
+                      No teacher notes were found for this slide in the uploaded PowerPoint file.
+                    </div>
+                  )
+                ) : null}
+
+                {sidePanelMode === "sources" ? (
+                  sourceNotes.length ? (
+                    sourceNotes.map((note, index) => (
+                      <div
+                        key={`${slide.slideNumber}-source-${index}`}
+                        className="rounded-[1.5rem] border border-slate-200 bg-slate-50 px-4 py-4 text-sm leading-7 text-slate-700"
+                      >
+                        {note}
+                      </div>
+                    ))
+                  ) : (
+                    <div className="rounded-[1.5rem] border border-dashed border-slate-300 bg-slate-50 px-4 py-4 text-sm leading-7 text-slate-500">
+                      No source notes have been extracted for this slide.
+                    </div>
+                  )
+                ) : null}
               </div>
             </section>
           </aside>

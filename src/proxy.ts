@@ -2,6 +2,7 @@ import { Role } from "@prisma/client";
 import { NextResponse } from "next/server";
 import { auth } from "@/auth";
 import { hasAnyRole } from "@/lib/permissions";
+import { CALCULATION_ALLOWED_ROLES } from "@/lib/calculations/roles";
 
 const roleMatrix = [
   {
@@ -15,6 +16,10 @@ const roleMatrix = [
   {
     prefix: "/admin",
     roles: [Role.ADMIN, Role.SUPER_ADMIN],
+  },
+  {
+    prefix: "/calculations",
+    roles: [...CALCULATION_ALLOWED_ROLES],
   },
 ];
 
@@ -41,5 +46,5 @@ export default auth((request) => {
 });
 
 export const config = {
-  matcher: ["/dashboard/:path*", "/trainer/:path*", "/admin/:path*"],
+  matcher: ["/dashboard/:path*", "/trainer/:path*", "/admin/:path*", "/calculations", "/calculations/:path*"],
 };

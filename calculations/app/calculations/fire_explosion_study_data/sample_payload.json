@@ -1,0 +1,189 @@
+{
+  "project_setup": {
+    "project_id": "FEA-DEMO-001",
+    "study_title": "Fire and Explosion Study Draft",
+    "facility_name": "Representative FPSO",
+    "facility_type": "FPSO",
+    "lifecycle_stage": "End FEED",
+    "prepared_by": "Portal User",
+    "checked_by": "",
+    "approved_by": "",
+    "report_intent": "draft",
+    "study_status": "draft"
+  },
+  "study_basis": {
+    "study_objective": "Identify representative fire and explosion scenarios, consequence screening outputs, existing barriers, and follow-up study actions for the facility basis of design using the portal's existing consequence methods.",
+    "study_scope": "Process topsides, utilities, turret/riser interface, flare/vent interface, offloading interface, accommodation/TR interfaces, and key escalation-sensitive external interfaces.",
+    "release_basis_mode": "reviewed_manual_or_calculated_source_terms",
+    "include_dispersion": "yes",
+    "include_jet_fire": "yes",
+    "include_explosion_screening": "yes",
+    "authoritative_output_mode": "reviewed_scenarios_are_authoritative",
+    "draft_generation_mode": "source_assisted",
+    "detailed_explosion_mode": "screening_only_in_v0_1_0",
+    "impairment_note": "Impairment, TR survivability, evacuation timing, and structural response remain follow-up analyses outside this release.",
+    "analysis_basis_notes": [
+      "Use uploaded basis documents to assemble an editable draft study and reviewed scenario register.",
+      "Use existing website methods for release-flow support, gas dispersion, jet-fire screening, and engineering explosion screening."
+    ]
+  },
+  "uploaded_source_refs": [
+    {
+      "source_ref_id": "SRC-METHOD-001",
+      "source_name": "Fire and Explosion Study Methodology",
+      "source_role": "methodology",
+      "source_type": "docx",
+      "section_ref": "Study method basis",
+      "evidence_snippet": "Methodology basis for fire and explosion study structure, representative scenarios, and outputs.",
+      "selected_for_drafting": true
+    },
+    {
+      "source_ref_id": "SRC-BOD-001",
+      "source_name": "Basis of Design",
+      "source_role": "basis_of_design",
+      "source_type": "docx",
+      "section_ref": "Facility basis",
+      "evidence_snippet": "FPSO process, utilities, turret, offloading, and accommodation basis information.",
+      "selected_for_drafting": true
+    },
+    {
+      "source_ref_id": "SRC-APP-001",
+      "source_name": "Forward Flare Appendix",
+      "source_role": "layout_appendix",
+      "source_type": "docx",
+      "section_ref": "Forward flare appendix",
+      "evidence_snippet": "Forward flare layout, elevation, and interface context.",
+      "selected_for_drafting": true
+    }
+  ],
+  "facility_areas": [
+    {
+      "area_id": "AREA-TUR",
+      "name": "Turret and Riser Area",
+      "area_type": "turret",
+      "deck": "Main deck",
+      "source_x_m": -10.0,
+      "source_y_m": 0.0,
+      "notes": "Representative turret/riser release origin."
+    },
+    {
+      "area_id": "AREA-GCX",
+      "name": "Gas Compression and Process Area",
+      "area_type": "compression",
+      "deck": "Process deck",
+      "source_x_m": 20.0,
+      "source_y_m": 5.0,
+      "notes": "Representative gas compression release origin."
+    },
+    {
+      "area_id": "AREA-UTL",
+      "name": "Utilities Area",
+      "area_type": "utilities",
+      "deck": "Utilities deck",
+      "source_x_m": 55.0,
+      "source_y_m": -8.0,
+      "notes": "Representative utilities support area."
+    },
+    {
+      "area_id": "AREA-OFL",
+      "name": "Offloading Station",
+      "area_type": "offloading",
+      "deck": "Stern deck",
+      "source_x_m": 110.0,
+      "source_y_m": 0.0,
+      "notes": "Representative offloading interface."
+    },
+    {
+      "area_id": "AREA-ACC",
+      "name": "Accommodation and Temporary Refuge Interface",
+      "area_type": "accommodation",
+      "deck": "Upper deck",
+      "source_x_m": 80.0,
+      "source_y_m": 18.0,
+      "notes": "Representative occupied interface."
+    },
+    {
+      "area_id": "AREA-FLR",
+      "name": "Forward Flare Interface",
+      "area_type": "flare",
+      "deck": "Forward structure",
+      "source_x_m": 145.0,
+      "source_y_m": 12.0,
+      "notes": "Representative flare/vent interface."
+    }
+  ],
+  "operating_modes": [
+    {
+      "mode_id": "MODE-NORMAL",
+      "name": "Normal operations",
+      "description": "Steady-state production operations."
+    },
+    {
+      "mode_id": "MODE-STARTUP",
+      "name": "Startup / shutdown",
+      "description": "Transient operational mode."
+    },
+    {
+      "mode_id": "MODE-MAINT",
+      "name": "Maintenance / SIMOPS",
+      "description": "Maintenance and simultaneous operations mode."
+    },
+    {
+      "mode_id": "MODE-OFFLOAD",
+      "name": "Offloading",
+      "description": "Marine offloading mode."
+    }
+  ],
+  "hazardous_materials": [
+    {
+      "material_id": "MAT-GAS",
+      "name": "Process Gas",
+      "representative_substance": "Methane-rich gas",
+      "phase": "gas",
+      "hazard_class": "flammable_gas",
+      "molecular_weight_g_mol": 18.5,
+      "k_ratio": 1.28,
+      "gas_constant_j_kgk": 449.0,
+      "liquid_density_kg_m3": 650.0,
+      "lower_heating_value_mj_kg": 48.0,
+      "flammable_endpoint_ppm": 25000.0,
+      "toxic_endpoint_ppm": 1500.0,
+      "composition_lines": [
+        "Methane,16.043,0.90",
+        "Ethane,30.070,0.06",
+        "Carbon Dioxide,44.010,0.02",
+        "Nitrogen,28.014,0.02"
+      ],
+      "notes": "Representative gas for process and turret/riser release screening."
+    },
+    {
+      "material_id": "MAT-LIQ",
+      "name": "Stabilised Crude / Condensate",
+      "representative_substance": "Crude / condensate pseudo-component",
+      "phase": "liquid",
+      "hazard_class": "flammable_liquid",
+      "molecular_weight_g_mol": 140.0,
+      "k_ratio": null,
+      "gas_constant_j_kgk": null,
+      "liquid_density_kg_m3": 700.0,
+      "lower_heating_value_mj_kg": 42.8,
+      "flammable_endpoint_ppm": 25000.0,
+      "toxic_endpoint_ppm": null,
+      "composition_lines": [],
+      "notes": "Representative liquid for offloading release screening."
+    }
+  ],
+  "fire_explosion_scenarios": [],
+  "action_register": [],
+  "assumptions_and_limitations": [
+    "Reviewed scenarios remain authoritative in this release.",
+    "Explosion screening is preliminary engineering screening only in v0.1.0.",
+    "Detailed CFD, detailed explosion response, and impairment timing remain follow-up analyses."
+  ],
+  "selected_references": [
+    "T-004-26-02-Book-Fire and Explosion study Rev C",
+    "EIE-26-02 Koruha Deep FPSO Basis of Design Rev A",
+    "Forward Flare Appendix Rev B",
+    "Fire and Explosion Study using portal screening methods"
+  ]
+}

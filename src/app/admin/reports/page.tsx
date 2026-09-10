@@ -6,7 +6,7 @@ import { prisma } from "@/lib/prisma";
 import { dateFormatter } from "@/lib/utils";
 
 export default async function AdminReportsPage() {
-  const [metrics, examAttempts] = await Promise.all([
+  const [metrics, examAttempts, moduleProgressRows] = await Promise.all([
     getAdminOverviewMetrics(),
     prisma.examAttempt.findMany({
       include: {
@@ -27,6 +27,29 @@ export default async function AdminReportsPage() {
       },
       orderBy: [{ submittedAt: "desc" }, { startedAt: "desc" }],
     }),
+    prisma.moduleProgress.findMany({
+      include: {
+        user: {
+          select: {
+            firstName: true,
+            lastName: true,
+            email: true,
+          },
+        },
+        module: {
+          select: {
+            title: true,
+            course: {
+              select: {
+                title: true,
+              },
+            },
+          },
+        },
+      },
+      orderBy: { updatedAt: "desc" },
+      take: 25,
+    }),
   ]);
 
   const examProgressRows = buildExamProgressRows(
@@ -45,6 +68,9 @@ export default async function AdminReportsPage() {
   );
   const completedAttempts = examAttempts.filter((attempt) => attempt.submittedAt);
   const passedAttempts = completedAttempts.filter((attempt) => attempt.passed);
+  const activeModuleProgressCount = moduleProgressRows.filter(
+    (progress) => progress.status !== "NOT_STARTED",
+  ).length;
   const averageScore = completedAttempts.length
     ? (
         completedAttempts.reduce(
@@ -70,6 +96,66 @@ export default async function AdminReportsPage() {
         <MetricCard label="Learners Examined" value={`${new Set(examAttempts.map((attempt) => attempt.userId)).size}`} />
         <MetricCard label="Exam Passes" value={`${passedAttempts.length}`} />
         <MetricCard label="Average Exam Score" value={averageScore ? `${averageScore}%` : "No scores"} />
+        <MetricCard label="Course Activity" value={`${activeModuleProgressCount}`} />
+      </div>
+
+      <div className="surface-card p-8">
+        <h2 className="font-[family-name:var(--font-display)] text-2xl font-bold text-slate-900">
+          Learner course activity
+        </h2>
+        <p className="mt-3 text-sm leading-7 text-slate-600">
+          This view shows recent module viewing progress recorded by the secure
+          lesson player.
+        </p>
+        <div className="mt-6 overflow-x-auto">
+          <table className="min-w-full text-left text-sm text-slate-700">
+            <thead>
+              <tr className="border-b border-[color:var(--border)] text-slate-500">
+                <th className="px-3 py-3 font-medium">Learner</th>
+                <th className="px-3 py-3 font-medium">Course</th>
+                <th className="px-3 py-3 font-medium">Module</th>
+                <th className="px-3 py-3 font-medium">Slides viewed</th>
+                <th className="px-3 py-3 font-medium">Last slide</th>
+                <th className="px-3 py-3 font-medium">Status</th>
+                <th className="px-3 py-3 font-medium">Time spent</th>
+                <th className="px-3 py-3 font-medium">Latest activity</th>
+              </tr>
+            </thead>
+            <tbody>
+              {moduleProgressRows.length ? (
+                moduleProgressRows.map((progress) => {
+                  const viewedSlides = Array.isArray(progress.viewedSlidesJson)
+                    ? progress.viewedSlidesJson.filter((slide) => typeof slide === "number")
+                    : [];
+
+                  return (
+                    <tr key={progress.id} className="border-b border-slate-100">
+                      <td className="px-3 py-3">
+                        <div className="font-medium text-slate-900">
+                          {`${progress.user.firstName} ${progress.user.lastName}`.trim()}
+                        </div>
+                        <div className="text-xs text-slate-500">{progress.user.email}</div>
+                      </td>
+                      <td className="px-3 py-3">{progress.module.course.title}</td>
+                      <td className="px-3 py-3">{progress.module.title}</td>
+                      <td className="px-3 py-3">{viewedSlides.length}</td>
+                      <td className="px-3 py-3">{progress.lastSlideViewed}</td>
+                      <td className="px-3 py-3">{progress.status.replaceAll("_", " ")}</td>
+                      <td className="px-3 py-3">{Math.round(progress.timeSpentSeconds / 60)} min</td>
+                      <td className="px-3 py-3">{dateFormatter(progress.updatedAt)}</td>
+                    </tr>
+                  );
+                })
+              ) : (
+                <tr>
+                  <td colSpan={8} className="px-3 py-6 text-slate-500">
+                    No module activity has been recorded yet.
+                  </td>
+                </tr>
+              )}
+            </tbody>
+          </table>
+        </div>
       </div>
 
       <div className="surface-card p-8">

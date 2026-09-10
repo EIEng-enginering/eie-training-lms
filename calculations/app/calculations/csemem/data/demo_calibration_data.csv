@@ -1,0 +1,5 @@
+banner,DEMONSTRATION DATA ONLY - NOT FOR DESIGN USE.
+validation_case_name,module_type,gas_type,cloud_volume_m3,confinement_category,congestion_category,ignition_location,target_distance_m,reference_pressure_kpa,reference_impulse_kpa_ms,bst_predicted_pressure_kpa,bst_predicted_impulse_kpa_ms,tno_predicted_pressure_kpa,tno_predicted_impulse_kpa_ms,pressure_correction_factor,impulse_correction_factor,source,quality_rating,notes
+Pipe Deck Demo 1,Open Pipe Deck,Methane,180,open,medium,centre,20,115,1200,102,1080,95,1010,1.13,1.11,Demo benchmark,C,Demonstration case
+Compression Demo 1,Compression Module,Propane,120,partially confined,high,end,15,240,2700,205,2320,188,2150,1.17,1.16,Demo benchmark,B,Demonstration case
+Separator Demo 1,Separator Module,Methane,95,confined,medium,corner,18,145,1650,132,1490,128,1465,1.10,1.11,Demo benchmark,C,Demonstration case

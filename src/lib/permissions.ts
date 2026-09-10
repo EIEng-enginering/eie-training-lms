@@ -15,6 +15,10 @@ export function hasAnyRole(currentRole: Role, allowedRoles: Role[]) {
   return allowedRoles.some((role) => role === currentRole);
 }
 
+export function isAdminRole(currentRole: Role) {
+  return currentRole === "ADMIN" || currentRole === "SUPER_ADMIN";
+}
+
 export function isActiveEnrolment(enrolment: Pick<Enrolment, "status" | "startsAt" | "endsAt">) {
   if (enrolment.status !== EnrolmentStatus.ACTIVE) {
     return false;

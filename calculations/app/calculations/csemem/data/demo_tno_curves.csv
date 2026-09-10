@@ -1,0 +1,14 @@
+banner,DEMONSTRATION DATA ONLY - NOT FOR DESIGN USE.
+method,strength_class,scaled_distance,side_on_overpressure,impulse,positive_phase_duration
+TNO,Class 4,0.5,300,3800,30
+TNO,Class 4,1.0,150,1900,25
+TNO,Class 4,2.0,62,820,19
+TNO,Class 4,3.0,34,430,15
+TNO,Class 5,0.5,470,5700,36
+TNO,Class 5,1.0,225,2850,31
+TNO,Class 5,2.0,95,1180,24
+TNO,Class 5,3.0,50,615,18
+TNO,Class 6,0.5,680,8200,43
+TNO,Class 6,1.0,335,4100,37
+TNO,Class 6,2.0,145,1710,29
+TNO,Class 6,3.0,78,890,22

@@ -1,0 +1,45 @@
+{
+  "matrix_id": "EIE-HAZID-M1-DEFAULT",
+  "name": "EIE HAZID Milestone 1 qualitative matrix",
+  "likelihood_levels": [
+    {"id": "rare", "label": "Rare", "rank": 1},
+    {"id": "unlikely", "label": "Unlikely", "rank": 2},
+    {"id": "possible", "label": "Possible", "rank": 3},
+    {"id": "likely", "label": "Likely", "rank": 4},
+    {"id": "almost_certain", "label": "Almost Certain", "rank": 5}
+  ],
+  "consequence_levels": [
+    {"id": "minor", "label": "Minor", "rank": 1},
+    {"id": "moderate", "label": "Moderate", "rank": 2},
+    {"id": "major", "label": "Major", "rank": 3},
+    {"id": "severe", "label": "Severe", "rank": 4},
+    {"id": "catastrophic", "label": "Catastrophic", "rank": 5}
+  ],
+  "ranking_rules": [
+    {"likelihood_rank": 1, "consequence_rank": 1, "ranking": "Low"},
+    {"likelihood_rank": 1, "consequence_rank": 2, "ranking": "Low"},
+    {"likelihood_rank": 1, "consequence_rank": 3, "ranking": "Medium"},
+    {"likelihood_rank": 1, "consequence_rank": 4, "ranking": "Medium"},
+    {"likelihood_rank": 1, "consequence_rank": 5, "ranking": "High"},
+    {"likelihood_rank": 2, "consequence_rank": 1, "ranking": "Low"},
+    {"likelihood_rank": 2, "consequence_rank": 2, "ranking": "Medium"},
+    {"likelihood_rank": 2, "consequence_rank": 3, "ranking": "Medium"},
+    {"likelihood_rank": 2, "consequence_rank": 4, "ranking": "High"},
+    {"likelihood_rank": 2, "consequence_rank": 5, "ranking": "High"},
+    {"likelihood_rank": 3, "consequence_rank": 1, "ranking": "Medium"},
+    {"likelihood_rank": 3, "consequence_rank": 2, "ranking": "Medium"},
+    {"likelihood_rank": 3, "consequence_rank": 3, "ranking": "High"},
+    {"likelihood_rank": 3, "consequence_rank": 4, "ranking": "High"},
+    {"likelihood_rank": 3, "consequence_rank": 5, "ranking": "Very High"},
+    {"likelihood_rank": 4, "consequence_rank": 1, "ranking": "Medium"},
+    {"likelihood_rank": 4, "consequence_rank": 2, "ranking": "High"},
+    {"likelihood_rank": 4, "consequence_rank": 3, "ranking": "High"},
+    {"likelihood_rank": 4, "consequence_rank": 4, "ranking": "Very High"},
+    {"likelihood_rank": 4, "consequence_rank": 5, "ranking": "Very High"},
+    {"likelihood_rank": 5, "consequence_rank": 1, "ranking": "High"},
+    {"likelihood_rank": 5, "consequence_rank": 2, "ranking": "High"},
+    {"likelihood_rank": 5, "consequence_rank": 3, "ranking": "Very High"},
+    {"likelihood_rank": 5, "consequence_rank": 4, "ranking": "Very High"},
+    {"likelihood_rank": 5, "consequence_rank": 5, "ranking": "Extreme"}
+  ]
+}

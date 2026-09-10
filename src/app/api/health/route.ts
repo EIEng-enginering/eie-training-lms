@@ -5,6 +5,7 @@ import { ensureStorageDirectories } from "@/lib/storage";
 export const dynamic = "force-dynamic";
 
 export async function GET() {
+  const requestId = crypto.randomUUID();
   try {
     await ensureStorageDirectories();
     await prisma.$queryRaw`SELECT 1`;
@@ -12,8 +13,10 @@ export async function GET() {
     return NextResponse.json(
       {
         ok: true,
+        status: "ok",
         service: "eie-training",
         timestamp: new Date().toISOString(),
+        components: ["application", "database", "storage"],
       },
       {
         headers: {
@@ -22,12 +25,15 @@ export async function GET() {
       },
     );
   } catch (error) {
+    console.error("Public health check failed.", { requestId, error });
     return NextResponse.json(
       {
         ok: false,
+        status: "degraded",
         service: "eie-training",
         timestamp: new Date().toISOString(),
-        error: error instanceof Error ? error.message : "Health check failed.",
+        components: ["application", "database", "storage"],
+        requestId,
       },
       {
         status: 500,

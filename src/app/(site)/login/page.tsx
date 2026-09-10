@@ -22,8 +22,8 @@ export default async function LoginPage({
         <form action={loginAction} className="grid gap-5">
           <input type="hidden" name="redirectTo" value={params.redirectTo || ""} />
           <label className="grid gap-2 text-sm font-medium text-slate-700">
-            Email
-            <input name="email" type="email" required className="rounded-2xl border border-[color:var(--border)] px-4 py-3" />
+            Email or username
+            <input name="identifier" required className="rounded-2xl border border-[color:var(--border)] px-4 py-3" />
           </label>
           <label className="grid gap-2 text-sm font-medium text-slate-700">
             Password
@@ -54,7 +54,7 @@ export default async function LoginPage({
         ) : null}
         {params.registered ? (
           <p className="mt-6 rounded-2xl bg-emerald-50 px-4 py-3 text-sm text-emerald-700">
-            Registration received. Check your email for the verification link.
+            Registration complete. You can sign in with your email address or username.
           </p>
         ) : null}
         {params.reset ? (

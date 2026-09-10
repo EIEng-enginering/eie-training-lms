@@ -1,0 +1,2100 @@
+.calc-root {
+  color: #334155;
+  font-family: inherit;
+  line-height: 1.6;
+}
+.calc-root h1,
+.calc-root h2,
+.calc-root h3,
+.calc-root h4 {
+  color: #10233b;
+  line-height: 1.25;
+}
+.calc-root p {
+  color: inherit;
+}
+
+.calc-root {
+  --primary-blue: #123a5a;
+  --dark-blue: #0b263d;
+  --mid-blue: #1e5a83;
+  --soft-blue: #e8f1f7;
+  --accent-orange: #d97706;
+  --slate-text: #334155;
+  --muted-slate: #64748b;
+  --light-grey: #f3f6f8;
+  --white: #ffffff;
+  --shadow-deep: 0 20px 60px rgba(11, 38, 61, 0.14);
+  --shadow-soft: 0 12px 32px rgba(18, 58, 90, 0.08);
+  --panel-border: rgba(255, 255, 255, 0.58);
+  --panel-bg: rgba(255, 255, 255, 0.82);
+  --header-bg: rgba(255, 255, 255, 0.76);
+  --radius-sm: 12px;
+  --radius-md: 18px;
+  --radius-lg: 24px;
+  --content-width: min(72rem, calc(100vw - 2rem));
+}
+
+.calc-root .app-shell {
+  min-height: 100vh;
+}
+
+.calc-root .site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  width: var(--content-width);
+  margin: 1rem auto 0;
+  padding: 1rem 1.2rem;
+  border: 1px solid var(--panel-border);
+  border-radius: var(--radius-lg);
+  background: var(--header-bg);
+  backdrop-filter: blur(22px);
+  box-shadow: var(--shadow-soft);
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+}
+
+.calc-root .brand-block {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.calc-root .brand-block strong {
+  display: block;
+  color: var(--dark-blue);
+  font-family: 'Barlow', sans-serif;
+}
+
+.calc-root .brand-block span {
+  color: var(--muted-slate);
+  font-size: 0.88rem;
+}
+
+.calc-root .brand-mark {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-family: 'Barlow', sans-serif;
+  font-weight: 700;
+  color: var(--white);
+  background: linear-gradient(135deg, var(--mid-blue), var(--dark-blue));
+  box-shadow: 0 12px 24px rgba(18, 58, 90, 0.28);
+}
+
+.calc-root .site-nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.calc-root .site-nav
+
+.site-nav a.active, .calc-root .site-nav a:hover {
+  color: var(--dark-blue);
+  background: rgba(217, 119, 6, 0.1);
+  transform: translateY(-1px);
+}
+
+.calc-root .header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.calc-root .org-switcher {
+  display: grid;
+  gap: 0.2rem;
+  font-size: 0.82rem;
+  color: var(--muted-slate);
+}
+
+.calc-root .org-switcher select {
+  min-width: 12rem;
+}
+
+.calc-root .page-shell {
+  width: var(--content-width);
+  margin: 1.2rem auto 4rem;
+}
+
+.calc-root .must-change-banner, .calc-root .info-banner, .calc-root .inline-error {
+  padding: 0.95rem 1rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(18, 58, 90, 0.1);
+}
+
+.calc-root .must-change-banner, .calc-root .info-banner {
+  background: rgba(255, 255, 255, 0.85);
+  box-shadow: var(--shadow-soft);
+}
+
+.calc-root .info-banner.is-warning, .calc-root .must-change-banner {
+  border-color: rgba(217, 119, 6, 0.25);
+  background: rgba(255, 247, 237, 0.9);
+}
+
+.calc-root .inline-error {
+  background: rgba(254, 242, 242, 0.95);
+  color: #9f1239;
+}
+
+.calc-root .run-progress {
+  display: grid;
+  gap: 0.65rem;
+  padding: 0.95rem 1rem;
+  border: 1px solid rgba(18, 58, 90, 0.12);
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: var(--shadow-soft);
+}
+
+.calc-root .run-progress-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.calc-root .run-progress-head strong, .calc-root .run-progress-head span {
+  display: block;
+}
+
+.calc-root .run-progress-head strong {
+  color: var(--dark-blue);
+  font-family: 'Barlow', sans-serif;
+  font-size: 1.05rem;
+}
+
+.calc-root .run-progress-head span, .calc-root .run-progress small {
+  color: var(--muted-slate);
+}
+
+.calc-root .run-progress-percent {
+  color: var(--primary-blue);
+  font-family: 'Barlow', sans-serif;
+  font-size: 1.35rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.calc-root .run-progress-track {
+  height: 0.72rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(18, 58, 90, 0.1);
+}
+
+.calc-root .run-progress-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--mid-blue), var(--accent-orange));
+  transition: width 0.35s ease;
+}
+
+.calc-root .run-progress.is-running .run-progress-fill {
+  background-image: linear-gradient(110deg, var(--mid-blue) 0%, var(--accent-orange) 45%, var(--mid-blue) 90%);
+  background-size: 180% 100%;
+  animation: run-progress-sheen 1.4s ease-in-out infinite;
+}
+
+.calc-root .run-progress.is-complete {
+  border-color: rgba(15, 118, 110, 0.22);
+}
+
+.calc-root .run-progress.is-complete .run-progress-fill {
+  background: linear-gradient(90deg, #0f766e, #16a34a);
+}
+
+.calc-root .run-progress.is-failed {
+  border-color: rgba(159, 18, 57, 0.24);
+  background: rgba(254, 242, 242, 0.95);
+}
+
+.calc-root .run-progress.is-failed .run-progress-fill {
+  background: #9f1239;
+}
+
+@keyframes run-progress-sheen {
+  from {
+    background-position: 0% 50%;
+  }
+  to {
+    background-position: 180% 50%;
+  }
+}
+
+.calc-root .stack {
+  display: grid;
+  gap: 1.1rem;
+}
+
+.calc-root .page-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: end;
+}
+
+.calc-root .page-header h1 {
+  font-size: clamp(2rem, 3vw, 3.2rem);
+}
+
+.calc-root .page-header
+
+.page-header-actions {
+  display: flex;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+}
+
+.calc-root .eyebrow {
+  display: inline-flex;
+  gap: 0.55rem;
+  align-items: center;
+  margin-bottom: 0.6rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-size: 0.75rem;
+  color: var(--mid-blue);
+}
+
+.calc-root .eyebrow::before {
+  content: '';
+  width: 2.3rem;
+  height: 1px;
+  background: linear-gradient(90deg, var(--accent-orange), transparent);
+}
+
+.calc-root .hero-grid, .calc-root .two-column {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.calc-root .panel {
+  position: relative;
+  overflow: hidden;
+  padding: 1.25rem;
+  border: 1px solid var(--panel-border);
+  border-radius: var(--radius-lg);
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.92), rgba(232, 241, 247, 0.78)),
+    url('/assets/backgrounds/technical-data-overlay.png') center / cover;
+  box-shadow: var(--shadow-deep);
+  backdrop-filter: blur(18px);
+}
+
+.calc-root .panel::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 0.45rem;
+  background: linear-gradient(90deg, rgba(217, 119, 6, 0.35), transparent);
+}
+
+.calc-root .panel-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.calc-root .panel-header
+
+.metric-grid, .calc-root .card-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+}
+
+.calc-root .metric-card, .calc-root .module-card, .calc-root .readout-card {
+  padding: 1rem;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.76);
+  border: 1px solid rgba(18, 58, 90, 0.08);
+  box-shadow: var(--shadow-soft);
+}
+
+.calc-root .metric-card span, .calc-root .readout-card span {
+  display: block;
+  color: var(--muted-slate);
+  font-size: 0.9rem;
+}
+
+.calc-root .metric-card strong, .calc-root .readout-card strong {
+  display: block;
+  margin-top: 0.3rem;
+  color: var(--dark-blue);
+  font-size: 1.45rem;
+  font-family: 'Barlow', sans-serif;
+}
+
+.calc-root .module-card {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.calc-root .module-card-top, .calc-root .module-card-footer, .calc-root .button-row, .calc-root .chip-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.calc-root .module-card p, .calc-root .list-row span, .calc-root .detail-list span, .calc-root .field small, .calc-root .auth-form .text-link {
+  color: var(--muted-slate);
+}
+
+.calc-root .module-card-footer a, .calc-root .text-link {
+  color: var(--primary-blue);
+  font-weight: 700;
+}
+
+.calc-root .chi
+
+.chip-orange {
+  background: rgba(217, 119, 6, 0.14);
+  color: #9a5b08;
+}
+
+.calc-root .status-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.35rem 0.8rem;
+  border-radius: 999px;
+  background: rgba(30, 90, 131, 0.1);
+  color: var(--primary-blue);
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.calc-root .status-pill.is-checked, .calc-root .status-pill.is-medium {
+  background: rgba(217, 119, 6, 0.12);
+  color: #9a5b08;
+}
+
+.calc-root .status-pill.is-approved, .calc-root .status-pill.is-low {
+  background: rgba(14, 116, 144, 0.12);
+  color: #0f766e;
+}
+
+.calc-root .status-pill.is-issued, .calc-root .status-pill.is-high {
+  background: rgba(15, 23, 42, 0.12);
+  color: var(--dark-blue);
+}
+
+.calc-root .list-stack {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.calc-root .list-row, .calc-root .audit-table-row, .calc-root .audit-table-head {
+  display: grid;
+  gap: 0.8rem;
+  align-items: center;
+}
+
+.calc-root .list-row {
+  grid-template-columns: 1fr auto;
+  padding: 0.95rem 1rem;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.76);
+  border: 1px solid rgba(18, 58, 90, 0.08);
+}
+
+.calc-root .list-row strong {
+  display: block;
+  color: var(--dark-blue);
+}
+
+.calc-root .list-row small {
+  color: var(--muted-slate);
+}
+
+.calc-root .button-row-item {
+  width: 100%;
+  text-align: left;
+  background: rgba(255, 255, 255, 0.76);
+}
+
+.calc-root .selectable-row {
+  width: 100%;
+  border: 0;
+  text-align: left;
+}
+
+.calc-root .selectable-row.is-selected {
+  outline: 2px solid rgba(30, 90, 131, 0.28);
+}
+
+.calc-root .field-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.calc-root .field, .calc-root .checkbox-grou
+
+.field span, .calc-root .checkbox-group span {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--dark-blue);
+}
+
+.calc-root .field input, .calc-root .field textarea, .calc-root .field select, .calc-root .auth-form input {
+  width: 100%;
+  padding: 0.85rem 0.95rem;
+  border: 1px solid rgba(18, 58, 90, 0.14);
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--slate-text);
+}
+
+.calc-root .field textare
+
+.field-span {
+  grid-column: 1 / -1;
+}
+
+.calc-root .field-span-2 {
+  grid-column: 1 / -1;
+}
+
+.calc-root .checkbox-field {
+  padding: 0.85rem 0.95rem;
+  border: 1px solid rgba(18, 58, 90, 0.14);
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.9);
+}
+
+.calc-root .checkbox-field input[type='checkbox'] {
+  width: auto;
+  justify-self: start;
+}
+
+.calc-root .checkbox-row {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: var(--slate-text);
+}
+
+.calc-root .checkbox-grou
+
+.primary-button, .calc-root .secondary-button, .calc-root .ghost-
+
+.primary-
+
+.secondary-
+
+.ghost-
+
+.primary-button:hover, .calc-root .secondary-button:hover, .calc-root .ghost-button:hover {
+  transform: translateY(-1px);
+}
+
+.calc-root .button-column {
+  display: grid;
+  gap: 0.7rem;
+}
+
+.calc-root .gas-form-stack {
+  display: grid;
+  gap: 1rem;
+}
+
+.calc-root .release-form-stack {
+  display: grid;
+  gap: 1rem;
+}
+
+.calc-root .shoreline-editor {
+  display: grid;
+  gap: 0.85rem;
+  padding: 1rem;
+  border: 1px solid rgba(18, 58, 90, 0.12);
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.76);
+}
+
+.calc-root .shoreline-editor-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.9rem;
+  align-items: start;
+}
+
+.calc-root .shoreline-editor-header strong {
+  display: block;
+  color: var(--dark-blue);
+  font-family: 'Barlow', sans-serif;
+  font-size: 1.08rem;
+}
+
+.calc-root .shoreline-editor-header span, .calc-root .shoreline-editor-readout span {
+  color: var(--muted-slate);
+  font-size: 0.9rem;
+}
+
+.calc-root .shoreline-editor-mode, .calc-root .shoreline-editor-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.calc-root .shoreline-editor .secondary-button, .calc-root .shoreline-editor .ghost-button, .calc-root .shoreline-editor .primary-
+
+.shoreline-editor .secondary-button.is-active {
+  color: var(--white);
+  background: var(--mid-blue);
+  border-color: var(--mid-blue);
+}
+
+.calc-root .shoreline-editor-ma
+
+.shoreline-editor-map svg {
+  display: block;
+  width: 100%;
+  min-width: 42rem;
+  height: auto;
+  cursor: crosshair;
+}
+
+.calc-root .shoreline-editor-map circle {
+  cursor: grab;
+}
+
+.calc-root .shoreline-editor-map circle:active {
+  cursor: grabbing;
+}
+
+.calc-root .shoreline-editor-label, .calc-root .shoreline-editor-title {
+  paint-order: stroke;
+  stroke: #ffffff;
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+.calc-root .shoreline-editor-readout {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: 0.55rem;
+}
+
+.calc-root .shoreline-editor-readout span {
+  display: grid;
+  gap: 0.15rem;
+  padding: 0.55rem 0.7rem;
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.74);
+  border: 1px solid rgba(18, 58, 90, 0.08);
+}
+
+.calc-root .shoreline-editor-readout strong {
+  color: var(--dark-blue);
+}
+
+.calc-root .shoreline-editor-warning {
+  color: #92400e;
+  font-weight: 700;
+}
+
+.calc-root .csemem-form-stack {
+  display: grid;
+  gap: 1rem;
+}
+
+.calc-root .gas-form-section, .calc-root .gas-details {
+  padding: 1rem;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.74);
+  border: 1px solid rgba(18, 58, 90, 0.1);
+  box-shadow: var(--shadow-soft);
+}
+
+.calc-root .gas-form-section {
+  display: grid;
+  gap: 1rem;
+}
+
+.calc-root .gas-form-section > summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+.calc-root .gas-form-section > summary::-webkit-details-marker {
+  display: none;
+}
+
+.calc-root .gas-form-section-header, .calc-root .gas-chip-editor-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 1rem;
+}
+
+.calc-root .gas-form-section-header p, .calc-root .gas-readout-card span, .calc-root .gas-readout-card small, .calc-root .gas-helper-text, .calc-root .gas-muted-text, .calc-root .gas-chip-editor small, .calc-root .gas-table-summary small {
+  color: var(--muted-slate);
+}
+
+.calc-root .gas-summary-copy {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.calc-root .gas-summary-title {
+  color: var(--dark-blue);
+  font-family: 'Barlow', sans-serif;
+  font-size: 1.17rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.calc-root .gas-summary-description {
+  color: var(--muted-slate);
+}
+
+.calc-root .gas-form-section-fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  display: grid;
+  gap: 0.65rem;
+}
+
+.calc-root .gas-form-section-fieldset legend {
+  padding: 0;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--dark-blue);
+}
+
+.calc-root .gas-radio-grid {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+}
+
+.calc-root .gas-radio-grid.is-compact {
+  grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr));
+}
+
+.calc-root .gas-radio-card, .calc-root .gas-toggle-card {
+  display: grid;
+  gap: 0.7rem;
+  align-items: start;
+  padding: 0.9rem 1rem;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(18, 58, 90, 0.12);
+  background: rgba(255, 255, 255, 0.86);
+}
+
+.calc-root .gas-radio-card {
+  grid-template-columns: auto 1fr;
+}
+
+.calc-root .gas-radio-card.is-selected, .calc-root .gas-toggle-card.is-selected {
+  background: linear-gradient(135deg, rgba(30, 90, 131, 0.12), rgba(217, 119, 6, 0.12));
+  border-color: rgba(30, 90, 131, 0.28);
+}
+
+.calc-root .gas-radio-card span, .calc-root .gas-toggle-card strong {
+  color: var(--dark-blue);
+  font-weight: 700;
+}
+
+.calc-root .gas-toggle-row {
+  display: flex;
+}
+
+.calc-root .gas-toggle-card {
+  width: 100%;
+  grid-template-columns: auto 1fr;
+}
+
+.calc-root .gas-input-group, .calc-root .gas-table-input {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  overflow: hidden;
+  border: 1px solid rgba(18, 58, 90, 0.14);
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.9);
+}
+
+.calc-root .gas-input-group input, .calc-root .gas-table-input input {
+  width: 100%;
+  padding: 0.85rem 0.95rem;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--slate-text);
+}
+
+.calc-root .gas-input-group.is-disabled {
+  opacity: 0.82;
+}
+
+.calc-root .gas-input-suffix, .calc-root .gas-table-input span {
+  display: grid;
+  place-items: center;
+  padding: 0 0.8rem;
+  background: rgba(232, 241, 247, 0.92);
+  color: var(--primary-blue);
+  border-left: 1px solid rgba(18, 58, 90, 0.12);
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+.calc-root .gas-readout-card {
+  display: grid;
+  gap: 0.35rem;
+  padding: 1rem;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(18, 58, 90, 0.08);
+  background: rgba(255, 255, 255, 0.82);
+}
+
+.calc-root .gas-readout-card strong, .calc-root .gas-table-summary strong {
+  color: var(--dark-blue);
+  font-family: 'Barlow', sans-serif;
+}
+
+.calc-root .gas-chip-editor {
+  display: grid;
+  gap: 0.85rem;
+  padding: 1rem;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(18, 58, 90, 0.08);
+  background: rgba(255, 255, 255, 0.82);
+}
+
+.calc-root .gas-chip-editor strong {
+  color: var(--dark-blue);
+}
+
+.calc-root .gas-chip-
+
+.gas-inline-entry {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.calc-root .gas-inline-entry input {
+  flex: 1 1 12rem;
+  padding: 0.85rem 0.95rem;
+  border: 1px solid rgba(18, 58, 90, 0.14);
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--slate-text);
+}
+
+.calc-root .gas-table-shell {
+  overflow-x: auto;
+}
+
+.calc-root .gas-entry-table {
+  width: 100%;
+  min-width: 48rem;
+  border-collapse: collapse;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.78);
+}
+
+.calc-root .gas-entry-table thead tr {
+  background: linear-gradient(135deg, rgba(30, 90, 131, 0.12), rgba(232, 241, 247, 0.95));
+}
+
+.calc-root .gas-entry-table th, .calc-root .gas-entry-table td {
+  padding: 0.8rem 0.85rem;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid rgba(18, 58, 90, 0.08);
+}
+
+.calc-root .gas-entry-table t
+
+.gas-entry-table td > input {
+  width: 100%;
+  padding: 0.8rem 0.85rem;
+  border: 1px solid rgba(18, 58, 90, 0.14);
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--slate-text);
+}
+
+.calc-root .gas-table-summary {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+}
+
+.calc-root .gas-table-summary strong.is-valid {
+  color: #0f766e;
+}
+
+.calc-root .gas-table-summary strong.is-warning {
+  color: #9a5b08;
+}
+
+.calc-root .gas-details summary {
+  cursor: pointer;
+  color: var(--dark-blue);
+  font-family: 'Barlow', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.calc-root .gas-details[open] summary {
+  margin-bottom: 1rem;
+}
+
+.calc-root .detail-list {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.calc-root .detail-list strong {
+  display: block;
+  color: var(--dark-blue);
+}
+
+.calc-root .result-overview-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.9rem;
+  flex-wrap: wrap;
+}
+
+.calc-root .result-tab-stri
+
+.result-tab {
+  padding: 0.75rem 1rem;
+  border-radius: 999px;
+  border: 1px solid rgba(18, 58, 90, 0.12);
+  background: rgba(255, 255, 255, 0.82);
+  color: var(--muted-slate);
+  font-weight: 700;
+  transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.calc-root .result-tab:hover, .calc-root .result-tab.is-active {
+  background: linear-gradient(135deg, rgba(30, 90, 131, 0.14), rgba(217, 119, 6, 0.12));
+  color: var(--dark-blue);
+  transform: translateY(-1px);
+}
+
+.calc-root .summary-card-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+}
+
+.calc-root .summary-highlight-card, .calc-root .note-card, .calc-root .engineering-table-card, .calc-root .warning-item {
+  padding: 1rem;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.82);
+  border: 1px solid rgba(18, 58, 90, 0.08);
+  box-shadow: var(--shadow-soft);
+}
+
+.calc-root .summary-highlight-card span {
+  display: block;
+  color: var(--muted-slate);
+  font-size: 0.88rem;
+}
+
+.calc-root .summary-highlight-card strong {
+  display: block;
+  margin-top: 0.35rem;
+  color: var(--dark-blue);
+  font-size: 1.28rem;
+  font-family: 'Barlow', sans-serif;
+}
+
+.calc-root .summary-highlight-card small {
+  display: block;
+  margin-top: 0.45rem;
+  color: var(--muted-slate);
+}
+
+.calc-root .narrative-block {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.calc-root .narrative-block
+
+.warning-stack {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.calc-root .warning-item strong {
+  display: block;
+  color: #8a5209;
+  font-family: 'Barlow', sans-serif;
+  letter-spacing: 0.04em;
+}
+
+.calc-root .warning-item span {
+  display: block;
+  margin-top: 0.35rem;
+  color: var(--slate-text);
+}
+
+.calc-root .engineering-table-card {
+  display: grid;
+  gap: 0.95rem;
+}
+
+.calc-root .engineering-table-header, .calc-root .spatial-toolbar, .calc-root .methodology-toolbar {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: start;
+  flex-wrap: wrap;
+}
+
+.calc-root .engineering-table-header h3, .calc-root .note-card h3, .calc-root .methodology-section h3 {
+  margin-bottom: 0.35rem;
+}
+
+.calc-root .engineering-table-header p, .calc-root .note-card
+
+.engineering-table-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+}
+
+.calc-root .engineering-copy-status {
+  color: #0f766e;
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.calc-root .engineering-table-wra
+
+.engineering-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 48rem;
+  background: rgba(255, 255, 255, 0.78);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.calc-root .engineering-table thead tr {
+  background: linear-gradient(135deg, rgba(30, 90, 131, 0.08), rgba(232, 241, 247, 0.95));
+}
+
+.calc-root .engineering-table th, .calc-root .engineering-table td {
+  padding: 0.85rem 0.95rem;
+  border-bottom: 1px solid rgba(18, 58, 90, 0.08);
+  text-align: left;
+  vertical-align: top;
+}
+
+.calc-root .engineering-table t
+
+.engineering-table t
+
+.engineering-table .is-right, .calc-root .plot-axis-tick.is-right {
+  text-align: right;
+}
+
+.calc-root .table-link-
+
+.table-link-button:hover, .calc-root .table-link-button:focus-visible {
+  color: var(--accent-orange);
+}
+
+.calc-root .table-sort-
+
+.table-sort-button.is-active::after {
+  content: '↕';
+  color: var(--accent-orange);
+}
+
+.calc-root .graph-toolbar {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  margin-bottom: 1rem;
+}
+
+.calc-root .graph-toolbar-actions {
+  display: flex;
+  align-items: end;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.calc-root .engineering-plot-shell {
+  padding: 0.85rem;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.82);
+  border: 1px solid rgba(18, 58, 90, 0.08);
+  box-shadow: var(--shadow-soft);
+  overflow-x: auto;
+}
+
+.calc-root .oil-map-workspace {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.calc-root .oil-map-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.calc-root .oil-map-control-grou
+
+.oil-map-button, .calc-root .oil-map-zoom-
+
+.oil-map-zoom-
+
+.oil-map-button.is-active {
+  color: var(--white);
+  background: var(--dark-blue);
+  border-color: var(--dark-blue);
+}
+
+.calc-root .oil-map-button:disabled, .calc-root .oil-map-zoom-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+  transform: none;
+}
+
+.calc-root .oil-map-zoom-readout {
+  min-width: 8.5rem;
+  color: var(--dark-blue);
+  font-weight: 700;
+  text-align: center;
+}
+
+.calc-root .oil-map-plot-shell {
+  padding: 0.65rem;
+}
+
+.calc-root .oil-map-key-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 0.65rem;
+}
+
+.calc-root .oil-map-key-item {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 0.65rem;
+  min-width: 0;
+  padding: 0.65rem 0.75rem;
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.74);
+  border: 1px solid rgba(18, 58, 90, 0.08);
+}
+
+.calc-root .oil-map-key-item strong {
+  display: block;
+  color: var(--dark-blue);
+}
+
+.calc-root .oil-map-key-item span:last-child {
+  min-width: 0;
+  color: var(--muted-slate);
+}
+
+.calc-root .oil-map-key-token {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.7rem;
+  height: 1.7rem;
+  border-radius: 999px;
+  color: var(--white);
+  font-weight: 800;
+  box-shadow: 0 0 0 0.18rem rgba(255, 255, 255, 0.9);
+}
+
+.calc-root .oil-map-key-token.is-facility {
+  background: #111827;
+}
+
+.calc-root .oil-map-key-token.is-release {
+  background: #f97316;
+}
+
+.calc-root .oil-map-key-token.is-final {
+  background: #b45309;
+}
+
+.calc-root .oil-map-key-token.is-contact {
+  background: #dc2626;
+}
+
+.calc-root .oil-map-key-token.is-receptor {
+  background: #7c2d12;
+}
+
+.calc-root .oil-map-key-line {
+  display: inline-block;
+  width: 2.3rem;
+  height: 0.32rem;
+  border-radius: 999px;
+}
+
+.calc-root .oil-map-key-line.is-path {
+  background: #0f5e7d;
+  box-shadow: 0 0 0 0.12rem rgba(255, 255, 255, 0.92);
+}
+
+.calc-root .oil-map-key-line.is-post-contact {
+  height: 0;
+  border-top: 0.25rem dashed #64748b;
+  background: transparent;
+}
+
+.calc-root .oil-map-key-line.is-coast-impact {
+  background: #dc2626;
+  box-shadow: 0 0 0 0.12rem rgba(255, 255, 255, 0.92);
+}
+
+.calc-root .oil-map-key-line.is-model-shoreline {
+  height: 0;
+  border-top: 0.22rem dashed #56624b;
+  background: transparent;
+  box-shadow: 0 0 0 0.12rem rgba(254, 243, 199, 0.9);
+}
+
+.calc-root .oil-map-key-line.is-slick {
+  height: 1.1rem;
+  border: 1px solid #92400e;
+  background: rgba(217, 119, 6, 0.22);
+}
+
+.calc-root .oil-map-key-line.is-envelope {
+  height: 0;
+  border-top: 0.18rem dashed #2563eb;
+  background: transparent;
+}
+
+.calc-root .oil-map-attribution {
+  margin: 0;
+  color: var(--muted-slate);
+  font-size: 0.86rem;
+}
+
+.calc-root .jet-fire-compact-plot {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(18, 58, 90, 0.08);
+}
+
+.calc-root .jet-fire-plot-panel {
+  min-width: 0;
+}
+
+.calc-root .jet-fire-control-stack {
+  grid-template-columns: 1fr;
+}
+
+.calc-root .legend-stack {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.calc-root .legend-row {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.4rem 0.75rem;
+  align-items: center;
+}
+
+.calc-root .legend-row small {
+  grid-column: 2;
+  color: var(--muted-slate);
+  font-size: 0.86rem;
+}
+
+.calc-root .legend-swatch {
+  width: 1rem;
+  height: 1rem;
+  border-radius: 999px;
+  border: 1px solid rgba(18, 58, 90, 0.18);
+}
+
+.calc-root .engineering-plot {
+  display: block;
+  width: 100%;
+  min-width: 42rem;
+  height: auto;
+}
+
+.calc-root .release-plot-shell {
+  display: grid;
+  gap: 1rem;
+}
+
+.calc-root .release-plot {
+  min-width: 56rem;
+}
+
+.calc-root .release-plot-legend {
+  display: grid;
+  gap: 0.7rem;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+}
+
+.calc-root .plot-title, .calc-root .plot-axis-label, .calc-root .plot-threshold-label, .calc-root .plot-legend-text, .calc-root .plot-annotation-text, .calc-root .spatial-label, .calc-root .spatial-poi-label, .calc-root .spatial-direction-label {
+  fill: var(--dark-blue);
+  font-family: 'Barlow', sans-serif;
+}
+
+.calc-root .plot-title {
+  font-size: 1.28rem;
+  font-weight: 700;
+}
+
+.calc-root .plot-axis-label {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.calc-root .plot-axis-tick {
+  fill: var(--muted-slate);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.calc-root .plot-grid-line {
+  stroke: rgba(18, 58, 90, 0.14);
+  stroke-width: 1;
+}
+
+.calc-root .plot-grid-line.is-minor {
+  stroke: rgba(18, 58, 90, 0.08);
+}
+
+.calc-root .plot-axis-line {
+  stroke: rgba(18, 58, 90, 0.34);
+  stroke-width: 1.5;
+}
+
+.calc-root .plot-threshold-line {
+  stroke-width: 1.9;
+  stroke-dasharray: 8 6;
+}
+
+.calc-root .plot-threshold-label {
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+.calc-root .plot-legend-text, .calc-root .plot-annotation-text {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.calc-root .plot-empty-state {
+  display: grid;
+  place-items: center;
+  gap: 0.75rem;
+  min-height: 22rem;
+  padding: 2rem;
+  text-align: center;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px dashed rgba(18, 58, 90, 0.18);
+}
+
+.calc-root .mini-band-bar {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.calc-root .mini-band-bar-fill {
+  min-height: 0.65rem;
+  border-radius: 999px;
+  background: var(--mid-blue);
+}
+
+.calc-root .mini-band-bar span {
+  color: var(--muted-slate);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.calc-root .readout-card-grid {
+  display: grid;
+  gap: 1rem;
+}
+
+.calc-root .spatial-toolbar {
+  padding: 0.9rem 1rem;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.74);
+  border: 1px solid rgba(18, 58, 90, 0.08);
+}
+
+.calc-root .spatial-toolbar span {
+  color: var(--muted-slate);
+  font-size: 0.9rem;
+}
+
+.calc-root .spatial-label, .calc-root .spatial-poi-label, .calc-root .spatial-direction-label {
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.calc-root .methodology-
+
+.methodology-section {
+  display: grid;
+  gap: 0.8rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid rgba(18, 58, 90, 0.08);
+}
+
+.calc-root .note-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+}
+
+.calc-root .chart-placeholder, .calc-root .risk-matrix {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.calc-root .chart-row {
+  display: grid;
+  grid-template-columns: 8rem 1fr auto;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.calc-root .chart-bar-track {
+  height: 0.65rem;
+  border-radius: 999px;
+  background: rgba(18, 58, 90, 0.08);
+  overflow: hidden;
+}
+
+.calc-root .chart-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent-orange), var(--mid-blue));
+}
+
+.calc-root .csemem-field-grid {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.calc-root .csemem-field-row, .calc-root .csemem-nested-card, .calc-root .csemem-record-card {
+  padding: 1rem;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.86);
+  border: 1px solid rgba(18, 58, 90, 0.08);
+  box-shadow: var(--shadow-soft);
+}
+
+.calc-root .csemem-field-row {
+  display: grid;
+  gap: 0.85rem;
+  grid-template-columns: minmax(16rem, 1.8fr) minmax(12rem, 1fr);
+  align-items: start;
+}
+
+.calc-root .csemem-field-row strong, .calc-root .csemem-nested-card h4, .calc-root .csemem-record-card h3, .calc-root .note-card strong {
+  display: block;
+  color: var(--dark-blue);
+  font-family: 'Barlow', sans-serif;
+}
+
+.calc-root .csemem-field-row small, .calc-root .csemem-nested-card p, .calc-root .csemem-chart-caption {
+  display: block;
+  margin-top: 0.35rem;
+  color: var(--muted-slate);
+}
+
+.calc-root .csemem-field-row span {
+  color: var(--slate-text);
+  font-weight: 700;
+}
+
+.calc-root .csemem-nested-card {
+  display: grid;
+  gap: 0.9rem;
+  background: rgba(232, 241, 247, 0.52);
+}
+
+.calc-root .csemem-record-card {
+  display: grid;
+  gap: 1rem;
+}
+
+.calc-root .note-card strong {
+  margin-bottom: 0.5rem;
+  font-size: 1.1rem;
+}
+
+.calc-root .csemem-chart-caption {
+  margin-top: 0.75rem;
+}
+
+.calc-root .risk-grid {
+  display: grid;
+  grid-template-columns: 6rem repeat(3, 1fr);
+  gap: 0.55rem;
+}
+
+.calc-root .risk-grid-row {
+  display: contents;
+}
+
+.calc-root .risk-grid-label {
+  display: grid;
+  place-items: center;
+  padding: 0.6rem;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--muted-slate);
+}
+
+.calc-root .risk-grid-cell {
+  min-height: 4rem;
+  border-radius: var(--radius-sm);
+  background: rgba(30, 90, 131, 0.08);
+  border: 1px solid rgba(18, 58, 90, 0.08);
+}
+
+.calc-root .risk-grid-cell.is-selected {
+  background: linear-gradient(135deg, rgba(217, 119, 6, 0.24), rgba(30, 90, 131, 0.26));
+  border-color: rgba(217, 119, 6, 0.34);
+}
+
+.calc-root .audit-table {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.calc-root .audit-table-head, .calc-root .audit-table-row {
+  grid-template-columns: 12rem 10rem 9rem 1fr;
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.76);
+}
+
+.calc-root .audit-table-head {
+  color: var(--dark-blue);
+  font-weight: 700;
+}
+
+.calc-root .loading-view, .calc-root .empty-state {
+  display: grid;
+  place-items: center;
+  gap: 0.85rem;
+  padding: 2rem;
+  text-align: center;
+  border-radius: var(--radius-lg);
+  background: rgba(255, 255, 255, 0.75);
+  border: 1px dashed rgba(18, 58, 90, 0.16);
+}
+
+.calc-root .loading-spinner {
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 50%;
+  border: 3px solid rgba(18, 58, 90, 0.14);
+  border-top-color: var(--mid-blue);
+  animation: spin 1s linear infinite;
+}
+
+.calc-root .public-page {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 2rem 1rem;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.82), rgba(232, 241, 247, 0.82)),
+    url('/assets/backgrounds/process-plant-negative-space.png') center / cover no-repeat;
+}
+
+.calc-root .public-page-panel {
+  width: min(76rem, 100%);
+  display: grid;
+  gap: 1.2rem;
+  grid-template-columns: 1.2fr 0.9fr;
+  align-items: stretch;
+}
+
+.calc-root .hero-copy, .calc-root .auth-form {
+  padding: 1.7rem;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--panel-border);
+  backdrop-filter: blur(18px);
+  box-shadow: var(--shadow-deep);
+}
+
+.calc-root .hero-copy {
+  display: grid;
+  gap: 1rem;
+  background:
+    linear-gradient(160deg, rgba(255, 255, 255, 0.82), rgba(232, 241, 247, 0.8)),
+    url('/assets/backgrounds/documents-and-blueprints.png') center / cover;
+}
+
+.calc-root .hero-copy h1 {
+  font-size: clamp(2.5rem, 5vw, 4.4rem);
+}
+
+.calc-root .auth-form {
+  background: rgba(255, 255, 255, 0.84);
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 1080px) {
+  .site-header {
+    grid-template-columns: 1fr;
+  }
+
+  .public-page-panel,
+  .hero-grid,
+  .two-column,
+  .field-grid,
+  .gas-radio-grid,
+  .gas-radio-grid.is-compact {
+    grid-template-columns: 1fr;
+  }
+
+  .header-actions,
+  .page-header {
+    align-items: stretch;
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 720px) {
+  .calc-root {
+    --content-width: calc(100vw - 1rem);
+  }
+
+  .site-header {
+    margin-top: 0.6rem;
+    padding: 0.95rem;
+  }
+
+  .chart-row,
+  .audit-table-head,
+  .audit-table-row {
+    grid-template-columns: 1fr;
+  }
+
+  .result-overview-bar,
+  .engineering-table-header,
+  .spatial-toolbar,
+  .methodology-toolbar,
+  .gas-form-section-header,
+  .gas-chip-editor-header,
+  .gas-inline-entry {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .risk-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .risk-grid-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.55rem;
+  }
+
+  .risk-grid-label:first-child {
+    justify-content: start;
+  }
+
+  .primary-button,
+  .secondary-button,
+  .ghost-button,
+  .result-tab {
+    width: 100%;
+  }
+
+  .engineering-plot {
+    min-width: 34rem;
+  }
+
+  .release-plot {
+    min-width: 38rem;
+  }
+
+  .gas-entry-table {
+    min-width: 34rem;
+  }
+}
+
+
+.calc-root .methane-jet-card {
+  border-color: #fdba74;
+}
+
+.calc-root .methane-card-note {
+  margin: 0.8rem 0 0;
+  color: #7c2d12;
+  font-size: 0.92rem;
+}
+
+.calc-root .methane-card-actions {
+  margin-top: 1rem;
+}
+
+
+.calc-root .jet-fire-shout-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+}
+
+.calc-root .jet-fire-shout-chip.is-injury {
+  color: #b45309;
+}
+
+.calc-root .jet-fire-shout-chip.is-escalation {
+  color: #b91c1c;
+}
+
+.calc-root .jet-fire-shout-chip.is-equipment {
+  color: #7f1d1d;
+}
+
+.calc-root .plot-shout-label {
+  font-size: 13px;
+  font-weight: 700;
+  fill: #7c2d12;
+}
+
+.calc-root .jet-fire-view-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 16.5rem;
+  gap: 1rem;
+  align-items: start;
+}
+
+.calc-root .jet-fire-view-plot, .calc-root .jet-fire-view-row > .engineering-plot-shell, .calc-root .jet-fire-view-row > .jet-fire-scene-shell {
+  min-width: 0;
+}
+
+.calc-root .jet-fire-view-row .engineering-plot {
+  min-width: 0;
+  width: 100%;
+}
+
+.calc-root .jet-fire-view-card {
+  display: grid;
+  gap: 0.7rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid rgba(18, 58, 90, 0.12);
+  border-radius: 16px;
+  background: #f8fafc;
+}
+
+.calc-root .jet-fire-view-card h3 {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.calc-root .jet-fire-view-card dl, .calc-root .jet-fire-view-card ul {
+  display: grid;
+  gap: 0.45rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.calc-root .jet-fire-view-card dl div {
+  display: grid;
+  gap: 0.1rem;
+}
+
+.calc-root .jet-fire-view-card dt {
+  color: var(--muted-slate);
+  font-size: 0.78rem;
+}
+
+.calc-root .jet-fire-view-card dd, .calc-root .jet-fire-view-card li, .calc-root .jet-fire-view-note {
+  margin: 0;
+}
+
+.calc-root .jet-fire-view-note {
+  color: var(--muted-slate);
+  font-size: 0.86rem;
+}
+
+.calc-root .jet-fire-heat-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.1rem;
+  align-items: center;
+  margin-top: 0.75rem;
+  padding: 0.15rem 0.2rem 0.1rem;
+}
+
+.calc-root .jet-fire-heat-key span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-weight: 650;
+}
+
+.calc-root .jet-fire-heat-key i {
+  width: 0.95rem;
+  height: 0.95rem;
+  border-radius: 3px;
+  display: inline-block;
+}
+
+.calc-root .jet-fire-heat-key i.is-injury { background: #d97706; }
+.calc-root .jet-fire-heat-key i.is-escalation { background: #dc2626; }
+.calc-root .jet-fire-heat-key i.is-equipment { background: #7f1d1d; }
+.calc-root .jet-fire-heat-key i.is-flame { background: #f97316; }
+.calc-root .jet-fire-heat-key i.is-could-reach { background: transparent; border: 1.5px dashed #334155; box-sizing: border-box; }
+
+.calc-root .jet-fire-heat-key-unit, .calc-root .jet-fire-scene-hint {
+  color: var(--muted-slate);
+  font-weight: 500;
+  font-size: 0.86rem;
+}
+
+.calc-root .jet-fire-scene-shell {
+  min-height: 0;
+  max-height: min(68vh, 720px);
+  background: #f8fafc;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.calc-root .jet-fire-scene-plot {
+  width: 100%;
+  max-width: 100%;
+  height: min(62vh, 680px);
+  max-height: min(62vh, 680px);
+}
+
+@media (max-width: 980px) {
+  .jet-fire-view-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+.calc-root .fire-plot-stack {
+  display: grid;
+  gap: 1.25rem;
+  width: 100%;
+}
+
+.calc-root .fire-plot-stack > .panel,
+.calc-root .fire-plot-stack > .jet-fire-plot-panel,
+.calc-root .jet-fire-plot-panel {
+  width: 100%;
+  min-width: 0;
+}
+
+.calc-root .fire-plot-stack .engineering-plot,
+.calc-root .jet-fire-plot-panel .engineering-plot {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  height: auto;
+}
+
+.calc-root .fire-plot-stack .engineering-plot-shell,
+.calc-root .jet-fire-plot-panel .engineering-plot-shell {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.calc-work-screen {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100dvh;
+  min-height: 100dvh;
+  background: #f3f6f8;
+  overflow: hidden;
+}
+
+.calc-work-strip {
+  flex: 0 0 44px;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-height: 44px;
+  max-height: 44px;
+  padding: 0 0.75rem;
+  border-bottom: 1px solid #d7e2ea;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+.calc-work-back,
+.calc-work-action {
+  flex: 0 0 auto;
+  border: 0;
+  background: transparent;
+  color: #123a5a;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.calc-work-action {
+  border: 1px solid #123a5a;
+  border-radius: 999px;
+  padding: 0.28rem 0.7rem;
+  background: #123a5a;
+  color: #ffffff;
+}
+
+.calc-work-action.is-quiet {
+  background: #ffffff;
+  color: #123a5a;
+}
+
+.calc-work-title {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: #0f172a;
+  font-size: 0.92rem;
+}
+
+.calc-work-field {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-width: 0;
+  color: #64748b;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.calc-work-field select {
+  max-width: 16rem;
+  height: 28px;
+  border: 1px solid #d7e2ea;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #0f172a;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.calc-work-error,
+.calc-work-warning {
+  margin: 0;
+  padding: 0.35rem 0.85rem;
+  background: #fff7ed;
+  color: #7c2d12;
+  font-size: 0.8rem;
+}
+
+.calc-work-error {
+  background: #fef2f2;
+  color: #b91c1c;
+}
+
+.calc-work-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  padding: 0.7rem 0.85rem 1.1rem;
+}
+
+.calc-work-casebar {
+  display: grid;
+  grid-template-columns: minmax(16rem, 1.2fr) minmax(14rem, 0.8fr) minmax(16rem, 1.4fr);
+  gap: 0.7rem;
+  align-items: end;
+  margin-bottom: 0.7rem;
+}
+
+.calc-work-casebar label {
+  display: grid;
+  gap: 0.2rem;
+  color: #475569;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.calc-work-casebar input,
+.calc-work-casebar select {
+  width: 100%;
+  height: 34px;
+  border: 1px solid #d7e2ea;
+  border-radius: 10px;
+  background: #ffffff;
+  padding: 0 0.65rem;
+  color: #0f172a;
+  font-size: 0.86rem;
+}
+
+.calc-work-casebar p {
+  margin: 0;
+  color: #64748b;
+  font-size: 0.78rem;
+  font-weight: 500;
+}
+
+.calc-work-form {
+  min-width: 0;
+}
+
+.calc-work-screen .calc-root .engineering-plot-shell,
+.calc-work-screen .calc-root .fire-plot-stack .engineering-plot-shell,
+.calc-work-screen .calc-root .jet-fire-plot-panel .engineering-plot-shell {
+  overflow: visible;
+}
+
+.calc-work-screen .calc-root .engineering-plot {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  min-width: 0;
+  overflow: visible;
+}
+
+.calc-work-screen .calc-root .jet-fire-scene-shell {
+  overflow: hidden;
+  min-height: 0;
+  max-height: min(68vh, 720px);
+}
+
+.calc-work-screen .calc-root .jet-fire-scene-plot {
+  width: 100%;
+  max-width: 100%;
+  height: min(62vh, 680px);
+  max-height: min(62vh, 680px);
+}
+
+@media (max-width: 980px) {
+  .calc-work-strip {
+    max-height: none;
+    flex-wrap: wrap;
+    height: auto;
+    padding-top: 0.35rem;
+    padding-bottom: 0.35rem;
+  }
+
+  .calc-work-casebar {
+    grid-template-columns: 1fr;
+  }
+}
+
+body:has(.calc-work-screen) {
+  overflow: hidden;
+}
+
+/* Fire result plots: one plan or elevation must fit the viewport, including axes and the key. */
+.calc-work-screen .calc-root .fire-plot-stack,
+.calc-root .fire-plot-stack {
+  width: 100%;
+  max-width: 100%;
+}
+
+.calc-work-screen .calc-root .jet-fire-plot-panel,
+.calc-work-screen .calc-root .fire-plot-stack > .panel,
+.calc-work-screen .calc-root .fire-plot-stack > .jet-fire-plot-panel,
+.calc-root .jet-fire-plot-panel,
+.calc-root .fire-plot-stack > .panel,
+.calc-root .fire-plot-stack > .jet-fire-plot-panel {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.calc-work-screen .calc-root .fire-plot-stack .engineering-plot-shell,
+.calc-work-screen .calc-root .jet-fire-plot-panel .engineering-plot-shell,
+.calc-root .fire-plot-stack .engineering-plot-shell,
+.calc-root .jet-fire-plot-panel .engineering-plot-shell {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  max-height: min(66vh, 720px);
+  overflow: visible;
+}
+
+.calc-work-screen .calc-root .fire-plot-stack .engineering-plot,
+.calc-work-screen .calc-root .jet-fire-plot-panel .engineering-plot,
+.calc-root .fire-plot-stack .engineering-plot,
+.calc-root .jet-fire-plot-panel .engineering-plot {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  height: auto;
+  max-height: min(56vh, 620px);
+  flex: 1 1 auto;
+  overflow: visible;
+}
+
+.calc-work-screen .calc-root .jet-fire-plot-panel .jet-fire-heat-key,
+.calc-root .jet-fire-plot-panel .jet-fire-heat-key,
+.calc-root .fire-plot-stack .jet-fire-heat-key {
+  flex: 0 0 auto;
+  max-width: 100%;
+}
+
+.calc-work-screen .calc-root .jet-fire-scene-shell,
+.calc-work-screen .calc-root .jet-fire-scene-plot,
+.calc-root .jet-fire-scene-shell,
+.calc-root .jet-fire-scene-plot {
+  width: 100%;
+  max-width: 100%;
+  min-height: 0;
+  max-height: min(62vh, 680px);
+}
+
+.calc-work-screen .calc-root .jet-fire-scene-plot,
+.calc-root .jet-fire-scene-plot {
+  height: min(62vh, 680px);
+}

@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { SectionHeading } from "@/components/section-heading";
 import { canAccessModule } from "@/lib/access";
 import { manualExamReviewNotice } from "@/lib/exam-management";
+import { isAdminRole } from "@/lib/permissions";
 import { prisma } from "@/lib/prisma";
 import { requireUser } from "@/lib/session";
 import { dateFormatter } from "@/lib/utils";
@@ -20,7 +21,16 @@ export default async function DashboardModulePage({
   const moduleRecord = await prisma.module.findUnique({
     where: { slug: moduleSlug },
     include: {
-      course: true,
+      course: {
+        include: {
+          courseBookSource: {
+            select: {
+              pdfPrivatePath: true,
+              pdfGeneratedAt: true,
+            },
+          },
+        },
+      },
       lessonAssets: {
         orderBy: { createdAt: "desc" },
         take: 1,
@@ -35,7 +45,7 @@ export default async function DashboardModulePage({
     notFound();
   }
 
-  if (moduleRecord.status !== "PUBLISHED" || moduleRecord.course.status !== "PUBLISHED") {
+  if (!isAdminRole(user.role) && (moduleRecord.status !== "PUBLISHED" || moduleRecord.course.status !== "PUBLISHED")) {
     notFound();
   }
 
@@ -44,6 +54,11 @@ export default async function DashboardModulePage({
   if (!access) {
     notFound();
   }
+
+  const courseBookDownloadAccess = await canAccessModule(user.id, moduleRecord.id, {
+    allowPreview: false,
+  });
+  const hasCourseBookPdf = Boolean(moduleRecord.course.courseBookSource?.pdfPrivatePath);
 
   const latestExamAttempt = moduleRecord.exams[0]
     ? await prisma.examAttempt.findFirst({
@@ -70,6 +85,12 @@ export default async function DashboardModulePage({
         title={moduleRecord.title}
         description={moduleRecord.description}
       />
+      {isAdminRole(user.role) ? (
+        <div className="surface-card border-sky-200 bg-sky-50/90 p-6 text-sm leading-7 text-sky-800">
+          Admin read access is active for this module. Opening the lesson player
+          does not create a purchase or enrolment record.
+        </div>
+      ) : null}
       {query.purchased ? (
         <div className="surface-card p-6 text-sm text-emerald-700">
           Purchase recorded. This module is now unlocked for your account.
@@ -77,19 +98,33 @@ export default async function DashboardModulePage({
       ) : null}
       <div className="grid gap-6 lg:grid-cols-2">
         <article className="surface-card p-8">
-          <h2 className="text-xl font-semibold text-slate-900">Lesson Viewer</h2>
+          <h2 className="text-xl font-semibold text-slate-900">Structured lesson viewer</h2>
           <p className="mt-3 text-sm leading-7 text-slate-600">
-            Launch the immersive lesson player to view large PowerPoint slides,
-            persistent slide navigation, and the speaker notes beside each lesson
-            screen. Original PowerPoint files remain private and are not linked from
-            the student interface.
+            Launch the immersive lesson player to view the PowerPoint slide as the
+            visual anchor, with structured guidance, learner activities, source-note
+            space, and a course-book placeholder beside each lesson screen. Original
+            PowerPoint files remain private and are not linked from the student interface.
           </p>
-          <Link
-            href={`/dashboard/modules/${moduleRecord.slug}/learn`}
-            className="mt-6 inline-flex rounded-full bg-[color:var(--primary)] px-5 py-3 text-sm font-semibold text-white"
-          >
-            Open full lesson player
-          </Link>
+          <div className="mt-4 rounded-2xl border border-sky-200 bg-sky-50 px-4 py-3 text-sm leading-7 text-sky-900">
+            The lesson uses rendered slides, extracted PowerPoint notes, and course-book
+            reading in the Book tab. The original PowerPoint and Word files remain private.
+          </div>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <Link
+              href={`/dashboard/modules/${moduleRecord.slug}/learn`}
+              className="inline-flex rounded-full bg-[color:var(--primary)] px-5 py-3 text-sm font-semibold text-white"
+            >
+              Open full lesson player
+            </Link>
+            {hasCourseBookPdf && courseBookDownloadAccess ? (
+              <a
+                href={`/api/courses/${moduleRecord.course.slug}/course-book?module=${moduleRecord.slug}`}
+                className="inline-flex rounded-full border border-[color:var(--primary)] bg-white px-5 py-3 text-sm font-semibold text-[color:var(--primary)] transition hover:bg-slate-50"
+              >
+                Download course book PDF
+              </a>
+            ) : null}
+          </div>
         </article>
         <article className="surface-card p-8">
           <h2 className="text-xl font-semibold text-slate-900">Assessment</h2>

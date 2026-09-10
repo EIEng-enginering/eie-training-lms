@@ -1,0 +1,243 @@
+[
+  {
+    "ref_code": "REF-IOGP-434-01",
+    "title": "IOGP Report 434-01 Process Release Frequencies",
+    "publisher": "IOGP",
+    "report_number": "434-01",
+    "publication_date": "2019-09",
+    "local_file_name": "434-01.pdf",
+    "local_path": "C:\\Users\\marti\\OneDrive - Enhance Integration Engineering\\Company\\006 Calculation Methods\\05 Release Fequences\\Data\\434-01.pdf",
+    "source_type": "industry benchmark",
+    "recommended_for": [
+      "process equipment",
+      "offshore topsides",
+      "onshore hydrocarbon process units"
+    ],
+    "applicability_notes": "Default basis for process equipment and topsides process plant. Not for cross-country pipelines, storage-specific frequencies, or well blowouts.",
+    "qa_scope": "structured and text"
+  },
+  {
+    "ref_code": "REF-IOGP-434-02",
+    "title": "IOGP Report 434-02 Blowout Frequencies",
+    "publisher": "IOGP",
+    "report_number": "434-02",
+    "publication_date": "2019",
+    "local_file_name": "434-02.pdf",
+    "local_path": "C:\\Users\\marti\\OneDrive - Enhance Integration Engineering\\Company\\006 Calculation Methods\\05 Release Fequences\\Data\\434-02.pdf",
+    "source_type": "industry benchmark",
+    "recommended_for": [
+      "wells",
+      "blowouts",
+      "well releases"
+    ],
+    "applicability_notes": "Use for well operations and blowout/well-control frequencies, not process equipment.",
+    "qa_scope": "text"
+  },
+  {
+    "ref_code": "REF-IOGP-434-03",
+    "title": "IOGP Report 434-03 Storage Incident Frequencies",
+    "publisher": "IOGP",
+    "report_number": "434-03",
+    "publication_date": "2019",
+    "local_file_name": "434-03.pdf",
+    "local_path": "C:\\Users\\marti\\OneDrive - Enhance Integration Engineering\\Company\\006 Calculation Methods\\05 Release Fequences\\Data\\434-03.pdf",
+    "source_type": "industry benchmark",
+    "recommended_for": [
+      "storage tanks",
+      "storage vessels",
+      "FPSO oil storage"
+    ],
+    "applicability_notes": "Use for storage-associated frequencies rather than main process-vessel frequencies.",
+    "qa_scope": "text"
+  },
+  {
+    "ref_code": "REF-IOGP-434-04",
+    "title": "IOGP Report 434-04 Riser and Pipeline Release Frequencies",
+    "publisher": "IOGP",
+    "report_number": "434-04",
+    "publication_date": "2019",
+    "local_file_name": "434-04.pdf",
+    "local_path": "C:\\Users\\marti\\OneDrive - Enhance Integration Engineering\\Company\\006 Calculation Methods\\05 Release Fequences\\Data\\434-04.pdf",
+    "source_type": "industry benchmark",
+    "recommended_for": [
+      "offshore pipelines",
+      "risers"
+    ],
+    "applicability_notes": "Use for risers and pipelines outside process-unit pipework boundaries.",
+    "qa_scope": "text"
+  },
+  {
+    "ref_code": "REF-PLOFAM-2",
+    "title": "Process Leak for Offshore Installations Frequency Assessment Model (PLOFAM2)",
+    "publisher": "DNV / Offshore model basis",
+    "report_number": "PLOFAM2",
+    "publication_date": "unknown",
+    "local_file_name": "main-report---process-leak-for-offshore.pdf",
+    "local_path": "C:\\Users\\marti\\OneDrive - Enhance Integration Engineering\\Company\\006 Calculation Methods\\05 Release Fequences\\Data\\main-report---process-leak-for-offshore.pdf",
+    "source_type": "model-derived",
+    "recommended_for": [
+      "offshore topsides equipment-count model"
+    ],
+    "applicability_notes": "Alternative offshore topsides model. Keep separate from IOGP 434-01 and do not mix silently.",
+    "qa_scope": "text"
+  },
+  {
+    "ref_code": "REF-HSE-FRED",
+    "title": "HSE Failure Rate and Event Data for use within Risk Assessments",
+    "publisher": "UK HSE",
+    "report_number": "HSE Failure Rates",
+    "publication_date": "unknown",
+    "local_file_name": "HSE Failure Rates.pdf",
+    "local_path": "C:\\Users\\marti\\OneDrive - Enhance Integration Engineering\\Company\\006 Calculation Methods\\05 Release Fequences\\Data\\HSE Failure Rates.pdf",
+    "source_type": "jurisdictional/regulatory",
+    "recommended_for": [
+      "UK land-use planning",
+      "screening studies"
+    ],
+    "applicability_notes": "Show caution for COMAH or offshore safety-report use without justification.",
+    "qa_scope": "text"
+  },
+  {
+    "ref_code": "REF-PGS3",
+    "title": "PGS 3 / CPR 18E Quantitative Risk Assessment Guidelines",
+    "publisher": "PGS / Dutch guidance",
+    "report_number": "PGS3-1999-v0.1",
+    "publication_date": "1999",
+    "local_file_name": "PGS3-1999-v0.1-quantitative-risk-assessment.pdf",
+    "local_path": "C:\\Users\\marti\\OneDrive - Enhance Integration Engineering\\Company\\006 Calculation Methods\\05 Release Fequences\\Data\\PGS3-1999-v0.1-quantitative-risk-assessment.pdf",
+    "source_type": "jurisdictional/regulatory",
+    "recommended_for": [
+      "Dutch QRA",
+      "storage and consequence framework"
+    ],
+    "applicability_notes": "Use as method framework and source-selection context for Dutch-style studies.",
+    "qa_scope": "text"
+  },
+  {
+    "ref_code": "REF-FLANDERS-HANDBOEK-2025",
+    "title": "Handboek Risicoberekeningen v4.1",
+    "publisher": "Flanders / Omgevingsveiligheid",
+    "report_number": "Handboek Risicoberekeningen 2025-02-01",
+    "publication_date": "2025-02-01",
+    "local_file_name": "Handboek Risicoberekeningen - 2025 02 01.pdf",
+    "local_path": "C:\\Users\\marti\\OneDrive - Enhance Integration Engineering\\Company\\006 Calculation Methods\\05 Release Fequences\\Data\\Handboek Risicoberekeningen - 2025 02 01.pdf",
+    "source_type": "jurisdictional/regulatory",
+    "recommended_for": [
+      "Flemish/Dutch method framework",
+      "scenario frequency logic"
+    ],
+    "applicability_notes": "Method framework rather than a single generic equipment leak-frequency table.",
+    "qa_scope": "text"
+  },
+  {
+    "ref_code": "REF-RIVM-BEVB-2022-0169",
+    "title": "RIVM Reference Manual Bevb Risk Assessment",
+    "publisher": "RIVM",
+    "report_number": "2022-0169",
+    "publication_date": "2022",
+    "local_file_name": "2022-0169.pdf",
+    "local_path": "C:\\Users\\marti\\OneDrive - Enhance Integration Engineering\\Company\\006 Calculation Methods\\05 Release Fequences\\Data\\2022-0169.pdf",
+    "source_type": "jurisdictional/regulatory",
+    "recommended_for": [
+      "Bevb pipelines",
+      "Dutch pipeline QRA"
+    ],
+    "applicability_notes": "Pipeline QRA framework rather than process P&ID equipment-count basis.",
+    "qa_scope": "text"
+  },
+  {
+    "ref_code": "REF-DNV-PIPELINES-2025",
+    "title": "DNV Recommended Failure Rates for Pipelines",
+    "publisher": "DNV",
+    "report_number": "Rpt_25-8",
+    "publication_date": "2025",
+    "local_file_name": "Rpt_25-8.pdf",
+    "local_path": "C:\\Users\\marti\\OneDrive - Enhance Integration Engineering\\Company\\006 Calculation Methods\\05 Release Fequences\\Data\\Rpt_25-8.pdf",
+    "source_type": "industry benchmark",
+    "recommended_for": [
+      "offshore and onshore pipelines",
+      "risers",
+      "jumpers",
+      "subsea equipment"
+    ],
+    "applicability_notes": "Recommended for pipeline/riser segmentation outside process-unit pipework.",
+    "qa_scope": "text"
+  },
+  {
+    "ref_code": "REF-PARLOC-2012",
+    "title": "Pipeline and Riser Loss of Containment 2001-2012",
+    "publisher": "PARLOC / UKCS",
+    "report_number": "Pipeline-and-Riser-Loss-of-Containment-2001-2012",
+    "publication_date": "2012",
+    "local_file_name": "Pipeline-and-Riser-Loss-of-Containment-2001-2012.pdf",
+    "local_path": "C:\\Users\\marti\\OneDrive - Enhance Integration Engineering\\Company\\006 Calculation Methods\\05 Release Fequences\\Data\\Pipeline-and-Riser-Loss-of-Containment-2001-2012.pdf",
+    "source_type": "incident database",
+    "recommended_for": [
+      "UKCS pipeline and riser reference basis"
+    ],
+    "applicability_notes": "Historic UKCS evidence source with explicit uncertainty and scope limitations.",
+    "qa_scope": "text"
+  },
+  {
+    "ref_code": "REF-EGIG-12",
+    "title": "12th EGIG Report Gas Pipeline Incidents 1970-2022",
+    "publisher": "EGIG",
+    "report_number": "12th EGIG report",
+    "publication_date": "2022",
+    "local_file_name": "12th EGIG report.pdf",
+    "local_path": "C:\\Users\\marti\\OneDrive - Enhance Integration Engineering\\Company\\006 Calculation Methods\\05 Release Fequences\\Data\\12th EGIG report.pdf",
+    "source_type": "incident database",
+    "recommended_for": [
+      "European gas transmission pipelines"
+    ],
+    "applicability_notes": "Use for gas pipeline incident frequency and leak-size categories where EGIG scope is appropriate.",
+    "qa_scope": "text"
+  },
+  {
+    "ref_code": "REF-CONCAWE-8-25",
+    "title": "Concawe Report 8/25 Performance of European Cross-Country Oil Pipelines",
+    "publisher": "Concawe",
+    "report_number": "8/25",
+    "publication_date": "2025",
+    "local_file_name": "a307cc67-44bf-4a41-a34d-86691963a056_hi.pdf",
+    "local_path": "C:\\Users\\marti\\OneDrive - Enhance Integration Engineering\\Company\\006 Calculation Methods\\05 Release Fequences\\Data\\a307cc67-44bf-4a41-a34d-86691963a056_hi.pdf",
+    "source_type": "incident database",
+    "recommended_for": [
+      "European cross-country oil pipelines"
+    ],
+    "applicability_notes": "Use for oil pipeline spillage frequencies where Concawe scope matches the study.",
+    "qa_scope": "text"
+  },
+  {
+    "ref_code": "REF-BLOWOUT-LOWC",
+    "title": "Loss of Well Control Occurrence and Size Estimators",
+    "publisher": "Well control study",
+    "report_number": "blowout_database_final_report",
+    "publication_date": "unknown",
+    "local_file_name": "blowout_database_final_report.pdf",
+    "local_path": "C:\\Users\\marti\\OneDrive - Enhance Integration Engineering\\Company\\006 Calculation Methods\\05 Release Fequences\\Data\\blowout_database_final_report.pdf",
+    "source_type": "incident database",
+    "recommended_for": [
+      "well control",
+      "blowout occurrence and size"
+    ],
+    "applicability_notes": "Use alongside IOGP 434-02 for well-control and blowout studies.",
+    "qa_scope": "text"
+  },
+  {
+    "ref_code": "REF-HCR-2016-2021-XLSX",
+    "title": "HSE Hydrocarbon Release Workbook 2016-2021",
+    "publisher": "UK HSE",
+    "report_number": "hcr2016-2021",
+    "publication_date": "2021",
+    "local_file_name": "hcr2016-2021.xlsx",
+    "local_path": "C:\\Users\\marti\\OneDrive - Enhance Integration Engineering\\Company\\006 Calculation Methods\\05 Release Fequences\\Data\\hcr2016-2021.xlsx",
+    "source_type": "incident workbook",
+    "recommended_for": [
+      "incident exploration",
+      "benchmarking"
+    ],
+    "applicability_notes": "Import as incident-data source, not as a generic frequency table unless curated derivations are created.",
+    "qa_scope": "text"
+  }
+]

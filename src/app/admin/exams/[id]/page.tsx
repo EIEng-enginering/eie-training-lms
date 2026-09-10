@@ -18,10 +18,13 @@ import { dateFormatter, toSentenceCase } from "@/lib/utils";
 
 export default async function AdminExamDetailPage({
   params,
+  searchParams,
 }: {
   params: Promise<{ id: string }>;
+  searchParams?: Promise<{ error?: string; attemptApproved?: string }>;
 }) {
   const { id } = await params;
+  const query = (await searchParams) ?? {};
   const exam = await prisma.exam.findUnique({
     where: { id },
     include: {
@@ -65,6 +68,21 @@ export default async function AdminExamDetailPage({
     })),
   );
   const completedAttempts = exam.attempts.filter((attempt) => attempt.submittedAt);
+  const attemptedUserIds = Array.from(new Set(exam.attempts.map((attempt) => attempt.user.id)));
+  const certificates = attemptedUserIds.length
+    ? await prisma.certificate.findMany({
+        where: {
+          userId: { in: attemptedUserIds },
+          courseId: exam.courseId ?? null,
+          moduleId: exam.moduleId ?? null,
+          revokedAt: null,
+        },
+        select: {
+          userId: true,
+        },
+      })
+    : [];
+  const certificateUserIds = new Set(certificates.map((certificate) => certificate.userId));
 
   return (
     <div className="space-y-8">
@@ -77,6 +95,18 @@ export default async function AdminExamDetailPage({
       <div className="rounded-3xl border border-amber-200 bg-amber-50 p-5 text-sm leading-7 text-amber-900">
         {manualExamReviewNotice}
       </div>
+
+      {query.attemptApproved ? (
+        <div className="rounded-3xl border border-emerald-200 bg-emerald-50 p-5 text-sm font-medium text-emerald-900">
+          Attempt approved and certificate issued.
+        </div>
+      ) : null}
+
+      {query.error === "certificate_requirements" ? (
+        <div className="rounded-3xl border border-red-200 bg-red-50 p-5 text-sm font-medium text-red-900">
+          Certificate could not be issued. Confirm the learner has active access and has completed the required module lessons.
+        </div>
+      ) : null}
 
       <div className="surface-card p-8">
         <form action={saveExamAction} className="grid gap-4 md:grid-cols-2">
@@ -372,45 +402,59 @@ export default async function AdminExamDetailPage({
             </thead>
             <tbody>
               {exam.attempts.length ? (
-                exam.attempts.map((attempt) => (
-                  <tr key={attempt.id} className="border-b border-slate-100">
-                    <td className="px-3 py-3">
-                      <div className="font-medium text-slate-900">
-                        {attempt.user.firstName} {attempt.user.lastName}
-                      </div>
-                      <div className="text-xs text-slate-500">{attempt.user.email}</div>
-                    </td>
-                    <td className="px-3 py-3">Attempt {attempt.attemptNumber}</td>
-                    <td className="px-3 py-3">
-                      {typeof attempt.score === "number" ? `${attempt.score}%` : "In progress"}
-                    </td>
-                    <td className="px-3 py-3">
-                      {attempt.passed === null
-                        ? attempt.submittedAt
-                          ? "Awaiting EIE review"
-                          : "In progress"
-                        : attempt.passed
-                          ? "Approved for certificate"
-                          : "Not approved"}
-                    </td>
-                    <td className="px-3 py-3">
-                      {attempt.submittedAt ? dateFormatter(attempt.submittedAt) : "Not submitted"}
-                    </td>
-                    <td className="px-3 py-3">
-                      {attempt.submittedAt && attempt.passed !== true ? (
-                        <form action={approveExamAttemptAction}>
-                          <input type="hidden" name="attemptId" value={attempt.id} />
-                          <input type="hidden" name="examId" value={exam.id} />
-                          <SubmitButton label="Approve" pendingLabel="Approving..." />
-                        </form>
-                      ) : (
-                        <span className="text-xs text-slate-500">
-                          {attempt.passed ? "Certificate issued" : "No action available"}
-                        </span>
-                      )}
-                    </td>
-                  </tr>
-                ))
+                exam.attempts.map((attempt) => {
+                  const certificateIssued = certificateUserIds.has(attempt.user.id);
+                  const canIssueCertificate = Boolean(
+                    attempt.submittedAt && (attempt.passed !== true || !certificateIssued),
+                  );
+
+                  return (
+                    <tr key={attempt.id} className="border-b border-slate-100">
+                      <td className="px-3 py-3">
+                        <div className="font-medium text-slate-900">
+                          {attempt.user.firstName} {attempt.user.lastName}
+                        </div>
+                        <div className="text-xs text-slate-500">{attempt.user.email}</div>
+                      </td>
+                      <td className="px-3 py-3">Attempt {attempt.attemptNumber}</td>
+                      <td className="px-3 py-3">
+                        {typeof attempt.score === "number" ? `${attempt.score}%` : "In progress"}
+                      </td>
+                      <td className="px-3 py-3">
+                        {attempt.passed === null
+                          ? attempt.submittedAt
+                            ? "Awaiting EIE review"
+                            : "In progress"
+                          : attempt.passed
+                            ? certificateIssued
+                              ? "Approved for certificate"
+                              : "Certificate pending"
+                            : "Not approved"}
+                      </td>
+                      <td className="px-3 py-3">
+                        {attempt.submittedAt ? dateFormatter(attempt.submittedAt) : "Not submitted"}
+                      </td>
+                      <td className="px-3 py-3">
+                        {canIssueCertificate ? (
+                          <form action={approveExamAttemptAction}>
+                            <input type="hidden" name="attemptId" value={attempt.id} />
+                            <input type="hidden" name="examId" value={exam.id} />
+                            <SubmitButton
+                              label={attempt.passed ? "Issue certificate" : "Approve"}
+                              pendingLabel={attempt.passed ? "Issuing..." : "Approving..."}
+                            />
+                          </form>
+                        ) : (
+                          <span className="text-xs text-slate-500">
+                            {attempt.submittedAt && attempt.passed && certificateIssued
+                              ? "Certificate issued"
+                              : "No action available"}
+                          </span>
+                        )}
+                      </td>
+                    </tr>
+                  );
+                })
               ) : (
                 <tr>
                   <td colSpan={6} className="px-3 py-6 text-slate-500">

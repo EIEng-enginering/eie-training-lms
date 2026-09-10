@@ -1,0 +1,8 @@
+{
+  "project": {"project_name": "PSMCL Demonstration", "case_name": "EX-B - 5 m3 Gas Vessel Adiabatic Blowdown", "case_purpose": "Demonstrate transient gas inventory depletion and solver checks."},
+  "basis": {"basis_notes": "Illustrative ideal-gas adiabatic vessel example from the v0.1.0 specification."},
+  "calculation_type": "blowdown",
+  "blowdown": {"inventory_phase": "gas", "vessel_volume_m3": 5.0, "initial_pressure_abs_pa": 5000000.0, "initial_temperature_k": 298.15, "target_pressure_abs_pa": 200000.0, "thermal_model": "adiabatic", "molecular_weight_kg_per_mol": 0.01604, "heat_capacity_ratio": 1.3, "compressibility_factor": 1.0, "orifice_diameter_m": 0.01, "discharge_coefficient": 0.62, "backpressure_abs_pa": 101325.0, "max_simulation_time_s": 7200.0, "max_step_s": 5.0, "rtol": 1e-8, "atol": 1e-10, "output_interval_s": 10.0},
+  "uncertainty": {"enabled": false},
+  "governance": {"input_status": "draft", "method_config_version": "psmcl-config-v0.1.0", "development_status_ack": true}
+}

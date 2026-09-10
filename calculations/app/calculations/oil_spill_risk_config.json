@@ -1,0 +1,36 @@
+{
+  "version": "rev-a-screening-risk-v0.2.0",
+  "status": "screening_only_not_validated",
+  "basis": "Rev A screening matrix encoded locally for audit and independent review. This is not a formal validation approval.",
+  "factor_definitions": {
+    "spill_size_m3": "Released oil volume thresholds in cubic metres.",
+    "persistence_h": "Surface-oil persistence thresholds in hours. Score 3 starts above 72 h.",
+    "shoreline_distance_m": "Minimum shoreline distance threshold in metres.",
+    "receptor_distance_m": "Minimum sensitive receptor distance threshold in metres.",
+    "surface_oil_duration_h": "Duration with reportable surface oil in hours.",
+    "response_window_h": "Response mobilisation window in hours."
+  },
+  "threshold_inclusivity": {
+    "persistence_h": "score 3 when value is greater than 72 h",
+    "generic": "screening thresholds are evaluated conservatively by the module implementation"
+  },
+  "factors": {
+    "spill_size_m3": [1.0, 10.0, 100.0],
+    "persistence_h": [24.0, 48.0, 72.0],
+    "shoreline_distance_m": [1000.0, 5000.0],
+    "receptor_distance_m": [1000.0, 5000.0, 20000.0],
+    "surface_oil_duration_h": [6.0, 24.0, 72.0],
+    "response_window_h": [6.0, 24.0, 72.0]
+  },
+  "categories": {
+    "low_max": 5,
+    "moderate_max": 10,
+    "high_max": 15
+  },
+  "overrides": {
+    "critical_receptor_contact_minimum_category": "High",
+    "sensitive_receptor_contact_minimum_category": "High",
+    "shoreline_contact_before_response_minimum_category": "High"
+  },
+  "approval_notes": "Local screening configuration only. Requires engineering review and formal validation before regulatory or emergency-response use."
+}

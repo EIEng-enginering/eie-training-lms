@@ -27,7 +27,7 @@ export default async function DashboardCertificatesPage() {
               </p>
             </div>
             <Link
-              href={`/api/certificates/${certificate.id}/download`}
+              href={`/api/certificate-download/${certificate.id}`}
               className="rounded-full bg-[color:var(--primary)] px-5 py-3 text-sm font-semibold text-white"
             >
               Download PDF

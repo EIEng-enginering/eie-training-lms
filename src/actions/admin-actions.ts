@@ -673,7 +673,14 @@ export async function approveExamAttemptAction(formData: FormData) {
     },
   });
 
-  const certificate = await issueCertificateForExamAttempt(attemptId);
+  let certificate: Awaited<ReturnType<typeof issueCertificateForExamAttempt>>;
+
+  try {
+    certificate = await issueCertificateForExamAttempt(attemptId);
+  } catch (error) {
+    console.error("Certificate approval failed", error);
+    redirect(`/admin/exams/${examId}?error=certificate_requirements`);
+  }
 
   await recordAudit({
     actorUserId: actor.id,

@@ -20,6 +20,7 @@ export async function getActiveSessionUser() {
     select: {
       id: true,
       email: true,
+      username: true,
       firstName: true,
       lastName: true,
       role: true,
@@ -29,7 +30,7 @@ export async function getActiveSessionUser() {
     },
   });
 
-  if (!user || user.accountStatus !== "ACTIVE" || !user.emailVerifiedAt) {
+  if (!user || user.accountStatus !== "ACTIVE") {
     return null;
   }
 

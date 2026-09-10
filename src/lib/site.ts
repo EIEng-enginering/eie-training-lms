@@ -1,3 +1,5 @@
+import { calculationNavItems } from "./calculations/catalog";
+
 export const siteConfig = {
   name: "EIE Training",
   companyName: "Enhance Integration Engineering Pty Ltd",
@@ -5,12 +7,12 @@ export const siteConfig = {
     "Professional engineering and process safety training delivered through secure online modules, assessments, and branded certificates.",
   url: process.env.APP_BASE_URL || "http://localhost:3000",
   supportEmail: "sales@eieng.com.au",
-  phone: "+61 8 6000 0000",
   address: "Western Australia",
   temporaryPricingMessage: "Enquire with EIE for pricing. See contact details.",
   nav: [
     { href: "/", label: "Home" },
     { href: "/courses", label: "Courses" },
+    { href: "/short-courses", label: "Short Courses" },
     { href: "/pricing", label: "Pricing" },
     { href: "/preview", label: "Preview" },
     { href: "/about", label: "About" },
@@ -53,11 +55,15 @@ export const dashboardNav = {
     { href: "/admin/reports", label: "Reports" },
     { href: "/admin/announcements", label: "Announcements" },
     { href: "/admin/settings", label: "Settings" },
+    { href: "/calculations", label: "Calculations" },
+    ...calculationNavItems().map(({ href, label }) => ({ href, label })),
   ],
   trainer: [
     { href: "/trainer", label: "Overview" },
     { href: "/trainer/courses", label: "Assigned Courses" },
     { href: "/trainer/exams", label: "Exams" },
     { href: "/trainer/reports", label: "Reports" },
+    { href: "/calculations", label: "Calculations" },
+    ...calculationNavItems().map(({ href, label }) => ({ href, label })),
   ],
 } as const;

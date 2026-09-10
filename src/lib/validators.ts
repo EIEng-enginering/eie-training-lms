@@ -3,6 +3,19 @@ import { z } from "zod";
 
 const normalizedEmail = z.string().trim().toLowerCase().pipe(z.email());
 const trimmedName = z.string().trim().min(1).max(80);
+const normalizedUsername = z
+  .string()
+  .trim()
+  .toLowerCase()
+  .min(3, "Use at least 3 characters.")
+  .max(32, "Use 32 characters or fewer.")
+  .regex(/^[a-z0-9][a-z0-9._-]*[a-z0-9]$/, "Use letters, numbers, dots, underscores, or hyphens.");
+const loginIdentifier = z
+  .string()
+  .trim()
+  .toLowerCase()
+  .min(3)
+  .max(254);
 const strongPassword = z
   .string()
   .min(12, "Use at least 12 characters.")
@@ -11,7 +24,7 @@ const strongPassword = z
   .regex(/[0-9]/, "Include a number.");
 
 export const loginSchema = z.object({
-  email: normalizedEmail,
+  identifier: loginIdentifier,
   password: z.string().min(8),
   redirectTo: z.string().optional(),
 });
@@ -21,6 +34,7 @@ export const registerSchema = z
     firstName: trimmedName,
     lastName: trimmedName,
     email: normalizedEmail,
+    username: normalizedUsername,
     password: strongPassword,
     confirmPassword: z.string().min(12),
     termsAccepted: z.coerce.boolean().optional(),
@@ -32,6 +46,10 @@ export const registerSchema = z
   .refine((value) => value.password.toLowerCase() !== value.email, {
     path: ["password"],
     message: "Password cannot match the email address.",
+  })
+  .refine((value) => value.password.toLowerCase() !== value.username, {
+    path: ["password"],
+    message: "Password cannot match the username.",
   })
   .refine((value) => value.termsAccepted === true, {
     path: ["termsAccepted"],

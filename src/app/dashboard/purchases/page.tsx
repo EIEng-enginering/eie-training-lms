@@ -6,9 +6,15 @@ import { currencyFormatter, dateFormatter, decimalToNumber } from "@/lib/utils";
 
 function getOrderStatusMessage(order: NonNullable<Awaited<ReturnType<typeof getStudentDashboard>>>["orders"][number]) {
   if (order.status === "PAID" && order.payment?.status === "PAID") {
-    return order.paymentMethod === "BANK_TRANSFER"
-      ? "Bank transfer approved - access granted."
-      : "Payment successful - access granted.";
+    if (order.paymentMethod === "BANK_TRANSFER") {
+      return "Bank transfer approved - access granted.";
+    }
+
+    if (order.paymentMethod === "MANUAL") {
+      return "No-payment purchase recorded - access granted.";
+    }
+
+    return "Payment successful - access granted.";
   }
 
   if (order.status === "PENDING_BANK_TRANSFER") {

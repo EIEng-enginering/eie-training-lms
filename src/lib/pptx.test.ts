@@ -149,6 +149,52 @@ describe("pptx upload helpers", () => {
     expect(slides.slides[1]?.notes).toEqual(["Second slide facilitator note"]);
   });
 
+  it("uses the content title when a slide starts with a block or brand label", async () => {
+    const buffer = await createPptxBuffer();
+    const zip = await JSZip.loadAsync(buffer);
+    const slideXml = await zip.file("ppt/slides/slide2.xml")?.async("text");
+
+    if (!slideXml) {
+      throw new Error("Test slide XML was not created.");
+    }
+
+    zip.file(
+      "ppt/slides/slide2.xml",
+      slideXml.replace(
+        "<a:t>First Slide</a:t>",
+        "<a:t>BLOCK 1 · FOUNDATION</a:t></a:r></a:p><a:p><a:r><a:t>First Slide</a:t>",
+      ),
+    );
+
+    const slides = await extractSlidesFromPptx(Buffer.from(await zip.generateAsync({ type: "nodebuffer" })));
+
+    expect(slides.slides[0]?.title).toBe("First Slide");
+    expect(slides.slides[0]?.bulletPoints[0]).toBe("BLOCK 1 · FOUNDATION");
+  });
+
+  it("does not treat tab-list formatting markup as slide text", async () => {
+    const buffer = await createPptxBuffer();
+    const zip = await JSZip.loadAsync(buffer);
+    const slideXml = await zip.file("ppt/slides/slide2.xml")?.async("text");
+
+    if (!slideXml) {
+      throw new Error("Test slide XML was not created.");
+    }
+
+    zip.file(
+      "ppt/slides/slide2.xml",
+      slideXml.replace(
+        "<a:p><a:r><a:t>First Slide</a:t>",
+        '<a:p><a:pPr><a:tabLst><a:tab pos="0" algn="l"/></a:tabLst></a:pPr><a:r><a:t>First Slide</a:t>',
+      ),
+    );
+
+    const slides = await extractSlidesFromPptx(Buffer.from(await zip.generateAsync({ type: "nodebuffer" })));
+
+    expect(slides.slides[0]?.title).toBe("First Slide");
+    expect(slides.slides[0]?.bulletPoints).toEqual(["Process safety overview"]);
+  });
+
   it("rejects packages that are not pptx PresentationML documents", async () => {
     await expect(extractSlidesFromPptx(await createPptxBuffer({ invalidMainContentType: true }))).rejects.toThrow(
       "Only .pptx uploads are supported.",
@@ -256,6 +302,41 @@ describe("pptx upload helpers", () => {
     }
   });
 
+  it("resolves relative slide images against the active storage root when the deck path is legacy", async () => {
+    const tempRoot = await fs.mkdtemp(path.join(os.tmpdir(), "pptx-relative-slide-path-"));
+    const originalPrivateUploadDir = process.env.PRIVATE_UPLOAD_DIR;
+    process.env.PRIVATE_UPLOAD_DIR = tempRoot;
+    const relativeDeckPath = path.join("modules", "module-123", "deck.json");
+    const relativeSlidePath = path.join("1700000000000-slide-images", "slide-001.png");
+    const localImagePath = path.join(
+      tempRoot,
+      "modules",
+      "module-123",
+      "1700000000000-slide-images",
+      "slide-001.png",
+    );
+
+    try {
+      await fs.mkdir(path.dirname(localImagePath), { recursive: true });
+      await fs.writeFile(localImagePath, "slide");
+
+      expect(
+        resolveRenderedSlideImagePath(
+          `D:\\home\\data\\eie-training\\private\\${relativeDeckPath}`,
+          relativeSlidePath,
+        ),
+      ).toBe(localImagePath);
+    } finally {
+      await fs.rm(tempRoot, { recursive: true, force: true });
+
+      if (originalPrivateUploadDir === undefined) {
+        delete process.env.PRIVATE_UPLOAD_DIR;
+      } else {
+        process.env.PRIVATE_UPLOAD_DIR = originalPrivateUploadDir;
+      }
+    }
+  });
+
   it("loads rendered slide decks that include a UTF-8 BOM", async () => {
     const tempRoot = await fs.mkdtemp(path.join(os.tmpdir(), "pptx-rendered-deck-"));
     const deckPath = path.join(tempRoot, "deck.json");
@@ -274,6 +355,36 @@ describe("pptx upload helpers", () => {
       });
     } finally {
       await fs.rm(tempRoot, { recursive: true, force: true });
+    }
+  });
+
+  it("loads relative rendered slide decks from private storage", async () => {
+    const tempRoot = await fs.mkdtemp(path.join(os.tmpdir(), "pptx-private-storage-"));
+    const originalPrivateUploadDir = process.env.PRIVATE_UPLOAD_DIR;
+    process.env.PRIVATE_UPLOAD_DIR = tempRoot;
+    const deckPath = path.join(tempRoot, "seed", "process-safety-introduction-demo.json");
+
+    try {
+      await fs.mkdir(path.dirname(deckPath), { recursive: true });
+      await fs.writeFile(
+        deckPath,
+        JSON.stringify({
+          slides: [{ slideNumber: 1, title: "Intro", bulletPoints: ["Point A"] }],
+        }),
+        "utf8",
+      );
+
+      await expect(loadRenderedSlides("seed/process-safety-introduction-demo.json")).resolves.toEqual({
+        slides: [{ slideNumber: 1, title: "Intro", bulletPoints: ["Point A"], notes: [] }],
+      });
+    } finally {
+      await fs.rm(tempRoot, { recursive: true, force: true });
+
+      if (originalPrivateUploadDir === undefined) {
+        delete process.env.PRIVATE_UPLOAD_DIR;
+      } else {
+        process.env.PRIVATE_UPLOAD_DIR = originalPrivateUploadDir;
+      }
     }
   });
 });

@@ -82,6 +82,12 @@ export default async function AdminModulePage({
         <p className="mt-3 text-sm text-slate-600">
           Uploaded PowerPoint files stay in private storage. The application extracts secure web-viewable slide content and never exposes the original file publicly.
         </p>
+        <div className="mt-4 rounded-2xl border border-sky-200 bg-sky-50 px-4 py-3 text-sm leading-7 text-sky-900">
+          Enhanced presentation is active for learner viewing. The slide is used as
+          the visual anchor, speaker notes are separated into guide/source areas
+          where possible, and a Word course-book placeholder is shown until the
+          course book upload workflow is completed.
+        </div>
         {query.error && !saveErrorMessage ? (
           <p className="mt-4 rounded-2xl bg-amber-50 px-4 py-3 text-sm text-amber-700">
             {query.error}

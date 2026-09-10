@@ -42,7 +42,7 @@ function decodeEntities(input: string) {
 }
 
 function extractTextBlocks(xml: string) {
-  const matches = [...xml.matchAll(/<a:t[^>]*>([\s\S]*?)<\/a:t>/g)];
+  const matches = [...xml.matchAll(/<a:t\b[^>]*>([\s\S]*?)<\/a:t>/g)];
   return matches.map((match) => decodeEntities(match[1].trim())).filter(Boolean);
 }
 
@@ -53,6 +53,26 @@ function extractParagraphs(xml: string) {
     .filter(Boolean);
 
   return paragraphs.length ? paragraphs : extractTextBlocks(xml);
+}
+
+function extractSlideTitleAndBulletPoints(paragraphs: string[]) {
+  const [firstParagraph = "", secondParagraph = "", ...remainingParagraphs] = paragraphs;
+
+  if (
+    (/^(?:BLOCK|MODULE)\s+\d+\b/iu.test(firstParagraph) ||
+      /^ENHANCE\s+INTEGRATION\s+ENGINEERING$/iu.test(firstParagraph)) &&
+    secondParagraph
+  ) {
+    return {
+      title: secondParagraph,
+      bulletPoints: [firstParagraph, ...remainingParagraphs],
+    };
+  }
+
+  return {
+    title: firstParagraph,
+    bulletPoints: [secondParagraph, ...remainingParagraphs].filter(Boolean),
+  };
 }
 
 function extractShapeParagraphsByPlaceholderType(xml: string, placeholderType: string) {
@@ -358,12 +378,12 @@ export async function extractSlidesFromPptx(buffer: Buffer): Promise<ExtractedSl
   for (const [index, slideEntry] of slideEntries.entries()) {
     const xml = await zip.files[slideEntry].async("text");
     const paragraphs = extractParagraphs(xml);
-    const [title = `Slide ${index + 1}`, ...bulletPoints] = paragraphs;
+    const extractedText = extractSlideTitleAndBulletPoints(paragraphs);
     const notes = await extractSpeakerNotes(zip, slideEntry);
     slides.push({
       slideNumber: index + 1,
-      title,
-      bulletPoints,
+      title: extractedText.title || `Slide ${index + 1}`,
+      bulletPoints: extractedText.bulletPoints,
       notes,
     });
   }
@@ -381,22 +401,35 @@ export function parseExtractedSlideDeck(input: unknown) {
 function resolvePrivateStoragePath(absolutePath: string) {
   const normalisedAbsolutePath = path.normalize(absolutePath);
 
+  if (!path.isAbsolute(normalisedAbsolutePath)) {
+    return path.join(getPrivateUploadDir(), normalisedAbsolutePath);
+  }
+
   if (existsSync(normalisedAbsolutePath)) {
     return normalisedAbsolutePath;
   }
 
   const privateUploadDir = getPrivateUploadDir();
-  const legacyPrivateRoot = path.join("storage", "private");
-  const legacyRootIndex = normalisedAbsolutePath
-    .toLowerCase()
-    .lastIndexOf(legacyPrivateRoot.toLowerCase());
+  const lowerAbsolutePath = normalisedAbsolutePath.toLowerCase();
+  const privateRootMarkers = [
+    path.join("storage", "private"),
+    path.join("eie-training", "private"),
+    `${path.sep}private`,
+  ];
+  const matchedRoot = privateRootMarkers
+    .map((marker) => ({
+      marker,
+      index: lowerAbsolutePath.lastIndexOf(marker.toLowerCase()),
+    }))
+    .filter((match) => match.index >= 0)
+    .sort((left, right) => right.index - left.index)[0];
 
-  if (legacyRootIndex < 0) {
+  if (!matchedRoot) {
     return normalisedAbsolutePath;
   }
 
   const legacyRelativePath = normalisedAbsolutePath.slice(
-    legacyRootIndex + legacyPrivateRoot.length,
+    matchedRoot.index + matchedRoot.marker.length,
   );
   const candidatePaths = [
     path.join(privateUploadDir, legacyRelativePath),
@@ -426,7 +459,7 @@ export function resolveRenderedSlideImagePath(
   slideImagePath: string,
 ) {
   if (!path.isAbsolute(slideImagePath)) {
-    return path.join(path.dirname(renderedAssetPath), slideImagePath);
+    return path.join(path.dirname(resolvePrivateStoragePath(renderedAssetPath)), slideImagePath);
   }
 
   return resolvePrivateStoragePath(slideImagePath);

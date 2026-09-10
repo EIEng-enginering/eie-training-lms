@@ -1,0 +1,129 @@
+[
+  {
+    "field_id": "study_objective",
+    "label": "Study objective",
+    "type": "text",
+    "required": true,
+    "default": "Prepare a structured HAZID register for multidisciplinary workshop review."
+  },
+  {
+    "field_id": "study_scope",
+    "label": "Study scope",
+    "type": "text",
+    "required": true,
+    "default": "Offshore facility major accident hazard identification using available basis-of-design and layout information."
+  },
+  {
+    "field_id": "study_stage",
+    "label": "Study stage",
+    "type": "single",
+    "required": true,
+    "default": "feed",
+    "options": [
+      "concept",
+      "feed",
+      "detailed_design",
+      "operations",
+      "moc"
+    ]
+  },
+  {
+    "field_id": "facility_truth_status",
+    "label": "Facility truth status",
+    "type": "single",
+    "required": true,
+    "default": "controlled_basis",
+    "options": [
+      "controlled_basis",
+      "partially_defined",
+      "conceptual_only"
+    ]
+  },
+  {
+    "field_id": "include_simops",
+    "label": "Include SIMOPS",
+    "type": "single",
+    "required": true,
+    "default": "yes",
+    "options": [
+      "yes",
+      "no"
+    ]
+  },
+  {
+    "field_id": "include_marine_offloading",
+    "label": "Include marine/offloading interfaces",
+    "type": "single",
+    "required": true,
+    "default": "yes",
+    "options": [
+      "yes",
+      "no"
+    ]
+  },
+  {
+    "field_id": "include_escape_evacuation_interfaces",
+    "label": "Include escape/evacuation interfaces",
+    "type": "single",
+    "required": true,
+    "default": "yes",
+    "options": [
+      "yes",
+      "no"
+    ]
+  },
+  {
+    "field_id": "include_external_hazards",
+    "label": "Include external hazards",
+    "type": "single",
+    "required": true,
+    "default": "yes",
+    "options": [
+      "yes",
+      "no"
+    ]
+  },
+  {
+    "field_id": "risk_matrix_basis",
+    "label": "Risk matrix basis",
+    "type": "single",
+    "required": true,
+    "default": "default_eie_m1",
+    "options": [
+      "default_eie_m1",
+      "project_specific"
+    ]
+  },
+  {
+    "field_id": "draft_generation_mode",
+    "label": "Draft generation mode",
+    "type": "single",
+    "required": true,
+    "default": "structured_source_assist",
+    "options": [
+      "structured_source_assist",
+      "manual_only"
+    ]
+  },
+  {
+    "field_id": "authoritative_output_mode",
+    "label": "Authoritative output mode",
+    "type": "single",
+    "required": true,
+    "default": "saved_reviewed_register_only",
+    "options": [
+      "saved_reviewed_register_only"
+    ]
+  },
+  {
+    "field_id": "workshop_ready_basis",
+    "label": "Workshop-ready basis",
+    "type": "single",
+    "required": true,
+    "default": "draft_before_workshop",
+    "options": [
+      "draft_before_workshop",
+      "live_workshop_entry"
+    ]
+  }
+]
