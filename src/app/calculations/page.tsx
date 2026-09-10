@@ -7,6 +7,7 @@ import { calculationActor, canAccessCalculationModule, isCalculationAdmin, requi
 import { listCases, listProjects } from "@/lib/calculations/case-db";
 import { portalCatalogueCards } from "@/lib/calculations/portal-catalogue";
 import { listRecentCalculationRuns } from "@/lib/calculations/store";
+import { canUseFds } from "@/lib/fds/access";
 
 export const dynamic = "force-dynamic";
 
@@ -198,6 +199,53 @@ export default async function CalculationsPage() {
               </article>
             );
           })}
+          {(() => {
+            const canOpenFds = canUseFds(user.role);
+            const cardContent = (
+              <>
+                <div className="flex items-start justify-between gap-3">
+                  <div>
+                    <p className="eyebrow">Fire and Explosion Modelling</p>
+                    <h3 className="mt-2 font-[family-name:var(--font-display)] text-xl font-bold tracking-[0.03em] text-slate-900">
+                      AI-Assisted FDS Fire CFD
+                    </h3>
+                  </div>
+                  <span className={`shrink-0 rounded-full px-3 py-1 text-xs font-semibold ${
+                    canOpenFds ? "bg-sky-50 text-[color:var(--primary)]" : "bg-slate-100 text-slate-500"
+                  }`}>
+                    {canOpenFds ? "Trainer/Admin" : "View only"}
+                  </span>
+                </div>
+                <p className="mt-3 flex-1 text-sm leading-6 text-slate-600">
+                  AI-assisted case definition backed by the official NIST FDS solver: describe a scenario, review
+                  AI-proposed inputs, approve the canonical case, then run and monitor the CFD simulation.
+                </p>
+                <div className="mt-4 flex flex-wrap gap-2">
+                  <span className="rounded-full bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-600">v0.1.0</span>
+                  <span className="rounded-full bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-600">
+                    {canOpenFds ? "active" : "not available to student accounts"}
+                  </span>
+                </div>
+                <div className={`mt-5 border-t border-slate-100 pt-4 text-sm font-semibold ${
+                  canOpenFds ? "text-[color:var(--primary)]" : "text-slate-500"
+                }`}>
+                  {canOpenFds ? "Open module" : "Model information only"}
+                </div>
+              </>
+            );
+            return canOpenFds ? (
+              <Link
+                href="/calculations/fds-cfd"
+                className="flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:border-[color:var(--primary)] hover:bg-slate-50"
+              >
+                {cardContent}
+              </Link>
+            ) : (
+              <article className="flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-5 opacity-85 shadow-sm">
+                {cardContent}
+              </article>
+            );
+          })()}
         </div>
       </section>
 

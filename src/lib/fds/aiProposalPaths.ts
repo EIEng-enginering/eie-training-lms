@@ -43,7 +43,13 @@ const KNOWN_PROVENANCE = new Set<ProvenanceStatus>([
  * lookup) may set those statuses.
  */
 function acceptedProvenanceStatus(value: string): ProvenanceStatus {
-  if (value === "CONTROLLED_DATABASE" || value === "CALCULATED") return "ASSUMED_USER_APPROVED";
+  // AI_SUGGESTED_UNCONFIRMED always becomes ASSUMED_USER_APPROVED once a
+  // human accepts it. CONTROLLED_DATABASE/CALCULATED are likewise demoted
+  // here -- the AI cannot make its own guess trusted merely by labeling it
+  // that way; only trusted application code (a real lookup) may set those.
+  if (value === "AI_SUGGESTED_UNCONFIRMED" || value === "CONTROLLED_DATABASE" || value === "CALCULATED") {
+    return "ASSUMED_USER_APPROVED";
+  }
   return KNOWN_PROVENANCE.has(value as ProvenanceStatus) ? (value as ProvenanceStatus) : "ASSUMED_USER_APPROVED";
 }
 
