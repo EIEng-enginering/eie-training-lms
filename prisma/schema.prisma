@@ -289,6 +289,10 @@ model User {
   calculationUploads        CalculationUpload[]        @relation("CalculationUploader")
   calculationExports        CalculationExport[]        @relation("CalculationExporter")
   calculationAuditEvents    CalculationAuditEvent[]    @relation("CalculationAuditActor")
+  fdsJobsCreated            FdsJob[]                   @relation("FdsJobCreator")
+  fdsJobsApproved           FdsJob[]                   @relation("FdsJobApprover")
+  fdsJobsCancelled          FdsJob[]                   @relation("FdsJobCanceller")
+  fdsJobEvents              FdsJobEvent[]               @relation("FdsJobEventActor")
 }
 
 model Profile {
@@ -1067,6 +1071,7 @@ model CalculationCase {
   uploads            CalculationUpload[]
   exports            CalculationExport[]
   auditEvents        CalculationAuditEvent[]
+  fdsJobs            FdsJob[]
 
   @@index([projectId, updatedAt])
   @@index([moduleSlug, updatedAt])
@@ -1194,4 +1199,139 @@ model CalculationAuditEvent {
 
   @@index([caseId, createdAt])
   @@index([objectType, objectId])
+}
+
+enum FdsJobStatus {
+  DRAFT
+  AWAITING_APPROVAL
+  QUEUED
+  VALIDATING
+  RUNNING
+  POSTPROCESSING
+  COMPLETE
+  FAILED_VALIDATION
+  FAILED_EXECUTION
+  FAILED_POSTPROCESSING
+  CANCELLED
+  TIMED_OUT
+}
+
+enum FdsJobEventType {
+  CREATED
+  AI_DRAFT_CREATED
+  SCENARIO_UPDATED
+  APPROVED
+  QUEUED
+  CLAIMED
+  VALIDATION_STARTED
+  VALIDATION_FAILED
+  EXECUTION_STARTED
+  PROGRESS
+  CANCELLATION_REQUESTED
+  CANCELLED
+  TIMED_OUT
+  EXECUTION_FAILED
+  POSTPROCESSING_STARTED
+  POSTPROCESSING_FAILED
+  COMPLETED
+  ARTIFACT_DOWNLOADED
+  AI_INTERPRETATION_CREATED
+}
+
+// AI-Assisted FDS Fire CFD module. FdsJob is the asynchronous-simulation
+// counterpart to CalculationRun; it deliberately does not reuse
+// CalculationRun/CalculationResult because FDS jobs are long-running,
+// queued, cancellable, and worker-claimed rather than synchronous.
+model FdsJob {
+  id     String           @id @default(cuid())
+  caseId Int
+  case   CalculationCase  @relation(fields: [caseId], references: [id], onDelete: Cascade)
+
+  status        FdsJobStatus @default(DRAFT)
+  title         String
+  schemaVersion String
+
+  // Exact stable JSON text hashed by the web tier and re-hashed byte-for-byte
+  // by the Python worker before FDS ever runs. See docs/DATABASE_STATE_MACHINE.md.
+  scenarioJson          Json
+  scenarioCanonicalJson String  @db.Text
+  scenarioHash          String
+  approvedScenarioHash  String?
+  approvedAt            DateTime?
+
+  createdByUserId              String
+  createdBy                    User    @relation("FdsJobCreator", fields: [createdByUserId], references: [id], onDelete: Restrict)
+  approvedByUserId              String?
+  approvedBy                    User?   @relation("FdsJobApprover", fields: [approvedByUserId], references: [id], onDelete: SetNull)
+  cancellationRequestedByUserId String?
+  cancellationRequestedBy       User?   @relation("FdsJobCanceller", fields: [cancellationRequestedByUserId], references: [id], onDelete: SetNull)
+
+  idempotencyKey String?
+
+  requestedCellSizeM Float
+  meshI              Int
+  meshJ              Int
+  meshK              Int
+  totalCells         BigInt
+  actualDxM          Float
+  actualDyM          Float
+  actualDzM          Float
+  simulationTimeS    Float
+
+  progressSimulationS Float?
+  progressFraction    Float?
+
+  // Worker lease/heartbeat (crash recovery). A worker may only claim a job
+  // that is QUEUED, or one whose lease has expired while RUNNING/VALIDATING/
+  // POSTPROCESSING (abandoned by a crashed worker). See docs/DATABASE_STATE_MACHINE.md.
+  workerId        String?
+  leaseAcquiredAt DateTime?
+  leaseExpiresAt  DateTime?
+  lastHeartbeatAt DateTime?
+  attemptCount    Int       @default(0)
+
+  cancellationRequestedAt DateTime?
+
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  queuedAt    DateTime?
+  startedAt   DateTime?
+  completedAt DateTime?
+
+  generatorVersion     String?
+  postprocessorVersion String?
+  fdsVersion           String?
+  fdsExecutableSha256  String?
+  fdsInputSha256       String?
+
+  exitCode           Int?
+  elapsedWallSeconds Float?
+
+  resultSummary    Json?
+  artifactManifest Json?
+
+  errorCode    String?
+  errorMessage String?
+
+  events FdsJobEvent[]
+
+  @@unique([createdByUserId, idempotencyKey])
+  @@index([status, queuedAt])
+  @@index([status, leaseExpiresAt])
+  @@index([caseId, createdAt])
+  @@index([createdByUserId, createdAt])
+}
+
+model FdsJobEvent {
+  id          String          @id @default(cuid())
+  jobId       String
+  job         FdsJob          @relation(fields: [jobId], references: [id], onDelete: Cascade)
+  type        FdsJobEventType
+  actorUserId String?
+  actor       User?           @relation("FdsJobEventActor", fields: [actorUserId], references: [id], onDelete: SetNull)
+  message     String?
+  data        Json?
+  createdAt   DateTime        @default(now())
+
+  @@index([jobId, createdAt])
 }
