@@ -1,0 +1,55 @@
+{
+  "schemaVersion": "1.0",
+  "title": "Example prescribed compartment fire",
+  "scenarioType": "PRESCRIBED_SURFACE_FIRE",
+  "domain": {
+    "xMin": 0.0,
+    "xMax": 5.0,
+    "yMin": 0.0,
+    "yMax": 5.0,
+    "zMin": 0.0,
+    "zMax": 2.5
+  },
+  "mesh": {
+    "requestedCellSizeM": 0.2
+  },
+  "simulation": {
+    "tEndS": 60.0,
+    "dtHrrS": 1.0,
+    "dtDevcS": 1.0
+  },
+  "reaction": {
+    "fuel": "PROPANE",
+    "sootYield": 0.01
+  },
+  "fire": {
+    "id": "MAIN_FIRE",
+    "surfaceBounds": [2.0, 3.0, 2.0, 3.0, 0.0, 0.0],
+    "hrrpuaKwM2": 500.0,
+    "ramp": [
+      {"timeS": 0.0, "fraction": 0.0},
+      {"timeS": 10.0, "fraction": 1.0},
+      {"timeS": 60.0, "fraction": 1.0}
+    ]
+  },
+  "obstructions": [],
+  "openings": [
+    {"id": "OPEN_XMAX", "type": "FULL_FACE", "face": "XMAX"},
+    {"id": "OPEN_YMAX", "type": "FULL_FACE", "face": "YMAX"},
+    {"id": "OPEN_ZMAX", "type": "FULL_FACE", "face": "ZMAX"}
+  ],
+  "devices": [
+    {"id": "TEMP_CEILING", "quantity": "TEMPERATURE", "xyz": [2.5, 2.5, 2.4]}
+  ],
+  "slices": [
+    {"id": "TEMP_MID_Y", "quantity": "TEMPERATURE", "planeAxis": "Y", "planeValue": 2.5, "vector": false}
+  ],
+  "assumptions": [
+    "Prescribed fire used for transport study; burning rate is not predicted by the model."
+  ],
+  "provenance": [
+    {"path": "reaction.fuel", "status": "USER_SUPPLIED", "requiredForRun": true},
+    {"path": "reaction.sootYield", "status": "ASSUMED_USER_APPROVED", "requiredForRun": false},
+    {"path": "fire.hrrpuaKwM2", "status": "USER_SUPPLIED", "requiredForRun": true}
+  ]
+}
