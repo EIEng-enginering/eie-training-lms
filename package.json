@@ -14,6 +14,8 @@
     "azure:package:storage": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/build-azure-storage-package.ps1",
     "azure:verify-stage": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/verify-azure-stage.ps1",
     "calculations:preflight": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/test-calculation-runtime.ps1",
+    "fds:worker": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/run-fds-worker.ps1",
+    "fds:test": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/test-fds-runtime.ps1",
     "calculations:import-sqlite": "tsx scripts/import-calculation-sqlite-to-prisma.ts",
     "db:clone": "tsx scripts/clone-prisma-data.ts",
     "db:deploy": "prisma migrate deploy",

@@ -3,10 +3,29 @@ from __future__ import annotations
 from dataclasses import dataclass
 import json
 from typing import Any
+from urllib.parse import parse_qs, urlencode, urlsplit, urlunsplit
 from uuid import uuid4
 
 import psycopg
 from psycopg.rows import dict_row
+
+
+def _psycopg_url(database_url: str) -> str:
+    """Prisma's DATABASE_URL commonly carries a `schema=` query parameter
+    (e.g. `?schema=public`) that psycopg's URI parser rejects outright
+    (`invalid URI query parameter: "schema"`). Translate it to the
+    equivalent `options=-csearch_path=<schema>` psycopg understands, and
+    drop any other Prisma-only parameters psycopg would also reject.
+    """
+    parts = urlsplit(database_url)
+    query = parse_qs(parts.query, keep_blank_values=True)
+    schema = query.pop("schema", None)
+    passthrough = {k: v[0] for k, v in query.items()}
+    if schema:
+        existing_options = passthrough.get("options", "")
+        passthrough["options"] = f"{existing_options} -csearch_path={schema[0]}".strip()
+    new_query = urlencode(passthrough)
+    return urlunsplit((parts.scheme, parts.netloc, parts.path, new_query, parts.fragment))
 
 
 @dataclass(frozen=True)
@@ -36,7 +55,7 @@ class FdsJobDb:
     """
 
     def __init__(self, database_url: str, worker_id: str, lease_seconds: float):
-        self.database_url = database_url
+        self.database_url = _psycopg_url(database_url)
         self.worker_id = worker_id
         self.lease_seconds = lease_seconds
 
