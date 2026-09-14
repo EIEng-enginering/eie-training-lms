@@ -23,6 +23,16 @@ def canonical_text_sha256(value: str) -> str:
     return sha256(value.encode("utf-8")).hexdigest()
 
 
+def _safe_manifest(paths) -> dict | None:
+    """Best-effort artifact manifest for a failed job -- whatever partial
+    output/.out/.smv/log files FDS wrote before failing. Never lets a
+    manifest-building problem mask the real failure being recorded."""
+    try:
+        return build_artifact_manifest(paths.root)
+    except Exception:
+        return None
+
+
 def sha256_file(path) -> str:
     digest = sha256()
     with open(path, "rb") as handle:
@@ -155,6 +165,7 @@ def _process_job(settings: Settings, db: FdsJobDb, job: ClaimedJob, executable_s
                 job.id, status="CANCELLED", error_code="USER_CANCELLED",
                 message="Simulation cancelled by authorized user request",
                 exit_code=run_result.exit_code, elapsed=run_result.elapsed_wall_seconds,
+                artifact_manifest=_safe_manifest(paths),
             )
             return
         if run_result.output_quota_exceeded:
@@ -162,6 +173,7 @@ def _process_job(settings: Settings, db: FdsJobDb, job: ClaimedJob, executable_s
                 job.id, status="FAILED_EXECUTION", error_code="OUTPUT_QUOTA_EXCEEDED",
                 message=f"Job output exceeded the policy limit of {settings.policy.max_job_output_bytes:,} bytes",
                 exit_code=run_result.exit_code, elapsed=run_result.elapsed_wall_seconds,
+                artifact_manifest=_safe_manifest(paths),
             )
             return
         if run_result.timed_out:
@@ -169,6 +181,7 @@ def _process_job(settings: Settings, db: FdsJobDb, job: ClaimedJob, executable_s
                 job.id, status="TIMED_OUT", error_code="WALL_CLOCK_TIMEOUT",
                 message=f"Simulation exceeded wall-clock policy limit of {settings.policy.max_wall_clock_s} s",
                 exit_code=run_result.exit_code, elapsed=run_result.elapsed_wall_seconds,
+                artifact_manifest=_safe_manifest(paths),
             )
             return
         if run_result.exit_code != 0:
@@ -176,6 +189,7 @@ def _process_job(settings: Settings, db: FdsJobDb, job: ClaimedJob, executable_s
                 job.id, status="FAILED_EXECUTION", error_code="FDS_NONZERO_EXIT",
                 message=f"FDS exited with code {run_result.exit_code}",
                 exit_code=run_result.exit_code, elapsed=run_result.elapsed_wall_seconds,
+                artifact_manifest=_safe_manifest(paths),
             )
             return
 
@@ -230,6 +244,7 @@ def _process_job(settings: Settings, db: FdsJobDb, job: ClaimedJob, executable_s
             status="FAILED_VALIDATION",
             error_code="SCENARIO_VALIDATION_FAILED",
             message=" | ".join(exc.errors),
+            artifact_manifest=_safe_manifest(paths),
         )
     except Exception as exc:
         traceback.print_exc()
@@ -239,6 +254,7 @@ def _process_job(settings: Settings, db: FdsJobDb, job: ClaimedJob, executable_s
             status="FAILED_EXECUTION",
             error_code=type(exc).__name__.upper(),
             message=str(exc),
+            artifact_manifest=_safe_manifest(paths),
         )
 
 

@@ -4,7 +4,13 @@ import { getFdsApiUser } from "@/lib/fds/access";
 import { findAuthorizedJob } from "@/lib/fds/repository";
 import { resolveLocalArtifactPath } from "@/lib/fds/localArtifacts";
 import { getEngineeringAiProvider } from "@/lib/fds/aiProvider";
-import { renderSmokeviewSnapshot, safeChid, SmokeviewNotConfiguredError, type SmokeviewViewSpec } from "@/lib/fds/smokeview";
+import {
+  renderSmokeviewSnapshot,
+  safeChid,
+  SMOKEVIEW_ELIGIBLE_STATUSES,
+  SmokeviewNotConfiguredError,
+  type SmokeviewViewSpec,
+} from "@/lib/fds/smokeview";
 import type { FdsScenario } from "@/lib/fds/contracts";
 
 export const dynamic = "force-dynamic";
@@ -27,8 +33,11 @@ export async function POST(request: Request, context: { params: Promise<{ id: st
   if (!job) {
     return NextResponse.json({ error: "Job was not found." }, { status: 404 });
   }
-  if (job.status !== "COMPLETE") {
-    return NextResponse.json({ error: "Smokeview rendering is only available for a COMPLETE job." }, { status: 409 });
+  if (!SMOKEVIEW_ELIGIBLE_STATUSES.has(job.status)) {
+    return NextResponse.json(
+      { error: "Smokeview rendering is only available once FDS has actually started running for this job." },
+      { status: 409 },
+    );
   }
 
   const body = (await request.json().catch(() => null)) as { description?: string } | null;

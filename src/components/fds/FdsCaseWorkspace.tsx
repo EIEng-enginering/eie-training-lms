@@ -40,6 +40,10 @@ type RawDraftResponse = {
 };
 
 const ACTIVE_STATUSES = new Set(["QUEUED", "VALIDATING", "RUNNING", "POSTPROCESSING"]);
+const DIAGNOSABLE_STATUSES = new Set(["FAILED_VALIDATION", "FAILED_EXECUTION", "FAILED_POSTPROCESSING", "TIMED_OUT"]);
+type DiagnoseResponse =
+  | { scenarioType: "RAW_FDS_TEXT"; originalScenario: RawFdsTextScenario; draft: RawDraftResponse }
+  | { scenarioType: "PRESCRIBED_SURFACE_FIRE"; originalScenario: PrescribedSurfaceFireScenario; draft: DraftResponse };
 
 function startingRawScenario(): RawFdsTextScenario {
   return {
@@ -96,6 +100,8 @@ export function FdsCaseWorkspace({ caseId, policy, initialJobs }: { caseId: numb
   const [rawAiDraft, setRawAiDraft] = useState<RawDraftResponse | null>(null);
   const [rawReviewed, setRawReviewed] = useState(false);
   const [rawFixNote, setRawFixNote] = useState("");
+  const [diagnoseNote, setDiagnoseNote] = useState("");
+  const [diagnoseError, setDiagnoseError] = useState<string | null>(null);
   const [arraysText, setArraysText] = useState({
     obstructions: jsonField(startingScenario().obstructions),
     openings: jsonField(startingScenario().openings),
@@ -243,6 +249,58 @@ export function FdsCaseWorkspace({ caseId, policy, initialJobs }: { caseId: numb
   async function cancelJob(jobId: string) {
     await fetch(`/api/fds/jobs/${jobId}/cancel`, { method: "POST" });
     await refreshJobs();
+  }
+
+  /**
+   * "Problem solve for the run": loads a failed job's actual scenario back
+   * into the editor (otherwise unrecoverable from the browser -- a terminal
+   * job's full scenarioJson isn't part of FdsJobPublic) and asks the AI to
+   * diagnose why the real FDS run failed and propose a fix, reusing the
+   * exact same review UI as a fresh draft (structured field proposals, or
+   * a full raw-text redraft). One clean path: diagnose -> review -> accept/
+   * load -> re-validate -> Approve and queue as a new job.
+   */
+  async function diagnoseJob(jobId: string) {
+    setBusy("diagnose");
+    setDiagnoseError(null);
+    setAiDraft(null);
+    setRawAiDraft(null);
+    try {
+      const res = await fetch(`/api/fds/jobs/${jobId}/diagnose`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ note: diagnoseNote }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setDiagnoseError(data.error || "Could not diagnose this job.");
+        return;
+      }
+      const result = data as DiagnoseResponse;
+      setValidation(null);
+      setPreview(null);
+      setSubmitError(null);
+      if (result.scenarioType === "RAW_FDS_TEXT") {
+        setScenario(result.originalScenario);
+        setRawReviewed(false);
+        setRawAiDraft(result.draft);
+      } else {
+        const s = result.originalScenario;
+        setScenario(s);
+        setArraysText({
+          obstructions: jsonField(s.obstructions),
+          openings: jsonField(s.openings),
+          devices: jsonField(s.devices),
+          slices: jsonField(s.slices),
+          ramp: jsonField(s.fire.ramp),
+        });
+        setAiDraft(result.draft);
+      }
+    } catch {
+      setDiagnoseError("Could not reach the AI diagnosis assistant.");
+    } finally {
+      setBusy(null);
+    }
   }
 
   async function askAi() {
@@ -870,6 +928,35 @@ export function FdsCaseWorkspace({ caseId, policy, initialJobs }: { caseId: numb
               <p>Input SHA-256: {selectedJob.fdsInputSha256?.slice(0, 16) ?? "-"}...</p>
               {selectedJob.errorMessage ? <p className="text-red-700 sm:col-span-2">Error ({selectedJob.errorCode}): {selectedJob.errorMessage}</p> : null}
             </div>
+
+            {DIAGNOSABLE_STATUSES.has(selectedJob.status) ? (
+              <div className="space-y-2 rounded-xl border border-red-200 bg-red-50 p-4 text-sm">
+                <p className="font-semibold text-red-900">This run didn&apos;t complete. Let the AI diagnose and fix it.</p>
+                <p className="text-red-800">
+                  Loads this job&apos;s actual scenario back into the editor above, along with the AI&apos;s diagnosis
+                  and a proposed fix -- review it there the same way as a fresh draft, then re-validate and queue.
+                </p>
+                <label className="block text-xs font-semibold text-red-900">
+                  Anything you want to tell it (optional)
+                  <textarea
+                    className="mt-1 w-full rounded-lg border border-red-200 p-2 text-sm"
+                    rows={2}
+                    placeholder="e.g. I think the mesh is too fine for the wall-clock limit."
+                    value={diagnoseNote}
+                    onChange={(e) => setDiagnoseNote(e.target.value)}
+                  />
+                </label>
+                <button
+                  type="button"
+                  onClick={() => diagnoseJob(selectedJob.id)}
+                  disabled={busy === "diagnose"}
+                  className="rounded-full bg-red-700 px-4 py-2 text-sm font-semibold text-white disabled:opacity-50"
+                >
+                  {busy === "diagnose" ? "Diagnosing..." : "Diagnose and fix"}
+                </button>
+                {diagnoseError ? <p className="text-red-900">{diagnoseError}</p> : null}
+              </div>
+            ) : null}
 
             {hrr ? (
               <FdsChart title="Heat Release Rate" xLabel="Time (s)" yLabel="HRR (kW)" traces={[{ x: hrr.timeS, y: hrr.hrr, name: "HRR" }]} />

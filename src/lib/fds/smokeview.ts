@@ -31,6 +31,22 @@ import path from "node:path";
  * configuration error unless SMOKEVIEW_EXECUTABLE_PATH is set.
  */
 
+/**
+ * Job statuses where the real fds.exe process actually started and could
+ * have written a .smv/.sf/output log before stopping -- COMPLETE plus every
+ * terminal failure that happens *during or after* execution. Deliberately
+ * excludes FAILED_VALIDATION (FDS never ran -- nothing to open) and the
+ * non-terminal QUEUED/VALIDATING/RUNNING/POSTPROCESSING states (either not
+ * started yet, or files may still be actively written).
+ */
+export const SMOKEVIEW_ELIGIBLE_STATUSES = new Set([
+  "COMPLETE",
+  "FAILED_EXECUTION",
+  "FAILED_POSTPROCESSING",
+  "TIMED_OUT",
+  "CANCELLED",
+]);
+
 /** Matches calculations/fds/eie_fds/generator.py::safe_chid() exactly --
  * the CHID FDS actually used for this job's output filenames. */
 export function safeChid(jobId: string): string {

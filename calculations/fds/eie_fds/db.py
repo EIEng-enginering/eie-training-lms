@@ -191,7 +191,17 @@ class FdsJobDb:
             self._insert_event(conn, job_id, "COMPLETED", "FDS job completed")
             conn.commit()
 
-    def fail(self, job_id: str, *, status: str, error_code: str, message: str, exit_code: int | None = None, elapsed: float | None = None) -> None:
+    def fail(
+        self,
+        job_id: str,
+        *,
+        status: str,
+        error_code: str,
+        message: str,
+        exit_code: int | None = None,
+        elapsed: float | None = None,
+        artifact_manifest: dict | None = None,
+    ) -> None:
         allowed = {"FAILED_VALIDATION", "FAILED_EXECUTION", "FAILED_POSTPROCESSING", "CANCELLED", "TIMED_OUT"}
         if status not in allowed:
             raise ValueError(f"Unsupported failure status: {status}")
@@ -203,15 +213,25 @@ class FdsJobDb:
             "TIMED_OUT": "TIMED_OUT",
         }
         with psycopg.connect(self.database_url) as conn:
+            # artifact_manifest is populated whenever FDS actually started
+            # (whatever partial output/.out/.smv/log files it wrote before
+            # failing) so a failed job's artifacts and the AI-assisted
+            # diagnose flow (POST /api/fds/jobs/[id]/diagnose) have something
+            # to read; None for failures before execution (e.g. validation).
             conn.execute(
                 '''
                 UPDATE "FdsJob"
                 SET "status"=%s, "errorCode"=%s, "errorMessage"=%s,
                     "exitCode"=%s, "elapsedWallSeconds"=%s, "completedAt"=NOW(), "lastHeartbeatAt"=NOW(),
+                    "artifactManifest"=COALESCE(%s::jsonb, "artifactManifest"),
                     "workerId"=NULL, "leaseExpiresAt"=NULL
                 WHERE "id"=%s AND "workerId"=%s
                 ''',
-                (status, error_code, message[:4000], exit_code, elapsed, job_id, self.worker_id),
+                (
+                    status, error_code, message[:4000], exit_code, elapsed,
+                    json.dumps(artifact_manifest) if artifact_manifest is not None else None,
+                    job_id, self.worker_id,
+                ),
             )
             self._insert_event(conn, job_id, event_map[status], message[:1000])
             conn.commit()
