@@ -20,7 +20,14 @@ export const DraftCaseResponseSchema = z.object({
         path: z.string().min(1).max(200),
         proposedValue: z.union([z.string(), z.number(), z.boolean()]),
         provenanceStatus: z.enum(provenanceEnum),
-        sourceId: z.string().max(200).optional(),
+        // OpenAI's strict JSON schema mode requires every property to be
+        // listed in `required`, so an "optional" field must be sent as
+        // `null` rather than omitted -- normalize that back to undefined
+        // here so the rest of the app can keep treating it as optional.
+        sourceId: z
+          .union([z.string().max(200), z.null()])
+          .optional()
+          .transform((v) => v ?? undefined),
         reason: z.string().max(1000),
       }),
     )
@@ -131,12 +138,15 @@ const DRAFT_JSON_SCHEMA = {
       items: {
         type: "object",
         additionalProperties: false,
-        required: ["path", "proposedValue", "provenanceStatus", "reason"],
+        // sourceId must be listed here too (OpenAI strict mode requires
+        // every property in `required`); its type allows null so the model
+        // can send "no source" without violating the schema.
+        required: ["path", "proposedValue", "provenanceStatus", "sourceId", "reason"],
         properties: {
           path: { type: "string" },
           proposedValue: { type: ["string", "number", "boolean"] },
           provenanceStatus: { type: "string", enum: [...provenanceEnum] },
-          sourceId: { type: "string" },
+          sourceId: { type: ["string", "null"] },
           reason: { type: "string" },
         },
       },
