@@ -13,11 +13,11 @@ from typing import Any
 from pydantic import BaseModel, Field, ValidationError, model_validator
 
 from .base import CalculationModule
-from .qra_module import (
-    _estimate_source_term,
-    _run_dispersion_screening,
-    _run_explosion_screening,
-    _run_jet_fire_screening,
+from .consequence.screening_kernels import (
+    estimate_source_term,
+    run_dispersion_screening,
+    run_explosion_screening,
+    run_jet_fire_screening,
 )
 
 MODULE_VERSION = "v0.1.0"
@@ -750,23 +750,15 @@ def _source_term_from_scenario(scenario: FireExplosionScenario, material: Hazard
             "release_duration_s": scenario.release_duration_s,
             "regime": material.phase,
         }
-    system = SimpleNamespace(
-        system_name=scenario.area_id or "Scenario area",
-        phase=scenario.release_kind,
-        operating_pressure_barg=scenario.operating_pressure_barg,
-        operating_temperature_c=scenario.operating_temperature_c,
-        inventory_kg=scenario.inventory_kg,
+    return estimate_source_term(
+        hole_mm=scenario.nominal_hole_mm,
+        material=material,
+        pressure_barg=scenario.operating_pressure_barg,
+        temperature_c=scenario.operating_temperature_c,
         release_height_m=scenario.release_height_m,
-    )
-    inventory = SimpleNamespace(
-        operating_pressure_barg=scenario.operating_pressure_barg,
-        operating_temperature_c=scenario.operating_temperature_c,
         inventory_kg=scenario.inventory_kg,
-        release_height_m=scenario.release_height_m,
         release_duration_s=scenario.release_duration_s,
     )
-    row_result = {"representative_hole_mm": scenario.nominal_hole_mm}
-    return _estimate_source_term(row_result, system, inventory, material)
 
 
 def _consequence_results_for_scenario(scenario: FireExplosionScenario, material: HazardousMaterial) -> dict[str, Any]:
@@ -785,7 +777,7 @@ def _consequence_results_for_scenario(scenario: FireExplosionScenario, material:
     }
     target_ppm = scenario.target_concentration_ppm or material.flammable_endpoint_ppm or 25000.0
     if "dispersion" in scenario.consequence_modes:
-        dispersion = _run_dispersion_screening(material, source_term, weather, target_ppm)
+        dispersion = run_dispersion_screening(material, source_term, weather, target_ppm)
         results["dispersion_result"] = {
             "target_concentration_ppm": target_ppm,
             "distance_m": dispersion["distance_m"],
@@ -794,7 +786,7 @@ def _consequence_results_for_scenario(scenario: FireExplosionScenario, material:
             "cloud_height_m": dispersion["cloud_height_m"],
         }
     if "jet_fire" in scenario.consequence_modes:
-        jet_fire = _run_jet_fire_screening(material, source_term, scenario.jet_fire_threshold_kw_m2)
+        jet_fire = run_jet_fire_screening(material, source_term, scenario.jet_fire_threshold_kw_m2)
         results["jet_fire_result"] = {
             "threshold_kw_m2": scenario.jet_fire_threshold_kw_m2,
             "radius_m": jet_fire["radius_m"],
@@ -802,7 +794,7 @@ def _consequence_results_for_scenario(scenario: FireExplosionScenario, material:
         }
     if "explosion" in scenario.consequence_modes:
         dispersion_seed = results["dispersion_result"] or {"distance_m": 0.0}
-        explosion = _run_explosion_screening(
+        explosion = run_explosion_screening(
             material,
             source_term,
             {"distance_m": dispersion_seed.get("distance_m", 0.0)},

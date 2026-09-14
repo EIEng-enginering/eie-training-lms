@@ -1,7 +1,11 @@
 # Consequence Modelling Engine — Known Limitations and TODOs
 
 Honest status as of Phase 1 (release-flow → gas-dispersion/jet-fire) plus
-one follow-up pass (`qra_module.py`'s gas-phase source-term bypass fix).
+two follow-up passes: (1) `qra_module.py`'s gas-phase source-term bypass
+fix, and (2) extracting a shared `consequence/screening_kernels.py` so
+`fire_explosion_study_module.py` no longer depends on `qra_module.py`'s
+private functions — which also surfaced and fixed a real, pre-existing
+jet-fire mass-flow bug shared by both modules (see below).
 Read alongside `EXISTING_MODULE_AUDIT.md` (what was found) and
 `ARCHITECTURE.md` (what was designed and why). Nothing in this file should
 be treated as "will be fixed automatically" — each item needs deliberate
@@ -43,13 +47,55 @@ follow-up work.
 - `calculations/preflight.py` updated and passing with the new module
   registered — deploy-time schema coverage now includes it.
 
-**Follow-up pass**: `qra_module.py`'s gas-phase source-term estimate now
+**Follow-up pass 1**: `qra_module.py`'s gas-phase source-term estimate now
 also goes through `run_engine("release-flow-rates", ...)` (a new, purely
 additive `"Auto (Regime-Detected)"` mode on `release_flow_rates.py`, proven
 numerically identical to QRA's previous direct call), closing one of the
 two real bypasses the audit found. See the next section for exactly what
 is and isn't covered by this (the liquid-phase branch is deliberately
 still unfixed).
+
+**Follow-up pass 2**: `qra_module.py`'s private, underscore-prefixed
+screening functions (`_estimate_source_term`, `_run_dispersion_screening`,
+`_run_jet_fire_screening`, `_run_explosion_screening`) are now thin
+QRA-specific adapters over a new shared, public module,
+`calculations/app/calculations/consequence/screening_kernels.py`
+(`estimate_source_term`, `run_dispersion_screening`,
+`run_jet_fire_screening`, `run_explosion_screening`). Both `qra_module.py`
+and `fire_explosion_study_module.py` now call these public kernels — the
+latter no longer imports `qra_module.py`'s private functions at all
+(closing follow-up item 2 below). `QRAMaterial` and `HazardousMaterial`
+needed no changes: the kernels accept anything satisfying the
+`ScreeningMaterial`/`ScreeningWeatherCase` structural `Protocol`s, which
+both models already do field-for-field.
+`test_cross_module_source_term_equivalence.py` proves both modules now get
+numerically identical source-term output (gas and liquid phase) for
+equivalent inputs — the actual point of the extraction, not just a style
+cleanup.
+
+While porting `_run_jet_fire_screening`, a real, pre-existing bug in
+**both** modules was found and fixed, not a side effect introduced by the
+refactor: `JetFireRadiationModule`'s own schema default for
+`mass_flow_source` is `"screening_orifice"`, which makes it discard
+whatever `mass_flow_kg_s` is passed in and recompute its own estimate from
+`hole_diameter_mm`/`upstream_pressure_bar` — two fields neither module's
+jet-fire payload ever set, so they silently fell back to *that* schema's
+generic defaults (10 mm / 10 barg), unrelated to the real scenario's hole
+size, pressure, or computed release rate. The kernel now explicitly forces
+`mass_flow_source="entered_mass_flow"` so the module actually uses
+`source_term["mass_rate_kg_s"]`, which is what both modules always
+intended. Verified two ways: `tests/test_screening_kernels_jet_fire.py`
+pins the fix against a reconstruction of the old (buggy) payload shape,
+and a real end-to-end QRA run through the running app showed a live
+scenario using its actual computed mass rate (1.51 kg/s) to drive a 15.36 m
+jet-fire threshold radius — previously that scenario's jet-fire radius
+would have been computed from a generic 10 mm/10 barg screening estimate
+instead, regardless of the scenario's real 6 inch valve / 35 barg basis.
+A real end-to-end `fire-explosion-study` run (both a gas- and a
+liquid-phase scenario, via the real running app and real Python
+execution, not just unit tests) also completed successfully post-refactor
+with non-zero, physically sensible jet-fire/dispersion/explosion outputs
+for both phases.
 
 ## Explicit non-goals this phase, per the development prompt's own scope
 
@@ -94,18 +140,16 @@ still unfixed).
     physics decision, not a mechanical bypass fix, and explicitly left for
     a separate, deliberate decision rather than folded into this pass.
 - `fire_explosion_study_module.py`'s coupling to `qra_module`'s private
-  underscore-prefixed functions is **not fixed** — real, confirmed by the
-  audit, still deliberately out of scope (touching `qra_module.py`'s
-  consequence-screening call sites risks the working QRA pipeline further
-  than the source-term change above already did). Tracked here for a
-  later phase.
+  underscore-prefixed functions is **fixed** (follow-up pass 2, above) —
+  both modules now depend on the shared, public
+  `consequence/screening_kernels.py` instead.
 - `jet-fire-radiation`'s and `smoke-fire-visibility`'s independent
   duplicate implementations of release-rate/burning-flux physics are
-  **not fixed** — same reasoning; `jet-fire-radiation`'s duplicate is
-  simply *bypassed* by this orchestrator (which forces
-  `mass_flow_source="entered_mass_flow"`), not removed from the module
-  itself, since removing dead code inside a validated physics module is
-  explicitly out of scope (development prompt section 32).
+  **not fixed** — `jet-fire-radiation`'s duplicate is simply *bypassed* by
+  the shared kernel (which forces `mass_flow_source="entered_mass_flow"`),
+  not removed from the module itself, since removing dead code inside a
+  validated physics module is explicitly out of scope (development prompt
+  section 32).
 - `pool-fire-thermal-radiation`'s and `smoke-fire-visibility`'s
   non-standard `"1.0-screening"` version-string format is documented, not
   changed.
@@ -152,8 +196,10 @@ still unfixed).
    an optional density override (matching QRA's existing convention)
    rather than always deriving density from its own flash — a genuine
    physics-behavior decision, not a mechanical follow-on to the fix above.
-2. Give `fire_explosion_study_module.py` a stable, non-private API to
-   depend on instead of `qra_module`'s underscore-prefixed functions.
+2. ~~Give `fire_explosion_study_module.py` a stable, non-private API to
+   depend on instead of `qra_module`'s underscore-prefixed functions~~ —
+   **done** (follow-up pass 2, above); also fixed a real shared jet-fire
+   mass-flow bug found while doing it.
 3. Add a second real edge once a pool-formation model exists
    (`release-flow-rates → poolFire`), replacing that `NOT_IMPLEMENTED`
    stub — and only then consider whether a generic DAG/plugin

@@ -16,6 +16,7 @@ and execute() as two separate steps.
 """
 from __future__ import annotations
 
+import copy
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from typing import Any
@@ -27,15 +28,24 @@ def schema_defaults(module: CalculationModule) -> dict[str, Any]:
     """Same extraction logic as run_module.py's own private
     `_schema_defaults()` (kept independent rather than imported from there
     to avoid coupling this package to the CLI script), reused by the
-    consequence orchestrator to build a starting payload for a node before
-    applying scenario overrides and mapped-in upstream values."""
+    consequence orchestrator and the shared screening kernels
+    (consequence/screening_kernels.py) to build a starting payload for a
+    node before applying scenario overrides and mapped-in upstream values.
+
+    Deep-copies each default: `input_schema()` returns the SAME list/dict
+    objects on every call (they're typically module-level or
+    instance-level constants), so a caller that builds several payloads in
+    a loop -- e.g. a QRA run evaluating many scenarios in one execute()
+    call -- must not get back shared mutable references it could
+    accidentally corrupt across iterations.
+    """
     defaults: dict[str, Any] = {}
-    for field in module.input_schema():
-        if not isinstance(field, dict):
+    for entry in module.input_schema():
+        if not isinstance(entry, dict):
             continue
-        name = field.get("name")
-        if isinstance(name, str) and name and "default" in field and field.get("default") is not None:
-            defaults[name] = field["default"]
+        name = entry.get("name")
+        if isinstance(name, str) and name and "default" in entry and entry.get("default") is not None:
+            defaults[name] = copy.deepcopy(entry["default"])
     return defaults
 
 
