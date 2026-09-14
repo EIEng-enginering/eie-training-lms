@@ -57,8 +57,26 @@ were all confirmed correct via real page renders. Actually typing into the
 scenario form fields and clicking "Approve and queue simulation" with a
 real mouse click has still not been done.
 
+**Update, a further session:** added spatial slice-field visualization
+(an animated temperature heatmap with a time slider, parsing FDS's binary
+`.sf` output -- see `calculations/fds/eie_fds/slice_reader.py`). Verifying
+it end-to-end in the production build found two more real bugs, both now
+fixed: `EIE_FDS_JOB_ROOT=./storage/fds-jobs` (the previously-documented
+default) resolves against `process.cwd()`, which is the repo root under
+`next dev` but is `.next/standalone/` for a production/standalone build
+(Next's `server.js` `chdir()`s into its own directory on startup) --
+every artifact download 500'd in production until this was switched to an
+absolute path, matching the precedent `PRIVATE_UPLOAD_DIR`/
+`CERTIFICATE_STORAGE_DIR` already set. Separately, `npm run build`
+snapshots `.env` into `.next/standalone/.env` at build time, so editing
+`.env` and restarting the standalone server silently kept serving stale
+values until `scripts/start-standalone.js` was changed to re-sync `.env`
+on every start. Neither of these affected `next dev`, which is why they
+went unnoticed through every earlier browser-driven test in this project
+(all of which ran against dev mode) until the switch to production mode.
+
 It still does **not** mean the module is production-ready: only three
-scenarios have been run for real end-to-end (a tiny synthetic case, the
+end-to-end job scenarios have been run for real (a tiny synthetic case, the
 portal's example fixture, and the browser-submitted case above), not under
 concurrent load, and not with a second worker process running
 simultaneously.
@@ -84,10 +102,15 @@ simultaneously.
   (`src/lib/fds/aiProposalPaths.ts`'s `ALLOWED_AI_SCALAR_PATHS`). The AI
   cannot propose new obstructions/openings/devices/slices — the manual JSON
   editors in the UI are the only way to add those.
-- **Visualization is charts only** (HRR and device time series via Plotly).
-  No slice/contour rendering, no Smokeview integration — matching the master
-  prompt's own V1 scope ("Do not make a full browser Smokeview clone a V1
-  requirement").
+- **Visualization is time-series charts plus one animated slice heatmap**
+  (HRR/device readings via Plotly, and a 2D temperature-field contour with a
+  time slider, parsed from FDS's binary `.sf` slice output -- see
+  `calculations/fds/eie_fds/slice_reader.py`). Still no Smokeview
+  integration, no 3D rendering, and no boundary-file (`.bf`) visualization
+  — matching the master prompt's own V1 scope ("Do not make a full browser
+  Smokeview clone a V1 requirement"). The slice viewer only shows a single
+  requested plane per SLCF; it does not let a user pick an arbitrary
+  cutting plane after the fact.
 
 ## Verified gaps versus Rev A's own audit list, now fixed
 
