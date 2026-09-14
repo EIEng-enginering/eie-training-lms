@@ -1,6 +1,6 @@
 import OpenAI from "openai";
 import { z } from "zod";
-import { FDS_CASE_SYSTEM_RULES, FDS_RESULT_SYSTEM_RULES } from "./aiPrompts";
+import { FDS_CASE_SYSTEM_RULES, FDS_RESULT_SYSTEM_RULES, FDS_SMOKEVIEW_VIEW_SYSTEM_RULES } from "./aiPrompts";
 
 const provenanceEnum = [
   "USER_SUPPLIED",
@@ -58,9 +58,24 @@ export type InterpretResultRequest = {
   resultSummary: unknown;
 };
 
+export const SmokeviewViewProposalSchema = z.object({
+  sliceId: z.string().min(1).max(80),
+  timeS: z.number().finite(),
+  rationale: z.string().max(500),
+});
+
+export type SmokeviewViewProposal = z.infer<typeof SmokeviewViewProposalSchema>;
+
+export type SmokeviewViewRequest = {
+  description: string;
+  availableSlices: Array<{ id: string; quantity: string; planeAxis: string; planeValue: number }>;
+  simulationTimeS: number;
+};
+
 export interface EngineeringAiProvider {
   draftFdsCase(request: DraftCaseRequest): Promise<DraftCaseResponse>;
   interpretFdsResult(request: InterpretResultRequest): Promise<InterpretResultResponse>;
+  proposeSmokeviewView(request: SmokeviewViewRequest): Promise<SmokeviewViewProposal>;
 }
 
 /** Offline-safe fallback. Used whenever OPENAI_API_KEY is not configured, so
@@ -91,6 +106,16 @@ export class MockEngineeringAiProvider implements EngineeringAiProvider {
       notableFindings: [],
       limitations: ["No AI provider is configured for this deployment."],
       suggestedFollowUpCases: [],
+    };
+  }
+
+  async proposeSmokeviewView(request: SmokeviewViewRequest): Promise<SmokeviewViewProposal> {
+    const first = request.availableSlices[0];
+    if (!first) throw new Error("This job has no slices to visualize.");
+    return {
+      sliceId: first.id,
+      timeS: request.simulationTimeS,
+      rationale: "AI view assistant is not configured (OPENAI_API_KEY is unset); showing the first available slice at the final simulated time.",
     };
   }
 }
@@ -154,6 +179,17 @@ const INTERPRET_JSON_SCHEMA = {
   },
 };
 
+const SMOKEVIEW_VIEW_JSON_SCHEMA = {
+  type: "object",
+  additionalProperties: false,
+  required: ["sliceId", "timeS", "rationale"],
+  properties: {
+    sliceId: { type: "string" },
+    timeS: { type: "number" },
+    rationale: { type: "string" },
+  },
+};
+
 /** Real provider backed by the same OpenAI SDK/convention already used for
  * exam generation (src/lib/openai.ts): OPENAI_API_KEY, `responses.create`,
  * strict json_schema output. The AI never sees this as an invitation to run
@@ -213,6 +249,43 @@ export class OpenAiEngineeringAiProvider implements EngineeringAiProvider {
       },
     });
     return InterpretResultResponseSchema.parse(JSON.parse(response.output_text));
+  }
+
+  async proposeSmokeviewView(request: SmokeviewViewRequest): Promise<SmokeviewViewProposal> {
+    if (!request.availableSlices.length) {
+      throw new Error("This job has no slices to visualize.");
+    }
+    const response = await this.client.responses.create({
+      model: "gpt-4.1-mini",
+      input: [
+        { role: "system", content: FDS_SMOKEVIEW_VIEW_SYSTEM_RULES },
+        {
+          role: "user",
+          content: [
+            {
+              type: "input_text",
+              text: [
+                `What the user wants to see:\n${request.description}`,
+                `Available slices for this job (JSON):\n${JSON.stringify(request.availableSlices)}`,
+                `Simulation time range: 0 to ${request.simulationTimeS} seconds.`,
+              ].join("\n\n"),
+            },
+          ],
+        },
+      ],
+      text: {
+        format: { type: "json_schema", name: "eie_fds_smokeview_view", strict: true, schema: SMOKEVIEW_VIEW_JSON_SCHEMA },
+      },
+    });
+    const parsed = SmokeviewViewProposalSchema.parse(JSON.parse(response.output_text));
+    const validIds = new Set(request.availableSlices.map((s) => s.id));
+    if (!validIds.has(parsed.sliceId)) {
+      throw new Error(`AI proposed an unknown slice id: ${parsed.sliceId}`);
+    }
+    return {
+      ...parsed,
+      timeS: Math.min(Math.max(parsed.timeS, 0), request.simulationTimeS),
+    };
   }
 }
 

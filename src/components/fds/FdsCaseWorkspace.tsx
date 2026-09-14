@@ -89,9 +89,20 @@ export function FdsCaseWorkspace({ caseId, policy, initialJobs }: { caseId: numb
   const [aiDescription, setAiDescription] = useState("");
   const [aiDraft, setAiDraft] = useState<DraftResponse | null>(null);
   const [interpretation, setInterpretation] = useState<InterpretResponse | null>(null);
+  const [smokeviewDescription, setSmokeviewDescription] = useState("");
+  const [smokeviewImageUrl, setSmokeviewImageUrl] = useState<string | null>(null);
+  const [smokeviewRationale, setSmokeviewRationale] = useState<string | null>(null);
+  const [smokeviewError, setSmokeviewError] = useState<string | null>(null);
+  const [smokeviewOpenMessage, setSmokeviewOpenMessage] = useState<string | null>(null);
   const idempotencyKeyRef = useRef<string>(crypto.randomUUID());
 
   const selectedJob = useMemo(() => jobs.find((j) => j.id === selectedJobId) ?? null, [jobs, selectedJobId]);
+
+  useEffect(() => {
+    return () => {
+      if (smokeviewImageUrl) URL.revokeObjectURL(smokeviewImageUrl);
+    };
+  }, [smokeviewImageUrl]);
 
   const refreshJobs = useCallback(async () => {
     const res = await fetch(`/api/fds/jobs?caseId=${caseId}`, { cache: "no-store" });
@@ -247,6 +258,51 @@ export function FdsCaseWorkspace({ caseId, policy, initialJobs }: { caseId: numb
       setInterpretation(data);
     } catch {
       setSubmitError("Could not reach the AI interpretation assistant.");
+    } finally {
+      setBusy(null);
+    }
+  }
+
+  async function openInSmokeview() {
+    if (!selectedJob) return;
+    setBusy("smokeview-open");
+    setSmokeviewOpenMessage(null);
+    try {
+      const res = await fetch(`/api/fds/jobs/${selectedJob.id}/smokeview/open`, { method: "POST" });
+      const data = await res.json();
+      setSmokeviewOpenMessage(res.ok ? "Smokeview is opening on the server machine." : data.error || "Could not open Smokeview.");
+    } catch {
+      setSmokeviewOpenMessage("Could not reach the server.");
+    } finally {
+      setBusy(null);
+    }
+  }
+
+  async function renderSmokeviewView() {
+    if (!selectedJob || !smokeviewDescription.trim()) return;
+    setBusy("smokeview-render");
+    setSmokeviewError(null);
+    setSmokeviewImageUrl((prev) => {
+      if (prev) URL.revokeObjectURL(prev);
+      return null;
+    });
+    try {
+      const res = await fetch(`/api/fds/jobs/${selectedJob.id}/smokeview/render`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ description: smokeviewDescription }),
+      });
+      if (!res.ok) {
+        const data = await res.json().catch(() => ({}));
+        setSmokeviewError(data.error || "Could not render the requested view.");
+        return;
+      }
+      const rationale = res.headers.get("X-Smokeview-Rationale");
+      setSmokeviewRationale(rationale ? decodeURIComponent(rationale) : null);
+      const blob = await res.blob();
+      setSmokeviewImageUrl(URL.createObjectURL(blob));
+    } catch {
+      setSmokeviewError("Could not reach the server.");
     } finally {
       setBusy(null);
     }
@@ -587,6 +643,56 @@ export function FdsCaseWorkspace({ caseId, policy, initialJobs }: { caseId: numb
                 ) : null}
               </div>
             ) : null}
+
+            <div className="space-y-3 border-t border-slate-100 pt-4">
+              <h3 className="text-sm font-semibold text-slate-900">Smokeview</h3>
+              <p className="text-xs text-slate-500">
+                Requires the official NIST Smokeview to be installed and configured on this server
+                (SMOKEVIEW_EXECUTABLE_PATH) -- local development only.
+              </p>
+              <button
+                type="button"
+                onClick={openInSmokeview}
+                disabled={busy === "smokeview-open"}
+                className="rounded-full border border-slate-200 px-4 py-2 text-sm font-semibold text-slate-700 disabled:opacity-50"
+              >
+                {busy === "smokeview-open" ? "Opening..." : "Open in Smokeview"}
+              </button>
+              {smokeviewOpenMessage ? <p className="text-xs text-slate-600">{smokeviewOpenMessage}</p> : null}
+
+              {sliceArtifacts.length ? (
+                <div className="space-y-2">
+                  <label className="block text-xs font-semibold text-slate-600">
+                    Describe what you want to see
+                    <textarea
+                      className="mt-1 w-full rounded-lg border border-slate-200 p-2 text-sm"
+                      rows={2}
+                      placeholder="e.g. Show me the temperature field near the end of the simulation"
+                      value={smokeviewDescription}
+                      onChange={(e) => setSmokeviewDescription(e.target.value)}
+                    />
+                  </label>
+                  <button
+                    type="button"
+                    onClick={renderSmokeviewView}
+                    disabled={busy === "smokeview-render" || !smokeviewDescription.trim()}
+                    className="rounded-full bg-[color:var(--primary)] px-4 py-2 text-sm font-semibold text-white disabled:opacity-50"
+                  >
+                    {busy === "smokeview-render" ? "Rendering..." : "Render view"}
+                  </button>
+                  {smokeviewError ? <p className="text-sm text-red-600">{smokeviewError}</p> : null}
+                  {smokeviewImageUrl ? (
+                    <div className="rounded-xl border border-slate-200 p-3">
+                      {smokeviewRationale ? <p className="mb-2 text-xs text-slate-500">{smokeviewRationale}</p> : null}
+                      {/* eslint-disable-next-line @next/next/no-img-element -- a locally-rendered, ephemeral snapshot, not a Next-optimizable static asset */}
+                      <img src={smokeviewImageUrl} alt="Smokeview rendered view" className="w-full rounded-lg" />
+                    </div>
+                  ) : null}
+                </div>
+              ) : (
+                <p className="text-xs text-slate-500">This job requested no slices, so there is nothing to render a view of.</p>
+              )}
+            </div>
           </div>
         ) : null}
       </section>
