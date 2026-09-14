@@ -12,6 +12,7 @@ import numpy as np
 from pydantic import BaseModel, Field, ValidationError, model_validator
 
 from .base import CalculationModule
+from .engine import EngineExecutionError, run_engine, schema_defaults
 from .gas_dispersion_screening import GasDispersionScreeningModule
 from .jet_fire_radiation import JetFireRadiationModule
 from .leak_frequency_parts_count import (
@@ -19,7 +20,7 @@ from .leak_frequency_parts_count import (
     LeakFrequencyPartsCountModule,
     default_payload_dict as default_leak_payload_dict,
 )
-from .release_flow_rates import FlowCalculator, ScreeningThermo
+from .release_flow_rates import FlowCalculator, ReleaseFlowRatesModule, ScreeningThermo
 
 MODULE_VERSION = "v1.0.3"
 DATA_DIR = Path(__file__).resolve().parent / "qra_data"
@@ -830,28 +831,58 @@ def _estimate_source_term(
     inventory: QRAInventory | None,
     material: QRAMaterial,
 ) -> dict[str, Any]:
-    thermo = ScreeningThermo()
-    flow = FlowCalculator(thermo)
     pressure_barg = inventory.operating_pressure_barg if inventory and inventory.operating_pressure_barg is not None else system.operating_pressure_barg or 5.0
     temperature_c = inventory.operating_temperature_c if inventory and inventory.operating_temperature_c is not None else system.operating_temperature_c or 20.0
     release_height_m = inventory.release_height_m if inventory and inventory.release_height_m is not None else system.release_height_m
     hole_mm = safe_float(row_result.get("representative_hole_mm")) or 10.0
     hole_m = max(hole_mm / 1000.0, 0.001)
-    pressure_pa = (pressure_barg + 1.01325) * 1e5
-    temperature_k = temperature_c + 273.15
     p2 = 101325.0
     cd = 0.62
     phase = (material.phase or system.phase or "gas").lower()
 
     if "liquid" in phase:
+        # Not yet routed through release-flow-rates: its own "Liquid Leak /
+        # Restriction" mode always derives liquid density from its own
+        # composition flash, whereas QRA has historically used the
+        # material record's stated liquid_density_kg_m3 (or a 650.0
+        # fallback) directly -- switching this branch over would silently
+        # change QRA's liquid-phase numeric results, which needs its own
+        # explicit decision (see docs/consequence/KNOWN_LIMITATIONS_AND_TODOS.md).
+        # Kept as the pre-existing direct call for this phase.
+        thermo = ScreeningThermo()
+        flow = FlowCalculator(thermo)
+        pressure_pa = (pressure_barg + 1.01325) * 1e5
         rho = material.liquid_density_kg_m3 or 650.0
         result = flow.liquid_discharge(pressure_pa, p2, hole_m, cd, rho)
         regime = "liquid"
     else:
-        composition = _build_composition_json(material)
-        flash = thermo.phase_flash(pressure_pa, temperature_k, composition)
-        result = flow.auto_path_discharge_fast(flash, p2, hole_m, cd)
-        regime = str(result.get("regime") or flash.phase)
+        # Gas-phase path now goes through the exact same authoritative
+        # engine a standalone release-flow-rates run uses (engine.run_engine()),
+        # via the "Auto (Regime-Detected)" mode added specifically so this
+        # call site no longer bypasses ReleaseFlowRatesModule's own
+        # validate()/execute() contract -- proven numerically identical to
+        # QRA's previous direct auto_path_discharge_fast() call for the
+        # gas-phase case by calculations/tests/test_release_flow_rates_auto_mode.py.
+        composition_map = _build_composition_json(material)
+        separator_composition = [{"component": name, "mole_fraction": fraction} for name, fraction in composition_map.items()]
+        payload = schema_defaults(ReleaseFlowRatesModule())
+        payload.update(
+            {
+                "mode": "Auto (Regime-Detected)",
+                "P1_bar_a": pressure_barg + 1.01325,
+                "T1_C": temperature_c,
+                "P2_bar_a": p2 / 1e5,
+                "d_mm": hole_mm,
+                "Cd": cd,
+                "separator_composition": separator_composition,
+            }
+        )
+        try:
+            engine_result = run_engine("release-flow-rates", payload, actor_name="QRA deterministic engine", node_id="qra-source-term")
+        except EngineExecutionError as exc:
+            raise ValueError(f"release-flow-rates source-term estimate failed: {exc.error}") from exc
+        result = engine_result.outputs["module_result"]["outputs"]
+        regime = str(result.get("regime") or "gas")
 
     mass_rate = safe_float(result.get("mass_flow_kg_s")) or 0.0
     inventory_kg = inventory.inventory_kg if inventory and inventory.inventory_kg is not None else system.inventory_kg or 0.0

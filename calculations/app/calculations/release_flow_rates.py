@@ -17,6 +17,7 @@ MODE_OPTIONS = [
     "Two-Phase / Flashing Restriction",
     "ISO 5167 Metering Orifice",
     "Vessel Blowdown",
+    "Auto (Regime-Detected)",
 ]
 
 METHOD_TEXT = {
@@ -596,6 +597,38 @@ class FlowCalculator:
                     "The solver samples candidate throat states along an isentropic path and selects the peak mass flux.",
                 ],
                 inputs_used={**inputs, "inlet_phase": state.phase},
+                outputs=out,
+                warnings=warnings,
+            )
+
+        if mode == "Auto (Regime-Detected)":
+            # Same dispatch _process_job's blowdown simulation already uses
+            # internally for its own leak/blowdown legs (see
+            # auto_path_discharge_fast below) -- exposed here as a first-class
+            # mode so callers (standalone users, and
+            # consequence_scenario_module.py / qra_module.py orchestration)
+            # get one real release rate without first having to guess which
+            # of Liquid/Gas/Two-Phase applies to a given composition/P/T.
+            out = self.auto_path_discharge_fast(state, P2, d_m, Cd)
+            if out.get("regime") == "screening two-phase / flashing":
+                warnings.append(
+                    "Auto-detected a two-phase/flashing regime and used a fast screening "
+                    "estimate, not the full HEM/HDI method -- use 'Two-Phase / Flashing "
+                    "Restriction' directly for a rigorous result in that regime."
+                )
+            return CalculationResult(
+                mode=mode,
+                title="Auto Regime-Detected Restriction Result",
+                summary_lines=[
+                    f"Calculated mass flow = {out['mass_flow_kg_s']:.3f} kg/s",
+                    f"Detected regime = {out['regime']}",
+                ],
+                method_lines=[
+                    "Flashes the upstream composition at P1/T1, then automatically selects "
+                    "the gas, liquid, or screening two-phase/flashing discharge equation "
+                    "based on the resulting phase and vapor fraction.",
+                ],
+                inputs_used={**inputs, "detected_phase": state.phase, "vapor_fraction": state.vapor_fraction},
                 outputs=out,
                 warnings=warnings,
             )

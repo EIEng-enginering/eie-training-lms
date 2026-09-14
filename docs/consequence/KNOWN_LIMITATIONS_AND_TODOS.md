@@ -1,9 +1,11 @@
-# Consequence Modelling Engine — Known Limitations and TODOs (Phase 1)
+# Consequence Modelling Engine — Known Limitations and TODOs
 
-Honest status as of this Phase 1 integration pass. Read alongside
-`EXISTING_MODULE_AUDIT.md` (what was found) and `ARCHITECTURE.md` (what was
-designed and why). Nothing in this file should be treated as "will be
-fixed automatically" — each item needs deliberate follow-up work.
+Honest status as of Phase 1 (release-flow → gas-dispersion/jet-fire) plus
+one follow-up pass (`qra_module.py`'s gas-phase source-term bypass fix).
+Read alongside `EXISTING_MODULE_AUDIT.md` (what was found) and
+`ARCHITECTURE.md` (what was designed and why). Nothing in this file should
+be treated as "will be fixed automatically" — each item needs deliberate
+follow-up work.
 
 ## What Phase 1 actually built and verified
 
@@ -41,6 +43,14 @@ fixed automatically" — each item needs deliberate follow-up work.
 - `calculations/preflight.py` updated and passing with the new module
   registered — deploy-time schema coverage now includes it.
 
+**Follow-up pass**: `qra_module.py`'s gas-phase source-term estimate now
+also goes through `run_engine("release-flow-rates", ...)` (a new, purely
+additive `"Auto (Regime-Detected)"` mode on `release_flow_rates.py`, proven
+numerically identical to QRA's previous direct call), closing one of the
+two real bypasses the audit found. See the next section for exactly what
+is and isn't covered by this (the liquid-phase branch is deliberately
+still unfixed).
+
 ## Explicit non-goals this phase, per the development prompt's own scope
 
 - No DAG/graph execution framework — the two edges are hand-wired in
@@ -59,15 +69,36 @@ fixed automatically" — each item needs deliberate follow-up work.
 - Not added to `portal-catalogue.ts`'s marketing/browse grid — reachable
   by direct URL and the generic `/api/calculations/run` API, not yet
   discoverable from the calculations landing page.
-- `qra_module.py`'s bypass of `release-flow-rates` (it instantiates
-  `ScreeningThermo`/`FlowCalculator` directly rather than calling
-  `ReleaseFlowRatesModule`) and `fire_explosion_study_module.py`'s
-  coupling to `qra_module`'s private underscore-prefixed functions are
-  **not fixed** — both are real, both were confirmed by the audit, both
-  are deliberately out of scope for Phase 1 (neither is in the
-  release→dispersion/jet-fire critical path, and touching `qra_module.py`
-  risks the working QRA pipeline for a phase whose goal is architectural
-  proof). Tracked here for a later phase.
+- **`qra_module.py`'s gas-phase release bypass is fixed** (as of the
+  follow-up pass after Phase 1): `_estimate_source_term()` now calls
+  `run_engine("release-flow-rates", ..., mode="Auto (Regime-Detected)")`
+  instead of instantiating `ScreeningThermo`/`FlowCalculator` directly.
+  `"Auto (Regime-Detected)"` is a new, purely additive
+  `release-flow-rates` mode (existing modes' behavior unchanged) that
+  exposes the exact same phase-detection dispatch QRA's blowdown
+  simulation already used internally
+  (`FlowCalculator.auto_path_discharge_fast`), now available as a
+  first-class standalone mode too. Proven numerically identical to the
+  old direct call for the gas-phase case by
+  `calculations/tests/test_release_flow_rates_auto_mode.py` and
+  `calculations/tests/test_qra_source_term.py`, and verified end-to-end
+  through the real running app (a live QRA run's "Immediate ignition jet
+  fire" scenario row showed a real mass rate flowing into a real jet-fire
+  radiation result).
+  - **The liquid-phase branch is deliberately still unfixed** —
+    `release-flow-rates`'s own "Liquid Leak / Restriction" mode always
+    derives liquid density from its own composition flash, while QRA has
+    always used the material record's stated `liquid_density_kg_m3` (or a
+    650.0 fallback) directly. Routing liquid materials through the module
+    would silently change QRA's liquid-phase numeric results — a genuine
+    physics decision, not a mechanical bypass fix, and explicitly left for
+    a separate, deliberate decision rather than folded into this pass.
+- `fire_explosion_study_module.py`'s coupling to `qra_module`'s private
+  underscore-prefixed functions is **not fixed** — real, confirmed by the
+  audit, still deliberately out of scope (touching `qra_module.py`'s
+  consequence-screening call sites risks the working QRA pipeline further
+  than the source-term change above already did). Tracked here for a
+  later phase.
 - `jet-fire-radiation`'s and `smoke-fire-visibility`'s independent
   duplicate implementations of release-rate/burning-flux physics are
   **not fixed** — same reasoning; `jet-fire-radiation`'s duplicate is
@@ -114,11 +145,13 @@ fixed automatically" — each item needs deliberate follow-up work.
 
 ## Follow-up work, roughly in priority order
 
-1. Fix `qra_module.py`'s `release-flow-rates` bypass to go through
-   `run_engine("release-flow-rates", ...)` instead of instantiating
-   `ScreeningThermo`/`FlowCalculator` directly — this is the same
-   authoritative-path guarantee Phase 1 just built for the new
-   orchestrator, applied to code that already existed.
+1. ~~Fix `qra_module.py`'s `release-flow-rates` bypass~~ — **done**, gas
+   phase only (see above). Decide whether to also route the liquid-phase
+   branch through the module, which requires first deciding whether
+   `release-flow-rates`'s "Liquid Leak / Restriction" mode should accept
+   an optional density override (matching QRA's existing convention)
+   rather than always deriving density from its own flash — a genuine
+   physics-behavior decision, not a mechanical follow-on to the fix above.
 2. Give `fire_explosion_study_module.py` a stable, non-private API to
    depend on instead of `qra_module`'s underscore-prefixed functions.
 3. Add a second real edge once a pool-formation model exists
@@ -136,3 +169,9 @@ fixed automatically" — each item needs deliberate follow-up work.
    edge worth advertising, and/or design the bespoke "Integrated
    Consequence Analysis" workspace named in the development prompt
    section 23.
+6. Consider whether `ConsequenceScenarioModule` itself should offer
+   `release.mode = "Auto (Regime-Detected)"` as its own default now that
+   it exists, rather than defaulting to "Gas Leak / Restriction" — it
+   would let a scenario's release phase be detected rather than assumed,
+   at the cost of the orchestrator no longer being able to assume a
+   single fixed mode's output shape ahead of time.
