@@ -95,6 +95,7 @@ export function FdsCaseWorkspace({ caseId, policy, initialJobs }: { caseId: numb
   const [rawAiDescription, setRawAiDescription] = useState("");
   const [rawAiDraft, setRawAiDraft] = useState<RawDraftResponse | null>(null);
   const [rawReviewed, setRawReviewed] = useState(false);
+  const [rawFixNote, setRawFixNote] = useState("");
   const [arraysText, setArraysText] = useState({
     obstructions: jsonField(startingScenario().obstructions),
     openings: jsonField(startingScenario().openings),
@@ -291,6 +292,29 @@ export function FdsCaseWorkspace({ caseId, policy, initialJobs }: { caseId: numb
         body: JSON.stringify({
           description: rawAiDescription,
           currentRawFdsText: scenario.scenarioType === "RAW_FDS_TEXT" ? scenario.rawFdsText : undefined,
+        }),
+      });
+      const data = (await res.json()) as RawDraftResponse;
+      setRawAiDraft(data);
+    } catch {
+      setSubmitError("Could not reach the AI case assistant.");
+    } finally {
+      setBusy(null);
+    }
+  }
+
+  async function fixRawAi() {
+    if (scenario.scenarioType !== "RAW_FDS_TEXT" || !validation?.errors.length) return;
+    setBusy("ai-fix-raw");
+    setRawAiDraft(null);
+    try {
+      const res = await fetch("/api/fds/ai/case-draft-raw", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          description: rawFixNote,
+          currentRawFdsText: scenario.rawFdsText,
+          validationErrors: validation.errors,
         }),
       });
       const data = (await res.json()) as RawDraftResponse;
@@ -757,6 +781,29 @@ export function FdsCaseWorkspace({ caseId, policy, initialJobs }: { caseId: numb
               <ul className="mt-2 list-disc pl-5 text-amber-700">
                 {validation.warnings.map((w, i) => <li key={i}>{w}</li>)}
               </ul>
+            ) : null}
+            {isRawMode && validation.errors.length ? (
+              <div className="mt-3 space-y-2 border-t border-slate-100 pt-3">
+                <p className="text-xs font-semibold text-slate-700">Let the AI fix these errors</p>
+                <label className="block text-xs font-semibold text-slate-600">
+                  Anything you want to tell it about how to fix the file (optional)
+                  <textarea
+                    className="mt-1 w-full rounded-lg border border-slate-200 p-2 text-sm"
+                    rows={2}
+                    placeholder="e.g. Keep the mesh resolution the same, just fix the disallowed group."
+                    value={rawFixNote}
+                    onChange={(e) => setRawFixNote(e.target.value)}
+                  />
+                </label>
+                <button
+                  type="button"
+                  onClick={fixRawAi}
+                  disabled={busy === "ai-fix-raw"}
+                  className="rounded-full bg-[color:var(--primary)] px-4 py-2 text-sm font-semibold text-white disabled:opacity-50"
+                >
+                  {busy === "ai-fix-raw" ? "Fixing..." : "Fix with AI"}
+                </button>
+              </div>
             ) : null}
           </div>
         ) : null}

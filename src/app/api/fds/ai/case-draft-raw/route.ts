@@ -5,6 +5,8 @@ import { getFdsPolicy } from "@/lib/fds/policy";
 
 export const dynamic = "force-dynamic";
 
+const MAX_VALIDATION_ERRORS = 100;
+
 /**
  * AI Case Assistant for the RAW_FDS_TEXT scenario mode: drafts a full FDS
  * input body (not a per-field proposal list -- there's no fixed field list
@@ -13,6 +15,13 @@ export const dynamic = "force-dynamic";
  * a human to read and explicitly mark reviewed, and it is independently
  * parsed/validated against calculations/fds/eie_fds/raw_validation.py's
  * allowlists before it can ever be queued.
+ *
+ * Also doubles as the "fix errors" entry point: when the browser passes
+ * `validationErrors` (from a prior failed Validate call on
+ * `currentRawFdsText`), the assistant's job shifts from drafting fresh to
+ * fixing exactly those errors. `description` is then optional -- it becomes
+ * the free-text space the engineer can use to steer the fix, not a
+ * requirement, since "just fix it" is a valid request on its own.
  */
 export async function POST(request: Request) {
   const user = await getFdsApiUser();
@@ -21,10 +30,14 @@ export async function POST(request: Request) {
   }
 
   const body = (await request.json().catch(() => null)) as
-    | { description?: string; currentRawFdsText?: string }
+    | { description?: string; currentRawFdsText?: string; validationErrors?: unknown }
     | null;
   const description = typeof body?.description === "string" ? body.description.trim() : "";
-  if (!description) {
+  const validationErrors = Array.isArray(body?.validationErrors)
+    ? body.validationErrors.filter((e): e is string => typeof e === "string").slice(0, MAX_VALIDATION_ERRORS)
+    : [];
+
+  if (!description && !validationErrors.length) {
     return NextResponse.json({ error: "description is required." }, { status: 400 });
   }
   if (description.length > 8000) {
@@ -37,6 +50,7 @@ export async function POST(request: Request) {
     const draft = await provider.draftRawFdsCase({
       description,
       currentRawFdsText: typeof body?.currentRawFdsText === "string" ? body.currentRawFdsText : undefined,
+      validationErrors: validationErrors.length ? validationErrors : undefined,
       allowedNamelistGroups: policy.rawFds.allowedNamelistGroups,
       allowedQuantities: policy.rawFds.allowedQuantities,
     });

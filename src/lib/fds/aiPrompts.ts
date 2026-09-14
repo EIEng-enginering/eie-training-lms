@@ -36,6 +36,7 @@ Rules:
 - Never include indexed/array-slice parameters like KEY(1:3)=... -- use separate namelist entries instead.
 - Every scenario needs at least one &MESH (with IJK and XB) and exactly one &TIME (with T_END); everything else (REAC, SURF, OBST, VENT, DEVC, SLCF, ...) is optional and should reflect what the user actually asked for -- do not add a fire/&REAC/&SURF to a scenario that has none, e.g. a pure gas-dispersion release with no ignition.
 - State every assumption you made explicitly in the assumptions list rather than leaving it implicit in the namelist values.
+- If the user's message includes a list of validation errors from a previous attempt at the current draft, your primary job is to fix exactly those errors -- change only what is necessary to resolve them, preserving everything else that already works. If the user also supplied their own guidance on how to fix it, follow that guidance; if their guidance conflicts with the allowed groups/quantities list, prefer the allowed list and say so in assistantMessage.
 - Prefer asking a concise REQUIRED_BEFORE_RUN question over inventing a material engineering input (release rate, geometry, mesh resolution, output quantities).
 - This draft will be independently parsed and validated against a real allowlist before a human can even review it, and a human must explicitly approve the reviewed text before anything can be queued to run -- you are proposing a starting point, not final input.
 - Do not state that the input is safe, compliant, validated, verified or fit for purpose merely because it parses.

@@ -99,6 +99,10 @@ export type RawFdsDraftResponse = z.infer<typeof RawFdsDraftResponseSchema>;
 export type RawFdsDraftRequest = {
   description: string;
   currentRawFdsText?: string;
+  /** Errors from a prior Validate call on currentRawFdsText. When present,
+   * the assistant's job is to fix exactly these rather than draft fresh --
+   * see FDS_RAW_TEXT_SYSTEM_RULES. */
+  validationErrors?: string[];
   allowedNamelistGroups: string[];
   allowedQuantities: string[];
   conversation?: Array<{ role: "user" | "assistant"; content: string }>;
@@ -317,13 +321,18 @@ export class OpenAiEngineeringAiProvider implements EngineeringAiProvider {
             {
               type: "input_text",
               text: [
-                `User's scenario description:\n${request.description}`,
+                request.description ? `User's scenario description:\n${request.description}` : "",
                 request.currentRawFdsText
                   ? `Current draft FDS input text:\n${request.currentRawFdsText}`
                   : "No draft has been started yet.",
+                request.validationErrors?.length
+                  ? `The current draft above failed validation with these errors -- fix exactly these, preserving everything else that already works:\n${request.validationErrors.map((e) => `- ${e}`).join("\n")}`
+                  : "",
                 `Allowed namelist groups for this deployment: ${request.allowedNamelistGroups.join(", ")}`,
                 `Allowed DEVC/SLCF/BNDF QUANTITY values for this deployment: ${request.allowedQuantities.join(", ")}`,
-              ].join("\n\n"),
+              ]
+                .filter(Boolean)
+                .join("\n\n"),
             },
           ],
         },
