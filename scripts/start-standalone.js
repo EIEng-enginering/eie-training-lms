@@ -21,13 +21,14 @@ const path = require("path");
 
 const root = path.join(__dirname, "..");
 
-function copyDirRecursive(src, dest) {
+function copyDirRecursive(src, dest, { skipDirNames } = {}) {
   fs.mkdirSync(dest, { recursive: true });
   for (const entry of fs.readdirSync(src, { withFileTypes: true })) {
+    if (entry.isDirectory() && skipDirNames && skipDirNames.has(entry.name)) continue;
     const srcPath = path.join(src, entry.name);
     const destPath = path.join(dest, entry.name);
     if (entry.isDirectory()) {
-      copyDirRecursive(srcPath, destPath);
+      copyDirRecursive(srcPath, destPath, { skipDirNames });
     } else {
       fs.copyFileSync(srcPath, destPath);
     }
@@ -58,6 +59,24 @@ const envSrc = path.join(root, ".env");
 const envDest = path.join(root, ".next", "standalone", ".env");
 if (fs.existsSync(envSrc)) {
   fs.copyFileSync(envSrc, envDest);
+}
+
+// 4. Next's output tracing copies calculations/fds/ (referenced via
+//    `python -m eie_fds`, a module invocation) but does NOT reliably trace
+//    calculations/app/ (referenced only via a Python-level `import
+//    app.calculations...` inside run_module.py, invisible to a JS/TS
+//    bundler) -- confirmed by an empty
+//    .next/standalone/calculations/app/ after a real `next build` while
+//    calculations/fds/ was present and current. Every module the generic
+//    /api/calculations/run route can invoke lives under calculations/app/,
+//    so re-sync the whole calculations/ tree from the live repo on every
+//    start, the same reasoning as the .env re-sync above -- don't trust
+//    Next's tracing to have gotten Python source right.
+const calculationsSrc = path.join(root, "calculations");
+const calculationsDest = path.join(root, ".next", "standalone", "calculations");
+if (fs.existsSync(calculationsSrc)) {
+  fs.rmSync(calculationsDest, { recursive: true, force: true });
+  copyDirRecursive(calculationsSrc, calculationsDest, { skipDirNames: new Set(["__pycache__"]) });
 }
 
 process.env.PORT = process.env.PORT || "3020";

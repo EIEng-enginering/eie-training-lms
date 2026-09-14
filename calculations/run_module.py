@@ -109,6 +109,8 @@ def main() -> int:
         return 0
 
     if command == "run":
+        from app.calculations.engine import EngineExecutionError, run_engine
+
         raw = sys.stdin.read()
         request = json.loads(raw) if raw.strip() else {}
         inputs = request.get("inputs") if isinstance(request, dict) else None
@@ -117,21 +119,25 @@ def main() -> int:
         actor = "EIE Training"
         if isinstance(request, dict) and isinstance(request.get("actor"), str) and request["actor"].strip():
             actor = request["actor"].strip()
+        # run_engine() is the one authoritative execution path (shared with
+        # the consequence orchestrator, see docs/consequence/ARCHITECTURE.md
+        # section 1) -- this CLI's own stdout contract is unchanged below.
         try:
-            result = runner.execute(inputs, actor_name=actor)
-        except Exception as exc:
-            detail = getattr(exc, "validation_error", None)
-            sys.stdout.write(
-                dumps(
-                    {
-                        "ok": False,
-                        "error": str(exc) or exc.__class__.__name__,
-                        "validationError": detail,
-                    }
-                )
-            )
+            engine_result = run_engine(module_key, inputs, actor_name=actor)
+        except EngineExecutionError as exc:
+            sys.stdout.write(dumps({"ok": False, "error": exc.error, "validationError": exc.validation_error}))
             return 1
-        sys.stdout.write(dumps({"ok": True, "key": runner.key, "version": runner.version, "warning": runner.warning, "result": result}))
+        sys.stdout.write(
+            dumps(
+                {
+                    "ok": True,
+                    "key": engine_result.module_key,
+                    "version": engine_result.module_version,
+                    "warning": engine_result.module_warning,
+                    "result": engine_result.outputs,
+                }
+            )
+        )
         return 0
 
     sys.stderr.write(f"unknown command: {command}\n")

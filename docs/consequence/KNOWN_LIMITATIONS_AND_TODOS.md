@@ -1,0 +1,138 @@
+# Consequence Modelling Engine — Known Limitations and TODOs (Phase 1)
+
+Honest status as of this Phase 1 integration pass. Read alongside
+`EXISTING_MODULE_AUDIT.md` (what was found) and `ARCHITECTURE.md` (what was
+designed and why). Nothing in this file should be treated as "will be
+fixed automatically" — each item needs deliberate follow-up work.
+
+## What Phase 1 actually built and verified
+
+- `calculations/app/calculations/engine.py::run_engine()` — the one
+  authoritative execution path. `calculations/run_module.py`'s `run`
+  command now calls it internally; its external stdin/stdout JSON contract
+  is unchanged (verified by direct CLI invocation, not just unit tests).
+- `ConsequenceScenarioModule` (`consequence-scenario`, slug `consequence`)
+  — registered as an ordinary 14th `CalculationModule`, reusing the
+  existing Project/Case/Run persistence, role access (trainer/admin/
+  super-admin only, same default-deny as every module not on the student
+  allowlist), and catalogue listing. No new Prisma tables, no new API
+  routes.
+- Two real edges wired: `release-flow-rates → gas-dispersion-screening`
+  and `release-flow-rates → jet-fire-radiation`, both sourced from one
+  release node (siblings, not a series chain).
+- **Zero changes to the physics in `release_flow_rates.py`,
+  `gas_dispersion_screening.py`, or `jet_fire_radiation.py`** — confirmed
+  possible because all three already declared compatible fields/units
+  (kg/s throughout).
+- Provenance recorded per mapped value (`CALCULATED` from the upstream
+  module/node/output path, or `ASSUMED_USER_APPROVED` with the calculated
+  value preserved if a scenario override was supplied — development
+  prompt section 25).
+- Per-node status states implemented and tested: `COMPLETE`, `FAILED`,
+  `BLOCKED` (a release failure blocks both downstream siblings without
+  raising out of the whole scenario), `NOT_APPLICABLE` (a node disabled via
+  `calculation_settings`), `NOT_IMPLEMENTED` (reported explicitly for
+  `poolFire`/`flashFire`/`vce`/`toxicDispersion` — never silently omitted).
+- 21 unit tests across `test_engine.py`, `test_mappings.py`,
+  `test_consequence_scenario_module.py`, all passing against the real
+  registered modules (not mocks) — including the section-34 acceptance
+  test that a node's result carries the exact `moduleKey`/`moduleVersion`
+  a standalone run of that module reports.
+- `calculations/preflight.py` updated and passing with the new module
+  registered — deploy-time schema coverage now includes it.
+
+## Explicit non-goals this phase, per the development prompt's own scope
+
+- No DAG/graph execution framework — the two edges are hand-wired in
+  `ConsequenceScenarioModule.execute()`. Adding a third edge (e.g. a future
+  pool-fire node) means writing that node's method by hand, not
+  registering a plugin — a real generic orchestrator is deferred until
+  there are enough edges to justify one.
+- No branching/ignition-probability model, no frequency ledger, no
+  receptor model, no geospatial contours, no event tree.
+- No new UI beyond the existing generic calculation-run page
+  (`/calculations/consequence`, via the ordinary `catalog.ts`-driven
+  route) — no bespoke "Integrated Consequence Analysis" workspace, no
+  node-by-node visual tree. The scenario's JSON-blob input fields
+  (`release`, `meteorology`, etc.) are edited the same way `qra`'s/
+  `hazid`'s JSON fields already are today.
+- Not added to `portal-catalogue.ts`'s marketing/browse grid — reachable
+  by direct URL and the generic `/api/calculations/run` API, not yet
+  discoverable from the calculations landing page.
+- `qra_module.py`'s bypass of `release-flow-rates` (it instantiates
+  `ScreeningThermo`/`FlowCalculator` directly rather than calling
+  `ReleaseFlowRatesModule`) and `fire_explosion_study_module.py`'s
+  coupling to `qra_module`'s private underscore-prefixed functions are
+  **not fixed** — both are real, both were confirmed by the audit, both
+  are deliberately out of scope for Phase 1 (neither is in the
+  release→dispersion/jet-fire critical path, and touching `qra_module.py`
+  risks the working QRA pipeline for a phase whose goal is architectural
+  proof). Tracked here for a later phase.
+- `jet-fire-radiation`'s and `smoke-fire-visibility`'s independent
+  duplicate implementations of release-rate/burning-flux physics are
+  **not fixed** — same reasoning; `jet-fire-radiation`'s duplicate is
+  simply *bypassed* by this orchestrator (which forces
+  `mass_flow_source="entered_mass_flow"`), not removed from the module
+  itself, since removing dead code inside a validated physics module is
+  explicitly out of scope (development prompt section 32).
+- `pool-fire-thermal-radiation`'s and `smoke-fire-visibility`'s
+  non-standard `"1.0-screening"` version-string format is documented, not
+  changed.
+
+## Real, honest gaps in what Phase 1 can detect or represent
+
+- **No applicability-range signal exists on any of the three wired
+  modules.** `run_engine()`'s `validity.applicable` is only ever set to
+  `false` when `execute()` raises — it cannot detect "ran successfully but
+  the inputs are outside the correlation's real physical range" (e.g. a
+  Reynolds number outside a valid regime), because none of the three
+  modules expose that as a queryable check today (confirmed by the audit
+  — the real range checks that do exist, e.g. pool-fire's 200 m diameter
+  cap, live inline in private helper functions, not through `validate()`
+  as a reusable signal).
+- **`normalized_inputs` on `EngineeringCalculationResult` is not truly
+  normalized** — no registered module's `execute()` returns its
+  post-`validate()` normalized payload separately from its result, so this
+  field is currently just an echo of the raw payload passed in. A future
+  phase wanting real normalized-value provenance would need each module's
+  `execute()`/`validate()` to expose that, which is a larger, module-by-
+  module change.
+- **Only `mass_flow_kg_s` is mapped.** Pressure, temperature, and
+  composition are not threaded from `release-flow-rates` into
+  `gas-dispersion-screening`/`jet-fire-radiation` even though both
+  downstream modules have their own independent (and potentially
+  inconsistent) versions of some of these — e.g. wind speed is now shared
+  via `meteorology`, but ambient temperature/pressure are not.
+- **`ConsequenceScenarioModule`'s `release` field only exercises
+  `release-flow-rates`'s "Gas Leak / Restriction" mode well.** Other
+  modes (Vessel Blowdown, Two-Phase/Flashing, Liquid Leak, ISO 5167) are
+  reachable by overriding `release.mode`, but only Vessel Blowdown was
+  actually tested against the chain (it correctly reports `BLOCKED` with a
+  clear reason, since its output has no single `mass_flow_kg_s`) — the
+  liquid/two-phase modes' output shapes were not individually verified
+  against the mapping.
+
+## Follow-up work, roughly in priority order
+
+1. Fix `qra_module.py`'s `release-flow-rates` bypass to go through
+   `run_engine("release-flow-rates", ...)` instead of instantiating
+   `ScreeningThermo`/`FlowCalculator` directly — this is the same
+   authoritative-path guarantee Phase 1 just built for the new
+   orchestrator, applied to code that already existed.
+2. Give `fire_explosion_study_module.py` a stable, non-private API to
+   depend on instead of `qra_module`'s underscore-prefixed functions.
+3. Add a second real edge once a pool-formation model exists
+   (`release-flow-rates → poolFire`), replacing that `NOT_IMPLEMENTED`
+   stub — and only then consider whether a generic DAG/plugin
+   registration mechanism (development prompt section 30) is actually
+   warranted, rather than building it speculatively now.
+4. Decide whether `jet-fire-radiation`'s internal
+   `_screening_orifice_estimate()` duplicate should be removed now that
+   this orchestrator (and any future caller) can supply a real
+   composition-aware mass flow instead — or left as a legitimate
+   standalone-mode fallback for users who don't have upstream release
+   data. This is a product decision, not just a code cleanup.
+5. Add `consequence` to `portal-catalogue.ts` once there's a second real
+   edge worth advertising, and/or design the bespoke "Integrated
+   Consequence Analysis" workspace named in the development prompt
+   section 23.

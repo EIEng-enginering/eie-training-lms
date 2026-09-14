@@ -20,6 +20,7 @@ REGISTERED_MODULE_SPECS: tuple[tuple[str, str], ...] = (
     ("app.calculations.qra_module", "QRAModule"),
     ("app.calculations.release_flow_rates", "ReleaseFlowRatesModule"),
     ("app.calculations.eera_tr_module", "EERATRModule"),
+    ("app.calculations.consequence_scenario_module", "ConsequenceScenarioModule"),
 )
 
 

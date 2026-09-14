@@ -183,6 +183,14 @@ export const calculationModules = [
       },
     },
   },
+  {
+    slug: "consequence",
+    key: "consequence-scenario",
+    label: "Consequence Scenario",
+    title: "Integrated Consequence Scenario",
+    description:
+      "Orchestrates the existing release, gas-dispersion and jet-fire engines into one chained scenario -- proof-of-concept, not a full QRA (see docs/consequence/).",
+  },
 ] as const satisfies readonly CalculationModuleDef[];
 
 export type CalculationSlug = (typeof calculationModules)[number]["slug"];

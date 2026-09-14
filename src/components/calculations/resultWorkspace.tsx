@@ -1083,10 +1083,47 @@ function GenericResultWorkspace({ caseRecord }: { caseRecord: CaseRecord }) {
     : []
   const poiRows = Array.isArray(moduleResult?.poi_results) ? (moduleResult.poi_results as Array<Record<string, unknown>>) : []
   const logLines = Array.isArray(summary.log) ? summary.log : []
+  const nodeEntries = Array.isArray((summary as Record<string, unknown>).nodes)
+    ? ((summary as Record<string, unknown>).nodes as Array<Record<string, unknown>>)
+    : []
 
   return (
     <div className="stack">
       <InfoBanner tone="warning">{summary.warning}</InfoBanner>
+      {nodeEntries.length ? (
+        <Panel
+          title="Calculation nodes"
+          description="Every node this scenario attempted, including outcome types with no model implemented yet -- nothing is hidden or silently skipped."
+        >
+          <div className="detail-list">
+            {nodeEntries.map((node) => {
+              const nodeId = String(node.nodeId ?? '')
+              const moduleKey = node.moduleKey ? String(node.moduleKey) : null
+              const status = String(node.status ?? '')
+              const reason = typeof node.reason === 'string' ? node.reason : null
+              const errorMessage =
+                node.error && typeof node.error === 'object' && typeof (node.error as Record<string, unknown>).message === 'string'
+                  ? String((node.error as Record<string, unknown>).message)
+                  : null
+              const nodeResult = node.result as Record<string, unknown> | undefined
+              return (
+                <div key={nodeId}>
+                  <strong>
+                    {prettyLabel(nodeId)}
+                    {moduleKey ? ` (${moduleKey})` : ''}
+                  </strong>
+                  <span>
+                    {status}
+                    {reason ? ` -- ${reason}` : ''}
+                    {errorMessage ? ` -- ${errorMessage}` : ''}
+                    {nodeResult ? ` -- module ${String(nodeResult.moduleVersion ?? '?')}` : ''}
+                  </span>
+                </div>
+              )
+            })}
+          </div>
+        </Panel>
+      ) : null}
       <div className="metric-grid">
         {metricEntries.map(([key, value]) => (
           <MetricCard key={key} label={prettyLabel(key)} value={formatMetricValue(value)} />
@@ -1096,7 +1133,7 @@ function GenericResultWorkspace({ caseRecord }: { caseRecord: CaseRecord }) {
       <Panel
         title="Recommendations"
         description={
-          typeof summary.recommendations.workflow_hint === 'string'
+          typeof summary.recommendations?.workflow_hint === 'string'
             ? summary.recommendations.workflow_hint
             : 'Engineering interpretation and workflow guidance.'
         }
