@@ -102,15 +102,30 @@ simultaneously.
   (`src/lib/fds/aiProposalPaths.ts`'s `ALLOWED_AI_SCALAR_PATHS`). The AI
   cannot propose new obstructions/openings/devices/slices — the manual JSON
   editors in the UI are the only way to add those.
-- **Visualization is time-series charts plus one animated slice heatmap**
-  (HRR/device readings via Plotly, and a 2D temperature-field contour with a
-  time slider, parsed from FDS's binary `.sf` slice output -- see
-  `calculations/fds/eie_fds/slice_reader.py`). Still no Smokeview
-  integration, no 3D rendering, and no boundary-file (`.bf`) visualization
-  — matching the master prompt's own V1 scope ("Do not make a full browser
-  Smokeview clone a V1 requirement"). The slice viewer only shows a single
-  requested plane per SLCF; it does not let a user pick an arbitrary
-  cutting plane after the fact.
+- **Visualization is time-series charts, one animated slice heatmap, and
+  now local Smokeview integration** (HRR/device readings via Plotly; a 2D
+  temperature-field contour with a time slider parsed from FDS's binary
+  `.sf` slice output, see `calculations/fds/eie_fds/slice_reader.py`; and,
+  new, an "Open in Smokeview" button plus an AI-directed
+  describe-what-you-want-to-see render, see `src/lib/fds/smokeview.ts` and
+  `docs/fds/REV_B_CHANGELOG.md`). The in-browser slice viewer still only
+  shows a single requested plane per SLCF and no 3D rendering; full 3D
+  exploration and arbitrary cutting planes require the real Smokeview
+  desktop app via the new integration, which is local-only (no server-side
+  GUI on a real Azure deployment) and has no camera-angle control (see the
+  Smokeview integration notes below for why).
+- **Smokeview integration has no camera-angle control.** `SETVIEWPOINT`
+  (Smokeview's scripting command for camera presets) requires a viewpoint
+  already saved in a case-specific `.ini` file; there is no universal
+  built-in "front/side/top" preset name to script against, and the `.ini`
+  format for hand-authoring a new one is a large, undocumented, versioned
+  state dump not meant to be hand-crafted. The AI-directed render therefore
+  only chooses *what data and what simulated time* to show, using
+  Smokeview's default camera view; a user wanting a specific angle must use
+  "Open in Smokeview" and navigate manually. Revisit if precise
+  AI-directed camera framing is wanted later — it would need reverse-
+  engineering the `.ini` viewpoint record format from a real saved file,
+  the same way the `.sf` binary format was verified in this project.
 
 ## Verified gaps versus Rev A's own audit list, now fixed
 
