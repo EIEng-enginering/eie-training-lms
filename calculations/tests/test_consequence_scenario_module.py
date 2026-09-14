@@ -42,6 +42,9 @@ class ConsequenceScenarioModuleTests(unittest.TestCase):
         self.assertEqual(nodes["release"]["status"], "COMPLETE")
         self.assertEqual(nodes["dispersion"]["status"], "COMPLETE")
         self.assertEqual(nodes["jetFire"]["status"], "COMPLETE")
+        # _base_scenario() is a gas-phase release -- poolFire is
+        # implemented but doesn't apply to this scenario.
+        self.assertEqual(nodes["poolFire"]["status"], "NOT_APPLICABLE")
 
         # The release node's module/version match exactly what a standalone
         # run of that module reports -- same authoritative engine, not a
@@ -53,8 +56,8 @@ class ConsequenceScenarioModuleTests(unittest.TestCase):
 
         # Not-implemented outcome types are reported explicitly, never omitted.
         not_implemented = {n["nodeId"] for n in result["nodes"] if n["status"] == "NOT_IMPLEMENTED"}
-        self.assertIn("poolFire", not_implemented)
         self.assertIn("vce", not_implemented)
+        self.assertNotIn("poolFire", not_implemented)
 
     def test_mass_flow_is_actually_threaded_through_with_provenance(self):
         module = ConsequenceScenarioModule()
@@ -133,7 +136,7 @@ class ConsequenceScenarioModuleTests(unittest.TestCase):
         self.assertEqual(module.key, "consequence-scenario")
         schema = module.input_schema()
         names = {f["name"] for f in schema}
-        self.assertEqual(names, {"scenario_identity", "release", "meteorology", "dispersion_overrides", "jet_fire_overrides", "calculation_settings"})
+        self.assertEqual(names, {"scenario_identity", "release", "meteorology", "dispersion_overrides", "jet_fire_overrides", "pool_overrides", "calculation_settings"})
         # every declared field's default must itself pass schema_defaults()
         # extraction without raising -- guards against a typo breaking the
         # module.py's own default-payload construction.
@@ -205,6 +208,107 @@ class ConsequenceScenarioModuleTests(unittest.TestCase):
         nodes = {n["nodeId"]: n for n in result["nodes"]}
         self.assertEqual(nodes["release"]["status"], "COMPLETE")
         self.assertEqual(nodes["dispersion"]["status"], "BLOCKED")
+        self.assertEqual(nodes["poolFire"]["status"], "BLOCKED")
+
+
+def _liquid_scenario(**overrides) -> dict:
+    # Water at 25 C / 12 bar(a) is well below its bubble point -- stays
+    # liquid (same fixture as test_release_flow_rates_auto_mode.py's
+    # liquid-phase case).
+    scenario = _base_scenario(
+        release={
+            "mode": "Liquid Leak / Restriction",
+            "P1_bar_a": 12.0,
+            "T1_C": 25.0,
+            "d_mm": 10.0,
+            "separator_composition": [{"component": "Water", "mole_fraction": 1.0}],
+        },
+    )
+    scenario.update(overrides)
+    return scenario
+
+
+class PoolFireNodeTests(unittest.TestCase):
+    """docs/consequence/POOL_FORMATION_MODEL_SCOPE.md's implemented
+    release-flow-rates -> pool-fire-thermal-radiation edge
+    (KNOWN_LIMITATIONS_AND_TODOS.md follow-up item 3)."""
+
+    def test_gas_phase_release_reports_pool_fire_not_applicable(self):
+        module = ConsequenceScenarioModule()
+        result = module.execute(_base_scenario(), actor_name="test")
+        nodes = {n["nodeId"]: n for n in result["nodes"]}
+        self.assertEqual(nodes["poolFire"]["status"], "NOT_APPLICABLE")
+        self.assertIn("liquid", nodes["poolFire"]["reason"].lower())
+
+    def test_liquid_release_with_no_pool_overrides_reports_not_applicable_not_an_error(self):
+        # No confinement_mode configured -- must not raise a validation
+        # error (there's no sensible default to fall back on), and must
+        # not silently skip the node either.
+        module = ConsequenceScenarioModule()
+        result = module.execute(_liquid_scenario(), actor_name="test")
+        nodes = {n["nodeId"]: n for n in result["nodes"]}
+        self.assertEqual(nodes["release"]["status"], "COMPLETE")
+        self.assertEqual(nodes["poolFire"]["status"], "NOT_APPLICABLE")
+        self.assertIn("confinement_mode", nodes["poolFire"]["reason"])
+
+    def test_liquid_release_bunded_mode_completes_with_the_bund_footprint_as_pool_area(self):
+        module = ConsequenceScenarioModule()
+        result = module.execute(
+            _liquid_scenario(pool_overrides={"confinement_mode": "bunded", "bund_area_m2": 25.0, "bund_wall_height_m": 0.5}),
+            actor_name="test",
+        )
+        nodes = {n["nodeId"]: n for n in result["nodes"]}
+        self.assertEqual(nodes["poolFire"]["status"], "COMPLETE")
+        # pool-fire-thermal-radiation is a non-standard-envelope module (no
+        # module_result wrapper -- docs/consequence/EXISTING_MODULE_AUDIT.md)
+        # so its outputs sit directly under "outputs", not
+        # "outputs.module_result.outputs" like the other two edges.
+        pool_fire_outputs = nodes["poolFire"]["result"]["outputs"]
+        self.assertAlmostEqual(pool_fire_outputs["pool_area_m2"], 25.0)
+        self.assertEqual(nodes["poolFire"]["result"]["moduleKey"], "pool-fire-thermal-radiation")
+
+    def test_liquid_release_unconfined_mode_completes_with_a_mass_balance_pool_area(self):
+        module = ConsequenceScenarioModule()
+        result = module.execute(
+            _liquid_scenario(pool_overrides={"confinement_mode": "unconfined", "unconfined_depth_m": 0.01}),
+            actor_name="test",
+        )
+        nodes = {n["nodeId"]: n for n in result["nodes"]}
+        self.assertEqual(nodes["poolFire"]["status"], "COMPLETE")
+        provenance = nodes["poolFire"]["result"]["provenance"]["pool_area_m2"]
+        self.assertEqual(provenance["type"], "CALCULATED")
+        self.assertEqual(provenance["module"], "consequence.screening_kernels.estimate_pool_formation")
+
+    def test_bunded_mode_missing_bund_area_fails_the_node_not_the_whole_scenario(self):
+        module = ConsequenceScenarioModule()
+        result = module.execute(
+            _liquid_scenario(pool_overrides={"confinement_mode": "bunded"}),
+            actor_name="test",
+        )
+        nodes = {n["nodeId"]: n for n in result["nodes"]}
+        self.assertEqual(nodes["release"]["status"], "COMPLETE")
+        self.assertEqual(nodes["poolFire"]["status"], "FAILED")
+        self.assertIn("bund_area_m2", nodes["poolFire"]["error"]["message"])
+        # A failed poolFire node must not corrupt dispersion/jetFire.
+        self.assertIn(nodes["dispersion"]["status"], ("COMPLETE", "NOT_APPLICABLE"))
+
+    def test_disabling_pool_fire_via_calculation_settings_reports_not_applicable(self):
+        module = ConsequenceScenarioModule()
+        result = module.execute(
+            _liquid_scenario(
+                pool_overrides={"confinement_mode": "unconfined", "unconfined_depth_m": 0.01},
+                calculation_settings={"run_dispersion": True, "run_jet_fire": True, "run_pool_fire": False},
+            ),
+            actor_name="test",
+        )
+        nodes = {n["nodeId"]: n for n in result["nodes"]}
+        self.assertEqual(nodes["poolFire"]["status"], "NOT_APPLICABLE")
+        self.assertIn("run_pool_fire", nodes["poolFire"]["reason"])
+
+    def test_invalid_confinement_mode_raises_at_validation_not_execution(self):
+        module = ConsequenceScenarioModule()
+        with self.assertRaises(ValueError):
+            module.execute(_liquid_scenario(pool_overrides={"confinement_mode": "floating_roof"}), actor_name="test")
 
 
 if __name__ == "__main__":

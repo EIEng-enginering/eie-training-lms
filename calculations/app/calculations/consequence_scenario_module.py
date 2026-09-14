@@ -1,16 +1,23 @@
 """Integrated Consequence Scenario orchestrator -- Phase 1 of
-docs/consequence/ARCHITECTURE.md. Registered as an ordinary
-CalculationModule (see registry.py), not a bespoke subsystem, so it gets
-the existing Project/Case/Run persistence, role access, and catalog
-listing for free (ARCHITECTURE.md section 5).
+docs/consequence/ARCHITECTURE.md, extended by follow-up item 3
+(docs/consequence/POOL_FORMATION_MODEL_SCOPE.md). Registered as an
+ordinary CalculationModule (see registry.py), not a bespoke subsystem, so
+it gets the existing Project/Case/Run persistence, role access, and
+catalog listing for free (ARCHITECTURE.md section 5).
 
-Wires exactly two edges, both sourced from a single release node (matching
-the development prompt's own branching diagram: Release -> {Dispersion,
-Jet Fire} as independent siblings, not a release -> dispersion -> jet-fire
-series chain):
+Wires three edges, all sourced from a single release node (matching the
+development prompt's own branching diagram: siblings off one release
+node, not a series chain):
 
     release-flow-rates ---> gas-dispersion-screening
     release-flow-rates ---> jet-fire-radiation
+    release-flow-rates ---> [pool formation] ---> pool-fire-thermal-radiation
+
+The third edge is liquid-phase only: pool formation (a fixed-depth mass-
+balance estimate, consequence/screening_kernels.py::estimate_pool_formation())
+only applies when release-flow-rates' own output shows a liquid
+volumetric flow -- gas and two-phase/flashing releases report poolFire as
+NOT_APPLICABLE with a clear reason, not silently skipped.
 
 Every node is executed through engine.run_engine() -- the exact same
 function a standalone run of that module goes through via
@@ -26,17 +33,19 @@ from typing import Any
 
 from .base import CalculationModule
 from .consequence.mappings import apply_mapping, mapping_for, resolve_path
+from .consequence.screening_kernels import CONFINEMENT_MODES, estimate_pool_formation, safe_float
 from .engine import EngineExecutionError, run_engine, schema_defaults
 from .gas_dispersion_screening import GasDispersionScreeningModule
 from .jet_fire_radiation import JetFireRadiationModule
+from .pool_fire_thermal_radiation import PoolFireThermalRadiationModule
 from .release_flow_rates import ReleaseFlowRatesModule
 
-MODULE_VERSION = "v0.1.0"
+MODULE_VERSION = "v0.2.0"
 MODULE_WARNING = (
-    "Architectural proof-of-concept: only release -> gas dispersion and "
-    "release -> jet fire are wired. Pool fire, flash fire, VCE, toxic, "
-    "BLEVE and other outcome types are not implemented -- see "
-    "docs/consequence/KNOWN_LIMITATIONS_AND_TODOS.md."
+    "Architectural proof-of-concept: release -> gas dispersion, release -> "
+    "jet fire, and release -> pool fire (liquid-phase only) are wired. "
+    "Flash fire, VCE, toxic, BLEVE and other outcome types are not "
+    "implemented -- see docs/consequence/KNOWN_LIMITATIONS_AND_TODOS.md."
 )
 
 # Outcome types the development prompt names that have no registered model
@@ -44,7 +53,6 @@ MODULE_WARNING = (
 # modelled anywhere yet" section). Always reported, never silently omitted
 # (development prompt section 29: "do not fake missing models").
 NOT_IMPLEMENTED_OUTCOMES: tuple[tuple[str, str], ...] = (
-    ("poolFire", "No pool-formation/pool-fire branch is wired into this scenario yet."),
     ("flashFire", "Flash fire is not modelled anywhere in this codebase yet."),
     ("vce", "VCE consequence modelling is not connected to this scenario chain yet (c-semem-explosion exists standalone but is not wired here)."),
     ("toxicDispersion", "Toxic dose/effect modelling is not implemented anywhere in this codebase yet."),
@@ -163,11 +171,35 @@ class ConsequenceScenarioModule(CalculationModule):
                 "default": {},
             },
             {
+                "name": "pool_overrides",
+                "label": "Pool fire overrides (liquid-phase releases only)",
+                "type": "json",
+                "required": False,
+                "default": {},
+                # No default confinement_mode on purpose
+                # (docs/consequence/POOL_FORMATION_MODEL_SCOPE.md, Decision
+                # 2's open sub-question was resolved as "no default,
+                # require the field") -- an empty/unconfigured
+                # pool_overrides means poolFire reports NOT_APPLICABLE with
+                # a clear reason, not a validation error and not a silent
+                # guess. Required keys once configured: confinement_mode
+                # ("bunded" needs bund_area_m2, optionally
+                # bund_wall_height_m; "unconfined" needs
+                # unconfined_depth_m -- no built-in default). Also accepts
+                # inventory_kg/release_duration_s (mirrors
+                # consequence/screening_kernels.py::estimate_source_term's
+                # own released-mass logic) and any
+                # pool-fire-thermal-radiation field to forward
+                # (material_id, heat_of_combustion_kJ_kg, etc. -- defaults
+                # to that module's own validated diesel path if not set).
+                "help_text": "Set confinement_mode to 'bunded' (with bund_area_m2) or 'unconfined' (with unconfined_depth_m) to enable pool-fire consequence screening for a liquid-phase release.",
+            },
+            {
                 "name": "calculation_settings",
                 "label": "Calculation settings",
                 "type": "json",
                 "required": True,
-                "default": {"run_dispersion": True, "run_jet_fire": True},
+                "default": {"run_dispersion": True, "run_jet_fire": True, "run_pool_fire": True},
             },
         ]
 
@@ -181,7 +213,7 @@ class ConsequenceScenarioModule(CalculationModule):
             if not isinstance(value, dict):
                 raise ValueError(f"{name} is required and must be a JSON object.")
             validated[name] = value
-        for name in ("dispersion_overrides", "jet_fire_overrides"):
+        for name in ("dispersion_overrides", "jet_fire_overrides", "pool_overrides"):
             value = payload.get(name, {})
             if not isinstance(value, dict):
                 raise ValueError(f"{name} must be a JSON object.")
@@ -195,9 +227,12 @@ class ConsequenceScenarioModule(CalculationModule):
             except (TypeError, ValueError):
                 raise ValueError("meteorology.wind_speed_m_s must be a positive number.") from None
         settings = validated["calculation_settings"]
-        for flag in ("run_dispersion", "run_jet_fire"):
+        for flag in ("run_dispersion", "run_jet_fire", "run_pool_fire"):
             if flag in settings and not isinstance(settings[flag], bool):
                 raise ValueError(f"calculation_settings.{flag} must be true or false.")
+        pool_overrides = validated["pool_overrides"]
+        if "confinement_mode" in pool_overrides and pool_overrides["confinement_mode"] not in CONFINEMENT_MODES:
+            raise ValueError(f"pool_overrides.confinement_mode must be one of {CONFINEMENT_MODES}.")
         return validated
 
     def execute(self, payload: dict[str, Any], *, actor_name: str) -> dict[str, Any]:
@@ -212,6 +247,7 @@ class ConsequenceScenarioModule(CalculationModule):
             nodes.append(_node("release", "release-flow-rates", "FAILED", error={"code": exc.__class__.__name__, "message": exc.error, "validationError": exc.validation_error}))
             nodes.append(_node("dispersion", "gas-dispersion-screening", "BLOCKED", reason="release node failed"))
             nodes.append(_node("jetFire", "jet-fire-radiation", "BLOCKED", reason="release node failed"))
+            nodes.append(_node("poolFire", "pool-fire-thermal-radiation", "BLOCKED", reason="release node failed"))
             for outcome_id, reason in NOT_IMPLEMENTED_OUTCOMES:
                 nodes.append(_node(outcome_id, None, "NOT_IMPLEMENTED", reason=reason))
             return self._result(validated, nodes, actor_name)
@@ -230,6 +266,7 @@ class ConsequenceScenarioModule(CalculationModule):
             )
             nodes.append(_node("dispersion", "gas-dispersion-screening", "BLOCKED", reason=reason))
             nodes.append(_node("jetFire", "jet-fire-radiation", "BLOCKED", reason=reason))
+            nodes.append(_node("poolFire", "pool-fire-thermal-radiation", "BLOCKED", reason=reason))
         else:
             if settings.get("run_dispersion", True):
                 nodes.append(self._run_dispersion_node(validated, mass_flow_kg_s, actor_name))
@@ -240,6 +277,11 @@ class ConsequenceScenarioModule(CalculationModule):
                 nodes.append(self._run_jet_fire_node(validated, mass_flow_kg_s, actor_name))
             else:
                 nodes.append(_node("jetFire", "jet-fire-radiation", "NOT_APPLICABLE", reason="Disabled by calculation_settings.run_jet_fire."))
+
+            if settings.get("run_pool_fire", True):
+                nodes.append(self._run_pool_fire_node(validated, release_result, mass_flow_kg_s, actor_name))
+            else:
+                nodes.append(_node("poolFire", "pool-fire-thermal-radiation", "NOT_APPLICABLE", reason="Disabled by calculation_settings.run_pool_fire."))
 
         for outcome_id, reason in NOT_IMPLEMENTED_OUTCOMES:
             nodes.append(_node(outcome_id, None, "NOT_IMPLEMENTED", reason=reason))
@@ -284,6 +326,84 @@ class ConsequenceScenarioModule(CalculationModule):
         except EngineExecutionError as exc:
             return _node("jetFire", "jet-fire-radiation", "FAILED", error={"code": exc.__class__.__name__, "message": exc.error, "validationError": exc.validation_error})
         return _node("jetFire", "jet-fire-radiation", "COMPLETE", result=result)
+
+    def _run_pool_fire_node(self, validated: dict[str, Any], release_result: Any, mass_flow_kg_s: float, actor_name: str) -> dict[str, Any]:
+        overrides = validated["pool_overrides"]
+        # Pool formation only applies to a genuine liquid-phase release.
+        # release-flow-rates' liquid_discharge() is the only branch of any
+        # mode (explicit "Liquid Leak / Restriction", or "Auto
+        # (Regime-Detected)" resolving to liquid) that ever reports
+        # vol_flow_m3_s -- gas_discharge() never does, and the "screening
+        # two-phase / flashing" branch doesn't either (it's already
+        # partially vapour, so a clean mass-balance liquid pool would
+        # overstate it). This is a more robust signal than string-matching
+        # the "regime" output field, which "Liquid Leak / Restriction"
+        # mode doesn't always populate (docs/consequence/
+        # POOL_FORMATION_MODEL_SCOPE.md).
+        vol_flow_m3_s = safe_float(resolve_path(release_result.outputs, "module_result.outputs.vol_flow_m3_s"))
+        if not vol_flow_m3_s or vol_flow_m3_s <= 0.0:
+            regime = resolve_path(release_result.outputs, "module_result.outputs.regime")
+            return _node(
+                "poolFire", "pool-fire-thermal-radiation", "NOT_APPLICABLE",
+                reason=(
+                    f"release-flow-rates did not report a liquid volumetric flow for this release "
+                    f"(detected regime={regime!r}); pool formation only applies to a clean liquid-phase release."
+                ),
+            )
+
+        confinement_mode = overrides.get("confinement_mode")
+        if confinement_mode not in CONFINEMENT_MODES:
+            return _node(
+                "poolFire", "pool-fire-thermal-radiation", "NOT_APPLICABLE",
+                reason=(
+                    "pool_overrides.confinement_mode is not set to 'bunded' or 'unconfined' -- pool-fire "
+                    "consequence screening is not configured for this scenario "
+                    "(see docs/consequence/POOL_FORMATION_MODEL_SCOPE.md)."
+                ),
+            )
+
+        density_kg_m3 = mass_flow_kg_s / vol_flow_m3_s
+        inventory_kg = safe_float(overrides.get("inventory_kg")) or 0.0
+        release_duration_s = safe_float(overrides.get("release_duration_s")) or 300.0
+        released_mass_kg = min(
+            inventory_kg if inventory_kg > 0 else mass_flow_kg_s * release_duration_s,
+            mass_flow_kg_s * release_duration_s if mass_flow_kg_s > 0 else inventory_kg,
+        )
+
+        try:
+            formation = estimate_pool_formation(
+                released_mass_kg=released_mass_kg,
+                density_kg_m3=density_kg_m3,
+                confinement_mode=confinement_mode,
+                bund_area_m2=safe_float(overrides.get("bund_area_m2")),
+                bund_wall_height_m=safe_float(overrides.get("bund_wall_height_m")),
+                unconfined_depth_m=safe_float(overrides.get("unconfined_depth_m")),
+            )
+        except ValueError as exc:
+            return _node("poolFire", "pool-fire-thermal-radiation", "FAILED", error={"code": "PoolFormationError", "message": str(exc), "validationError": None})
+
+        payload = _build_node_payload(PoolFireThermalRadiationModule(), overrides)
+        # Forced after the overrides merge, same pattern as jet-fire's
+        # mass_flow_source force above -- pool_area_m2 is always the
+        # computed value, never a leftover schema default.
+        payload["pool_shape"] = "equivalent_area"
+        payload["pool_area_m2"] = formation["pool_area_m2"]
+        meteorology = validated["meteorology"]
+        if "wind_speed_m_s" not in overrides and "wind_speed_m_s" in meteorology:
+            payload["wind_speed_m_s"] = meteorology["wind_speed_m_s"]
+        provenance = {
+            "pool_area_m2": {
+                "type": "CALCULATED",
+                "module": "consequence.screening_kernels.estimate_pool_formation",
+                "nodeId": "release",
+                "outputPath": "module_result.outputs.mass_flow_kg_s, module_result.outputs.vol_flow_m3_s",
+            }
+        }
+        try:
+            result = run_engine("pool-fire-thermal-radiation", payload, actor_name=actor_name, node_id="poolFire", provenance=provenance)
+        except EngineExecutionError as exc:
+            return _node("poolFire", "pool-fire-thermal-radiation", "FAILED", error={"code": exc.__class__.__name__, "message": exc.error, "validationError": exc.validation_error})
+        return _node("poolFire", "pool-fire-thermal-radiation", "COMPLETE", result=result)
 
     def _result(self, validated: dict[str, Any], nodes: list[dict[str, Any]], actor_name: str) -> dict[str, Any]:
         status_counts: dict[str, int] = {}

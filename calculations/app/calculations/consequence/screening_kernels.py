@@ -351,3 +351,82 @@ def run_explosion_screening(
         "peak_overpressure_kpa": peak_overpressure_kpa,
         "screening_basis": "integrated_qra_explosion_kernel",
     }
+
+
+CONFINEMENT_MODES: tuple[str, ...] = ("bunded", "unconfined")
+
+
+def estimate_pool_formation(
+    *,
+    released_mass_kg: float,
+    density_kg_m3: float,
+    confinement_mode: str,
+    bund_area_m2: float | None = None,
+    bund_wall_height_m: float | None = None,
+    unconfined_depth_m: float | None = None,
+) -> dict[str, Any]:
+    """Fixed-depth mass-balance pool-area estimate -- NOT a spreading-
+    dynamics model (no gravity/inertia/viscous phases, no burn-rate-
+    limited growth, no wind-driven elongation). Reuses the same core
+    relationship oil_spill_dispersion.py's `_batch_contact_radius_m()`
+    already applies to marine slicks (`area = mass / (density * depth)`),
+    without that function's turbulent-diffusion term, which is marine-
+    specific (docs/consequence/POOL_FORMATION_MODEL_SCOPE.md, Decision 1).
+
+    Two explicit, mutually exclusive confinement modes -- no silent basis
+    swap between them, matching release_flow_rates.py's own MODE_OPTIONS
+    convention (Decision 2):
+
+    - "bunded": the release is assumed to cover the entire stated
+      `bund_area_m2` footprint; depth = mass / (density * bund_area_m2),
+      capped at `bund_wall_height_m` if given (an uncapped depth exceeding
+      the wall height is flagged as a possible bund overflow -- the pool
+      area itself still reports as the bund footprint, since a bund
+      overflow means containment has failed, a worse case than assumed).
+    - "unconfined": depth is a caller-supplied assumed minimum spreading
+      depth (`unconfined_depth_m`) -- deliberately no built-in default
+      (docs/consequence/POOL_FORMATION_MODEL_SCOPE.md's open Decision 2
+      sub-question was resolved as "no default, require the field": every
+      credible default is surface/fluid-dependent enough that picking one
+      here would be exactly the kind of silent, unstated engineering
+      assumption this codebase's other screening kernels avoid).
+    """
+    if confinement_mode not in CONFINEMENT_MODES:
+        raise ValueError(f"confinement_mode must be one of {CONFINEMENT_MODES}, got {confinement_mode!r}.")
+    if density_kg_m3 <= 0.0:
+        raise ValueError("density_kg_m3 must be > 0.")
+
+    mass_kg = max(released_mass_kg, 0.0)
+    bund_overflow = False
+
+    if confinement_mode == "bunded":
+        if bund_area_m2 is None or bund_area_m2 <= 0.0:
+            raise ValueError("bund_area_m2 must be > 0 for confinement_mode='bunded'.")
+        pool_area_m2 = bund_area_m2
+        depth_m = mass_kg / (density_kg_m3 * bund_area_m2) if mass_kg > 0.0 else 0.0
+        if bund_wall_height_m is not None and bund_wall_height_m > 0.0 and depth_m > bund_wall_height_m:
+            bund_overflow = True
+            depth_m = bund_wall_height_m
+        note = (
+            "Bunded mass-balance screening estimate: the release is assumed to cover the full bund "
+            "footprint; not a spreading-dynamics model."
+        )
+    else:
+        if unconfined_depth_m is None or unconfined_depth_m <= 0.0:
+            raise ValueError("unconfined_depth_m must be > 0 for confinement_mode='unconfined' -- there is no built-in default (see docs/consequence/POOL_FORMATION_MODEL_SCOPE.md).")
+        depth_m = unconfined_depth_m
+        pool_area_m2 = mass_kg / (density_kg_m3 * unconfined_depth_m)
+        note = (
+            "Unconfined mass-balance screening estimate at a caller-supplied assumed spreading depth; "
+            "not a spreading-dynamics model."
+        )
+
+    return {
+        "pool_area_m2": pool_area_m2,
+        "pool_depth_m": depth_m,
+        "confinement_mode": confinement_mode,
+        "released_mass_kg": mass_kg,
+        "density_kg_m3": density_kg_m3,
+        "bund_overflow": bund_overflow,
+        "note": note,
+    }

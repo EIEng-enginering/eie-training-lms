@@ -1,7 +1,7 @@
 # Consequence Modelling Engine — Known Limitations and TODOs
 
 Honest status as of Phase 1 (release-flow → gas-dispersion/jet-fire) plus
-five follow-up passes: (1) `qra_module.py`'s gas-phase source-term bypass
+six follow-up passes: (1) `qra_module.py`'s gas-phase source-term bypass
 fix, (2) extracting a shared `consequence/screening_kernels.py` so
 `fire_explosion_study_module.py` no longer depends on `qra_module.py`'s
 private functions — which also surfaced and fixed a real, pre-existing
@@ -9,8 +9,9 @@ jet-fire mass-flow bug shared by both modules, (3) changing
 `ConsequenceScenarioModule`'s own `release` field default to
 `"Auto (Regime-Detected)"`, (4) a documented decision to keep
 `jet-fire-radiation`'s internal screening-orifice duplicate rather than
-remove it, and (5) adding `consequence` to `portal-catalogue.ts`'s browse
-grid (see below).
+remove it, (5) adding `consequence` to `portal-catalogue.ts`'s browse
+grid, and (6) a real second edge: `release-flow-rates → poolFire`, backed
+by a new `estimate_pool_formation()` kernel (see below).
 Read alongside `EXISTING_MODULE_AUDIT.md` (what was found) and
 `ARCHITECTURE.md` (what was designed and why). Nothing in this file should
 be treated as "will be fixed automatically" — each item needs deliberate
@@ -42,8 +43,10 @@ follow-up work.
 - Per-node status states implemented and tested: `COMPLETE`, `FAILED`,
   `BLOCKED` (a release failure blocks both downstream siblings without
   raising out of the whole scenario), `NOT_APPLICABLE` (a node disabled via
-  `calculation_settings`), `NOT_IMPLEMENTED` (reported explicitly for
-  `poolFire`/`flashFire`/`vce`/`toxicDispersion` — never silently omitted).
+  `calculation_settings`, or — as of follow-up pass 6 — `poolFire` on a
+  non-liquid release or an unconfigured `pool_overrides`), `NOT_IMPLEMENTED`
+  (reported explicitly for `flashFire`/`vce`/`toxicDispersion` — never
+  silently omitted; `poolFire` graduated out of this list in pass 6).
 - 21 unit tests across `test_engine.py`, `test_mappings.py`,
   `test_consequence_scenario_module.py`, all passing against the real
   registered modules (not mocks) — including the section-34 acceptance
@@ -126,13 +129,79 @@ rather than a clean gas phase — pre-existing behavior, unrelated to this
 change, and still resolves the mapping correctly since that branch also
 returns `mass_flow_kg_s`.
 
+**Follow-up pass 6**: a real second edge, `release-flow-rates → poolFire`,
+closing follow-up item 3. Scoped first in
+`docs/consequence/POOL_FORMATION_MODEL_SCOPE.md` (Decisions 1-5), then
+implemented per that scoping's checklist. New public kernel
+`consequence/screening_kernels.py::estimate_pool_formation()` — a
+fixed-depth mass-balance estimate (`pool_area_m2 = released_mass_kg /
+(density_kg_m3 * depth_m)`), reusing the same core relationship
+`oil_spill_dispersion.py`'s `_batch_contact_radius_m()` already applies to
+marine slicks, without that function's marine-specific turbulent-diffusion
+term. Two explicit confinement modes, no silent default between them:
+`"bunded"` (pool area = the stated `bund_area_m2`; depth capped at
+`bund_wall_height_m` if given, flagging `bund_overflow` if the uncapped
+depth would exceed it) and `"unconfined"` (depth = a caller-supplied
+`unconfined_depth_m` — **deliberately no built-in default**, per your own
+explicit direction when this was scoped: every credible default is
+surface/fluid-dependent enough that picking one would be exactly the kind
+of unstated assumption this codebase's other screening kernels avoid).
+
+Wired into `ConsequenceScenarioModule` as a new `pool_overrides` field
+(mirroring `dispersion_overrides`/`jet_fire_overrides`) and a
+`run_pool_fire` flag on `calculation_settings` (default `true`), hand-wired
+via a new `_run_pool_fire_node()` method — still no DAG/plugin framework;
+three hand-wired edges off one release node doesn't meet the threshold
+item 3 itself named for building one. `poolFire` only applies to a
+release whose `release-flow-rates` output includes a liquid volumetric
+flow (`vol_flow_m3_s`) — a more robust signal than the `regime` string,
+since `"Liquid Leak / Restriction"` mode doesn't always populate `regime`.
+A gas-phase or two-phase/flashing release, or a liquid release with no
+`pool_overrides.confinement_mode` configured, reports `poolFire` as
+`NOT_APPLICABLE` with a clear reason — never a validation error and never
+silently skipped. `poolFire` has graduated out of `NOT_IMPLEMENTED_OUTCOMES`
+entirely (it's implemented now, not just added to the list).
+`MODULE_VERSION` bumped to `v0.2.0` for this real capability addition.
+
+Density is derived from the release node's own liquid-discharge output
+(`mass_flow_kg_s / vol_flow_m3_s`) rather than re-entered — the
+orchestrator still has no material/density concept of its own, unlike
+`qra_module.py`/`fire_explosion_study_module.py`. Released mass reuses the
+exact same `min(inventory_kg, mass_flow_kg_s * release_duration_s)` logic
+`estimate_source_term()` already uses for QRA/FEA, via new
+`inventory_kg`/`release_duration_s` fields on `pool_overrides`.
+`pool_shape="equivalent_area"` + `pool_area_m2` is used to hand off to
+`pool-fire-thermal-radiation`, which already computes its own equivalent
+diameter internally — no diameter conversion needed on the calling side.
+
+30 new unit tests (11 for `estimate_pool_formation()` covering both
+confinement modes, the bund-overflow case, and validation errors; 8 for
+the orchestrator's new `poolFire` node covering gas-phase/unconfigured
+`NOT_APPLICABLE`, bunded/unconfined `COMPLETE`, a missing-bund-area
+`FAILED` node that doesn't corrupt the rest of the scenario, the
+`run_pool_fire` disable flag, and invalid `confinement_mode` raising at
+validation) — full suite (56 tests) and `preflight.py` pass. Verified
+end-to-end through the real running app: a bunded liquid scenario (water,
+8 barg/20°C, 40 m² bund) completed with `pool_area_m2 = 40` (the bund
+footprint) and a `7.14 m` equivalent diameter; an unconfined liquid
+scenario (10 mm assumed depth) completed with a real mass-balance
+`pool_area_m2 = 122.8 m²`; a gas-phase scenario correctly reported
+`poolFire` as `NOT_APPLICABLE` with the expected reason.
+
+**Still explicitly out of scope, matching the scoping document's own
+non-goals**: no time-dependent spreading dynamics, no burn-rate-limited
+pool growth, no wind-driven elongation, no sloped-terrain modelling; QRA
+and Fire and Explosion Study still have no pool-fire consequence mode of
+their own (only the orchestrator gained one — extending those two modules
+is a separate, not-yet-requested follow-up); still no generic DAG/plugin
+execution framework.
+
 ## Explicit non-goals this phase, per the development prompt's own scope
 
-- No DAG/graph execution framework — the two edges are hand-wired in
-  `ConsequenceScenarioModule.execute()`. Adding a third edge (e.g. a future
-  pool-fire node) means writing that node's method by hand, not
-  registering a plugin — a real generic orchestrator is deferred until
-  there are enough edges to justify one.
+- No DAG/graph execution framework — three edges (dispersion, jet fire,
+  and — as of follow-up pass 6 — pool fire) are hand-wired in
+  `ConsequenceScenarioModule.execute()`. A real generic orchestrator is
+  deferred until there are enough edges to justify one.
 - No branching/ignition-probability model, no frequency ledger, no
   receptor model, no geospatial contours, no event tree.
 - No new UI beyond the existing generic calculation-run page
@@ -230,18 +299,18 @@ returns `mass_flow_kg_s`.
    depend on instead of `qra_module`'s underscore-prefixed functions~~ —
    **done** (follow-up pass 2, above); also fixed a real shared jet-fire
    mass-flow bug found while doing it.
-3. Add a second real edge once a pool-formation model exists
-   (`release-flow-rates → poolFire`), replacing that `NOT_IMPLEMENTED`
-   stub — and only then consider whether a generic DAG/plugin
-   registration mechanism (development prompt section 30) is actually
-   warranted, rather than building it speculatively now. **Still blocked**:
-   no pool-formation model exists anywhere in this codebase today —
-   `pool-fire-thermal-radiation` takes `pool_diameter_m` as a direct user
-   input, it does not derive a pool area from a liquid release rate/
-   duration. Building one is new physics work (its own audit/design/
-   validation), explicitly out of scope for a mechanical follow-up pass —
-   deliberately skipped past in favor of item 6 (below) rather than
-   started without a separate scoping discussion.
+3. ~~Add a second real edge once a pool-formation model exists
+   (`release-flow-rates → poolFire`)~~ — **done** (follow-up pass 6,
+   above). Scoped first in `docs/consequence/POOL_FORMATION_MODEL_SCOPE.md`
+   (Decisions 1-5, signed off), then implemented: new
+   `estimate_pool_formation()` kernel, `pool_overrides` field, hand-wired
+   `_run_pool_fire_node()`. The generic DAG/plugin question this item
+   itself raised is still answered "no" — three hand-wired edges doesn't
+   meet that bar. **Still not done, deliberately separate follow-ups**:
+   QRA and Fire and Explosion Study still have no pool-fire consequence
+   mode of their own (only the orchestrator gained one); no
+   time-dependent spreading dynamics (explicit non-goal of the scoping
+   document, not a gap to close later without a fresh decision).
 4. ~~Decide whether `jet-fire-radiation`'s internal
    `_screening_orifice_estimate()` duplicate should be removed~~ —
    **decided: kept, not removed.** `jet-fire-radiation` is registered as
@@ -269,8 +338,9 @@ returns `mass_flow_kg_s`.
    module — a separate, deliberate task, not bundled into this decision.
 5. ~~Add `consequence` to `portal-catalogue.ts`~~ — **partly done**: the
    catalogue-listing half is done (card added under "Fire and Explosion
-   Modelling", `v0.1.0`, honest proof-of-concept description naming what
-   is and isn't wired, matching the module's own `MODULE_WARNING`).
+   Modelling", honest proof-of-concept description naming what is and
+   isn't wired, matching the module's own `MODULE_WARNING`; version and
+   description updated again in follow-up pass 6 to mention pool fire).
    Verified live: `MODULES` count on `/calculations` went from 13 to 14,
    the new card renders with the correct category/version/description,
    and "Open module" navigates to `/calculations/consequence` and loads
@@ -282,9 +352,10 @@ returns `mass_flow_kg_s`.
    designing the bespoke "Integrated Consequence Analysis" workspace named
    in the development prompt section 23 — the module is still reachable
    only through the generic JSON-field calculation-run page, matching
-   Phase 1's explicit non-goal against bespoke UI. That remains gated on
-   there being a second real edge worth building a custom workspace
-   around (item 3, still blocked).
+   Phase 1's explicit non-goal against bespoke UI. Item 3's gate on this
+   (a second real edge worth advertising) is now satisfied — there are
+   three real edges as of follow-up pass 6 — but building that bespoke
+   workspace has not been requested and has not started.
 6. ~~Consider whether `ConsequenceScenarioModule` itself should offer
    `release.mode = "Auto (Regime-Detected)"` as its own default~~ —
    **done** (follow-up pass 3, above). The output-shape risk named in the
