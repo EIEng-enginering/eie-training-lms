@@ -31,14 +31,40 @@ if (-not $PythonPath) {
 if (-not $env:DATABASE_URL) { throw "DATABASE_URL is not set." }
 if (-not $env:FDS_EXECUTABLE_PATH) { throw "FDS_EXECUTABLE_PATH is not set. Point it at the installed fds.exe." }
 
+function Resolve-ProjectRelativePath([string]$Value, [string]$Root) {
+  # .env commonly stores these as relative paths (e.g. "./storage/fds-jobs"),
+  # matching how Next.js resolves them against process.cwd(). This script
+  # later Push-Location's into calculations/fds before starting Python, so a
+  # relative value must be resolved against $Root (the actual repo root)
+  # *before* that -- otherwise Python resolves it against the wrong cwd and
+  # fails with a confusing FileNotFoundError for a path that looks correct
+  # in .env. Found by actually running this script, not by inspection.
+  if ([System.IO.Path]::IsPathRooted($Value)) { return $Value }
+  return (Join-Path $Root $Value)
+}
+
 $env:EIE_FDS_EXECUTABLE = $env:FDS_EXECUTABLE_PATH
-if (-not $env:EIE_FDS_JOB_ROOT) { $env:EIE_FDS_JOB_ROOT = Join-Path $projectRoot "storage\fds-jobs" }
-if (-not $env:EIE_FDS_POLICY_FILE) { $env:EIE_FDS_POLICY_FILE = Join-Path $projectRoot "calculations\fds\policy.json" }
+if (-not $env:EIE_FDS_JOB_ROOT) {
+  $env:EIE_FDS_JOB_ROOT = Join-Path $projectRoot "storage\fds-jobs"
+} else {
+  $env:EIE_FDS_JOB_ROOT = Resolve-ProjectRelativePath $env:EIE_FDS_JOB_ROOT $projectRoot
+}
+if (-not $env:EIE_FDS_POLICY_FILE) {
+  $env:EIE_FDS_POLICY_FILE = Join-Path $projectRoot "calculations\fds\policy.json"
+} else {
+  $env:EIE_FDS_POLICY_FILE = Resolve-ProjectRelativePath $env:EIE_FDS_POLICY_FILE $projectRoot
+}
 
 New-Item -ItemType Directory -Force -Path $env:EIE_FDS_JOB_ROOT | Out-Null
 
 $fdsPackageRoot = Join-Path $projectRoot "calculations\fds"
 $env:PYTHONPATH = $fdsPackageRoot
+# Force line-buffered/unbuffered stdout: Python block-buffers stdout when it
+# isn't a TTY (e.g. redirected to a log file), so the worker's startup
+# banner and per-job prints can sit invisible in an internal buffer for a
+# long time. Confirmed by actually running this as a background process and
+# finding the log empty well after startup despite the process being alive.
+$env:PYTHONUNBUFFERED = "1"
 
 Push-Location $fdsPackageRoot
 try {
