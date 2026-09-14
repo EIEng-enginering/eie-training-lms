@@ -17,7 +17,29 @@ from datetime import datetime, timezone
 
 from .generator import generate_fds
 from .models import Scenario
-from .validation import Policy, ScenarioValidationError, validate_scenario
+from .validation import MeshMetrics, Policy, ScenarioValidationError, validate_scenario
+
+
+def _mesh_json(mesh: MeshMetrics) -> dict:
+    """camelCase mesh shape matching src/lib/fds/contracts.ts's MeshEstimate.
+
+    MeshMetrics.__dict__ would emit Python's own snake_case field names
+    (total_cells, dx_m, ...) instead -- a real bug found by actually
+    submitting a job through the live web app: the validate command emitted
+    the raw __dict__ while the preview command (below) already did this
+    conversion, so validate's mesh silently didn't match what
+    repository.ts::createQueuedJob expects, and BigInt(undefined) crashed
+    with a 500 on every real submission.
+    """
+    return {
+        "i": mesh.i,
+        "j": mesh.j,
+        "k": mesh.k,
+        "totalCells": mesh.total_cells,
+        "dxM": mesh.dx_m,
+        "dyM": mesh.dy_m,
+        "dzM": mesh.dz_m,
+    }
 
 
 def main() -> None:
@@ -40,7 +62,7 @@ def main() -> None:
                 "ok": result.is_valid,
                 "errors": result.errors,
                 "warnings": result.warnings,
-                "mesh": result.mesh.__dict__ if result.mesh else None,
+                "mesh": _mesh_json(result.mesh) if result.mesh else None,
             },
             sys.stdout,
         )
@@ -66,15 +88,7 @@ def main() -> None:
                 "fdsText": generated.text,
                 "chid": generated.chid,
                 "sha256": generated.sha256,
-                "mesh": {
-                    "i": generated.mesh.i,
-                    "j": generated.mesh.j,
-                    "k": generated.mesh.k,
-                    "totalCells": generated.mesh.total_cells,
-                    "dxM": generated.mesh.dx_m,
-                    "dyM": generated.mesh.dy_m,
-                    "dzM": generated.mesh.dz_m,
-                },
+                "mesh": _mesh_json(generated.mesh),
             },
             sys.stdout,
         )
