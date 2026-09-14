@@ -141,6 +141,80 @@ has *not* been done (Tests C–F, a real run through the browser UI with the
 worker as its own process, concurrent load, Smokeview review, an actual
 worker-crash test).
 
+## A fourth real bug, found by submitting a job through the real running app
+
+A later session picked up the top priority from the previous report --
+"a real click-through in the browser with `npm run fds:worker` running as
+its own process" -- and found a fourth real bug in the process. Two script
+fixes were needed first just to get the worker running as a standalone
+process at all (see `fds: fix worker launcher relative-path resolution and
+log buffering`): `run-fds-worker.ps1` only applied its own absolute-path
+defaults for `EIE_FDS_JOB_ROOT`/`EIE_FDS_POLICY_FILE` when those vars were
+unset, so the relative paths `.env`/`.env.example` actually document broke
+once the script's own `Push-Location` changed the working directory; and
+the worker's startup banner was invisible in its log because Python
+block-buffers stdout when it isn't a TTY.
+
+With the worker running for real and a browser session signed in as the
+seeded trainer account, submitting a job through the real
+`POST /api/fds/jobs` route (not a bypass) crashed with a 500:
+`TypeError: Cannot convert undefined to a BigInt` at
+`repository.ts:88 -- totalCells: BigInt(args.mesh.totalCells)`.
+`calculations/fds/eie_fds/__main__.py`'s `validate` command returned
+`result.mesh.__dict__` directly -- Python's own snake_case dataclass field
+names (`total_cells`, `dx_m`, ...) -- instead of the camelCase
+`MeshEstimate` shape `src/lib/fds/contracts.ts` and `repository.ts` expect
+(`totalCells`, `dxM`, ...). The `preview` command in the same file already
+did this conversion correctly; it was missed on `validate` specifically
+when the two commands were merged into one module during the original
+integration. No prior test caught it because Python's own tests call
+`validate_scenario()` directly rather than through `__main__.py` as a
+subprocess, and no TS test submitted a real job end-to-end. Fixed with a
+shared `_mesh_json()` helper both commands now use, plus a regression test
+that invokes the module as the actual subprocess Next.js spawns.
+
+After the fix, the full flow was confirmed for real, end to end: case
+created via `POST /api/fds/cases`, job submitted via `POST /api/fds/jobs`,
+the live worker process claimed and ran it through real FDS 6.11.1 to
+`COMPLETE` (peakHrr 54.07 kW, 13 artifacts) with no code changes needed
+beyond the fix above. Three more real checks followed on the same live
+session:
+
+- **Invalid case rejection**: a scenario with a disallowed fuel was
+  rejected with a clear 422 (`"Fuel is not allowed by policy"`) before
+  ever reaching the queue.
+- **Artifact download**: `GET /api/fds/jobs/:id/artifact?key=...` served
+  the real HRR CSV FDS produced, with the correct content type.
+- **AI interpretation mock fallback**: `POST /api/fds/ai/result-interpretation`
+  returned the expected "not configured" response (no `OPENAI_API_KEY` set
+  locally), matching the designed offline-safe behavior.
+- **Cancellation of a job that was actively running real FDS**: this is
+  the first real test of the cancellation path against a live solver run
+  rather than a fake executable or a DB-only check. The job transitioned
+  `CANCELLATION_REQUESTED` then `CANCELLED`/`USER_CANCELLED` within about
+  4 seconds, and `Get-Process` confirmed the real `fds.exe` process was
+  actually gone afterward -- not just the database row updated, the
+  `taskkill /T /F` process-tree kill genuinely fired.
+
+All test rows (2 jobs, 1 case, the auto-created project) and job artifact
+directories were deleted afterward via direct database access (no
+DELETE API exists for cases/jobs, which is expected -- deletion was never
+in scope). One caveat worth being precise about: this was driven by
+calling the real API routes via `fetch()` executed in the browser page's
+own JavaScript context (same session cookies, same origin, same CSRF
+posture a real click would produce), not by literal simulated mouse clicks
+and keystrokes into the rendered React form. An attempt at the latter hit
+a tooling friction issue -- the browser automation's synthetic
+click/type events updated the DOM but not React 19's controlled-input
+`useState` for the case-title and scenario-editor text fields, even after
+trying the native-value-setter-plus-dispatch-event pattern that normally
+works around this. Page loads and server-rendered content (the AI
+assistant panel, scenario form, policy limits, job list, artifact list)
+were all confirmed to render correctly. This looks like an automation
+tooling gap, not an application bug -- worth revisiting if literal
+click-driven UI testing is wanted later, but out of scope to chase further
+here.
+
 ## A real bug found by live-schema verification, not by unit tests
 
 `calculations/fds/eie_fds/db.py` connects to PostgreSQL with `psycopg`
@@ -193,6 +267,9 @@ order:
 6. `fds: add documentation (architecture, runbook, limitations, acceptance matrix)`
 7. `fds: fix three real bugs found by actually running FDS 6.11.1`
 8. `fds: update documentation to reflect real FDS execution results`
+9. `fds: fix worker launcher relative-path resolution and log buffering`
+10. `fds: fix mesh field naming mismatch found by a real browser submission`
+11. `fds: update documentation to reflect real browser/worker end-to-end test`
 
 Working tree is clean at the end of this pass except for `.env` (gitignored,
 carries only placeholder/local values, never committed).

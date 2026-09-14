@@ -23,16 +23,45 @@ FDS execution. All test rows and files were deleted afterward. See
 size, and Windows MAX_PATH being crossed by a deeply-nested job directory).
 
 This substantially changes the acceptance status versus the original
-"BLOCKED, no FDS installed" — see the updated `ACCEPTANCE_MATRIX.md`. It
-does **not** mean the module is production-ready: only two scenarios have
-been run for real (a tiny synthetic case, and the portal's one example
-fixture), through a hand-rolled test script and one manual DB-row
-integration test, not through the actual browser UI, not under concurrent
-load, and not via the standalone `npm run fds:worker` process (the
-integration test called the worker's functions directly rather than
-starting that process and letting it poll). Doing a real end-to-end run
-by actually clicking through `/calculations/fds-cfd` in a browser, with
-`npm run fds:worker` running as its own process, has not been done.
+"BLOCKED, no FDS installed" — see the updated `ACCEPTANCE_MATRIX.md`.
+
+**Update, a later session:** the module was then run through the real
+running app: signed in as the seeded trainer account in an actual browser
+session, with `npm run fds:worker` started as its own standalone process
+(not called directly). A case was created via `POST /api/fds/cases`, a job
+submitted via `POST /api/fds/jobs`, and the live worker process claimed and
+ran it through real FDS to `COMPLETE` automatically. Also confirmed for
+real: an invalid scenario (disallowed fuel) rejected with a clear 422; a
+job cancelled *while real FDS was actively running* was correctly
+terminated (`taskkill` process-tree kill, no orphaned `fds.exe`) — the
+first real test of cancellation against a live solver run, not a fake
+executable; artifact download; the AI interpretation endpoint's mock
+fallback. This found and fixed a fourth real bug: `__main__.py`'s
+`validate` command returned Python's snake_case mesh field names instead
+of the camelCase `MeshEstimate` shape, crashing every real job submission
+with `TypeError: Cannot convert undefined to a BigInt` — invisible to
+every prior test because none of them submitted a job through the actual
+HTTP route. See `REV_B_CHANGELOG.md` for detail.
+
+One caveat on "through the browser": the workflow was driven by calling
+the real API routes via `fetch()` from the page's own JavaScript context
+(same session cookies, same origin, same CSRF posture a real click would
+have) rather than literal simulated mouse clicks and keystrokes into the
+React form — an attempt to do the latter ran into the browser automation
+tool's synthetic input events not reliably updating React's controlled
+`useState` for text inputs (a tooling friction issue, not observed to be
+an application bug: the DOM value updated but React's onChange never
+fired). Page loads/navigation and server-rendered content (the AI
+assistant panel, scenario form, policy limits, job list, artifact list)
+were all confirmed correct via real page renders. Actually typing into the
+scenario form fields and clicking "Approve and queue simulation" with a
+real mouse click has still not been done.
+
+It still does **not** mean the module is production-ready: only three
+scenarios have been run for real end-to-end (a tiny synthetic case, the
+portal's example fixture, and the browser-submitted case above), not under
+concurrent load, and not with a second worker process running
+simultaneously.
 
 ## Scope simplifications versus the full master-prompt spec
 
