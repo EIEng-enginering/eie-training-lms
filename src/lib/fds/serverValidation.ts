@@ -18,6 +18,23 @@ export type ServerValidationResult = {
 export function validateForQueue(scenario: FdsScenario, policy: FdsPolicy): ServerValidationResult {
   const errors: string[] = [];
   const warnings: string[] = [];
+
+  // None of the structured field/policy checks below apply to raw FDS text --
+  // there's no fixed field list to check client-side. The Python-side
+  // runFdsPython("validate", ...) call (still made unconditionally by every
+  // caller of this function) is the sole authority for raw mode, parsing and
+  // validating the actual namelist text against calculations/fds/eie_fds/
+  // raw_validation.py's allowlists and policy limits. Only the generic
+  // provenance/human-approval gate applies here, same as structured mode.
+  if (scenario.scenarioType === "RAW_FDS_TEXT") {
+    for (const provenance of scenario.provenance) {
+      if (provenance.requiredForRun && provenance.status === "AI_SUGGESTED_UNCONFIRMED") {
+        errors.push(`Required field remains unconfirmed: ${provenance.path}`);
+      }
+    }
+    return { ok: errors.length === 0, errors, warnings, mesh: null };
+  }
+
   let mesh: ReturnType<typeof calculateMesh> | null = null;
 
   try {

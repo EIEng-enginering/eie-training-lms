@@ -20,6 +20,12 @@ export type FdsPolicy = {
   allowedFuels: string[];
   allowedDeviceQuantities: string[];
   allowedSliceQuantities: string[];
+  /** Scoped to the RAW_FDS_TEXT scenario mode (calculations/fds/eie_fds/raw_validation.py). */
+  rawFds: {
+    allowedNamelistGroups: string[];
+    allowedQuantities: string[];
+    maxMeshBlocks: number;
+  };
 };
 
 export function calculateMesh(domain: DomainBounds, cellSizeM: number): MeshEstimate {

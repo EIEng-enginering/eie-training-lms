@@ -1,7 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import type { FdsJobPublic, FdsScenario } from "@/lib/fds/contracts";
+import type { FdsJobPublic, FdsScenario, PrescribedSurfaceFireScenario, RawFdsTextScenario } from "@/lib/fds/contracts";
+import { applyAcceptedScalarProposal } from "@/lib/fds/aiProposalPaths";
 import { FdsChart } from "./FdsChart";
 import { FdsSliceViewer } from "./FdsSliceViewer";
 
@@ -29,10 +30,29 @@ type InterpretResponse = {
   limitations: string[];
   suggestedFollowUpCases: Array<{ title: string; rationale: string }>;
 };
+type RawDraftResponse = {
+  assistantMessage: string;
+  rawFdsText: string;
+  title: string;
+  assumptions: string[];
+  warnings: string[];
+  questions: Array<{ id: string; question: string; importance: string }>;
+};
 
 const ACTIVE_STATUSES = new Set(["QUEUED", "VALIDATING", "RUNNING", "POSTPROCESSING"]);
 
-function startingScenario(): FdsScenario {
+function startingRawScenario(): RawFdsTextScenario {
+  return {
+    schemaVersion: "1.0",
+    title: "New raw FDS case",
+    scenarioType: "RAW_FDS_TEXT",
+    rawFdsText: "",
+    assumptions: [],
+    provenance: [],
+  };
+}
+
+function startingScenario(): PrescribedSurfaceFireScenario {
   return {
     schemaVersion: "1.0",
     title: "New prescribed fire case",
@@ -72,6 +92,9 @@ function jsonField<T>(value: T) {
 
 export function FdsCaseWorkspace({ caseId, policy, initialJobs }: { caseId: number; policy: PolicySummary; initialJobs: FdsJobPublic[] }) {
   const [scenario, setScenario] = useState<FdsScenario>(startingScenario());
+  const [rawAiDescription, setRawAiDescription] = useState("");
+  const [rawAiDraft, setRawAiDraft] = useState<RawDraftResponse | null>(null);
+  const [rawReviewed, setRawReviewed] = useState(false);
   const [arraysText, setArraysText] = useState({
     obstructions: jsonField(startingScenario().obstructions),
     openings: jsonField(startingScenario().openings),
@@ -104,6 +127,29 @@ export function FdsCaseWorkspace({ caseId, policy, initialJobs }: { caseId: numb
     };
   }, [smokeviewImageUrl]);
 
+  function switchScenarioMode(mode: "PRESCRIBED_SURFACE_FIRE" | "RAW_FDS_TEXT") {
+    if (scenario.scenarioType === mode) return;
+    setValidation(null);
+    setPreview(null);
+    setSubmitError(null);
+    setAiDraft(null);
+    setRawAiDraft(null);
+    setRawReviewed(false);
+    if (mode === "RAW_FDS_TEXT") {
+      setScenario(startingRawScenario());
+    } else {
+      const next = startingScenario();
+      setScenario(next);
+      setArraysText({
+        obstructions: jsonField(next.obstructions),
+        openings: jsonField(next.openings),
+        devices: jsonField(next.devices),
+        slices: jsonField(next.slices),
+        ramp: jsonField(next.fire.ramp),
+      });
+    }
+  }
+
   const refreshJobs = useCallback(async () => {
     const res = await fetch(`/api/fds/jobs?caseId=${caseId}`, { cache: "no-store" });
     if (!res.ok) return;
@@ -124,6 +170,7 @@ export function FdsCaseWorkspace({ caseId, policy, initialJobs }: { caseId: numb
       const parsed = JSON.parse(text);
       setArrayErrors((prev) => ({ ...prev, [key]: null }));
       setScenario((prev) => {
+        if (prev.scenarioType !== "PRESCRIBED_SURFACE_FIRE") return prev;
         if (key === "ramp") return { ...prev, fire: { ...prev.fire, ramp: parsed } };
         return { ...prev, [key]: parsed };
       });
@@ -216,32 +263,79 @@ export function FdsCaseWorkspace({ caseId, policy, initialJobs }: { caseId: numb
   }
 
   function acceptProposal(proposal: DraftResponse["fieldProposals"][number]) {
-    const parts = proposal.path.split("/").filter(Boolean);
+    setSubmitError(null);
     setScenario((prev) => {
-      const clone = structuredClone(prev) as Record<string, unknown>;
-      let cursor: Record<string, unknown> = clone;
-      for (let i = 0; i < parts.length - 1; i += 1) {
-        const next = cursor[parts[i]];
-        if (!next || typeof next !== "object") return prev;
-        cursor = next as Record<string, unknown>;
+      try {
+        return applyAcceptedScalarProposal(prev, {
+          path: proposal.path,
+          proposedValue: proposal.proposedValue,
+          provenanceStatus: proposal.provenanceStatus,
+          sourceId: proposal.sourceId,
+          reason: proposal.reason,
+        });
+      } catch (error) {
+        setSubmitError(error instanceof Error ? error.message : "Could not apply that AI proposal.");
+        return prev;
       }
-      cursor[parts[parts.length - 1]] = proposal.proposedValue;
-      const status = proposal.provenanceStatus === "CONTROLLED_DATABASE" || proposal.provenanceStatus === "CALCULATED"
-        ? "ASSUMED_USER_APPROVED"
-        : proposal.provenanceStatus === "AI_SUGGESTED_UNCONFIRMED"
-          ? "ASSUMED_USER_APPROVED"
-          : proposal.provenanceStatus;
-      const provenance = (clone.provenance as FdsScenario["provenance"]).filter((p) => p.path !== proposal.path);
-      provenance.push({
-        path: proposal.path,
-        status: status as FdsScenario["provenance"][number]["status"],
-        requiredForRun: false,
-        note: `Accepted AI proposal: ${proposal.reason}`,
-      });
-      clone.provenance = provenance;
-      return clone as unknown as FdsScenario;
     });
     setAiDraft((prev) => (prev ? { ...prev, fieldProposals: prev.fieldProposals.filter((p) => p !== proposal) } : prev));
+  }
+
+  async function askRawAi() {
+    setBusy("ai-draft-raw");
+    setRawAiDraft(null);
+    try {
+      const res = await fetch("/api/fds/ai/case-draft-raw", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          description: rawAiDescription,
+          currentRawFdsText: scenario.scenarioType === "RAW_FDS_TEXT" ? scenario.rawFdsText : undefined,
+        }),
+      });
+      const data = (await res.json()) as RawDraftResponse;
+      setRawAiDraft(data);
+    } catch {
+      setSubmitError("Could not reach the AI case assistant.");
+    } finally {
+      setBusy(null);
+    }
+  }
+
+  function loadRawDraftIntoEditor() {
+    if (!rawAiDraft) return;
+    setRawReviewed(false);
+    setScenario((prev) => {
+      if (prev.scenarioType !== "RAW_FDS_TEXT") return prev;
+      return {
+        ...prev,
+        title: rawAiDraft.title || prev.title,
+        rawFdsText: rawAiDraft.rawFdsText,
+        assumptions: rawAiDraft.assumptions,
+        provenance: [
+          {
+            path: "/rawFdsText",
+            status: "AI_SUGGESTED_UNCONFIRMED",
+            requiredForRun: true,
+            note: "Full AI-drafted FDS input; not yet reviewed by a human.",
+          },
+        ],
+      };
+    });
+  }
+
+  function markRawTextReviewed() {
+    setRawReviewed(true);
+    setValidation(null);
+    setScenario((prev) => {
+      if (prev.scenarioType !== "RAW_FDS_TEXT") return prev;
+      return {
+        ...prev,
+        provenance: prev.provenance.map((p) =>
+          p.path === "/rawFdsText" ? { ...p, status: "ASSUMED_USER_APPROVED", note: "Reviewed and approved by a human before validation." } : p,
+        ),
+      };
+    });
   }
 
   async function requestInterpretation() {
@@ -321,8 +415,92 @@ export function FdsCaseWorkspace({ caseId, policy, initialJobs }: { caseId: numb
     (a) => a.key.startsWith("processed/slice_") && a.key.endsWith(".json"),
   );
 
+  const isRawMode = scenario.scenarioType === "RAW_FDS_TEXT";
+
   return (
     <div className="space-y-6">
+      <section className="surface-card space-y-3 p-6">
+        <h2 className="font-[family-name:var(--font-display)] text-xl font-bold text-slate-900">Scenario mode</h2>
+        <div className="flex flex-wrap gap-2">
+          <button
+            type="button"
+            onClick={() => switchScenarioMode("PRESCRIBED_SURFACE_FIRE")}
+            className={`rounded-full border px-4 py-2 text-sm font-semibold ${!isRawMode ? "border-[color:var(--primary)] bg-slate-50 text-[color:var(--primary)]" : "border-slate-200 text-slate-700"}`}
+          >
+            Prescribed fire (structured)
+          </button>
+          <button
+            type="button"
+            onClick={() => switchScenarioMode("RAW_FDS_TEXT")}
+            className={`rounded-full border px-4 py-2 text-sm font-semibold ${isRawMode ? "border-[color:var(--primary)] bg-slate-50 text-[color:var(--primary)]" : "border-slate-200 text-slate-700"}`}
+          >
+            Raw FDS text (AI-authored)
+          </button>
+        </div>
+        <p className="text-xs text-slate-500">
+          {isRawMode
+            ? "The AI can author full FDS namelist input (any scenario FDS supports, not just a prescribed fire) -- it is parsed and validated against a real allowlist before anything can run, and a human must review the full text before it can be queued."
+            : "The AI proposes explicit field changes into a fixed, fire-only schema for you to accept or reject."}
+        </p>
+      </section>
+
+      {isRawMode ? (
+        <section className="surface-card space-y-4 p-6">
+          <h2 className="font-[family-name:var(--font-display)] text-xl font-bold text-slate-900">AI Case Assistant (raw FDS text)</h2>
+          <p className="text-sm text-slate-600">
+            Describe the scenario in plain language -- including things the structured mode can&apos;t model, like a
+            pure gas-dispersion release with mass-fraction contours. The assistant drafts the full FDS input text;
+            nothing runs until you read it below and mark it reviewed.
+          </p>
+          <textarea
+            className="w-full rounded-xl border border-slate-200 p-3 text-sm"
+            rows={4}
+            placeholder="e.g. A methane release at 100 bar and 28C from a 3-inch pipe 1m above ground, 1 m/s wind, show 100%/50%/10% LFL mass-fraction contours up to 100m downwind, no ignition."
+            value={rawAiDescription}
+            onChange={(e) => setRawAiDescription(e.target.value)}
+          />
+          <button
+            type="button"
+            onClick={askRawAi}
+            disabled={busy === "ai-draft-raw" || !rawAiDescription.trim()}
+            className="rounded-full bg-[color:var(--primary)] px-4 py-2 text-sm font-semibold text-white disabled:opacity-50"
+          >
+            {busy === "ai-draft-raw" ? "Thinking..." : "Ask assistant"}
+          </button>
+          {rawAiDraft ? (
+            <div className="space-y-3 rounded-xl border border-slate-200 p-4">
+              <p className="text-sm text-slate-700">{rawAiDraft.assistantMessage}</p>
+              <pre className="max-h-64 overflow-auto rounded-lg bg-slate-900 p-3 text-xs text-slate-100">{rawAiDraft.rawFdsText}</pre>
+              {rawAiDraft.assumptions.length ? (
+                <div>
+                  <h3 className="text-sm font-semibold text-slate-900">Assumptions</h3>
+                  <ul className="list-disc pl-5 text-sm text-slate-600">
+                    {rawAiDraft.assumptions.map((a, i) => <li key={i}>{a}</li>)}
+                  </ul>
+                </div>
+              ) : null}
+              {rawAiDraft.questions.length ? (
+                <div className="space-y-1">
+                  <h3 className="text-sm font-semibold text-slate-900">Open questions</h3>
+                  {rawAiDraft.questions.map((q) => (
+                    <p key={q.id} className="text-sm text-slate-600">
+                      <span className="mr-2 rounded-full bg-amber-50 px-2 py-0.5 text-xs font-semibold text-amber-700">{q.importance}</span>
+                      {q.question}
+                    </p>
+                  ))}
+                </div>
+              ) : null}
+              <button
+                type="button"
+                onClick={loadRawDraftIntoEditor}
+                className="rounded-full border border-[color:var(--primary)] px-4 py-2 text-sm font-semibold text-[color:var(--primary)]"
+              >
+                Load draft into editor
+              </button>
+            </div>
+          ) : null}
+        </section>
+      ) : (
       <section className="surface-card space-y-4 p-6">
         <h2 className="font-[family-name:var(--font-display)] text-xl font-bold text-slate-900">AI Case Assistant</h2>
         <p className="text-sm text-slate-600">
@@ -382,9 +560,58 @@ export function FdsCaseWorkspace({ caseId, policy, initialJobs }: { caseId: numb
           </div>
         ) : null}
       </section>
+      )}
 
       <section className="surface-card space-y-4 p-6">
         <h2 className="font-[family-name:var(--font-display)] text-xl font-bold text-slate-900">Scenario</h2>
+        {scenario.scenarioType === "RAW_FDS_TEXT" ? (
+          <div className="space-y-4">
+            <label className="text-sm font-semibold text-slate-700">
+              Title
+              <input
+                className="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm"
+                value={scenario.title}
+                onChange={(e) => setScenario((s) => (s.scenarioType === "RAW_FDS_TEXT" ? { ...s, title: e.target.value } : s))}
+              />
+            </label>
+            <label className="text-sm font-semibold text-slate-700">
+              FDS input text (excluding &amp;HEAD -- CHID/TITLE are added automatically)
+              <textarea
+                className="mt-1 h-72 w-full rounded-lg border border-slate-200 p-3 font-mono text-xs"
+                spellCheck={false}
+                value={scenario.rawFdsText}
+                onChange={(e) =>
+                  setScenario((s) =>
+                    s.scenarioType === "RAW_FDS_TEXT"
+                      ? {
+                          ...s,
+                          rawFdsText: e.target.value,
+                          provenance: s.provenance.map((p) =>
+                            p.path === "/rawFdsText" ? { ...p, status: "AI_SUGGESTED_UNCONFIRMED" } : p,
+                          ),
+                        }
+                      : s,
+                  )
+                }
+              />
+            </label>
+            <div className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm">
+              <p className="font-semibold text-amber-900">Read the full input above before validating.</p>
+              <p className="mt-1 text-amber-800">
+                Nothing runs until you approve it -- accepting an AI draft only loads it into this editor for review.
+              </p>
+              <label className="mt-2 flex items-center gap-2 text-sm text-amber-900">
+                <input
+                  type="checkbox"
+                  checked={rawReviewed}
+                  onChange={(e) => (e.target.checked ? markRawTextReviewed() : setRawReviewed(false))}
+                />
+                I have read the FDS input above and approve it.
+              </label>
+            </div>
+          </div>
+        ) : (
+        <>
         <div className="grid gap-4 md:grid-cols-2">
           <label className="text-sm font-semibold text-slate-700">
             Title
@@ -399,7 +626,9 @@ export function FdsCaseWorkspace({ caseId, policy, initialJobs }: { caseId: numb
             <select
               className="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm"
               value={scenario.reaction.fuel}
-              onChange={(e) => setScenario((s) => ({ ...s, reaction: { ...s.reaction, fuel: e.target.value } }))}
+              onChange={(e) =>
+                setScenario((s) => (s.scenarioType === "PRESCRIBED_SURFACE_FIRE" ? { ...s, reaction: { ...s.reaction, fuel: e.target.value } } : s))
+              }
             >
               {policy.allowedFuels.map((f) => (
                 <option key={f} value={f}>{f}</option>
@@ -420,7 +649,9 @@ export function FdsCaseWorkspace({ caseId, policy, initialJobs }: { caseId: numb
                   className="mt-1 w-full rounded-lg border border-slate-200 px-2 py-1.5 text-sm"
                   value={scenario.domain[key]}
                   onChange={(e) =>
-                    setScenario((s) => ({ ...s, domain: { ...s.domain, [key]: Number(e.target.value) } }))
+                    setScenario((s) =>
+                      s.scenarioType === "PRESCRIBED_SURFACE_FIRE" ? { ...s, domain: { ...s.domain, [key]: Number(e.target.value) } } : s,
+                    )
                   }
                 />
               </label>
@@ -435,7 +666,9 @@ export function FdsCaseWorkspace({ caseId, policy, initialJobs }: { caseId: numb
               type="number" step="any"
               className="mt-1 w-full rounded-lg border border-slate-200 px-2 py-1.5 text-sm"
               value={scenario.mesh.requestedCellSizeM}
-              onChange={(e) => setScenario((s) => ({ ...s, mesh: { requestedCellSizeM: Number(e.target.value) } }))}
+              onChange={(e) =>
+                setScenario((s) => (s.scenarioType === "PRESCRIBED_SURFACE_FIRE" ? { ...s, mesh: { requestedCellSizeM: Number(e.target.value) } } : s))
+              }
             />
           </label>
           <label className="text-xs font-semibold text-slate-600">
@@ -444,7 +677,11 @@ export function FdsCaseWorkspace({ caseId, policy, initialJobs }: { caseId: numb
               type="number" step="any"
               className="mt-1 w-full rounded-lg border border-slate-200 px-2 py-1.5 text-sm"
               value={scenario.simulation.tEndS}
-              onChange={(e) => setScenario((s) => ({ ...s, simulation: { ...s.simulation, tEndS: Number(e.target.value) } }))}
+              onChange={(e) =>
+                setScenario((s) =>
+                  s.scenarioType === "PRESCRIBED_SURFACE_FIRE" ? { ...s, simulation: { ...s.simulation, tEndS: Number(e.target.value) } } : s,
+                )
+              }
             />
           </label>
           <label className="text-xs font-semibold text-slate-600">
@@ -453,7 +690,9 @@ export function FdsCaseWorkspace({ caseId, policy, initialJobs }: { caseId: numb
               type="number" step="any"
               className="mt-1 w-full rounded-lg border border-slate-200 px-2 py-1.5 text-sm"
               value={scenario.fire.hrrpuaKwM2}
-              onChange={(e) => setScenario((s) => ({ ...s, fire: { ...s.fire, hrrpuaKwM2: Number(e.target.value) } }))}
+              onChange={(e) =>
+                setScenario((s) => (s.scenarioType === "PRESCRIBED_SURFACE_FIRE" ? { ...s, fire: { ...s.fire, hrrpuaKwM2: Number(e.target.value) } } : s))
+              }
             />
           </label>
         </div>
@@ -476,6 +715,8 @@ export function FdsCaseWorkspace({ caseId, policy, initialJobs }: { caseId: numb
             </label>
           ))}
         </div>
+        </>
+        )}
 
         <div className="flex flex-wrap gap-2">
           <button type="button" onClick={runValidate} disabled={busy === "validate"} className="rounded-full border border-slate-200 px-4 py-2 text-sm font-semibold text-slate-700 disabled:opacity-50">

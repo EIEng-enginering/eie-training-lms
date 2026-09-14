@@ -1,6 +1,6 @@
 import OpenAI from "openai";
 import { z } from "zod";
-import { FDS_CASE_SYSTEM_RULES, FDS_RESULT_SYSTEM_RULES, FDS_SMOKEVIEW_VIEW_SYSTEM_RULES } from "./aiPrompts";
+import { FDS_CASE_SYSTEM_RULES, FDS_RAW_TEXT_SYSTEM_RULES, FDS_RESULT_SYSTEM_RULES, FDS_SMOKEVIEW_VIEW_SYSTEM_RULES } from "./aiPrompts";
 
 const provenanceEnum = [
   "USER_SUPPLIED",
@@ -79,8 +79,34 @@ export type SmokeviewViewRequest = {
   simulationTimeS: number;
 };
 
+export const RawFdsDraftResponseSchema = z.object({
+  assistantMessage: z.string(),
+  rawFdsText: z.string(),
+  title: z.string(),
+  assumptions: z.array(z.string()),
+  warnings: z.array(z.string()),
+  questions: z.array(
+    z.object({
+      id: z.string(),
+      question: z.string(),
+      importance: z.enum(["REQUIRED_BEFORE_RUN", "RECOMMENDED", "OPTIONAL"]),
+    }),
+  ),
+});
+
+export type RawFdsDraftResponse = z.infer<typeof RawFdsDraftResponseSchema>;
+
+export type RawFdsDraftRequest = {
+  description: string;
+  currentRawFdsText?: string;
+  allowedNamelistGroups: string[];
+  allowedQuantities: string[];
+  conversation?: Array<{ role: "user" | "assistant"; content: string }>;
+};
+
 export interface EngineeringAiProvider {
   draftFdsCase(request: DraftCaseRequest): Promise<DraftCaseResponse>;
+  draftRawFdsCase(request: RawFdsDraftRequest): Promise<RawFdsDraftResponse>;
   interpretFdsResult(request: InterpretResultRequest): Promise<InterpretResultResponse>;
   proposeSmokeviewView(request: SmokeviewViewRequest): Promise<SmokeviewViewProposal>;
 }
@@ -104,6 +130,24 @@ export class MockEngineeringAiProvider implements EngineeringAiProvider {
       ],
       assumptions: [],
       warnings: request.description.length > 5000 ? ["Description is unusually long"] : [],
+    };
+  }
+
+  async draftRawFdsCase(request: RawFdsDraftRequest): Promise<RawFdsDraftResponse> {
+    return {
+      assistantMessage:
+        "AI case assistant is not configured (OPENAI_API_KEY is unset). Use the manual editor, or set OPENAI_API_KEY to enable natural-language raw-FDS-text drafting.",
+      rawFdsText: request.currentRawFdsText ?? "",
+      title: "New raw FDS case",
+      assumptions: [],
+      warnings: [],
+      questions: [
+        {
+          id: "provider-not-configured",
+          question: "Set OPENAI_API_KEY to enable AI-assisted raw FDS text drafting.",
+          importance: "RECOMMENDED",
+        },
+      ],
     };
   }
 
@@ -166,6 +210,32 @@ const DRAFT_JSON_SCHEMA = {
     },
     assumptions: { type: "array", items: { type: "string" } },
     warnings: { type: "array", items: { type: "string" } },
+  },
+};
+
+const RAW_DRAFT_JSON_SCHEMA = {
+  type: "object",
+  additionalProperties: false,
+  required: ["assistantMessage", "rawFdsText", "title", "assumptions", "warnings", "questions"],
+  properties: {
+    assistantMessage: { type: "string" },
+    rawFdsText: { type: "string" },
+    title: { type: "string" },
+    assumptions: { type: "array", items: { type: "string" } },
+    warnings: { type: "array", items: { type: "string" } },
+    questions: {
+      type: "array",
+      items: {
+        type: "object",
+        additionalProperties: false,
+        required: ["id", "question", "importance"],
+        properties: {
+          id: { type: "string" },
+          question: { type: "string" },
+          importance: { type: "string", enum: ["REQUIRED_BEFORE_RUN", "RECOMMENDED", "OPTIONAL"] },
+        },
+      },
+    },
   },
 };
 
@@ -234,6 +304,35 @@ export class OpenAiEngineeringAiProvider implements EngineeringAiProvider {
       },
     });
     return DraftCaseResponseSchema.parse(JSON.parse(response.output_text));
+  }
+
+  async draftRawFdsCase(request: RawFdsDraftRequest): Promise<RawFdsDraftResponse> {
+    const response = await this.client.responses.create({
+      model: "gpt-4.1-mini",
+      input: [
+        { role: "system", content: FDS_RAW_TEXT_SYSTEM_RULES },
+        {
+          role: "user",
+          content: [
+            {
+              type: "input_text",
+              text: [
+                `User's scenario description:\n${request.description}`,
+                request.currentRawFdsText
+                  ? `Current draft FDS input text:\n${request.currentRawFdsText}`
+                  : "No draft has been started yet.",
+                `Allowed namelist groups for this deployment: ${request.allowedNamelistGroups.join(", ")}`,
+                `Allowed DEVC/SLCF/BNDF QUANTITY values for this deployment: ${request.allowedQuantities.join(", ")}`,
+              ].join("\n\n"),
+            },
+          ],
+        },
+      ],
+      text: {
+        format: { type: "json_schema", name: "eie_fds_raw_case_draft", strict: true, schema: RAW_DRAFT_JSON_SCHEMA },
+      },
+    });
+    return RawFdsDraftResponseSchema.parse(JSON.parse(response.output_text));
   }
 
   async interpretFdsResult(request: InterpretResultRequest): Promise<InterpretResultResponse> {

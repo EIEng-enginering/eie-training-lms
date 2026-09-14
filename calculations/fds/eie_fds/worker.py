@@ -13,6 +13,7 @@ from .generator import generate_fds, write_fds
 from .manifest import build_artifact_manifest
 from .models import Scenario
 from .postprocess import build_result_summary, write_slice_artifacts
+from .raw_validation import validate_raw_fds_text
 from .runner import run_fds
 from .storage import job_paths
 from .validation import ScenarioValidationError, validate_scenario
@@ -84,22 +85,41 @@ def _process_job(settings: Settings, db: FdsJobDb, job: ClaimedJob, executable_s
                 message="scenarioJson does not match scenarioCanonicalJson",
             )
             return
-        scenario = Scenario.from_dict(parsed_canonical)
-        validation = validate_scenario(scenario, settings.policy)
-        validation.raise_if_invalid()
-        assert validation.mesh is not None
+        is_raw = str(parsed_canonical.get("scenarioType", "")) == "RAW_FDS_TEXT"
+        scenario: Scenario | None = None
+        scenario_slices: tuple = ()
+
+        if is_raw:
+            raw_result, raw_generated = validate_raw_fds_text(
+                str(parsed_canonical.get("rawFdsText", "")),
+                settings.policy,
+                title=str(parsed_canonical.get("title", "")),
+                job_id=job.id,
+            )
+            raw_result.raise_if_invalid()
+            assert raw_generated is not None
+            generated = raw_generated
+            t_end_s = raw_generated.simulation_time_s
+        else:
+            scenario = Scenario.from_dict(parsed_canonical)
+            validation = validate_scenario(scenario, settings.policy)
+            validation.raise_if_invalid()
+            assert validation.mesh is not None
+            scenario_slices = scenario.slices
+            t_end_s = scenario.simulation.t_end_s
+
+            generated_at = datetime.now(timezone.utc).isoformat()
+            generated = generate_fds(
+                scenario,
+                settings.policy,
+                job_id=job.id,
+                generated_at=generated_at,
+                generator_version=settings.generator_version,
+                target_fds_version=settings.target_fds_version,
+            )
 
         paths.scenario_json.write_text(
             json.dumps(parsed_canonical, indent=2, sort_keys=True), encoding="utf-8"
-        )
-        generated_at = datetime.now(timezone.utc).isoformat()
-        generated = generate_fds(
-            scenario,
-            settings.policy,
-            job_id=job.id,
-            generated_at=generated_at,
-            generator_version=settings.generator_version,
-            target_fds_version=settings.target_fds_version,
         )
         write_fds(paths.fds_file, generated)
 
@@ -121,7 +141,7 @@ def _process_job(settings: Settings, db: FdsJobDb, job: ClaimedJob, executable_s
             fds_file=execution_fds,
             output_dir=paths.output_dir,
             chid=generated.chid,
-            t_end_s=scenario.simulation.t_end_s,
+            t_end_s=t_end_s,
             max_wall_clock_s=settings.policy.max_wall_clock_s,
             max_output_bytes=settings.policy.max_job_output_bytes,
             heartbeat_seconds=settings.heartbeat_seconds,
@@ -173,7 +193,11 @@ def _process_job(settings: Settings, db: FdsJobDb, job: ClaimedJob, executable_s
             elapsed_wall_seconds=run_result.elapsed_wall_seconds,
             mesh=mesh_json,
         )
-        if scenario.slices:
+        if scenario_slices:
+            # Only supported for the structured scenario: it relies on FDS's
+            # "<chid>_<mesh>_<n>.sf" file numbering matching generate_fds's own
+            # deterministic &SLCF emission order, which raw-mode input doesn't
+            # have (see docs/fds/KNOWN_LIMITATIONS_AND_TODOS.md).
             slice_warnings = write_slice_artifacts(
                 output_dir=paths.output_dir,
                 processed_dir=paths.processed_dir,
@@ -184,6 +208,11 @@ def _process_job(settings: Settings, db: FdsJobDb, job: ClaimedJob, executable_s
                 dz_m=generated.mesh.dz_m,
             )
             summary["warnings"].extend(slice_warnings)
+        elif is_raw:
+            summary["warnings"].append(
+                "Animated slice-field visualization is not available for RAW_FDS_TEXT jobs in this "
+                "version; use the Smokeview 'Open in Smokeview' button to view slice output."
+            )
         paths.summary_json.write_text(json.dumps(summary, indent=2), encoding="utf-8")
         manifest = build_artifact_manifest(paths.root)
         paths.manifest_json.write_text(json.dumps(manifest, indent=2), encoding="utf-8")

@@ -98,10 +98,15 @@ simultaneously.
   UI does not thread prior turns through it. Multi-turn refinement works by
   re-describing the case with the current scenario as context, not by the
   assistant remembering earlier exchanges.
-- **AI proposals are scalar-only**, matching the package's own V1 scope
+- **AI proposals are scalar-only in the structured `PRESCRIBED_SURFACE_FIRE`
+  mode**, matching the package's own V1 scope
   (`src/lib/fds/aiProposalPaths.ts`'s `ALLOWED_AI_SCALAR_PATHS`). The AI
-  cannot propose new obstructions/openings/devices/slices — the manual JSON
-  editors in the UI are the only way to add those.
+  cannot propose new obstructions/openings/devices/slices in that mode — the
+  manual JSON editors in the UI are the only way to add those. This no
+  longer describes the module as a whole: the new `RAW_FDS_TEXT` scenario
+  mode (see below) lets the AI author a full FDS input body, by explicit
+  user decision to relax the "AI never writes the file" guarantee for that
+  mode specifically.
 - **Visualization is time-series charts, one animated slice heatmap, and
   now local Smokeview integration** (HRR/device readings via Plotly; a 2D
   temperature-field contour with a time slider parsed from FDS's binary
@@ -126,6 +131,77 @@ simultaneously.
   AI-directed camera framing is wanted later — it would need reverse-
   engineering the `.ini` viewpoint record format from a real saved file,
   the same way the `.sf` binary format was verified in this project.
+
+## RAW_FDS_TEXT scenario mode: AI-authored FDS input, not fire-only
+
+By explicit user decision, the structured `PRESCRIBED_SURFACE_FIRE`-only
+scope above is no longer the whole story. A second scenario type,
+`RAW_FDS_TEXT`, lets the AI author a full FDS namelist input body directly
+(`src/lib/fds/scenarioSchema.ts`'s `FdsScenarioSchema` is now a
+discriminated union on `scenarioType`), so the module can model things the
+structured schema can't at all — e.g. a pure gas-dispersion release with no
+combustion and mass-fraction/LFL contour output, which is what prompted
+this mode's existence.
+
+This intentionally drops the "AI never writes the .fds file" guarantee that
+held everywhere else in this project, but keeps every other control:
+
+- The AI's text is never passed through to the solver verbatim. It is
+  parsed into structured namelist groups
+  (`calculations/fds/eie_fds/fds_namelist.py`, a hand-written tokenizer —
+  no third-party Fortran-namelist dependency, consistent with this
+  package's stdlib-only design), every group/key/value is checked against
+  an explicit allowlist and policy limits
+  (`calculations/fds/eie_fds/raw_validation.py`, `policy.json`'s `rawFds`
+  block), and only the *validated, parsed* structure is re-serialized into
+  the final text by this project's own writer. `&HEAD` (CHID/TITLE) is
+  always injected by the application, never accepted from the AI, since
+  every downstream consumer (manifest generation, artifact resolution,
+  HRR/steps CSV postprocessing, Smokeview integration) assumes CHID came
+  from `safe_chid(job_id)`.
+- The human-approval gate still applies, at coarser granularity: a raw
+  scenario carries one provenance record at path `/rawFdsText`, which an AI
+  draft always sets to `AI_SUGGESTED_UNCONFIRMED`; the UI requires an
+  explicit "I have read the FDS input above and approve it" confirmation
+  (which flips it to `ASSUMED_USER_APPROVED`) before `Validate` will pass —
+  reusing the same `requiredForRun` + `AI_SUGGESTED_UNCONFIRMED` hard-error
+  check the structured path has always had.
+
+Explicit v1 scope limits for this mode, not yet addressed:
+
+- **Not every structured-mode safety heuristic has a raw-mode equivalent.**
+  Hard resource/safety limits (cell count, simulation time, HRRPUA, group
+  counts), the namelist-group allowlist, and `SAFE_ID_RE` ID-injection
+  safety all apply. Geometry-plausibility heuristics like the structured
+  path's GAUGE HEAT FLUX surface-adjacency check
+  (`validation.py::_near_a_surface`) do not — a raw-mode device with that
+  quantity is not checked for surface adjacency at all. Extend
+  `raw_validation.py` if this is needed later.
+- **No animated slice-field visualization for raw-mode jobs.** The
+  in-browser slice viewer relies on `<chid>_<mesh>_<n>.sf` file numbering
+  matching the structured generator's own deterministic `&SLCF` emission
+  order (`postprocess.py::write_slice_artifacts`'s docstring), which
+  raw-mode input doesn't have. Raw-mode jobs still get HRR/device CSV
+  results, raw artifact downloads, and the Smokeview "Open in Smokeview"
+  button; only the AI-directed "describe what you want to see" Smokeview
+  render is unavailable (it also depends on a structured `scenario.slices`
+  list — see `src/app/api/fds/jobs/[id]/smokeview/render/route.ts`).
+- **Multi-`&MESH` (multiple mesh blocks) is parsed and policy-checked but
+  not verified against a real multi-mesh FDS run.** Every real FDS
+  execution verified in this project so far (see below) has been
+  single-mesh; `raw_validation.py`'s summed cell-count/representative-
+  dx-dy-dz handling for several `&MESH` blocks is untested against the
+  real solver.
+- **No dry-run/syntax-check against the real `fds.exe` before queuing.**
+  This codebase found no documented FDS flag for syntax-check-only
+  execution; raw-mode validation is entirely this project's own parser +
+  allowlist, not a call into the real solver. A raw scenario that passes
+  validation can still fail at real FDS execution time for reasons this
+  parser can't catch (e.g. a physically invalid but syntactically fine
+  parameter combination) — same as it always could for a hand-edited
+  structured scenario, but worth naming explicitly here since the surface
+  area of "things the AI could plausibly get subtly wrong" is much larger
+  in this mode.
 
 ## Verified gaps versus Rev A's own audit list, now fixed
 

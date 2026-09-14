@@ -32,4 +32,13 @@ describe("getFdsPolicy", () => {
     }
     expect(policy.allowedFuels.length).toBeGreaterThan(0);
   });
+
+  it("loads the rawFds sub-policy for the RAW_FDS_TEXT scenario mode", () => {
+    resetFdsPolicyCacheForTests();
+    const policy = getFdsPolicy();
+    expect(policy.rawFds.allowedNamelistGroups.length).toBeGreaterThan(0);
+    expect(policy.rawFds.allowedQuantities.length).toBeGreaterThan(0);
+    expect(Number.isFinite(policy.rawFds.maxMeshBlocks)).toBe(true);
+    expect(policy.rawFds.maxMeshBlocks).toBeGreaterThan(0);
+  });
 });

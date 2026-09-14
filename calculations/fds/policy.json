@@ -18,5 +18,18 @@
   "maxWorkerAttempts": 3,
   "allowedFuels": ["PROPANE", "METHANE"],
   "allowedDeviceQuantities": ["TEMPERATURE", "VELOCITY", "VISIBILITY", "GAUGE HEAT FLUX"],
-  "allowedSliceQuantities": ["TEMPERATURE", "VELOCITY", "VISIBILITY", "HRRPUV"]
+  "allowedSliceQuantities": ["TEMPERATURE", "VELOCITY", "VISIBILITY", "HRRPUV"],
+  "rawFds": {
+    "$note": "Policy scoped to the RAW_FDS_TEXT scenario mode (calculations/fds/eie_fds/raw_validation.py). Kept separate from the allowlists above so the structured PRESCRIBED_SURFACE_FIRE path's behavior can't regress.",
+    "allowedNamelistGroups": [
+      "MESH", "TIME", "DUMP", "MISC", "REAC", "SPEC", "MATL", "SURF", "RAMP",
+      "OBST", "HOLE", "VENT", "INIT", "ZONE", "PRES", "RADI", "DEVC", "SLCF",
+      "BNDF", "CTRL"
+    ],
+    "allowedQuantities": [
+      "TEMPERATURE", "VELOCITY", "VISIBILITY", "GAUGE HEAT FLUX", "HRRPUV",
+      "MASS FRACTION", "VOLUME FRACTION", "MOLE FRACTION", "CONCENTRATION"
+    ],
+    "maxMeshBlocks": 4
+  }
 }

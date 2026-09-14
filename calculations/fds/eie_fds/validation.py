@@ -20,6 +20,28 @@ SPECIES_QUANTITIES = {"MASS FRACTION", "VOLUME FRACTION", "MOLE FRACTION", "CONC
 
 
 @dataclass(frozen=True)
+class RawFdsPolicy:
+    """Policy scoped to the RAW_FDS_TEXT scenario mode (raw_validation.py).
+
+    Kept separate from Policy's own allowlists so the structured
+    PRESCRIBED_SURFACE_FIRE path's behavior can never regress by way of a
+    change made for the raw-text path.
+    """
+
+    allowed_namelist_groups: frozenset[str]
+    allowed_quantities: frozenset[str]
+    max_mesh_blocks: int
+
+    @classmethod
+    def from_dict(cls, data: dict) -> "RawFdsPolicy":
+        return cls(
+            allowed_namelist_groups=frozenset(str(v).upper() for v in data["allowedNamelistGroups"]),
+            allowed_quantities=frozenset(str(v).upper() for v in data["allowedQuantities"]),
+            max_mesh_blocks=int(data["maxMeshBlocks"]),
+        )
+
+
+@dataclass(frozen=True)
 class Policy:
     max_cells: int
     max_simulation_time_s: float
@@ -40,6 +62,7 @@ class Policy:
     allowed_fuels: frozenset[str]
     allowed_device_quantities: frozenset[str]
     allowed_slice_quantities: frozenset[str]
+    raw_fds: RawFdsPolicy
 
     @classmethod
     def from_dict(cls, data: dict) -> "Policy":
@@ -63,6 +86,7 @@ class Policy:
             allowed_fuels=frozenset(str(v).upper() for v in data["allowedFuels"]),
             allowed_device_quantities=frozenset(str(v).upper() for v in data["allowedDeviceQuantities"]),
             allowed_slice_quantities=frozenset(str(v).upper() for v in data["allowedSliceQuantities"]),
+            raw_fds=RawFdsPolicy.from_dict(data["rawFds"]),
         )
 
 

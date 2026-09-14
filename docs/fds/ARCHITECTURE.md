@@ -99,10 +99,27 @@ distinguishable 403, so a client cannot use the API to probe which ids exist.
    real FDS executable.
 
 The AI assistant (`src/lib/fds/aiProvider.ts`) never participates in any of
-this — it only ever returns a JSON proposal list
-(`src/lib/fds/aiProposalPaths.ts` restricts what paths can be written and
-what provenance status an accepted AI proposal can carry), which the browser
-applies to the *editable* scenario before step 1 runs again.
+this for the structured `PRESCRIBED_SURFACE_FIRE` scenario type — it only
+ever returns a JSON proposal list (`src/lib/fds/aiProposalPaths.ts`
+restricts what paths can be written and what provenance status an accepted
+AI proposal can carry), which the browser applies to the *editable*
+scenario before step 1 runs again.
+
+`FdsScenario` is a discriminated union on `scenarioType`
+(`src/lib/fds/contracts.ts`). The second member, `RAW_FDS_TEXT`, lets the
+AI author a full FDS namelist body directly — by explicit user decision, a
+deliberate relaxation of the paragraph above for that mode only. The trust
+boundary above still holds unchanged (steps 2–5: hash, re-validate,
+worker re-hash), but step 2's "full structural/physics checks" become
+`calculations/fds/eie_fds/raw_validation.py::validate_raw_fds_text`
+instead of `validate_scenario`: it parses the raw text with a hand-written
+namelist tokenizer (`fds_namelist.py`), checks every group/key/value
+against an explicit allowlist (`policy.json`'s `rawFds` block) and the same
+resource limits, and re-serializes the validated structure itself — the
+bytes that reach `fds.exe` are always ones this project's own writer
+produced, never the AI's raw text passed through verbatim. See
+`docs/fds/KNOWN_LIMITATIONS_AND_TODOS.md` for what raw-mode validation
+deliberately does not yet check.
 
 ## Two Python interpreters, one shared dependency surface
 

@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "1.0",
+  "title": "Methane pipe release, no ignition",
+  "scenarioType": "RAW_FDS_TEXT",
+  "rawFdsText": "&MESH IJK=40,40,20, XB=0,40,0,40,0,20 /\n&TIME T_END=120 /\n&VENT MB='XMIN', SURF_ID='OPEN' /\n&VENT MB='XMAX', SURF_ID='OPEN' /\n&VENT MB='YMIN', SURF_ID='OPEN' /\n&VENT MB='YMAX', SURF_ID='OPEN' /\n&VENT MB='ZMAX', SURF_ID='OPEN' /\n&DEVC ID='MF_1M', QUANTITY='MASS FRACTION', SPEC_ID='METHANE', XYZ=5,20,1 /\n&SLCF PBZ=1, QUANTITY='MASS FRACTION', SPEC_ID='METHANE' /",
+  "assumptions": [
+    "Release rate and pipe geometry are placeholders pending a real source specification -- this is an example fixture, not a controlled engineering default."
+  ],
+  "provenance": [
+    {
+      "path": "/rawFdsText",
+      "status": "ASSUMED_USER_APPROVED",
+      "requiredForRun": true,
+      "note": "Example fixture for the RAW_FDS_TEXT scenario mode; not a real approved case."
+    }
+  ]
+}

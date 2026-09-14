@@ -13,7 +13,29 @@ const safeId = z
 const bounds6 = z.tuple([finite, finite, finite, finite, finite, finite]);
 const xyz3 = z.tuple([finite, finite, finite]);
 
-export const FdsScenarioSchema = z
+const provenanceSchema = z
+  .array(
+    z
+      .object({
+        path: z.string().min(1).max(200),
+        status: z.enum([
+          "USER_SUPPLIED",
+          "PROJECT_SOURCE",
+          "CONTROLLED_DATABASE",
+          "CALCULATED",
+          "FDS_DEFAULT",
+          "AI_SUGGESTED_UNCONFIRMED",
+          "ASSUMED_USER_APPROVED",
+        ]),
+        requiredForRun: z.boolean(),
+        sourceId: z.string().max(200).optional(),
+        note: z.string().max(1000).optional(),
+      })
+      .strict(),
+  )
+  .max(300);
+
+const PrescribedSurfaceFireScenarioSchema = z
   .object({
     schemaVersion: z.literal("1.0"),
     title: z.string().min(1).max(200),
@@ -97,28 +119,30 @@ export const FdsScenarioSchema = z
       )
       .max(100),
     assumptions: z.array(z.string().max(1000)).max(100),
-    provenance: z
-      .array(
-        z
-          .object({
-            path: z.string().min(1).max(200),
-            status: z.enum([
-              "USER_SUPPLIED",
-              "PROJECT_SOURCE",
-              "CONTROLLED_DATABASE",
-              "CALCULATED",
-              "FDS_DEFAULT",
-              "AI_SUGGESTED_UNCONFIRMED",
-              "ASSUMED_USER_APPROVED",
-            ]),
-            requiredForRun: z.boolean(),
-            sourceId: z.string().max(200).optional(),
-            note: z.string().max(1000).optional(),
-          })
-          .strict(),
-      )
-      .max(300),
+    provenance: provenanceSchema,
   })
   .strict();
+
+/**
+ * AI-authored raw FDS namelist text. See raw_validation.py for what actually
+ * gates this before it reaches the solver -- this schema only checks shape
+ * and a generous size cap; real enforcement (allowed namelist groups,
+ * policy limits, ID safety) happens server-side against the parsed text.
+ */
+const RawFdsTextScenarioSchema = z
+  .object({
+    schemaVersion: z.literal("1.0"),
+    title: z.string().min(1).max(200),
+    scenarioType: z.literal("RAW_FDS_TEXT"),
+    rawFdsText: z.string().min(1).max(200_000),
+    assumptions: z.array(z.string().max(1000)).max(100),
+    provenance: provenanceSchema,
+  })
+  .strict();
+
+export const FdsScenarioSchema = z.discriminatedUnion("scenarioType", [
+  PrescribedSurfaceFireScenarioSchema,
+  RawFdsTextScenarioSchema,
+]);
 
 export type FdsScenarioInput = z.infer<typeof FdsScenarioSchema>;

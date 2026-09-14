@@ -68,14 +68,20 @@ export async function POST(request: Request) {
   // committing to a queued job -- catches anything the JS-side check might
   // miss (e.g. the fire/open-boundary overlap check) before it becomes a
   // persisted, user-visible job.
-  let pythonResult: { ok: boolean; errors: string[]; warnings: string[]; mesh: { i: number; j: number; k: number; totalCells: number; dxM: number; dyM: number; dzM: number } | null };
+  let pythonResult: {
+    ok: boolean;
+    errors: string[];
+    warnings: string[];
+    mesh: { i: number; j: number; k: number; totalCells: number; dxM: number; dyM: number; dzM: number } | null;
+    simulationTimeS: number | null;
+  };
   try {
     pythonResult = (await runFdsPython("validate", parsed.data)) as typeof pythonResult;
   } catch (error) {
     console.error("FDS Python validate failed during submit.", error);
     return NextResponse.json({ error: "The deterministic validator could not be reached. Try again shortly." }, { status: 502 });
   }
-  if (!pythonResult.ok || !pythonResult.mesh) {
+  if (!pythonResult.ok || !pythonResult.mesh || pythonResult.simulationTimeS == null) {
     return NextResponse.json({ error: "Scenario failed deterministic validation.", errors: pythonResult.errors }, { status: 422 });
   }
 
@@ -91,6 +97,8 @@ export async function POST(request: Request) {
       hash,
       idempotencyKey: body.idempotencyKey ?? null,
       mesh: pythonResult.mesh,
+      requestedCellSizeM: parsed.data.scenarioType === "PRESCRIBED_SURFACE_FIRE" ? parsed.data.mesh.requestedCellSizeM : null,
+      simulationTimeS: pythonResult.simulationTimeS,
       policy,
     });
     return NextResponse.json(toPublicJob(job), { status: 201 });

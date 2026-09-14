@@ -1268,7 +1268,7 @@ model FdsJob {
 
   idempotencyKey String?
 
-  requestedCellSizeM Float
+  requestedCellSizeM Float?
   meshI              Int
   meshJ              Int
   meshK              Int

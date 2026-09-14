@@ -33,6 +33,14 @@ export function getFdsPolicy(): FdsPolicy {
     allowedFuels: Array.isArray(raw.allowedFuels) ? (raw.allowedFuels as string[]) : [],
     allowedDeviceQuantities: Array.isArray(raw.allowedDeviceQuantities) ? (raw.allowedDeviceQuantities as string[]) : [],
     allowedSliceQuantities: Array.isArray(raw.allowedSliceQuantities) ? (raw.allowedSliceQuantities as string[]) : [],
+    rawFds: (() => {
+      const rawFds = (raw.rawFds ?? {}) as Record<string, unknown>;
+      return {
+        allowedNamelistGroups: Array.isArray(rawFds.allowedNamelistGroups) ? (rawFds.allowedNamelistGroups as string[]) : [],
+        allowedQuantities: Array.isArray(rawFds.allowedQuantities) ? (rawFds.allowedQuantities as string[]) : [],
+        maxMeshBlocks: Number(rawFds.maxMeshBlocks),
+      };
+    })(),
   };
   return cached;
 }

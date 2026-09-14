@@ -18,7 +18,15 @@ export type DomainBounds = {
 
 export type Bounds6 = [number, number, number, number, number, number];
 
-export type FdsScenario = {
+export type FdsProvenanceRecord = {
+  path: string;
+  status: ProvenanceStatus;
+  requiredForRun: boolean;
+  sourceId?: string;
+  note?: string;
+};
+
+export type PrescribedSurfaceFireScenario = {
   schemaVersion: "1.0";
   title: string;
   scenarioType: "PRESCRIBED_SURFACE_FIRE";
@@ -62,14 +70,31 @@ export type FdsScenario = {
     specId?: string;
   }>;
   assumptions: string[];
-  provenance: Array<{
-    path: string;
-    status: ProvenanceStatus;
-    requiredForRun: boolean;
-    sourceId?: string;
-    note?: string;
-  }>;
+  provenance: FdsProvenanceRecord[];
 };
+
+/**
+ * AI-authored raw FDS namelist text, added so the module isn't limited to
+ * one fixed prescribed-fire scenario shape. Unlike the structured scenario
+ * above, nothing here is passed through to the .fds file verbatim: the
+ * server parses `rawFdsText`, validates every namelist group/key/value
+ * against an explicit allowlist, and re-serializes the validated structure
+ * itself (see calculations/fds/eie_fds/raw_validation.py). `provenance`
+ * carries a single coarse-grained record at path "/rawFdsText" rather than
+ * per-field entries, since there's no fixed field list to track --
+ * validate/queue still requires it to be ASSUMED_USER_APPROVED, not
+ * AI_SUGGESTED_UNCONFIRMED, before a human has reviewed the draft.
+ */
+export type RawFdsTextScenario = {
+  schemaVersion: "1.0";
+  title: string;
+  scenarioType: "RAW_FDS_TEXT";
+  rawFdsText: string;
+  assumptions: string[];
+  provenance: FdsProvenanceRecord[];
+};
+
+export type FdsScenario = PrescribedSurfaceFireScenario | RawFdsTextScenario;
 
 export type MeshEstimate = {
   i: number;

@@ -3,9 +3,9 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { validateForQueue } from "./serverValidation";
 import { getFdsPolicy } from "./policy";
-import type { FdsScenario } from "./contracts";
+import type { PrescribedSurfaceFireScenario } from "./contracts";
 
-function loadExample(): FdsScenario {
+function loadExample(): PrescribedSurfaceFireScenario {
   const fixturePath = path.join(process.cwd(), "calculations", "fds", "examples", "scenario.prescribed-pool-fire.json");
   return JSON.parse(readFileSync(fixturePath, "utf8"));
 }

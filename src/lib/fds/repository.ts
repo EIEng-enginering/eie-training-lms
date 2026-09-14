@@ -38,6 +38,11 @@ export async function createQueuedJob(args: {
   hash: string;
   idempotencyKey?: string | null;
   mesh: MeshEstimate;
+  /** Null for RAW_FDS_TEXT scenarios: a raw scenario may have several
+   * &MESH blocks with different implied cell sizes, so there's no single
+   * "requested" scalar the way the structured scenario has one. */
+  requestedCellSizeM: number | null;
+  simulationTimeS: number;
   policy: FdsPolicy;
 }) {
   const now = new Date();
@@ -81,7 +86,7 @@ export async function createQueuedJob(args: {
         approvedByUserId: args.actor.userId,
         createdByUserId: args.actor.userId,
         idempotencyKey: args.idempotencyKey || null,
-        requestedCellSizeM: args.scenario.mesh.requestedCellSizeM,
+        requestedCellSizeM: args.requestedCellSizeM,
         meshI: args.mesh.i,
         meshJ: args.mesh.j,
         meshK: args.mesh.k,
@@ -89,7 +94,7 @@ export async function createQueuedJob(args: {
         actualDxM: args.mesh.dxM,
         actualDyM: args.mesh.dyM,
         actualDzM: args.mesh.dzM,
-        simulationTimeS: args.scenario.simulation.tEndS,
+        simulationTimeS: args.simulationTimeS,
         queuedAt: now,
         events: {
           create: [

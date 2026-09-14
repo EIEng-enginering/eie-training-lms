@@ -2,9 +2,9 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { applyAcceptedScalarProposal } from "./aiProposalPaths";
-import type { FdsScenario } from "./contracts";
+import type { PrescribedSurfaceFireScenario } from "./contracts";
 
-function loadExample(): FdsScenario {
+function loadExample(): PrescribedSurfaceFireScenario {
   const fixturePath = path.join(process.cwd(), "calculations", "fds", "examples", "scenario.prescribed-pool-fire.json");
   return JSON.parse(readFileSync(fixturePath, "utf8"));
 }

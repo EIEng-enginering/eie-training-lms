@@ -57,12 +57,12 @@ function acceptedProvenanceStatus(value: string): ProvenanceStatus {
  * Apply only a proposal the user has explicitly accepted, and record the
  * resulting provenance at the same time.
  */
-export function applyAcceptedScalarProposal(scenario: FdsScenario, proposal: AiFieldProposal): FdsScenario {
+export function applyAcceptedScalarProposal<T extends FdsScenario>(scenario: T, proposal: AiFieldProposal): T {
   if (!ALLOWED_AI_SCALAR_PATHS.has(proposal.path)) {
     throw new Error(`AI proposal path is not allowed in V1: ${proposal.path}`);
   }
   const parts = proposal.path.split("/").filter(Boolean);
-  const clone = structuredClone(scenario) as FdsScenario & Record<string, unknown>;
+  const clone = structuredClone(scenario) as T & Record<string, unknown>;
   let cursor: Record<string, unknown> = clone;
   for (let i = 0; i < parts.length - 1; i += 1) {
     const key = parts[i];

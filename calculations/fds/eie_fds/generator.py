@@ -3,6 +3,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from hashlib import sha256
 
+from .fds_namelist import fds_string, fmt
 from .models import Bounds3D, Scenario
 from .validation import MeshMetrics, Policy, validate_scenario
 
@@ -133,17 +134,6 @@ def safe_chid(job_id: str) -> str:
     filtered = "".join(ch if ch.isalnum() else "_" for ch in job_id)
     filtered = filtered.strip("_")[:48]
     return f"EIE_{filtered or 'JOB'}"
-
-
-def fds_string(value: str) -> str:
-    # Fortran character literals escape a single quote by doubling it. Input
-    # validation (SAFE_ID_RE) additionally restricts IDs to a conservative
-    # allowlist before they ever reach this function.
-    return str(value).replace("'", "''").replace("\r", " ").replace("\n", " ")
-
-
-def fmt(value: float) -> str:
-    return f"{float(value):.9g}"
 
 
 def fmt_bounds(bounds: Bounds3D) -> str:

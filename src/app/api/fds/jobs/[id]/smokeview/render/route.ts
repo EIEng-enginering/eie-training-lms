@@ -38,6 +38,16 @@ export async function POST(request: Request, context: { params: Promise<{ id: st
   }
 
   const scenario = job.scenarioJson as unknown as FdsScenario;
+  if (scenario.scenarioType === "RAW_FDS_TEXT") {
+    return NextResponse.json(
+      {
+        error:
+          "AI-directed Smokeview rendering isn't available for raw-FDS-text jobs yet -- it relies on the " +
+          "structured scenario's declared slice list. Use \"Open in Smokeview\" instead.",
+      },
+      { status: 422 },
+    );
+  }
   const availableSlices = (scenario.slices ?? []).map((s) => ({
     id: s.id,
     quantity: s.quantity,
