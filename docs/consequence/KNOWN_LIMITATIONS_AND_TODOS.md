@@ -1,13 +1,16 @@
 # Consequence Modelling Engine — Known Limitations and TODOs
 
 Honest status as of Phase 1 (release-flow → gas-dispersion/jet-fire) plus
-three follow-up passes: (1) `qra_module.py`'s gas-phase source-term bypass
+five follow-up passes: (1) `qra_module.py`'s gas-phase source-term bypass
 fix, (2) extracting a shared `consequence/screening_kernels.py` so
 `fire_explosion_study_module.py` no longer depends on `qra_module.py`'s
 private functions — which also surfaced and fixed a real, pre-existing
-jet-fire mass-flow bug shared by both modules, and (3) changing
+jet-fire mass-flow bug shared by both modules, (3) changing
 `ConsequenceScenarioModule`'s own `release` field default to
-`"Auto (Regime-Detected)"` (see below).
+`"Auto (Regime-Detected)"`, (4) a documented decision to keep
+`jet-fire-radiation`'s internal screening-orifice duplicate rather than
+remove it, and (5) adding `consequence` to `portal-catalogue.ts`'s browse
+grid (see below).
 Read alongside `EXISTING_MODULE_AUDIT.md` (what was found) and
 `ARCHITECTURE.md` (what was designed and why). Nothing in this file should
 be treated as "will be fixed automatically" — each item needs deliberate
@@ -264,10 +267,24 @@ returns `mass_flow_kg_s`.
    document, and fixing it (parameterizing the screening estimate by the
    selected fuel) would be a genuine physics improvement to a standalone
    module — a separate, deliberate task, not bundled into this decision.
-5. Add `consequence` to `portal-catalogue.ts` once there's a second real
-   edge worth advertising, and/or design the bespoke "Integrated
-   Consequence Analysis" workspace named in the development prompt
-   section 23.
+5. ~~Add `consequence` to `portal-catalogue.ts`~~ — **partly done**: the
+   catalogue-listing half is done (card added under "Fire and Explosion
+   Modelling", `v0.1.0`, honest proof-of-concept description naming what
+   is and isn't wired, matching the module's own `MODULE_WARNING`).
+   Verified live: `MODULES` count on `/calculations` went from 13 to 14,
+   the new card renders with the correct category/version/description,
+   and "Open module" navigates to `/calculations/consequence` and loads
+   the module. Access is unaffected by this change — role-gating is
+   entirely controlled by `canAccessCalculationModuleForRole()`
+   (`src/lib/calculations/roles.ts`), independent of the catalogue entry,
+   and `consequence-scenario` is still not on the student allowlist (same
+   trainer/admin/super-admin default-deny as before). **Still not done**:
+   designing the bespoke "Integrated Consequence Analysis" workspace named
+   in the development prompt section 23 — the module is still reachable
+   only through the generic JSON-field calculation-run page, matching
+   Phase 1's explicit non-goal against bespoke UI. That remains gated on
+   there being a second real edge worth building a custom workspace
+   around (item 3, still blocked).
 6. ~~Consider whether `ConsequenceScenarioModule` itself should offer
    `release.mode = "Auto (Regime-Detected)"` as its own default~~ —
    **done** (follow-up pass 3, above). The output-shape risk named in the

@@ -127,6 +127,15 @@ export const portalCatalogue = [
     version: "v0.1.1",
     badge: "Active",
   },
+  {
+    slug: "consequence",
+    name: "Integrated Consequence Scenario",
+    category: "Fire and Explosion Modelling",
+    shortDescription:
+      "Architectural proof-of-concept chaining release-flow, gas-dispersion, and jet-fire screening into one scenario through the shared calculation engine -- not a full QRA; pool fire, flash fire, VCE, and toxic outcomes are not yet wired (see docs/consequence/).",
+    version: "v0.1.0",
+    badge: "Active",
+  },
 ] as const satisfies readonly PortalCatalogueEntry[];
 
 export function portalCatalogueCards(role?: Role): PortalCatalogueCard[] {
