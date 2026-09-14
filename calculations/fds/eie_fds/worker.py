@@ -12,7 +12,7 @@ from .db import ClaimedJob, FdsJobDb
 from .generator import generate_fds, write_fds
 from .manifest import build_artifact_manifest
 from .models import Scenario
-from .postprocess import build_result_summary
+from .postprocess import build_result_summary, write_slice_artifacts
 from .runner import run_fds
 from .storage import job_paths
 from .validation import ScenarioValidationError, validate_scenario
@@ -173,6 +173,17 @@ def _process_job(settings: Settings, db: FdsJobDb, job: ClaimedJob, executable_s
             elapsed_wall_seconds=run_result.elapsed_wall_seconds,
             mesh=mesh_json,
         )
+        if scenario.slices:
+            slice_warnings = write_slice_artifacts(
+                output_dir=paths.output_dir,
+                processed_dir=paths.processed_dir,
+                chid=generated.chid,
+                scenario=scenario,
+                dx_m=generated.mesh.dx_m,
+                dy_m=generated.mesh.dy_m,
+                dz_m=generated.mesh.dz_m,
+            )
+            summary["warnings"].extend(slice_warnings)
         paths.summary_json.write_text(json.dumps(summary, indent=2), encoding="utf-8")
         manifest = build_artifact_manifest(paths.root)
         paths.manifest_json.write_text(json.dumps(manifest, indent=2), encoding="utf-8")

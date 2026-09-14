@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { FdsJobPublic, FdsScenario } from "@/lib/fds/contracts";
 import { FdsChart } from "./FdsChart";
+import { FdsSliceViewer } from "./FdsSliceViewer";
 
 type PolicySummary = {
   allowedFuels: string[];
@@ -260,6 +261,9 @@ export function FdsCaseWorkspace({ caseId, policy, initialJobs }: { caseId: numb
   const artifacts = selectedJob?.artifactManifest && typeof selectedJob.artifactManifest === "object"
     ? (selectedJob.artifactManifest as { artifacts?: Array<{ key: string; sizeBytes: number }> }).artifacts ?? []
     : [];
+  const sliceArtifacts = artifacts.filter(
+    (a) => a.key.startsWith("processed/slice_") && a.key.endsWith(".json"),
+  );
 
   return (
     <div className="space-y-6">
@@ -533,6 +537,15 @@ export function FdsCaseWorkspace({ caseId, policy, initialJobs }: { caseId: numb
                 yLabel="Value"
                 traces={Object.entries(devicesSummary.devices).map(([name, d]) => ({ x: devicesSummary.timeS, y: d.values, name }))}
               />
+            ) : null}
+
+            {sliceArtifacts.length ? (
+              <div className="space-y-4">
+                <h3 className="text-sm font-semibold text-slate-900">Slice fields</h3>
+                {sliceArtifacts.map((a) => (
+                  <FdsSliceViewer key={a.key} jobId={selectedJob.id} artifactKey={a.key} />
+                ))}
+              </div>
             ) : null}
 
             {artifacts.length ? (
