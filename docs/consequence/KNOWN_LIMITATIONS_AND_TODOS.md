@@ -173,9 +173,10 @@ returns `mass_flow_kg_s`.
   duplicate implementations of release-rate/burning-flux physics are
   **not fixed** — `jet-fire-radiation`'s duplicate is simply *bypassed* by
   the shared kernel (which forces `mass_flow_source="entered_mass_flow"`),
-  not removed from the module itself, since removing dead code inside a
-  validated physics module is explicitly out of scope (development prompt
-  section 32).
+  not removed from the module itself. This is now a settled decision, not
+  just deferred scope — see follow-up item 4, below: the duplicate is a
+  legitimate, catalog-advertised standalone-mode fallback, deliberately
+  kept.
 - `pool-fire-thermal-radiation`'s and `smoke-fire-visibility`'s
   non-standard `"1.0-screening"` version-string format is documented, not
   changed.
@@ -238,12 +239,31 @@ returns `mass_flow_kg_s`.
    validation), explicitly out of scope for a mechanical follow-up pass —
    deliberately skipped past in favor of item 6 (below) rather than
    started without a separate scoping discussion.
-4. Decide whether `jet-fire-radiation`'s internal
-   `_screening_orifice_estimate()` duplicate should be removed now that
-   this orchestrator (and any future caller) can supply a real
-   composition-aware mass flow instead — or left as a legitimate
-   standalone-mode fallback for users who don't have upstream release
-   data. This is a product decision, not just a code cleanup.
+4. ~~Decide whether `jet-fire-radiation`'s internal
+   `_screening_orifice_estimate()` duplicate should be removed~~ —
+   **decided: kept, not removed.** `jet-fire-radiation` is registered as
+   its own standalone catalog module
+   (`src/lib/calculations/catalog.ts`), and its own advertised value
+   proposition there is *"Hole, pressure, height, wind, and direction are
+   enough to run"* — i.e. exactly the `screening_orifice` path (the
+   module's own schema default for `mass_flow_source`), which lets a user
+   get a jet-fire screening result with no upstream release-flow-rates
+   run at all. Removing the function would break that standalone
+   capability outright, not just tidy up code, contradicting the
+   development prompt's own non-goal against altering a validated
+   standalone module's behavior without necessity (section 32). No code
+   change made; this closes the decision, not the underlying limitation.
+   **Honest, still-open limitation, unchanged by this decision**:
+   `_screening_orifice_estimate()` hardcodes methane properties and a
+   15 °C ambient temperature regardless of the user's actual fuel
+   selection (`EXISTING_MODULE_AUDIT.md`'s original finding) — a
+   standalone jet-fire-radiation user screening a non-methane fuel via
+   `screening_orifice` mode gets a mass-flow estimate that silently
+   ignores their chosen fuel's real molecular weight/heat-capacity ratio.
+   This is pre-existing behavior, not introduced by any pass in this
+   document, and fixing it (parameterizing the screening estimate by the
+   selected fuel) would be a genuine physics improvement to a standalone
+   module — a separate, deliberate task, not bundled into this decision.
 5. Add `consequence` to `portal-catalogue.ts` once there's a second real
    edge worth advertising, and/or design the bespoke "Integrated
    Consequence Analysis" workspace named in the development prompt
