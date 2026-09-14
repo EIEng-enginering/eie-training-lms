@@ -141,6 +141,71 @@ class ConsequenceScenarioModuleTests(unittest.TestCase):
         self.assertIn("release", defaults)
         self.assertIn("meteorology", defaults)
 
+    def test_release_field_defaults_to_auto_regime_detected(self):
+        # docs/consequence/KNOWN_LIMITATIONS_AND_TODOS.md follow-up item 6:
+        # the scenario's release phase should be detected rather than
+        # assumed by default, matching what qra_module.py and
+        # fire_explosion_study_module.py already do via
+        # consequence/screening_kernels.py.
+        defaults = schema_defaults(ConsequenceScenarioModule())
+        self.assertEqual(defaults["release"]["mode"], "Auto (Regime-Detected)")
+
+    def test_default_release_mode_completes_end_to_end_for_a_gas_phase_composition(self):
+        # Uses the orchestrator's own field default untouched (no explicit
+        # mode override) with a pure-gas composition/P/T (release-flow-
+        # rates' own schema default composition is a heavier multi-
+        # component mix that partly condenses at its own default P/T --
+        # not what this test is checking) -- Auto mode must detect a gas
+        # regime and the chain must complete exactly as it did when "Gas
+        # Leak / Restriction" was the hardcoded default.
+        module = ConsequenceScenarioModule()
+        release = dict(schema_defaults(ConsequenceScenarioModule())["release"])
+        release.update({
+            "P1_bar_a": 12.0,
+            "T1_C": 45.0,
+            "d_mm": 10.0,
+            "separator_composition": [{"component": "Methane", "mole_fraction": 1.0}],
+        })
+        result = module.execute(_base_scenario(release=release), actor_name="test")
+        nodes = {n["nodeId"]: n for n in result["nodes"]}
+        self.assertEqual(nodes["release"]["status"], "COMPLETE")
+        self.assertEqual(nodes["dispersion"]["status"], "COMPLETE")
+        self.assertEqual(nodes["jetFire"]["status"], "COMPLETE")
+        regime = nodes["release"]["result"]["outputs"]["module_result"]["outputs"]["regime"]
+        self.assertIn(regime, ("choked gas", "subcritical gas"))
+
+    def test_default_release_mode_auto_detects_a_liquid_phase_composition(self):
+        # The actual point of this default: a scenario with a liquid-phase
+        # composition/P/T gets correctly routed to the liquid discharge
+        # equation WITHOUT the caller having to already know to set
+        # mode="Liquid Leak / Restriction" -- water at 25 C / 12 bar(a) is
+        # well below its bubble point (same fixture as
+        # test_release_flow_rates_auto_mode.py's liquid-phase case).
+        module = ConsequenceScenarioModule()
+        release = dict(schema_defaults(ConsequenceScenarioModule())["release"])
+        release.update({
+            "P1_bar_a": 12.0,
+            "T1_C": 25.0,
+            "d_mm": 10.0,
+            "separator_composition": [{"component": "Water", "mole_fraction": 1.0}],
+        })
+        result = module.execute(_base_scenario(release=release), actor_name="test")
+        nodes = {n["nodeId"]: n for n in result["nodes"]}
+        self.assertEqual(nodes["release"]["status"], "COMPLETE")
+        release_outputs = nodes["release"]["result"]["outputs"]["module_result"]["outputs"]
+        self.assertEqual(release_outputs["regime"], "liquid")
+        self.assertGreater(release_outputs["mass_flow_kg_s"], 0)
+
+    def test_vessel_blowdown_override_still_blocks_downstream_after_the_default_change(self):
+        # Regression guard: an explicit Vessel Blowdown override must still
+        # behave exactly as before -- the new default only changes what
+        # happens when a scenario does NOT override mode.
+        module = ConsequenceScenarioModule()
+        result = module.execute(_base_scenario(release={"mode": "Vessel Blowdown"}), actor_name="test")
+        nodes = {n["nodeId"]: n for n in result["nodes"]}
+        self.assertEqual(nodes["release"]["status"], "COMPLETE")
+        self.assertEqual(nodes["dispersion"]["status"], "BLOCKED")
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -1,11 +1,13 @@
 # Consequence Modelling Engine — Known Limitations and TODOs
 
 Honest status as of Phase 1 (release-flow → gas-dispersion/jet-fire) plus
-two follow-up passes: (1) `qra_module.py`'s gas-phase source-term bypass
-fix, and (2) extracting a shared `consequence/screening_kernels.py` so
+three follow-up passes: (1) `qra_module.py`'s gas-phase source-term bypass
+fix, (2) extracting a shared `consequence/screening_kernels.py` so
 `fire_explosion_study_module.py` no longer depends on `qra_module.py`'s
 private functions — which also surfaced and fixed a real, pre-existing
-jet-fire mass-flow bug shared by both modules (see below).
+jet-fire mass-flow bug shared by both modules, and (3) changing
+`ConsequenceScenarioModule`'s own `release` field default to
+`"Auto (Regime-Detected)"` (see below).
 Read alongside `EXISTING_MODULE_AUDIT.md` (what was found) and
 `ARCHITECTURE.md` (what was designed and why). Nothing in this file should
 be treated as "will be fixed automatically" — each item needs deliberate
@@ -96,6 +98,30 @@ liquid-phase scenario, via the real running app and real Python
 execution, not just unit tests) also completed successfully post-refactor
 with non-zero, physically sensible jet-fire/dispersion/explosion outputs
 for both phases.
+
+**Follow-up pass 3**: `ConsequenceScenarioModule`'s `release` field now
+defaults to `{"mode": "Auto (Regime-Detected)"}` instead of
+`{"mode": "Gas Leak / Restriction"}`. This is safe as the default because
+`auto_path_discharge_fast()`'s three possible branches (gas, liquid,
+screening two-phase/flashing) all return a `mass_flow_kg_s` key, so the
+mapping this orchestrator relies on
+(`module_result.outputs.mass_flow_kg_s`) still resolves regardless of
+which phase is detected — unlike `"Vessel Blowdown"`, which was never the
+default and still correctly reports the dispersion/jet-fire nodes as
+`BLOCKED` (confirmed unaffected by
+`test_vessel_blowdown_override_still_blocks_downstream_after_the_default_change`).
+A scenario can still force a specific mode by overriding `release.mode`.
+Verified both ways (gas- and liquid-phase, no `mode` override supplied) by
+`test_consequence_scenario_module.py`'s new tests, and by two real
+end-to-end runs through the running app: a pure-methane gas scenario
+correctly auto-detected `"choked gas"` and completed all three nodes, and
+a water/liquid scenario correctly auto-detected `"liquid"` and completed
+the release node. Note: release-flow-rates' *own* schema default
+composition (a heavier 10-component mix, not the orchestrator's concern)
+flashes to `"screening two-phase / flashing"` at its own default P/T
+rather than a clean gas phase — pre-existing behavior, unrelated to this
+change, and still resolves the mapping correctly since that branch also
+returns `mass_flow_kg_s`.
 
 ## Explicit non-goals this phase, per the development prompt's own scope
 
@@ -204,7 +230,14 @@ for both phases.
    (`release-flow-rates → poolFire`), replacing that `NOT_IMPLEMENTED`
    stub — and only then consider whether a generic DAG/plugin
    registration mechanism (development prompt section 30) is actually
-   warranted, rather than building it speculatively now.
+   warranted, rather than building it speculatively now. **Still blocked**:
+   no pool-formation model exists anywhere in this codebase today —
+   `pool-fire-thermal-radiation` takes `pool_diameter_m` as a direct user
+   input, it does not derive a pool area from a liquid release rate/
+   duration. Building one is new physics work (its own audit/design/
+   validation), explicitly out of scope for a mechanical follow-up pass —
+   deliberately skipped past in favor of item 6 (below) rather than
+   started without a separate scoping discussion.
 4. Decide whether `jet-fire-radiation`'s internal
    `_screening_orifice_estimate()` duplicate should be removed now that
    this orchestrator (and any future caller) can supply a real
@@ -215,9 +248,10 @@ for both phases.
    edge worth advertising, and/or design the bespoke "Integrated
    Consequence Analysis" workspace named in the development prompt
    section 23.
-6. Consider whether `ConsequenceScenarioModule` itself should offer
-   `release.mode = "Auto (Regime-Detected)"` as its own default now that
-   it exists, rather than defaulting to "Gas Leak / Restriction" — it
-   would let a scenario's release phase be detected rather than assumed,
-   at the cost of the orchestrator no longer being able to assume a
-   single fixed mode's output shape ahead of time.
+6. ~~Consider whether `ConsequenceScenarioModule` itself should offer
+   `release.mode = "Auto (Regime-Detected)"` as its own default~~ —
+   **done** (follow-up pass 3, above). The output-shape risk named in the
+   original wording of this item turned out not to apply: all three of
+   Auto mode's possible branches return `mass_flow_kg_s`, so the mapping
+   this orchestrator depends on was never actually at risk from this
+   change.

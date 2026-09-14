@@ -122,7 +122,23 @@ class ConsequenceScenarioModule(CalculationModule):
                 "label": "Release (overrides on top of release-flow-rates' own defaults)",
                 "type": "json",
                 "required": True,
-                "default": {"mode": "Gas Leak / Restriction"},
+                # "Auto (Regime-Detected)" flashes the scenario's own P1/T1/
+                # composition and dispatches to the matching gas/liquid/
+                # screening two-phase discharge equation -- the same mode
+                # qra_module.py and fire_explosion_study_module.py already
+                # use via consequence/screening_kernels.py (see
+                # docs/consequence/KNOWN_LIMITATIONS_AND_TODOS.md follow-up
+                # item 6). Safe as the default here because
+                # auto_path_discharge_fast()'s three possible branches
+                # (gas_discharge/liquid_discharge/screening two-phase) all
+                # return a "mass_flow_kg_s" key, so the mapping this
+                # orchestrator relies on (module_result.outputs.mass_flow_kg_s)
+                # still resolves regardless of which phase is detected --
+                # unlike "Vessel Blowdown", which was never the default and
+                # still correctly reports BLOCKED (it produces a time series,
+                # not this key). A scenario can still force a specific mode
+                # by overriding release.mode.
+                "default": {"mode": "Auto (Regime-Detected)"},
                 "help_text": "Merged onto release-flow-rates' own schema defaults; set any field that module accepts.",
             },
             {
