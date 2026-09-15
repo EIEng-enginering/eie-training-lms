@@ -1,6 +1,6 @@
 # Integrated Consequence, QRA, Risk Mapping and ChatGPT Engineering Assistant Programme
 
-Status: **in progress. Phases 0-6 complete and verified. Phases 7-10+ not
+Status: **in progress. Phases 0-7 complete and verified. Phases 8-10+ not
 started.** This is a living document — update it in the same commit as
 the code it describes, matching the discipline established in
 `KNOWN_LIMITATIONS_AND_TODOS.md` for the prior consequence-engine work.
@@ -983,12 +983,185 @@ cross-cutting fix, not addressed by this phase.
   the review list on acceptance, and no other existing material row or
   form field was touched.
 
-## Phases 7-10+ — not started
+## Phase 7 — ChatGPT Output Analyst, first slice: QRA run interpretation (done)
 
-Everything from `PHASED_IMPLEMENTATION_PLAN.md`'s Phase 7 onward (the
-ChatGPT Output Analyst, batch/performance, reporting/review workflow, and
-new physical models) has not been started. None of it is claimed
-complete. This section will be updated, phase by phase, as work proceeds
-— each phase gets its own dated entry here with what was built, what
-decision records were written, and how it was verified, matching this
-document's Phase 1-6 entries.
+`AI_OUTPUT_ANALYST_SPEC.md` is a 20-section spec covering source-term/
+dispersion/fire/explosion/toxic-specific interpretation, interactive
+risk-map point/contour interrogation, comparative analysis across
+revisions, risk-reduction ranking, full report drafting, a "challenge
+mode" for provenance drill-down, and multiple response styles. This
+phase builds one real, grounded, end-to-end vertical slice — an
+automatic interpretation of an already-complete QRA run (spec section 4
+and section 11's "QRA interpretation" list) — modelled on this
+codebase's own existing `interpretFdsResult()` precedent
+(`src/lib/fds/aiProvider.ts`), and honestly defers the rest. See the
+decision record below for what was left out and why.
+
+### What was built
+
+**`src/lib/calculations/qraRunSummary.ts`** — `buildQraRunSummaryForAi()`,
+a pure function extracting a bounded, data-minimized context object from
+an already-completed run's full stored output
+(`SECURITY_AND_OPENAI_INTEGRATION.md` section 2: "avoid transmitting an
+entire project/document set when a narrower structured subset is
+enough"). A full run's output includes every scenario row's full
+population-impact breakdown and the complete numerical risk grid — this
+function keeps only key metrics, the top N scenario summaries, warnings/
+limitations, source-basis references, and — tying Phase 5 directly into
+Phase 7 — the grid's real `risk_point_breakdown_at_max_individual_risk`,
+so the analyst's explanation of the peak-risk point is grounded in
+Phase 5's real stored attribution, not inference.
+
+**`qraAiPrompts.ts`'s `QRA_RUN_INTERPRETATION_SYSTEM_RULES`** — modelled
+on FDS's `FDS_RESULT_SYSTEM_RULES`, extended with
+`AI_OUTPUT_ANALYST_SPEC.md` section 3's authoritative-boundary rule
+(never replace/recompute a deterministic value; label any of the
+assistant's own advisory reads as such) and section 19's no-unsupported-
+certainty rule (say plainly when something the summary doesn't contain,
+e.g. an F-N curve or impulse value, is absent, rather than describing it
+as calculated).
+
+**`qraAiProvider.ts`'s `QraRunInterpretationResponseSchema`** — matches
+section 4's automatic-run-summary fields (`narrative`,
+`mostImportantResult`, `principalResultDrivers`, `majorAssumptions`,
+`noteworthyAnomalies`, `limitations`, `suggestedNextChecks`) plus a
+schema-enforced `advisoryOnly: true` literal — constrained at the OpenAI
+strict-JSON-schema level too, so the response can never claim to be
+anything other than advisory (section 20: "AI narratives are advisory/
+draft until reviewed... must never silently promote a calculation or
+project to Checked/Approved/Issued"). `MockQraAiProvider`/
+`OpenAiQraAiProvider` extended with `interpretRun()`, following the same
+pattern as `draftMaterial()`.
+
+**New route `src/app/api/calculations/qra/ai/run-interpretation/route.ts`**
+— modelled on `src/app/api/fds/ai/result-interpretation/route.ts`: loads
+the run through the existing `getSavedRun()` (the same project-ownership
+authorization already used by `runs/[runId]/route.ts` — no new access
+mechanism invented), rejects a non-QRA or non-completed run, builds the
+bounded summary, and returns the AI's interpretation. Never writes
+anything back to the run.
+
+**UI wiring in `QRAResultWorkspace.tsx`** — an "AI-assisted
+interpretation" panel on the Summary tab, placed after (never merged
+with) the deterministic metric cards and warnings, with its own "Ask AI
+analyst" button and explicit "Advisory only... never a substitute for...
+the deterministic result above" framing — matching the explicit UI-
+separation requirement already established for FDS's result
+interpretation feature in this codebase.
+
+### Decision — scope: automatic run interpretation only, not the full spec
+
+**Options considered**:
+1. Build the full `AI_OUTPUT_ANALYST_SPEC.md` scope: hazard-family-
+   specific interpretation (sections 6-10), interactive map point/
+   contour click-to-explain (section 12), revision/sensitivity
+   comparison (section 13), ranked risk-reduction suggestions
+   (section 14), full report drafting (section 15), a provenance
+   "challenge mode" (section 17), and multiple response styles
+   (section 18).
+2. Build one real, grounded, working vertical slice — an automatic
+   interpretation of a completed run's own stored summary — and record
+   the rest as a deliberate, reasoned deferral.
+
+**Recommendation**: Option 2, adopted.
+
+**Reason**: as with Phase 6, most of Option 1 either needs UI
+infrastructure that does not exist yet or is meaningfully larger,
+independent work:
+- **Interactive map point/contour interrogation** (section 12) needs a
+  literal clickable map UI, which Phase 5 already explicitly deferred
+  (no map UI exists in this codebase, confirmed by reading
+  `QRAResultWorkspace.tsx` again for this phase — risk-grid data is
+  still a plain data table). Phase 5's `compute_risk_point_breakdown()`
+  is real and already reused here for the *one* point this phase does
+  interpret (the peak-risk grid cell); a general "click any point, ask
+  about it" flow is the natural feature once a map UI exists, matching
+  Phase 5's own revisit condition.
+- **Hazard-family-specific interpretation** (sections 6-10 — source-term/
+  dispersion/fire/explosion/toxic explanation with heat-flux/impulse/
+  dose specifics) needs per-hazard grounding data this phase's summary
+  does not build (e.g. thermal dose, impulse) — much of which does not
+  even exist as a calculated value yet (Phase 4 already marked thermal/
+  blast/toxic vulnerability `NOT_IMPLEMENTED` for the same reason: no
+  approved correlation supplied). Describing hazard-specific detail the
+  underlying engine cannot calculate would violate section 19 directly.
+- **Comparative analysis** (section 13) needs a second run to compare
+  against and a real "what changed" diff, which is a genuinely separate
+  feature (comparing two summaries, identifying which inputs/model
+  versions actually differ) — not a natural extension of a single-run
+  narrative.
+- **Report drafting** (section 15) and **risk-reduction ranking**
+  (section 14) both depend on this phase's grounding-summary work being
+  proven correct first (confirmed live in Verification below) — building
+  them now, before that proof existed, would risk grounding a much more
+  consequential document (a draft report) in an unverified pipeline.
+- **Challenge mode** (section 17) and **multiple response styles**
+  (section 18) are refinements on top of the same request/response shape
+  already built here — real future work, not new design.
+- **Automatic run interpretation** is exactly what
+  `AI_OUTPUT_ANALYST_SPEC.md` section 4 names as the natural first
+  capability ("after a model run, optionally produce a short engineering
+  interpretation"), has a direct, proven precedent already in this
+  codebase (FDS's `interpretFdsResult()`) to model faithfully, and is
+  independently useful today.
+
+**Migration impact**: None. No existing QRA schema, contract or stored
+run changed shape; the new route only reads a run, never writes to one.
+
+**Test plan**: `qraRunSummary.test.ts` (data-minimization — explicitly
+asserts per-population-point and per-grid-cell fields never appear in the
+built summary; bounded scenario count; graceful handling of missing/
+malformed input), `qraAiProvider.test.ts` extended with
+`QraRunInterpretationResponseSchema` tests (including that `advisoryOnly`
+cannot be anything but `true`); `tsc --noEmit` clean; `eslint` clean;
+full `vitest run` (184 tests, no regressions); live end-to-end proof
+through the real running app with a real OpenAI call against a real,
+previously-verified QRA run (see Verification).
+
+**Rollback strategy**: All new files are additive; reverting the
+`QRAResultWorkspace.tsx` panel/imports restores the prior result-view
+exactly, with no schema/migration to undo.
+
+**Revisit condition**: When a map UI exists (Phase 5's own revisit
+trigger), extend this into general point/contour interrogation
+(section 12). When an approved hazard-specific vulnerability correlation
+is supplied (Phase 4's revisit trigger), extend the interpretation to
+cite it. When a second run/revision comparison feature is needed,
+build comparative analysis (section 13) as its own phase.
+
+### Verification
+
+- New tests: 7 `qraRunSummary.test.ts`, 6 additional
+  `qraAiProvider.test.ts` cases (13 new total across both files).
+- `tsc --noEmit`: clean. `eslint` on all new/changed files: clean, no
+  warnings. Full `vitest run`: 184 tests pass across 35 files, no
+  regressions.
+- Live end-to-end proof through the real running app (not just unit
+  tests): rebuilt with `next build --webpack`, started `prod`, opened the
+  same real, previously-verified QRA case/run used throughout Phases 1-5
+  ("Phase 5 regression + risk-point breakdown check", a `completed` run),
+  clicked "Ask AI analyst", and received a real `200 OK` response from a
+  live OpenAI call. The returned narrative correctly cited this run's own
+  real, exact numbers — matching Phase 5's own live-verified figures
+  precisely, not paraphrased or approximated: maximum individual risk
+  `2.0767756872925964e-7` per year, and the peak-risk point's real 63.5%
+  jet-fire / 36.4% explosion hazard split and weather-sector split
+  (Neutral baseline 63.5% / Stable low wind 36.4%) — sourced directly
+  from Phase 5's `risk_point_breakdown_at_max_individual_risk`, not
+  invented. It correctly distinguished real scenario names/frequencies
+  from its own advisory reads, and correctly stated that F-N-curve detail
+  beyond the stored point count and dose-response data beyond conditional
+  expected fatalities were not included in this run rather than
+  describing them as calculated. `advisoryOnly: true` was present and
+  the UI rendered the interpretation in a clearly separate panel below
+  the deterministic metric cards, never merged with them.
+
+## Phases 8-10+ — not started
+
+Everything from `PHASED_IMPLEMENTATION_PLAN.md`'s Phase 8 onward
+(batch/performance, reporting/review workflow, and new physical models)
+has not been started. None of it is claimed complete. This section will
+be updated, phase by phase, as work proceeds — each phase gets its own
+dated entry here with what was built, what decision records were
+written, and how it was verified, matching this document's Phase 1-7
+entries.

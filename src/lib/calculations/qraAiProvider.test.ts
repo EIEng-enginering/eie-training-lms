@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { MockQraAiProvider, QraMaterialDraftResponseSchema } from "./qraAiProvider";
+import { MockQraAiProvider, QraMaterialDraftResponseSchema, QraRunInterpretationResponseSchema } from "./qraAiProvider";
 
 function validResponseObject() {
   return {
@@ -75,5 +75,44 @@ describe("MockQraAiProvider", () => {
     const result = await provider.draftMaterial();
     expect(result.materialProposals).toEqual([]);
     expect(result.assistantMessage).toContain("not configured");
+  });
+
+  it("returns a not-configured advisory-only interpretation when OPENAI_API_KEY is unset", async () => {
+    const provider = new MockQraAiProvider();
+    const result = await provider.interpretRun();
+    expect(result.advisoryOnly).toBe(true);
+    expect(result.narrative).toContain("not configured");
+    expect(result.principalResultDrivers).toEqual([]);
+  });
+});
+
+function validInterpretationResponseObject() {
+  return {
+    narrative: "The dominant scenario is X, contributing most of the individual risk.",
+    mostImportantResult: "Maximum individual risk is 2.08e-7 per year.",
+    principalResultDrivers: ["Scenario X's jet-fire frequency"],
+    majorAssumptions: ["Occupancy factor of 0.35 applied to all scenarios."],
+    noteworthyAnomalies: [],
+    limitations: ["Screening-level explosion model, not a dedicated study."],
+    suggestedNextChecks: ["Review whether Scenario X's isolation philosophy can be improved."],
+    advisoryOnly: true,
+  };
+}
+
+describe("QraRunInterpretationResponseSchema", () => {
+  it("parses a well-formed response", () => {
+    const parsed = QraRunInterpretationResponseSchema.parse(validInterpretationResponseObject());
+    expect(parsed.advisoryOnly).toBe(true);
+  });
+
+  it("rejects a response that claims advisoryOnly is false", () => {
+    const invalid = { ...validInterpretationResponseObject(), advisoryOnly: false };
+    expect(() => QraRunInterpretationResponseSchema.parse(invalid)).toThrow();
+  });
+
+  it("rejects a response missing a required field", () => {
+    const invalid = validInterpretationResponseObject() as Partial<ReturnType<typeof validInterpretationResponseObject>>;
+    delete invalid.limitations;
+    expect(() => QraRunInterpretationResponseSchema.parse(invalid)).toThrow();
   });
 });

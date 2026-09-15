@@ -1,6 +1,6 @@
 import OpenAI from "openai";
 import { z } from "zod";
-import { QRA_MATERIAL_INPUT_ASSISTANT_SYSTEM_RULES } from "./qraAiPrompts";
+import { QRA_MATERIAL_INPUT_ASSISTANT_SYSTEM_RULES, QRA_RUN_INTERPRETATION_SYSTEM_RULES } from "./qraAiPrompts";
 
 /**
  * QRA Input Assistant provider (Integrated QRA programme, Phase 6 --
@@ -76,8 +76,38 @@ export type QraMaterialDraftRequest = {
   currentMaterials?: unknown;
 };
 
+/**
+ * QRA Output Analyst (Integrated QRA programme, Phase 7). Response shape
+ * matches AI_OUTPUT_ANALYST_SPEC.md section 4's "automatic run summary"
+ * fields (most important result, applicable model/regime, major
+ * assumptions, warnings, principal result drivers, noteworthy anomalies,
+ * limitations, suggested next engineering check) and section 3's
+ * authoritative-boundary rule: `advisoryOnly` is always true, and this
+ * response is never used to alter or replace the deterministic run.
+ */
+export const QraRunInterpretationResponseSchema = z.object({
+  narrative: z.string(),
+  mostImportantResult: z.string(),
+  principalResultDrivers: z.array(z.string()),
+  majorAssumptions: z.array(z.string()),
+  noteworthyAnomalies: z.array(z.string()),
+  limitations: z.array(z.string()),
+  suggestedNextChecks: z.array(z.string()),
+  advisoryOnly: z.literal(true),
+});
+
+export type QraRunInterpretationResponse = z.infer<typeof QraRunInterpretationResponseSchema>;
+
+export type QraRunInterpretationRequest = {
+  /** Built by qraRunSummary.ts::buildQraRunSummaryForAi() -- a bounded,
+   * data-minimized extract of an already-completed run's stored output,
+   * never the raw full run. */
+  runSummary: unknown;
+};
+
 export interface QraAiProvider {
   draftMaterial(request: QraMaterialDraftRequest): Promise<QraMaterialDraftResponse>;
+  interpretRun(request: QraRunInterpretationRequest): Promise<QraRunInterpretationResponse>;
 }
 
 /** Offline-safe fallback, matching src/lib/fds/aiProvider.ts's
@@ -94,6 +124,19 @@ export class MockQraAiProvider implements QraAiProvider {
       ],
       assumptions: [],
       warnings: [],
+    };
+  }
+
+  async interpretRun(): Promise<QraRunInterpretationResponse> {
+    return {
+      narrative: "AI run interpretation is not configured (OPENAI_API_KEY is unset). Review the deterministic result tables directly, or set OPENAI_API_KEY to enable AI-assisted interpretation.",
+      mostImportantResult: "Not available -- AI provider not configured.",
+      principalResultDrivers: [],
+      majorAssumptions: [],
+      noteworthyAnomalies: [],
+      limitations: ["No AI provider is configured for this deployment."],
+      suggestedNextChecks: [],
+      advisoryOnly: true,
     };
   }
 }
@@ -173,6 +216,34 @@ const MATERIAL_DRAFT_JSON_SCHEMA = {
   },
 };
 
+const RUN_INTERPRETATION_JSON_SCHEMA = {
+  type: "object",
+  additionalProperties: false,
+  required: [
+    "narrative",
+    "mostImportantResult",
+    "principalResultDrivers",
+    "majorAssumptions",
+    "noteworthyAnomalies",
+    "limitations",
+    "suggestedNextChecks",
+    "advisoryOnly",
+  ],
+  properties: {
+    narrative: { type: "string" },
+    mostImportantResult: { type: "string" },
+    principalResultDrivers: { type: "array", items: { type: "string" } },
+    majorAssumptions: { type: "array", items: { type: "string" } },
+    noteworthyAnomalies: { type: "array", items: { type: "string" } },
+    limitations: { type: "array", items: { type: "string" } },
+    suggestedNextChecks: { type: "array", items: { type: "string" } },
+    // Constrained to the single literal `true` -- this response can never
+    // claim to be anything other than advisory (AI_OUTPUT_ANALYST_SPEC.md
+    // section 3/20).
+    advisoryOnly: { type: "boolean", enum: [true] },
+  },
+};
+
 /** Real provider, using the same OpenAI client/Responses-API convention as
  * src/lib/fds/aiProvider.ts and src/lib/openai.ts
  * (SECURITY_AND_OPENAI_INTEGRATION.md section 10: "reuse existing OpenAI
@@ -208,6 +279,28 @@ export class OpenAiQraAiProvider implements QraAiProvider {
       },
     });
     return QraMaterialDraftResponseSchema.parse(JSON.parse(response.output_text));
+  }
+
+  async interpretRun(request: QraRunInterpretationRequest): Promise<QraRunInterpretationResponse> {
+    const response = await this.client.responses.create({
+      model: "gpt-4.1-mini",
+      input: [
+        { role: "system", content: QRA_RUN_INTERPRETATION_SYSTEM_RULES },
+        {
+          role: "user",
+          content: [
+            {
+              type: "input_text",
+              text: `Deterministic QRA run summary (JSON, already calculated -- treat as authoritative and final):\n${JSON.stringify(request.runSummary)}`,
+            },
+          ],
+        },
+      ],
+      text: {
+        format: { type: "json_schema", name: "eie_qra_run_interpretation", strict: true, schema: RUN_INTERPRETATION_JSON_SCHEMA },
+      },
+    });
+    return QraRunInterpretationResponseSchema.parse(JSON.parse(response.output_text));
   }
 }
 

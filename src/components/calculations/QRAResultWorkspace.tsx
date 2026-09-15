@@ -230,6 +230,28 @@ function StringListCard({
 export function QRAResultWorkspace({ caseRecord }: { caseRecord: CaseRecord }) {
   const [selectedTab, setSelectedTab] = useState<QRATab>('summary')
 
+  // Integrated QRA programme, Phase 7 (docs/consequence/INTEGRATED_QRA_PROGRAMME.md):
+  // QRA Output Analyst review state. Kept entirely separate from the
+  // deterministic result above -- the AI narrative is advisory only and
+  // never merges with or overwrites any calculated value.
+  const [interpretation, setInterpretation] = useState<Awaited<ReturnType<typeof api.interpretQraRun>> | null>(null)
+  const [interpretationBusy, setInterpretationBusy] = useState(false)
+  const [interpretationError, setInterpretationError] = useState<string | null>(null)
+
+  async function askAiAnalyst() {
+    if (!caseRecord.result) return
+    setInterpretationBusy(true)
+    setInterpretationError(null)
+    try {
+      const result = await api.interpretQraRun(caseRecord.result.id)
+      setInterpretation(result)
+    } catch (error) {
+      setInterpretationError(error instanceof Error ? error.message : 'Could not reach the AI interpretation assistant.')
+    } finally {
+      setInterpretationBusy(false)
+    }
+  }
+
   const moduleResult = useMemo(() => {
     if (!caseRecord.result) {
       return null
@@ -328,6 +350,29 @@ export function QRAResultWorkspace({ caseRecord }: { caseRecord: CaseRecord }) {
             <ObjectCard title="Metric Snapshot" description="Top-level saved metrics from the case result." value={maxRisk} />
           </div>
           <StringListCard title="Warnings" description="Visible warning list carried into reports and exports." values={warnings} />
+
+          <Panel
+            title="AI-assisted interpretation"
+            description="Advisory only -- grounded in this run's own stored results. Never a substitute for, or a replacement of, the deterministic result above."
+          >
+            <button className="secondary-button" type="button" disabled={interpretationBusy} onClick={() => void askAiAnalyst()}>
+              {interpretationBusy ? 'Thinking...' : interpretation ? 'Ask again' : 'Ask AI analyst'}
+            </button>
+            {interpretationError ? <InfoBanner tone="warning">{interpretationError}</InfoBanner> : null}
+            {interpretation ? (
+              <div className="stack">
+                <InfoBanner>{interpretation.narrative}</InfoBanner>
+                <p>
+                  <strong>Most important result:</strong> {interpretation.mostImportantResult}
+                </p>
+                <StringListCard title="Principal result drivers" values={interpretation.principalResultDrivers} />
+                <StringListCard title="Major assumptions" values={interpretation.majorAssumptions} />
+                <StringListCard title="Noteworthy anomalies" values={interpretation.noteworthyAnomalies} />
+                <StringListCard title="Limitations" values={interpretation.limitations} />
+                <StringListCard title="Suggested next engineering checks" values={interpretation.suggestedNextChecks} />
+              </div>
+            ) : null}
+          </Panel>
         </div>
       ) : null}
 
