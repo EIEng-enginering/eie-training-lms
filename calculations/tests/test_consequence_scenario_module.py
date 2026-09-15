@@ -277,7 +277,36 @@ class PoolFireNodeTests(unittest.TestCase):
         self.assertEqual(nodes["poolFire"]["status"], "COMPLETE")
         provenance = nodes["poolFire"]["result"]["provenance"]["pool_area_m2"]
         self.assertEqual(provenance["type"], "CALCULATED")
-        self.assertEqual(provenance["module"], "consequence.screening_kernels.estimate_pool_formation")
+        # Same "module" convention as dispersion/jetFire's provenance --
+        # records the upstream node's module, not the kernel that did the
+        # derivation (that's named in outputPath instead).
+        self.assertEqual(provenance["module"], "release-flow-rates")
+        self.assertIn("estimate_pool_formation", provenance["outputPath"])
+
+    def test_pool_area_m2_override_preserves_the_calculated_value_in_provenance(self):
+        # docs/consequence/POOL_FORMATION_MODEL_SCOPE.md gap fix: pool_area_m2
+        # must support the same override-with-preserved-provenance pattern
+        # as mass_rate_kg_s/mass_flow_kg_s (development prompt section 25 --
+        # never erase the original calculation).
+        module = ConsequenceScenarioModule()
+        result = module.execute(
+            _liquid_scenario(
+                pool_overrides={
+                    "confinement_mode": "unconfined", "unconfined_depth_m": 0.01,
+                    "pool_area_m2": 12.5, "pool_area_m2_override_reason": "measured spill footprint on site",
+                },
+            ),
+            actor_name="test",
+        )
+        nodes = {n["nodeId"]: n for n in result["nodes"]}
+        self.assertEqual(nodes["poolFire"]["status"], "COMPLETE")
+        self.assertEqual(nodes["poolFire"]["result"]["inputs"]["pool_area_m2"], 12.5)
+        provenance = nodes["poolFire"]["result"]["provenance"]["pool_area_m2"]
+        self.assertEqual(provenance["type"], "ASSUMED_USER_APPROVED")
+        self.assertEqual(provenance["overrideValue"], 12.5)
+        self.assertEqual(provenance["overrideReason"], "measured spill footprint on site")
+        self.assertGreater(provenance["calculatedValue"], 0)
+        self.assertNotEqual(provenance["calculatedValue"], 12.5)
 
     def test_bunded_mode_missing_bund_area_fails_the_node_not_the_whole_scenario(self):
         module = ConsequenceScenarioModule()

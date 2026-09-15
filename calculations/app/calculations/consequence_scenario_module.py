@@ -383,22 +383,28 @@ class ConsequenceScenarioModule(CalculationModule):
             return _node("poolFire", "pool-fire-thermal-radiation", "FAILED", error={"code": "PoolFormationError", "message": str(exc), "validationError": None})
 
         payload = _build_node_payload(PoolFireThermalRadiationModule(), overrides)
-        # Forced after the overrides merge, same pattern as jet-fire's
-        # mass_flow_source force above -- pool_area_m2 is always the
-        # computed value, never a leftover schema default.
+        # pool_shape is a mode selector, not a mapped physics value -- always
+        # forced, same pattern as jet-fire's mass_flow_source force above.
         payload["pool_shape"] = "equivalent_area"
-        payload["pool_area_m2"] = formation["pool_area_m2"]
+        # Registered edge (consequence/mappings.py CHAIN_MAPPINGS,
+        # derived=True since pool_area_m2 is computed from mass_flow_kg_s
+        # AND vol_flow_m3_s by estimate_pool_formation(), not a literal
+        # passthrough) -- routed through the same _apply_mapped_value()
+        # helper as dispersion/jet-fire so a scenario can override
+        # pool_overrides.pool_area_m2 directly while the calculated value
+        # is preserved in provenance, exactly like every other mapped value
+        # (development prompt section 25 -- never erase the original
+        # calculation).
+        pool_fire_mapping = mapping_for("release-flow-rates", "pool-fire-thermal-radiation")
+        assert pool_fire_mapping is not None
+        provenance = _apply_mapped_value(
+            payload, pool_fire_mapping.to_path, formation["pool_area_m2"], overrides,
+            from_module=pool_fire_mapping.from_module, from_node_id="release",
+            from_path="module_result.outputs.mass_flow_kg_s, module_result.outputs.vol_flow_m3_s (derived via consequence.screening_kernels.estimate_pool_formation)",
+        )
         meteorology = validated["meteorology"]
         if "wind_speed_m_s" not in overrides and "wind_speed_m_s" in meteorology:
             payload["wind_speed_m_s"] = meteorology["wind_speed_m_s"]
-        provenance = {
-            "pool_area_m2": {
-                "type": "CALCULATED",
-                "module": "consequence.screening_kernels.estimate_pool_formation",
-                "nodeId": "release",
-                "outputPath": "module_result.outputs.mass_flow_kg_s, module_result.outputs.vol_flow_m3_s",
-            }
-        }
         try:
             result = run_engine("pool-fire-thermal-radiation", payload, actor_name=actor_name, node_id="poolFire", provenance=provenance)
         except EngineExecutionError as exc:

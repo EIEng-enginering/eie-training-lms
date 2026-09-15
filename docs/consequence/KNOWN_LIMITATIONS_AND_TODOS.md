@@ -1,7 +1,7 @@
 # Consequence Modelling Engine — Known Limitations and TODOs
 
 Honest status as of Phase 1 (release-flow → gas-dispersion/jet-fire) plus
-six follow-up passes: (1) `qra_module.py`'s gas-phase source-term bypass
+seven follow-up passes: (1) `qra_module.py`'s gas-phase source-term bypass
 fix, (2) extracting a shared `consequence/screening_kernels.py` so
 `fire_explosion_study_module.py` no longer depends on `qra_module.py`'s
 private functions — which also surfaced and fixed a real, pre-existing
@@ -10,8 +10,11 @@ jet-fire mass-flow bug shared by both modules, (3) changing
 `"Auto (Regime-Detected)"`, (4) a documented decision to keep
 `jet-fire-radiation`'s internal screening-orifice duplicate rather than
 remove it, (5) adding `consequence` to `portal-catalogue.ts`'s browse
-grid, and (6) a real second edge: `release-flow-rates → poolFire`, backed
-by a new `estimate_pool_formation()` kernel (see below).
+grid, (6) a real third edge: `release-flow-rates → poolFire`, backed by a
+new `estimate_pool_formation()` kernel, and (7) closing two gaps a
+self-audit found in pass 6's own work: the `poolFire` edge wasn't
+registered in the typed mapping table, and its `pool_area_m2` didn't
+support case overrides the way every other mapped value does (see below).
 Read alongside `EXISTING_MODULE_AUDIT.md` (what was found) and
 `ARCHITECTURE.md` (what was designed and why). Nothing in this file should
 be treated as "will be fixed automatically" — each item needs deliberate
@@ -195,6 +198,43 @@ and Fire and Explosion Study still have no pool-fire consequence mode of
 their own (only the orchestrator gained one — extending those two modules
 is a separate, not-yet-requested follow-up); still no generic DAG/plugin
 execution framework.
+
+**Follow-up pass 7**: a self-audit against the development prompt (§12,
+§25) found two real gaps in pass 6's own `poolFire` edge, both fixed here.
+
+*Gap 1 — the edge wasn't registered.* `consequence/mappings.py`'s
+`CHAIN_MAPPINGS` documents the `dispersion`/`jetFire` edges as typed,
+testable `VariableMapping` records; `poolFire`'s density/mass derivation
+was hand-written inline in `_run_pool_fire_node()` instead, with no
+registry entry. Fixed by adding a third `CHAIN_MAPPINGS` entry
+(`release-flow-rates → pool-fire-thermal-radiation`, `to_path=
+"pool_area_m2"`). Since `pool_area_m2` is computed from **two** upstream
+fields (`mass_flow_kg_s` and `vol_flow_m3_s`) via
+`estimate_pool_formation()`, not a literal one-field passthrough like the
+other two edges, `VariableMapping` gained a new `derived: bool = False`
+field — `True` on this entry, documenting that a caller must not
+`resolve_path()` `from_path` and expect it to equal `to_path`'s value the
+way it can for the other two. `test_mappings.py` now asserts 3 registered
+edges and that exactly the pool-fire one is marked `derived`.
+
+*Gap 2 — no override support.* `pool_area_m2`'s provenance was a
+hard-coded `CALCULATED` dict with no override-shadowing logic, unlike
+`mass_rate_kg_s`/`mass_flow_kg_s`, which both support a scenario
+overriding the calculated value while the original calculation is
+preserved (`ASSUMED_USER_APPROVED` + `supersedes`, development prompt
+§25 — "never erase the original calculation"). Fixed by routing
+`pool_area_m2` through the same `_apply_mapped_value()` helper the other
+two edges already use, instead of a hand-built dict — no new override
+logic was needed, just reusing what already existed.
+`test_pool_area_m2_override_preserves_the_calculated_value_in_provenance`
+pins this, and it was verified live through the running app: a scenario
+overriding `pool_overrides.pool_area_m2` to `12.5` (with a reason,
+"measured spill footprint on site") produced a `pool-fire-thermal-
+radiation` result actually using `12.5`, while provenance still recorded
+the original mass-balance calculation (`122.81 m²`) under `supersedes`,
+not erased.
+
+Full suite (59 tests, 4 new) and `preflight.py` pass.
 
 ## Explicit non-goals this phase, per the development prompt's own scope
 

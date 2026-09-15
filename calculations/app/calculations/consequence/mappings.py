@@ -16,6 +16,19 @@ class VariableMapping:
     to_module: str
     to_path: str
     canonical_unit: str
+    # False (the default) means to_path's value is `from_path`'s value,
+    # copied verbatim via apply_mapping()/resolve_path() -- the
+    # gas-dispersion-screening and jet-fire-radiation edges below. True
+    # means to_path is instead computed FROM from_path (and possibly other
+    # upstream fields/scenario overrides) by a kernel function -- the
+    # pool-fire-thermal-radiation edge's pool_area_m2, computed by
+    # consequence/screening_kernels.py::estimate_pool_formation() from both
+    # mass_flow_kg_s and vol_flow_m3_s, not a literal passthrough of either.
+    # Registered here regardless so the edge is still typed, testable, and
+    # auditable (docs/consequence/POOL_FORMATION_MODEL_SCOPE.md) -- callers
+    # must not call resolve_path(upstream, from_path) and expect that to
+    # equal to_path's value when derived=True.
+    derived: bool = False
 
 
 def resolve_path(data: Any, dotted_path: str) -> Any:
@@ -39,10 +52,10 @@ def apply_mapping(payload: dict[str, Any], to_path: str, value: Any) -> None:
     cursor[parts[-1]] = value
 
 
-# Both mappings source from release-flow-rates directly -- dispersion and
-# jet-fire are independent siblings fed by the same release node, not a
-# release -> dispersion -> jet-fire series chain (matches the development
-# prompt's own branching diagram: Release -> {Dispersion, Jet Fire}).
+# All three mappings source from release-flow-rates directly -- dispersion,
+# jet-fire, and pool-fire are independent siblings fed by the same release
+# node, not a series chain (matches the development prompt's own branching
+# diagram: Release -> {Dispersion, Jet Fire, Pool Fire}).
 CHAIN_MAPPINGS: tuple[VariableMapping, ...] = (
     VariableMapping(
         from_module="release-flow-rates",
@@ -57,6 +70,14 @@ CHAIN_MAPPINGS: tuple[VariableMapping, ...] = (
         to_module="jet-fire-radiation",
         to_path="mass_flow_kg_s",
         canonical_unit="massFlowRate",
+    ),
+    VariableMapping(
+        from_module="release-flow-rates",
+        from_path="module_result.outputs.mass_flow_kg_s",
+        to_module="pool-fire-thermal-radiation",
+        to_path="pool_area_m2",
+        canonical_unit="poolArea",
+        derived=True,
     ),
 )
 

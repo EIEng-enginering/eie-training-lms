@@ -26,15 +26,26 @@ class MappingTests(unittest.TestCase):
         apply_mapping(payload, "release.mass_rate_kg_s", 2.5)
         self.assertEqual(payload, {"release": {"mass_rate_kg_s": 2.5}})
 
-    def test_chain_mappings_are_the_two_documented_phase1_edges(self):
-        self.assertEqual(len(CHAIN_MAPPINGS), 2)
+    def test_chain_mappings_are_the_three_documented_edges(self):
+        self.assertEqual(len(CHAIN_MAPPINGS), 3)
         targets = {(m.from_module, m.to_module) for m in CHAIN_MAPPINGS}
         self.assertEqual(
             targets,
-            {("release-flow-rates", "gas-dispersion-screening"), ("release-flow-rates", "jet-fire-radiation")},
+            {
+                ("release-flow-rates", "gas-dispersion-screening"),
+                ("release-flow-rates", "jet-fire-radiation"),
+                ("release-flow-rates", "pool-fire-thermal-radiation"),
+            },
         )
         for mapping in CHAIN_MAPPINGS:
             self.assertEqual(mapping.from_path, "module_result.outputs.mass_flow_kg_s")
+
+    def test_only_the_pool_fire_edge_is_marked_derived(self):
+        # The other two edges copy mass_flow_kg_s verbatim; pool_area_m2 is
+        # computed from mass_flow_kg_s AND vol_flow_m3_s by a kernel
+        # function, not a literal passthrough of either.
+        derived = {(m.from_module, m.to_module) for m in CHAIN_MAPPINGS if m.derived}
+        self.assertEqual(derived, {("release-flow-rates", "pool-fire-thermal-radiation")})
 
     def test_mapping_for_returns_none_for_an_unmapped_pair(self):
         self.assertIsNone(mapping_for("qra", "jet-fire-radiation"))
@@ -43,6 +54,12 @@ class MappingTests(unittest.TestCase):
         mapping = mapping_for("release-flow-rates", "jet-fire-radiation")
         self.assertIsNotNone(mapping)
         self.assertEqual(mapping.to_path, "mass_flow_kg_s")
+
+    def test_mapping_for_finds_the_pool_fire_edge(self):
+        mapping = mapping_for("release-flow-rates", "pool-fire-thermal-radiation")
+        self.assertIsNotNone(mapping)
+        self.assertEqual(mapping.to_path, "pool_area_m2")
+        self.assertTrue(mapping.derived)
 
 
 if __name__ == "__main__":
