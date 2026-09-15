@@ -12,14 +12,13 @@ import numpy as np
 from pydantic import BaseModel, Field, ValidationError, model_validator
 
 from .base import CalculationModule
-from .consequence.screening_kernels import (
-    CONFINEMENT_MODES,
-    estimate_source_term,
-    run_dispersion_screening,
-    run_explosion_screening,
-    run_jet_fire_screening,
-    run_pool_fire_screening,
+from .consequence.scenario_service import (
+    evaluate_dispersion_outcome,
+    evaluate_explosion_outcome,
+    evaluate_jet_fire_outcome,
+    evaluate_pool_fire_outcome,
 )
+from .consequence.screening_kernels import estimate_source_term
 from .leak_frequency_parts_count import (
     DEFAULT_BASIS_KEY,
     LeakFrequencyPartsCountModule,
@@ -827,63 +826,65 @@ def _evaluate_scenario_modes(
 
     if "dispersion" in scenario.consequence_modes and settings.enable_gas_dispersion:
         target_ppm = settings.toxic_endpoint_ppm_override if "toxic" in scenario.tree_name.lower() and settings.toxic_endpoint_ppm_override else (material.toxic_endpoint_ppm if "toxic" in material.hazard_class else material.flammable_endpoint_ppm or settings.target_flammable_concentration_ppm)
-        dispersion = run_dispersion_screening(material, source_term, weather, target_ppm or settings.target_flammable_concentration_ppm)
-        mode_results["dispersion"] = {
-            "radius_m": dispersion["distance_m"],
-            "endpoint_ppm": target_ppm,
-            "cloud_width_m": dispersion["cloud_width_m"],
-            "cloud_height_m": dispersion["cloud_height_m"],
-        }
+        outcome = evaluate_dispersion_outcome(material, source_term, weather, target_ppm or settings.target_flammable_concentration_ppm)
+        if outcome.status == "FAILED":
+            warnings.append(f"Gas dispersion screening failed for scenario '{scenario.scenario_name}': {outcome.reason}")
+        else:
+            dispersion = outcome.result
+            mode_results["dispersion"] = {
+                "radius_m": dispersion["distance_m"],
+                "endpoint_ppm": target_ppm,
+                "cloud_width_m": dispersion["cloud_width_m"],
+                "cloud_height_m": dispersion["cloud_height_m"],
+            }
     if "jet_fire" in scenario.consequence_modes and settings.enable_jet_fire:
-        jet_fire = run_jet_fire_screening(material, source_term, settings.jet_fire_threshold_kw_m2)
-        mode_results["jet_fire"] = {
-            "radius_m": jet_fire["radius_m"],
-            "threshold_kw_m2": settings.jet_fire_threshold_kw_m2,
-            "max_selected_radiation_kw_m2": jet_fire["max_selected_radiation_kw_m2"],
-        }
+        outcome = evaluate_jet_fire_outcome(material, source_term, settings.jet_fire_threshold_kw_m2)
+        if outcome.status == "FAILED":
+            warnings.append(f"Jet fire screening failed for scenario '{scenario.scenario_name}': {outcome.reason}")
+        else:
+            jet_fire = outcome.result
+            mode_results["jet_fire"] = {
+                "radius_m": jet_fire["radius_m"],
+                "threshold_kw_m2": settings.jet_fire_threshold_kw_m2,
+                "max_selected_radiation_kw_m2": jet_fire["max_selected_radiation_kw_m2"],
+            }
     if "explosion" in scenario.consequence_modes and settings.enable_explosion_screening:
         dispersion_seed = mode_results.get("dispersion", {"radius_m": 0.0})
-        explosion = run_explosion_screening(material, source_term, {"distance_m": dispersion_seed.get("radius_m", 0.0)}, settings.explosion_overpressure_threshold_kpa, settings.explosion_damage_radius_factor)
-        warnings.append("Explosion screening uses an integrated engineering overpressure kernel in QRA v1 and does not replace a dedicated explosion study.")
-        mode_results["explosion"] = {
-            "radius_m": explosion["radius_m"],
-            "threshold_kpa": settings.explosion_overpressure_threshold_kpa,
-            "peak_overpressure_kpa": explosion["peak_overpressure_kpa"],
-            "screening_basis": explosion["screening_basis"],
-        }
-    if "pool_fire" in scenario.consequence_modes and settings.enable_pool_fire_screening:
-        if source_term.get("regime") != "liquid":
-            warnings.append(
-                f"Pool fire screening requested for scenario '{scenario.scenario_name}' but the source term "
-                f"regime is {source_term.get('regime')!r}, not liquid -- skipped."
-            )
-        elif settings.pool_fire_confinement_mode not in CONFINEMENT_MODES:
-            warnings.append(
-                f"Pool fire screening requested for scenario '{scenario.scenario_name}' but "
-                "consequence_settings.pool_fire_confinement_mode is not set to 'bunded' or 'unconfined' -- skipped "
-                "(see docs/consequence/POOL_FORMATION_MODEL_SCOPE.md)."
-            )
+        outcome = evaluate_explosion_outcome(material, source_term, {"distance_m": dispersion_seed.get("radius_m", 0.0)}, settings.explosion_overpressure_threshold_kpa, settings.explosion_damage_radius_factor)
+        if outcome.status == "FAILED":
+            warnings.append(f"Explosion screening failed for scenario '{scenario.scenario_name}': {outcome.reason}")
         else:
-            try:
-                pool_fire = run_pool_fire_screening(
-                    material, source_term, settings.pool_fire_threshold_kw_m2,
-                    confinement_mode=settings.pool_fire_confinement_mode,
-                    bund_area_m2=settings.pool_fire_bund_area_m2,
-                    bund_wall_height_m=settings.pool_fire_bund_wall_height_m,
-                    unconfined_depth_m=settings.pool_fire_unconfined_depth_m,
-                )
-            except ValueError as exc:
-                warnings.append(f"Pool fire screening failed for scenario '{scenario.scenario_name}': {exc}")
-            else:
-                if pool_fire["bund_overflow"]:
-                    warnings.append(f"Pool fire screening for scenario '{scenario.scenario_name}': the bunded release exceeds the stated bund wall height (possible overflow).")
-                mode_results["pool_fire"] = {
-                    "radius_m": pool_fire["radius_m"],
-                    "threshold_kw_m2": settings.pool_fire_threshold_kw_m2,
-                    "pool_area_m2": pool_fire["pool_area_m2"],
-                    "confinement_mode": pool_fire["confinement_mode"],
-                    "max_selected_radiation_kw_m2": pool_fire["max_selected_radiation_kw_m2"],
-                }
+            explosion = outcome.result
+            warnings.append("Explosion screening uses an integrated engineering overpressure kernel in QRA v1 and does not replace a dedicated explosion study.")
+            mode_results["explosion"] = {
+                "radius_m": explosion["radius_m"],
+                "threshold_kpa": settings.explosion_overpressure_threshold_kpa,
+                "peak_overpressure_kpa": explosion["peak_overpressure_kpa"],
+                "screening_basis": explosion["screening_basis"],
+            }
+    if "pool_fire" in scenario.consequence_modes and settings.enable_pool_fire_screening:
+        outcome = evaluate_pool_fire_outcome(
+            material, source_term, settings.pool_fire_threshold_kw_m2,
+            confinement_mode=settings.pool_fire_confinement_mode,
+            bund_area_m2=settings.pool_fire_bund_area_m2,
+            bund_wall_height_m=settings.pool_fire_bund_wall_height_m,
+            unconfined_depth_m=settings.pool_fire_unconfined_depth_m,
+        )
+        if outcome.status == "NOT_APPLICABLE":
+            warnings.append(f"Pool fire screening requested for scenario '{scenario.scenario_name}' but {outcome.reason}")
+        elif outcome.status == "FAILED":
+            warnings.append(f"Pool fire screening failed for scenario '{scenario.scenario_name}': {outcome.reason}")
+        else:
+            pool_fire = outcome.result
+            if pool_fire["bund_overflow"]:
+                warnings.append(f"Pool fire screening for scenario '{scenario.scenario_name}': the bunded release exceeds the stated bund wall height (possible overflow).")
+            mode_results["pool_fire"] = {
+                "radius_m": pool_fire["radius_m"],
+                "threshold_kw_m2": settings.pool_fire_threshold_kw_m2,
+                "pool_area_m2": pool_fire["pool_area_m2"],
+                "confinement_mode": pool_fire["confinement_mode"],
+                "max_selected_radiation_kw_m2": pool_fire["max_selected_radiation_kw_m2"],
+            }
     return {"mode_results": mode_results, "warnings": warnings}
 
 
