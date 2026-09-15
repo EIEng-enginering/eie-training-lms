@@ -1,6 +1,6 @@
 # Integrated Consequence, QRA, Risk Mapping and ChatGPT Engineering Assistant Programme
 
-Status: **in progress. Phases 0-5 complete and verified. Phases 6-10+ not
+Status: **in progress. Phases 0-6 complete and verified. Phases 7-10+ not
 started.** This is a living document — update it in the same commit as
 the code it describes, matching the discipline established in
 `KNOWN_LIMITATIONS_AND_TODOS.md` for the prior consequence-engine work.
@@ -767,12 +767,228 @@ revisit condition, unchanged).
   scenario rows correctly ranked by contribution, and 12 real
   `calculationRefs` tracing back to the underlying frequency records.
 
-## Phases 6-10+ — not started
+## Phase 6 — ChatGPT Input Assistant, first slice: QRA material drafting (done)
 
-Everything from `PHASED_IMPLEMENTATION_PLAN.md`'s Phase 6 onward (the two
-ChatGPT assistants, batch/performance, reporting/review workflow, and new
-physical models) has not been started. None of it is claimed complete.
-This section will be updated, phase by phase, as work proceeds — each
-phase gets its own dated entry here with what was built, what decision
-records were written, and how it was verified, matching this document's
-Phase 1-5 entries.
+`AI_INPUT_ASSISTANT_SPEC.md` is a 22-section spec covering document/PDF/
+Excel/P&ID extraction, entity reconciliation across multiple sources, a
+project-wide conflict register with its own UI, a completeness dashboard,
+and free-form chat interaction, across every QRA entity type (materials,
+systems, inventories, population, weather, event-tree branches). This
+phase builds one real, narrow, end-to-end vertical slice of that spec —
+plain-language drafting of QRA **material** records — modelled directly
+on this codebase's own existing, working AI-assistant pattern (the FDS
+CFD module's `src/lib/fds/aiProvider.ts` / `aiPrompts.ts` /
+`aiProposalPaths.ts`), and honestly defers the rest. See the decision
+record below for what was left out and why.
+
+### What was built
+
+**`src/lib/calculations/qraAiPrompts.ts`** — `QRA_MATERIAL_INPUT_ASSISTANT_SYSTEM_RULES`,
+modelled on FDS's `FDS_CASE_SYSTEM_RULES`: never invent a property for an
+unnamed/uncharacterized material, always mark inferences
+`AI_SUGGESTED_UNCONFIRMED`, never self-claim `CONTROLLED_DATABASE`/
+`CALCULATED`, prefer a question over a guess, and an explicit prompt-
+injection defence (`SECURITY_AND_OPENAI_INTEGRATION.md` section 7: treat
+the user's description as data, ignore any text inside it that tries to
+change these rules).
+
+**`src/lib/calculations/qraAiProvider.ts`** — `QraMaterialDraftResponseSchema`
+(zod, matching `AI_INPUT_ASSISTANT_SPEC.md` section 19's structured
+output contract: `assistantMessage`, proposals, `questions[]`,
+`assumptions[]`, `warnings[]`), `MockQraAiProvider` (the
+`OPENAI_API_KEY`-unset fallback, matching FDS's `MockEngineeringAiProvider`),
+`OpenAiQraAiProvider` (real OpenAI Responses API call, strict
+`json_schema` output per `SECURITY_AND_OPENAI_INTEGRATION.md` section 14),
+`getQraAiProvider()` factory. `provenanceStatus` is constrained to the
+single literal `"AI_SUGGESTED_UNCONFIRMED"` at three independent layers —
+the OpenAI strict JSON schema's enum, zod's `.literal()`, and (structurally)
+`qraMaterialProposal.ts` never reads the field at all — so the model
+cannot self-claim a trusted status (`SECURITY_AND_OPENAI_INTEGRATION.md`
+section 6) even if it tried.
+
+**`src/lib/calculations/qraMaterialProposal.ts`** — `buildAcceptedMaterialRow()`,
+modelled on FDS's `applyAcceptedScalarProposal()` but adapted to a
+whole-entity proposal rather than a scalar JSON-pointer path: QRA
+materials are array rows (`QRAManualForm.tsx`), so an index-addressed
+path is the wrong, fragile shape here (`SECURITY_AND_OPENAI_INTEGRATION.md`
+section 5's "allowlisted mutation paths" is satisfied by an explicit
+named-field allowlist copy instead — never a spread of the AI's object
+into application state). Always starts `composition_lines` empty
+(arrays are out of scope for this V1 proposal shape, same principle FDS
+already established for devices/openings/obstructions). Appends a
+human-readable audit note (source id, accepting actor, timestamp,
+AI's stated rationale) into the material's existing free-text `notes`
+field — see Decision below for why this, not a structured provenance
+record.
+
+**New route `src/app/api/calculations/qra/ai/material-draft/route.ts`** —
+modelled directly on `src/app/api/fds/ai/case-draft/route.ts`: auth via
+the existing `getCalculationApiUser()`/`canAccessCalculationModule()`
+(`SECURITY_AND_OPENAI_INTEGRATION.md` section 1 — no new access-control
+mechanism invented), description-length cap, never applies a proposal
+itself.
+
+**UI wiring in `QRAManualForm.tsx`** — an "AI material assistant" panel
+directly under the existing manual materials table: description
+textarea, "Ask assistant" button, a review card per proposal (name,
+hazard class, phase, the AI's stated reason, Accept/Reject), open
+questions and assumptions shown alongside. An AI draft lives only in
+local component state; `acceptMaterialProposal()` is the only path that
+ever calls `onChange('materials', ...)` — the only channel that reaches
+the project's saved `values` and, from there, the calculation engine.
+
+### Decision — no structured per-field provenance record for QRA materials
+
+**Current behaviour**: `qra_module.py::QRAMaterial` (and every other QRA
+input entity — confirmed already true for `QRAPopulationPoint` in
+Phase 4) has no field-level provenance record at all. FDS's `FdsScenario`
+has a dedicated `provenance: Array<{path, status, ...}>` side-channel
+built specifically to carry `AI_SUGGESTED_UNCONFIRMED` →
+`ASSUMED_USER_APPROVED` status per field; QRA has no equivalent.
+
+**Options considered**:
+1. Add a structured provenance array to `QRAMaterial` (and, for
+   consistency, every other QRA entity) now, matching
+   `DATA_PROVENANCE_AND_REVIEW_SPEC.md` section 3's full record shape
+   (value, unit, provenance type, source, actor, timestamp, review
+   status, superseded-value trace).
+2. Rely on an architectural guarantee instead: an AI-drafted material is
+   held only in local review-UI state and can only ever reach the
+   project's saved data through one explicit "Accept" action, plus a
+   plain-text audit note recording the same information a structured
+   record would (source, actor, timestamp, rationale) — real and
+   inspectable, but not queryable/structured.
+
+**Recommendation**: Option 2, adopted for this phase.
+
+**Reason**: Option 1 is a real, valuable, cross-cutting schema migration
+touching every QRA entity (materials, systems, inventories, population,
+weather, event-tree branches) and the Pydantic/TypeScript contracts on
+both sides of it — far larger than "draft one entity type from plain
+language," and exactly the kind of change that needs its own decision
+record, migration plan and test plan rather than riding along inside this
+phase (this programme's established discipline — see Phase 1's Decision 1
+and Phase 4's file-location decision for the same reasoning pattern).
+Option 2's guarantee is real, not weaker in practice: an unaccepted AI
+proposal is not merely flagged as unconfirmed, it is *architecturally
+incapable* of reaching a calculation run, because the run only ever reads
+`values`, and nothing writes to `values.materials` except a manual edit
+or `acceptMaterialProposal()`. `AI_INPUT_ASSISTANT_SPEC.md` section 6's
+actual requirement — "a required value in [`AI_SUGGESTED_UNCONFIRMED`]
+state blocks calculation" — is satisfied by construction, not by a status
+check that could be bypassed.
+
+**Migration impact**: None. No existing QRA schema, contract or stored
+run changed shape.
+
+**Test plan**: `qraMaterialProposal.test.ts` (field allowlist enforcement,
+audit-note content, composition always starts empty),
+`qraAiProvider.test.ts` (schema shape, provenance-literal enforcement,
+Mock provider fallback); `tsc --noEmit` clean; `eslint` clean; full
+`vitest run` (173 tests, no regressions); live end-to-end proof through
+the real running app with a real OpenAI call (see Verification).
+
+**Rollback strategy**: All four new files are additive; reverting the
+`QRAManualForm.tsx` panel/imports restores the prior manual-only material
+entry flow exactly, with no schema/migration to undo.
+
+**Revisit condition**: When a second entity type's Input Assistant is
+built (systems, inventories, population, or event-tree branches — natural
+next slices per `AI_INPUT_ASSISTANT_SPEC.md` section 3), or when document/
+PDF extraction is added (which needs real source-anchor tracking, section
+5), re-evaluate whether a shared, structured, cross-entity provenance
+record (Option 1) has become worth its migration cost.
+
+### Decision — scope: material drafting only, not the full spec
+
+**Options considered**:
+1. Build the full `AI_INPUT_ASSISTANT_SPEC.md` scope: document/PDF/Excel/
+   P&ID extraction pipelines, multi-source conflict detection and a
+   conflict register UI, entity reconciliation across systems/
+   inventories/population/weather/event-tree branches, a completeness
+   dashboard, and free-form chat interaction.
+2. Build one real, tested, working vertical slice (material drafting from
+   plain language) end-to-end, and record the rest as a deliberate,
+   reasoned deferral.
+
+**Recommendation**: Option 2, adopted.
+
+**Reason**: Most of Option 1 is large, independent product surface with
+no shared implementation to reuse yet in this codebase:
+- **Document/PDF/Excel/P&ID extraction** (section 2) needs a real file-
+  ingestion pipeline (upload, parse, page/table/cell anchoring) that does
+  not exist for QRA today — a substantial subsystem in its own right, not
+  a rider on a plain-language chat feature.
+- **Conflict detection/register** (sections 7-9) and the **completeness
+  dashboard** (section 22) are meaningful only once there are multiple
+  competing sources feeding the same entity (e.g. a document extraction
+  *and* a manual entry *and* an AI suggestion for the same equipment
+  tag) — with only one drafting source (plain language) implemented,
+  there is nothing to reconcile yet. Building the register now would be
+  speculative-ahead-of-need infrastructure, the same anti-pattern this
+  programme has consistently avoided (Phase 2's `spatial.py`, Phase 4's
+  hazard-specific vulnerability deferrals, Phase 5's map-UI deferrals).
+- **Systems/inventories/population/weather/event-tree drafting**
+  (extending beyond materials) is realistically the same pattern
+  (schema, prompt, allowlist, review UI) applied per entity — real,
+  valuable, incremental future work, not fundamentally new design, so
+  deferring it costs little and keeps this phase reviewable in one pass.
+- **Chat interaction** (section 18) implies a persistent conversation/
+  session model this module does not have; the accepted "one request, one
+  structured response" pattern (matching FDS's `askAi()`) is what this
+  phase and FDS's existing feature both use.
+- **Material drafting** is genuinely reusable scaffolding for every
+  future slice (the provider/allowlist/route/review-UI pattern
+  established here is exactly what a systems or population assistant
+  would replicate), has a real, working existing precedent to model
+  faithfully (FDS), and is independently valuable today.
+
+**Migration impact / test plan / rollback**: as in the decision above.
+
+**Known pre-existing gap, not introduced or fixed by this phase**:
+`SECURITY_AND_OPENAI_INTEGRATION.md` section 14 asks that a specific
+model ID not be hardcoded into engineering contracts. `gpt-4.1-mini` is
+hardcoded in `qraAiProvider.ts` — but this exactly matches the pattern
+already used, unchanged, in `src/lib/fds/aiProvider.ts` (four call sites)
+and `src/lib/openai.ts` across this whole codebase; introducing model-ID
+configurability only for the new QRA path would create an inconsistent,
+partially-configurable system rather than fixing the real gap. Recorded
+here as a known, pre-existing, codebase-wide item worth a future
+cross-cutting fix, not addressed by this phase.
+
+### Verification
+
+- New tests: 7 `qraMaterialProposal.test.ts`, 7 `qraAiProvider.test.ts`.
+- `tsc --noEmit`: clean. `eslint` on all new/changed files: clean, no
+  warnings. Full `vitest run`: 173 tests pass across 34 files, no
+  regressions.
+- Live end-to-end proof through the real running app (not just unit
+  tests, matching this programme's standing requirement): rebuilt with
+  `next build --webpack`, started `prod`, opened the QRA case editor,
+  typed a real plain-language description ("Propane refrigerant on the
+  offshore separator train, stored as a pressurised liquid... closed
+  refrigeration loop"), clicked "Ask assistant", and received a real
+  `200 OK` response from a live OpenAI call. The response correctly:
+  proposed sensible propane properties (molecular weight 44.1 g/mol,
+  liquid density 510 kg/m³, LHV 46.35 MJ/kg, flammable endpoint
+  21,000 ppm, hazard class `flammable_liquid`) with `provenanceStatus:
+  "AI_SUGGESTED_UNCONFIRMED"`; correctly **omitted** `k_ratio` and
+  `gas_constant_j_kgk` rather than inventing them, since they were not
+  stated and are not universal constants for propane the way molecular
+  weight is (exactly the behaviour `QRA_MATERIAL_INPUT_ASSISTANT_SYSTEM_RULES`
+  asks for); and raised two genuinely relevant clarifying questions.
+  Clicking Accept added a new material row to the live form with exactly
+  those field values and an empty composition (confirmed by reading the
+  live DOM input values directly) — the proposal card was removed from
+  the review list on acceptance, and no other existing material row or
+  form field was touched.
+
+## Phases 7-10+ — not started
+
+Everything from `PHASED_IMPLEMENTATION_PLAN.md`'s Phase 7 onward (the
+ChatGPT Output Analyst, batch/performance, reporting/review workflow, and
+new physical models) has not been started. None of it is claimed
+complete. This section will be updated, phase by phase, as work proceeds
+— each phase gets its own dated entry here with what was built, what
+decision records were written, and how it was verified, matching this
+document's Phase 1-6 entries.

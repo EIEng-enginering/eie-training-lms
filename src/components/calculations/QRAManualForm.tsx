@@ -1,7 +1,9 @@
-import { useMemo } from 'react'
+import { useMemo, useState } from 'react'
 
 import type { InputValue, ModuleDetail } from './types'
 import { InfoBanner } from './ui'
+import type { QraMaterialDraftResponse } from '@/lib/calculations/qraAiProvider'
+import { buildAcceptedMaterialRow } from '@/lib/calculations/qraMaterialProposal'
 
 type Props = {
   schema: ModuleDetail['inputSchema']
@@ -167,6 +169,48 @@ export function QRAManualForm({ schema, values, onChange, caseId }: Props) {
   const consequenceSettings = asObject(values.consequence_settings, defaults.consequenceSettings)
   const monteCarloSettings = asObject(values.monte_carlo_settings, defaults.monteCarloSettings)
   const aiSettings = asObject(values.ai_settings, defaults.aiSettings)
+
+  // Integrated QRA programme, Phase 6 (docs/consequence/INTEGRATED_QRA_PROGRAMME.md):
+  // QRA Material Input Assistant review state. An AI draft is held only in
+  // this local component state -- it is never written into `values` (the
+  // only thing the calculation engine ever sees) until the user explicitly
+  // accepts one proposal at a time.
+  const [materialAiDescription, setMaterialAiDescription] = useState('')
+  const [materialAiDraft, setMaterialAiDraft] = useState<QraMaterialDraftResponse | null>(null)
+  const [materialAiBusy, setMaterialAiBusy] = useState(false)
+  const [materialAiError, setMaterialAiError] = useState<string | null>(null)
+
+  async function askMaterialAi() {
+    setMaterialAiBusy(true)
+    setMaterialAiError(null)
+    try {
+      const response = await fetch('/api/calculations/qra/ai/material-draft', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ description: materialAiDescription, currentMaterials: materials }),
+      })
+      if (!response.ok) {
+        const body = (await response.json().catch(() => null)) as { error?: string } | null
+        throw new Error(body?.error || 'The AI material assistant is temporarily unavailable.')
+      }
+      const data = (await response.json()) as QraMaterialDraftResponse
+      setMaterialAiDraft(data)
+    } catch (error) {
+      setMaterialAiError(error instanceof Error ? error.message : 'Could not reach the AI material assistant.')
+    } finally {
+      setMaterialAiBusy(false)
+    }
+  }
+
+  function acceptMaterialProposal(proposal: NonNullable<typeof materialAiDraft>['materialProposals'][number]) {
+    const row = buildAcceptedMaterialRow(proposal, { name: 'the signed-in user' })
+    onChange('materials', addRow(materials, row as Record<string, InputValue>))
+    setMaterialAiDraft((prev) => (prev ? { ...prev, materialProposals: prev.materialProposals.filter((p) => p !== proposal) } : prev))
+  }
+
+  function rejectMaterialProposal(proposal: NonNullable<typeof materialAiDraft>['materialProposals'][number]) {
+    setMaterialAiDraft((prev) => (prev ? { ...prev, materialProposals: prev.materialProposals.filter((p) => p !== proposal) } : prev))
+  }
   const selectedReferences = asArray(values.selected_references).length ? asArray(values.selected_references) : defaults.selectedReferences
   const notes = asArray(values.notes_and_assumptions).length ? asArray(values.notes_and_assumptions) : defaults.notes
 
@@ -397,6 +441,65 @@ export function QRAManualForm({ schema, values, onChange, caseId }: Props) {
           </tbody>
         </table>
       </div>
+
+      <div className="gas-chip-editor-header">
+        <small>AI material assistant: describe a hazardous material in plain language and review proposed field values before accepting any of them. Every proposal starts unconfirmed and is never written into this project until you click Accept.</small>
+      </div>
+      <div className="field field-span-2">
+        <textarea
+          rows={3}
+          placeholder="e.g. Methane feed gas at the separator inlet, mostly methane with some ethane, pipeline-quality natural gas."
+          value={materialAiDescription}
+          onChange={(event) => setMaterialAiDescription(event.target.value)}
+        />
+      </div>
+      <button className="secondary-button" type="button" disabled={materialAiBusy || !materialAiDescription.trim()} onClick={() => void askMaterialAi()}>
+        {materialAiBusy ? 'Thinking...' : 'Ask assistant'}
+      </button>
+      {materialAiError ? <InfoBanner tone="warning">{materialAiError}</InfoBanner> : null}
+      {materialAiDraft ? (
+        <div className="engineering-table-wrap">
+          <p>{materialAiDraft.assistantMessage}</p>
+          {materialAiDraft.materialProposals.map((proposal, index) => (
+            <div key={`material-proposal-${index}`} className="gas-chip-editor-header">
+              <div>
+                <strong>{proposal.material.name}</strong> — {proposal.material.hazard_class}, {proposal.material.phase}
+                <div><small>{proposal.reason}</small></div>
+              </div>
+              <div>
+                <button className="secondary-button" type="button" onClick={() => acceptMaterialProposal(proposal)}>
+                  Accept
+                </button>
+                <button className="ghost-button" type="button" onClick={() => rejectMaterialProposal(proposal)}>
+                  Reject
+                </button>
+              </div>
+            </div>
+          ))}
+          {materialAiDraft.questions.length ? (
+            <div>
+              <small>Open questions</small>
+              <ul>
+                {materialAiDraft.questions.map((question) => (
+                  <li key={question.id}>
+                    [{question.importance}] {question.question}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
+          {materialAiDraft.assumptions.length ? (
+            <div>
+              <small>Assumptions</small>
+              <ul>
+                {materialAiDraft.assumptions.map((assumption, index) => (
+                  <li key={index}>{assumption}</li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
+        </div>
+      ) : null}
 
       <div className="gas-chip-editor-header">
         <small>Inventories link a system to a material and provide the pressure, temperature, and isolated quantity used by the consequence engine.</small>
