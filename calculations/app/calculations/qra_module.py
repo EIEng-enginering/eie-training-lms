@@ -13,10 +13,12 @@ from pydantic import BaseModel, Field, ValidationError, model_validator
 
 from .base import CalculationModule
 from .consequence.screening_kernels import (
+    CONFINEMENT_MODES,
     estimate_source_term,
     run_dispersion_screening,
     run_explosion_screening,
     run_jet_fire_screening,
+    run_pool_fire_screening,
 )
 from .leak_frequency_parts_count import (
     DEFAULT_BASIS_KEY,
@@ -56,6 +58,7 @@ APPROVED_REFERENCE_CODE = "REF-IOGP-434-01"
 GRID_CONTOUR_LEVELS = [1e-6, 1e-5, 1e-4, 1e-3]
 JET_FIRE_THRESHOLD_DEFAULT = 12.5
 EXPLOSION_THRESHOLD_DEFAULT = 7.0
+POOL_FIRE_THRESHOLD_DEFAULT = 12.5
 
 
 def now_iso() -> str:
@@ -275,10 +278,16 @@ def default_payload_dict() -> dict[str, Any]:
             "enable_jet_fire": True,
             "enable_explosion_screening": True,
             "enable_toxic_screening": False,
+            "enable_pool_fire_screening": False,
             "target_flammable_concentration_ppm": 25000.0,
             "jet_fire_threshold_kw_m2": 12.5,
             "explosion_overpressure_threshold_kpa": 7.0,
             "explosion_damage_radius_factor": 0.45,
+            "pool_fire_threshold_kw_m2": 12.5,
+            "pool_fire_confinement_mode": "",
+            "pool_fire_bund_area_m2": None,
+            "pool_fire_bund_wall_height_m": None,
+            "pool_fire_unconfined_depth_m": None,
             "toxic_endpoint_ppm_override": None,
             "occupancy_factor_default": 0.35,
         },
@@ -514,10 +523,25 @@ class QRAConsequenceSettings(BaseModel):
     enable_jet_fire: bool = True
     enable_explosion_screening: bool = True
     enable_toxic_screening: bool = False
+    # Off by default, unlike the other three modes -- pool fire needs a
+    # confinement basis (pool_fire_confinement_mode) with no sensible
+    # default (docs/consequence/POOL_FORMATION_MODEL_SCOPE.md, Decision 2),
+    # so enabling it silently with nothing configured would just produce a
+    # warning every run rather than a useful result.
+    enable_pool_fire_screening: bool = False
     target_flammable_concentration_ppm: float = 25000.0
     jet_fire_threshold_kw_m2: float = JET_FIRE_THRESHOLD_DEFAULT
     explosion_overpressure_threshold_kpa: float = EXPLOSION_THRESHOLD_DEFAULT
     explosion_damage_radius_factor: float = 0.45
+    pool_fire_threshold_kw_m2: float = POOL_FIRE_THRESHOLD_DEFAULT
+    # "" means not configured -- must be "bunded" or "unconfined"
+    # (consequence.screening_kernels.CONFINEMENT_MODES) before pool-fire
+    # screening can run for any scenario, even with enable_pool_fire_screening
+    # = True.
+    pool_fire_confinement_mode: str = ""
+    pool_fire_bund_area_m2: float | None = None
+    pool_fire_bund_wall_height_m: float | None = None
+    pool_fire_unconfined_depth_m: float | None = None
     toxic_endpoint_ppm_override: float | None = None
     occupancy_factor_default: float = 0.35
 
@@ -827,6 +851,39 @@ def _evaluate_scenario_modes(
             "peak_overpressure_kpa": explosion["peak_overpressure_kpa"],
             "screening_basis": explosion["screening_basis"],
         }
+    if "pool_fire" in scenario.consequence_modes and settings.enable_pool_fire_screening:
+        if source_term.get("regime") != "liquid":
+            warnings.append(
+                f"Pool fire screening requested for scenario '{scenario.scenario_name}' but the source term "
+                f"regime is {source_term.get('regime')!r}, not liquid -- skipped."
+            )
+        elif settings.pool_fire_confinement_mode not in CONFINEMENT_MODES:
+            warnings.append(
+                f"Pool fire screening requested for scenario '{scenario.scenario_name}' but "
+                "consequence_settings.pool_fire_confinement_mode is not set to 'bunded' or 'unconfined' -- skipped "
+                "(see docs/consequence/POOL_FORMATION_MODEL_SCOPE.md)."
+            )
+        else:
+            try:
+                pool_fire = run_pool_fire_screening(
+                    material, source_term, settings.pool_fire_threshold_kw_m2,
+                    confinement_mode=settings.pool_fire_confinement_mode,
+                    bund_area_m2=settings.pool_fire_bund_area_m2,
+                    bund_wall_height_m=settings.pool_fire_bund_wall_height_m,
+                    unconfined_depth_m=settings.pool_fire_unconfined_depth_m,
+                )
+            except ValueError as exc:
+                warnings.append(f"Pool fire screening failed for scenario '{scenario.scenario_name}': {exc}")
+            else:
+                if pool_fire["bund_overflow"]:
+                    warnings.append(f"Pool fire screening for scenario '{scenario.scenario_name}': the bunded release exceeds the stated bund wall height (possible overflow).")
+                mode_results["pool_fire"] = {
+                    "radius_m": pool_fire["radius_m"],
+                    "threshold_kw_m2": settings.pool_fire_threshold_kw_m2,
+                    "pool_area_m2": pool_fire["pool_area_m2"],
+                    "confinement_mode": pool_fire["confinement_mode"],
+                    "max_selected_radiation_kw_m2": pool_fire["max_selected_radiation_kw_m2"],
+                }
     return {"mode_results": mode_results, "warnings": warnings}
 
 

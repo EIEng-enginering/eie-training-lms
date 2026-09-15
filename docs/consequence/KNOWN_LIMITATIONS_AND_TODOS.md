@@ -1,7 +1,7 @@
 # Consequence Modelling Engine — Known Limitations and TODOs
 
 Honest status as of Phase 1 (release-flow → gas-dispersion/jet-fire) plus
-seven follow-up passes: (1) `qra_module.py`'s gas-phase source-term bypass
+eight follow-up passes: (1) `qra_module.py`'s gas-phase source-term bypass
 fix, (2) extracting a shared `consequence/screening_kernels.py` so
 `fire_explosion_study_module.py` no longer depends on `qra_module.py`'s
 private functions — which also surfaced and fixed a real, pre-existing
@@ -11,10 +11,13 @@ jet-fire mass-flow bug shared by both modules, (3) changing
 `jet-fire-radiation`'s internal screening-orifice duplicate rather than
 remove it, (5) adding `consequence` to `portal-catalogue.ts`'s browse
 grid, (6) a real third edge: `release-flow-rates → poolFire`, backed by a
-new `estimate_pool_formation()` kernel, and (7) closing two gaps a
-self-audit found in pass 6's own work: the `poolFire` edge wasn't
-registered in the typed mapping table, and its `pool_area_m2` didn't
-support case overrides the way every other mapped value does (see below).
+new `estimate_pool_formation()` kernel, (7) closing two gaps a self-audit
+found in pass 6's own work: the `poolFire` edge wasn't registered in the
+typed mapping table, and its `pool_area_m2` didn't support case overrides
+the way every other mapped value does, and (8) giving `qra_module.py` and
+`fire_explosion_study_module.py` their own pool-fire consequence mode,
+reusing the same shared kernel rather than a third independent
+implementation (see below).
 Read alongside `EXISTING_MODULE_AUDIT.md` (what was found) and
 `ARCHITECTURE.md` (what was designed and why). Nothing in this file should
 be treated as "will be fixed automatically" — each item needs deliberate
@@ -193,11 +196,10 @@ scenario (10 mm assumed depth) completed with a real mass-balance
 
 **Still explicitly out of scope, matching the scoping document's own
 non-goals**: no time-dependent spreading dynamics, no burn-rate-limited
-pool growth, no wind-driven elongation, no sloped-terrain modelling; QRA
-and Fire and Explosion Study still have no pool-fire consequence mode of
-their own (only the orchestrator gained one — extending those two modules
-is a separate, not-yet-requested follow-up); still no generic DAG/plugin
-execution framework.
+pool growth, no wind-driven elongation, no sloped-terrain modelling; still
+no generic DAG/plugin execution framework. (QRA and Fire and Explosion
+Study gaining their own pool-fire mode, named here as a deferred
+follow-up when this pass landed, is now done — see follow-up pass 8.)
 
 **Follow-up pass 7**: a self-audit against the development prompt (§12,
 §25) found two real gaps in pass 6's own `poolFire` edge, both fixed here.
@@ -235,6 +237,77 @@ the original mass-balance calculation (`122.81 m²`) under `supersedes`,
 not erased.
 
 Full suite (59 tests, 4 new) and `preflight.py` pass.
+
+**Follow-up pass 8**: `qra_module.py` and `fire_explosion_study_module.py`
+both gain a `pool_fire` consequence mode, reusing a new
+`consequence/screening_kernels.py::run_pool_fire_screening()` kernel
+rather than a third independent implementation — the same discipline as
+every other consequence mode both modules already share
+(`run_dispersion_screening`, `run_jet_fire_screening`,
+`run_explosion_screening`).
+
+`estimate_source_term()` now also reports `density_kg_m3` (only ever
+populated for a liquid-phase source term — the density already computed
+internally for the `liquid_discharge()` call, simply exposed rather than
+re-derived by every caller). `run_pool_fire_screening()` raises `ValueError`
+for a gas/two-phase source term (`density_kg_m3` absent) rather than
+producing a meaningless pool, delegates the actual area/depth calculation
+to `estimate_pool_formation()` (unchanged, the same kernel
+`consequence_scenario_module.py`'s `poolFire` edge uses), then calls
+`run_engine("pool-fire-thermal-radiation", ...)` with
+`pool_shape="equivalent_area"` and the computed `pool_area_m2`.
+
+Threshold-to-radius resolution reuses `pool-fire-thermal-radiation`'s own
+2D wind-tilted contour search (`people_criterion_set="people_user"` with
+one caller-supplied level) rather than reimplementing it — `radius_m` is
+the maximum distance across that contour's polyline, a conservative
+envelope since the AGA/Thomas tilt correlation makes the flame (and
+therefore the contour) asymmetric downwind, not a circle. Fuel selection
+matches follow-up item 4's precedent for jet-fire's screening_orifice:
+the module's own validated, locked `"diesel_large_pool"` burning-rate
+model (NISTIR 6546) is used regardless of the material's real identity,
+since neither `QRAMaterial` nor `HazardousMaterial` carry burning-flux or
+Babrauskas constants — only `heat_of_combustion_kJ_kg` is overridden from
+the material's `lower_heating_value_mj_kg` when known. An honest,
+pre-existing-pattern limitation, not a new one: a non-diesel liquid's
+burning flux is still screened using the diesel correlation.
+
+Both modules' wiring mirrors their existing per-mode pattern exactly:
+`QRAConsequenceSettings` gained `enable_pool_fire_screening` (default
+`False`, unlike the other three modes — pool fire needs a confinement
+basis with no sensible default, so enabling it with nothing configured
+would just warn every run) plus `pool_fire_threshold_kw_m2` and the same
+four confinement fields `ConsequenceScenarioModule`'s `pool_overrides`
+already has; `FireExplosionScenario` gained the identical five fields
+directly (matching its existing `jet_fire_threshold_kw_m2`/
+`explosion_overpressure_threshold_kpa` per-scenario pattern), and
+`"pool_fire"` was added to `VALID_CONSEQUENCE_MODES`. A non-liquid source
+term or an unconfigured `confinement_mode` produces a warning, not a
+crash or a silently-skipped mode — matching this codebase's established
+"never fake missing capability, never crash the whole scenario for one
+mode" discipline. `qra_module.py`'s `_dominant_radius()`/
+`_individual_vulnerability_by_mode()` needed **zero changes** — both were
+already generic over `mode_results`, confirmed by
+`test_pool_fire_participates_in_dominant_radius_like_every_other_mode`.
+`fire_explosion_study_module.py` needed the usual per-mode plumbing
+(`pool_fire_result` in the results template, a `pool_fire_rows` list
+alongside `dispersion_rows`/`jet_fire_rows`/`explosion_rows`, the matching
+summary-card/metric/log-line additions, `export_context()`) since that
+module's row/summary construction isn't as generic as QRA's.
+
+13 new tests (6 for `run_pool_fire_screening()` — both confinement modes,
+a stricter threshold never giving a smaller radius, gas-phase rejection,
+invalid confinement mode; 7 for QRA's mode wiring; 6 for Fire and
+Explosion Study's) plus regression coverage that `estimate_source_term()`'s
+new `density_kg_m3` field didn't change any existing behavior. Full suite
+(78 tests) and `preflight.py` pass. Verified end-to-end through the real
+running app: a QRA scenario with a liquid material and bunded pool-fire
+screening enabled produced a real `pool_fire` consequence result
+(`pool_area_m2=40`, `radius_m≈15.4`) alongside its existing `jet_fire`
+result for the same scenario; a Fire and Explosion Study scenario with
+unconfined pool-fire screening produced a real result
+(`pool_area_m2≈157`, `radius_m≈24.6`) and correctly became the scenario's
+`dominant_mode`.
 
 ## Explicit non-goals this phase, per the development prompt's own scope
 
@@ -346,11 +419,11 @@ Full suite (59 tests, 4 new) and `preflight.py` pass.
    `estimate_pool_formation()` kernel, `pool_overrides` field, hand-wired
    `_run_pool_fire_node()`. The generic DAG/plugin question this item
    itself raised is still answered "no" — three hand-wired edges doesn't
-   meet that bar. **Still not done, deliberately separate follow-ups**:
-   QRA and Fire and Explosion Study still have no pool-fire consequence
-   mode of their own (only the orchestrator gained one); no
-   time-dependent spreading dynamics (explicit non-goal of the scoping
-   document, not a gap to close later without a fresh decision).
+   meet that bar. QRA and Fire and Explosion Study gaining their own
+   pool-fire mode, named here as a deferred follow-up, is now **done**
+   too (follow-up pass 8, above). **Still not done**: no time-dependent
+   spreading dynamics (explicit non-goal of the scoping document, not a
+   gap to close later without a fresh decision).
 4. ~~Decide whether `jet-fire-radiation`'s internal
    `_screening_orifice_estimate()` duplicate should be removed~~ —
    **decided: kept, not removed.** `jet-fire-radiation` is registered as

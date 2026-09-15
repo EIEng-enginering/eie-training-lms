@@ -26,6 +26,7 @@ from typing import Any, Protocol, runtime_checkable
 
 from ..gas_dispersion_screening import GasDispersionScreeningModule
 from ..jet_fire_radiation import JetFireRadiationModule
+from ..pool_fire_thermal_radiation import PoolFireThermalRadiationModule
 from ..engine import EngineExecutionError, run_engine, schema_defaults
 
 
@@ -148,6 +149,7 @@ def estimate_source_term(
     p2 = 101325.0
     cd = 0.62
     phase = (material.phase or "gas").lower()
+    density_kg_m3: float | None = None
 
     if "liquid" in phase:
         from ..release_flow_rates import FlowCalculator, ScreeningThermo
@@ -158,6 +160,7 @@ def estimate_source_term(
         rho = getattr(material, "liquid_density_kg_m3", None) or 650.0
         result = flow.liquid_discharge(pressure_pa, p2, hole_m, cd, rho)
         regime = "liquid"
+        density_kg_m3 = rho
     else:
         from ..release_flow_rates import ReleaseFlowRatesModule
 
@@ -198,6 +201,15 @@ def estimate_source_term(
         "inventory_kg": inventory_kg,
         "release_duration_s": release_duration_s,
         "regime": regime,
+        # Only ever populated for a liquid-phase source term (the density
+        # used for the liquid_discharge() calculation above) -- None for
+        # gas/two-phase regimes, since pool formation only ever applies to
+        # a clean liquid release (consequence/screening_kernels.py's
+        # run_pool_fire_screening(), consequence_scenario_module.py's
+        # poolFire edge). Added so a caller doesn't have to re-derive or
+        # re-read the material's liquid_density_kg_m3 fallback a second
+        # time just to call estimate_pool_formation().
+        "density_kg_m3": density_kg_m3,
     }
 
 
@@ -429,4 +441,107 @@ def estimate_pool_formation(
         "density_kg_m3": density_kg_m3,
         "bund_overflow": bund_overflow,
         "note": note,
+    }
+
+
+def run_pool_fire_screening(
+    material: ScreeningMaterial,
+    source_term: dict[str, Any],
+    threshold_kw_m2: float,
+    *,
+    confinement_mode: str,
+    bund_area_m2: float | None = None,
+    bund_wall_height_m: float | None = None,
+    unconfined_depth_m: float | None = None,
+) -> dict[str, Any]:
+    """Pool-fire consequence screening for a liquid-phase source term --
+    the same kernel consequence_scenario_module.py's poolFire edge uses,
+    now also callable by qra_module.py and fire_explosion_study_module.py
+    (docs/consequence/KNOWN_LIMITATIONS_AND_TODOS.md follow-up: give QRA
+    and Fire and Explosion Study a pool-fire mode too, instead of only the
+    orchestrator having one).
+
+    Requires source_term["density_kg_m3"] (only ever set by
+    estimate_source_term() for a liquid-phase release) -- raises ValueError
+    for a gas/two-phase source term rather than silently producing a
+    meaningless pool, exactly like estimate_pool_formation() itself raises
+    rather than guessing a confinement basis.
+
+    Fuel selection deliberately matches the follow-up item 4 decision for
+    jet-fire's screening_orifice: pool-fire-thermal-radiation's own
+    validated, locked "diesel_large_pool" burning-rate model (NISTIR 6546)
+    is used regardless of the material's actual identity, since neither
+    QRAMaterial nor HazardousMaterial carry the burning-flux or Babrauskas
+    constants "user_fuel" mode would need -- only heat_of_combustion_kJ_kg
+    is overridden from the material's own lower_heating_value_mj_kg when
+    known (pool-fire-thermal-radiation allows overriding heat of
+    combustion even while material_id stays "diesel"). This is an honest,
+    pre-existing-pattern limitation, not a new one: a non-diesel liquid's
+    burning flux is still screened using the diesel correlation.
+
+    threshold_kw_m2 is resolved to a radius via people_criterion_set=
+    "people_user" with a single custom level -- pool-fire-thermal-
+    radiation's own 2D wind-tilted contour search
+    (`contour_rays()`/`resolve_people_set()`), not a re-implementation of
+    it. The reported radius_m is the maximum distance from the pool centre
+    across that contour's polyline (a conservative envelope, since the
+    AGA/Thomas tilt correlation makes the flame -- and therefore the
+    contour -- asymmetric downwind, not a circle).
+    """
+    density_kg_m3 = source_term.get("density_kg_m3")
+    if not density_kg_m3 or density_kg_m3 <= 0.0:
+        raise ValueError(
+            "Pool-fire screening requires a liquid-phase source term with a known density "
+            "(source_term['density_kg_m3'] is only set by estimate_source_term() for a liquid regime)."
+        )
+
+    formation = estimate_pool_formation(
+        released_mass_kg=source_term["released_mass_kg"],
+        density_kg_m3=density_kg_m3,
+        confinement_mode=confinement_mode,
+        bund_area_m2=bund_area_m2,
+        bund_wall_height_m=bund_wall_height_m,
+        unconfined_depth_m=unconfined_depth_m,
+    )
+
+    defaults = schema_defaults(PoolFireThermalRadiationModule())
+    payload = dict(defaults)
+    payload.update(
+        {
+            "case_name": f"Consequence pool fire - {material.name}",
+            "pool_shape": "equivalent_area",
+            "pool_area_m2": formation["pool_area_m2"],
+            "heat_of_combustion_kJ_kg": (material.lower_heating_value_mj_kg or 42.8) * 1000.0,
+            "people_criterion_set": "people_user",
+            "people_user_levels": [
+                {
+                    "level_kW_m2": threshold_kw_m2,
+                    "name": "Consequence screening threshold",
+                    "source_note": "Caller-supplied consequence screening threshold, not a portal default.",
+                }
+            ],
+        }
+    )
+    try:
+        engine_result = run_engine("pool-fire-thermal-radiation", payload, actor_name="Consequence screening kernel", node_id="poolFire")
+    except EngineExecutionError as exc:
+        raise ValueError(f"pool-fire-thermal-radiation failed: {exc.error}") from exc
+    result = engine_result.outputs
+
+    radius = 0.0
+    for contour in result.get("contours") or []:
+        polyline = contour.get("polyline_xy_m") or []
+        for x, y in polyline:
+            radius = max(radius, math.hypot(x, y))
+
+    metrics = result.get("metrics") or {}
+    return {
+        "pool_area_m2": formation["pool_area_m2"],
+        "pool_depth_m": formation["pool_depth_m"],
+        "confinement_mode": confinement_mode,
+        "bund_overflow": formation["bund_overflow"],
+        "diameter_used_m": safe_float(result.get("diameter_used_m")) or 0.0,
+        "radius_m": radius,
+        "max_selected_radiation_kw_m2": safe_float(metrics.get("primary_q_incident_kW_m2")) or 0.0,
+        "raw_result": result,
     }
