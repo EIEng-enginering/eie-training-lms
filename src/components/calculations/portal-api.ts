@@ -81,6 +81,17 @@ export const api = {
   },
 
   /**
+   * Integrated QRA report (Integrated QRA programme, Phase 9 --
+   * docs/consequence/INTEGRATED_QRA_PROGRAMME.md). Assembles an
+   * already-completed run's stored, deterministic output into a
+   * structured report -- never recalculates anything.
+   */
+  async getQraReport(runId: number | string): Promise<Record<string, unknown>> {
+    const response = await fetch(`/api/calculations/qra/report/${runId}`, { cache: "no-store" });
+    return readJson(response);
+  },
+
+  /**
    * QRA Output Analyst (Integrated QRA programme, Phase 7 --
    * docs/consequence/INTEGRATED_QRA_PROGRAMME.md). The AI never
    * recomputes the run; this only requests a grounded, advisory

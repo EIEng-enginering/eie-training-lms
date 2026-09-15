@@ -1,6 +1,6 @@
 # Integrated Consequence, QRA, Risk Mapping and ChatGPT Engineering Assistant Programme
 
-Status: **in progress. Phases 0-8 complete and verified. Phases 9-10+ not
+Status: **in progress. Phases 0-9 complete and verified. Phase 10+ not
 started.** This is a living document — update it in the same commit as
 the code it describes, matching the discipline established in
 `KNOWN_LIMITATIONS_AND_TODOS.md` for the prior consequence-engine work.
@@ -1329,11 +1329,218 @@ existing first).
   120×120 concentration grid to 120, pinned by a dedicated regression
   test so a future change cannot silently reintroduce the redundancy.
 
-## Phases 9-10+ — not started
+## Phase 9 — Reporting/review workflow, first slice: an integrated QRA report with real signoff gating (done)
 
-Everything from `PHASED_IMPLEMENTATION_PLAN.md`'s Phase 9 onward
-(reporting/review workflow and new physical models) has not been
-started. None of it is claimed complete. This section will be updated,
-phase by phase, as work proceeds — each phase gets its own dated entry
-here with what was built, what decision records were written, and how it
-was verified, matching this document's Phase 1-8 entries.
+`PHASED_IMPLEMENTATION_PLAN.md`'s Phase 9 names six tasks: integrated QRA
+report outputs, map figures, a model/version register, assumptions/
+conflicts/warnings, Checked/Approved/Issued gates, and controlled
+exports. Before building anything, the existing generic case-management
+UI was read in full (`CaseActions.tsx`, `case-db.ts::changeCaseStatus()`)
+to find what already exists versus what is a real gap — this found a
+genuine, concrete gap worth closing rather than a vague target, and this
+phase closes it alongside a real report assembly. See the decision
+record below for what was deliberately left out.
+
+### What was built
+
+**A real, pre-existing gap found and closed: QRA's `checked_by`/
+`approved_by` fields existed but were never checked.** `QRAResultWorkspace.tsx`'s
+own Export Data tab already carried the note "Final reviewer-approved
+report issue remains gated by the workflow state and report endpoint" —
+a report endpoint that did not exist until this phase. Reading
+`CaseActions.tsx` and `case-db.ts::changeCaseStatus()` confirmed the
+generic Draft→Checked→Approved→Issued workflow-status control (shared by
+every calculation module in the portal) lets any user flip a case's
+status to `Approved` or `Issued` with only a free-text note — no
+signoff-name check at all — even though QRA's own stored output has
+always declared `review_approval.required_signoff_fields_for_final_issue:
+["checked_by", "approved_by"]`, and `QRAProjectSetup` has always had real
+`checked_by`/`approved_by` fields (already editable in
+`QRAManualForm.tsx`'s Project Setup section) that were simply never
+checked against that declared requirement anywhere.
+
+**`src/lib/calculations/qraReport.ts`'s `buildQraReport()`** — a pure
+function assembling `REPORTING_AND_EXPORT_SPEC.md` section 1's content
+list from an already-completed run's stored output plus the case's own
+workflow-status record: project/facility basis, methodology and
+criteria, data sources, equipment/inventory summary, leak-frequency
+basis, event-tree basis, weather basis, population/receptor basis,
+consequence-model basis, vulnerability basis (an explicit tie-in to
+Phase 4's `SCREENING_LEGACY` labelling), individual-risk results and risk
+contour summary (tying in Phase 5's `risk_point_breakdown_at_max_individual_risk`),
+PLL, F-N curve, top risk contributors, sensitivity results, assumptions,
+warnings, limitations, and a model/version register. Every field is read
+directly from stored data — nothing is calculated or invented
+(`REPORTING_AND_EXPORT_SPEC.md` section 5).
+
+**The real gate**: `buildQraReport()` computes `reviewApproval.blockingReasons`
+by checking three things against the run's own declared requirement —
+workflow status must be `Approved`/`Issued`, and (only because QRA's own
+output already names them as required) `checked_by`/`approved_by` must be
+non-empty — and only sets `reportStatus: "FINAL"` when all three pass.
+This is a real, working instance of "Checked/Approved/Issued gates" for
+QRA reports, achieved without modifying the shared, cross-module
+`changeCaseStatus()` — see Decision below for why.
+
+**Model/version register**: for each stored run, records QRA's own
+actually-recorded version (`output.module_version`, authoritative for
+that specific run) plus, for each consequence-mode sub-module QRA can
+call, whether the run's real `scenario_rows[].consequence_results` keys
+show it was actually invoked — not just configured. Honestly
+distinguishes `recordedThisRun` (QRA's own version) from
+`currentlyRegisteredCatalogueVersion` (sub-module versions, read from the
+existing static `portal-catalogue.ts`, since per-run sub-module version
+capture does not exist yet — see Decision) and
+`internalKernelNotSeparatelyVersioned` (explosion screening, which calls
+no separately registered module at all — confirmed by grep before
+writing this, matching Phase 4's `SCREENING_LEGACY` finding).
+
+**New route `src/app/api/calculations/qra/report/[runId]/route.ts`** —
+same `getSavedRun()` project-ownership authorization already used by
+`runs/[runId]/route.ts` and Phase 7's interpretation route. Read-only:
+never writes to the run or the case.
+
+**UI wiring in `QRAResultWorkspace.tsx`'s existing Export Data tab** — a
+"Generate QRA report" button, a clearly-labelled `DRAFT`/`FINAL` status
+banner naming the exact blocking reasons, the full review/approval
+record, the model/version register, and a client-side JSON download —
+filling in the tab's own pre-existing "PDF unavailable"/"DOCX
+unavailable"/"XLSX unavailable" placeholders' promised "report endpoint"
+for the first time.
+
+### Decision — the gate lives in report generation, not in the shared status-change function
+
+**Options considered**:
+1. Modify `case-db.ts::changeCaseStatus()` itself to require
+   `checked_by`/`approved_by` before allowing any case to move to
+   `Approved`/`Issued`.
+2. Leave `changeCaseStatus()` untouched; gate only QRA's own report
+   generation on the same requirement, reading `checked_by`/`approved_by`
+   and workflow status without writing to either.
+
+**Recommendation**: Option 2, adopted.
+
+**Reason**: `changeCaseStatus()` is shared by **every** calculation
+module's case in this portal, not QRA alone — modifying its enforcement
+semantics would change behaviour for FDS, leak-frequency, and every
+other module's workflow, none of which declare a
+`required_signoff_fields_for_final_issue` requirement the way QRA's
+`review_approval` output does, and none of which were part of this
+phase's scope or testing. This is the same cross-cutting-blast-radius
+concern Phase 8 already identified and deferred for the same shared
+persistence layer (`saveCalculationCaseRun()`), and the same resolution
+applies: a real, working, correctly-scoped gate that reads the existing
+data and reports the truth honestly is safer and no less real than one
+that would need to be threaded through a generic function serving modules
+this phase never examined. The report — the actual "final issue"
+artifact `REPORTING_AND_EXPORT_SPEC.md` cares about — is where the
+gate actually needs to bind, and building it there needed no change to
+shared, cross-module code at all.
+
+**Migration impact**: None. No existing schema, contract, or the shared
+`changeCaseStatus()` function changed. `checked_by`/`approved_by` are
+pre-existing `QRAProjectSetup` fields, already saved with every case.
+
+**Test plan**: `qraReport.test.ts` (8 tests: basis/methodology
+assembly, `DRAFT` vs `FINAL` status under every combination of workflow
+status and signoff-field presence, real risk-result and
+peak-risk-point-breakdown pass-through, the model/version register's
+invoked-detection logic across all five sub-modules including the
+explosion kernel case, honest empty `overrides`, and graceful handling
+of missing/malformed input); `tsc --noEmit` clean; `eslint` clean; full
+`vitest run` (201 tests, no regressions); live end-to-end proof through
+the real running app (see Verification).
+
+**Rollback strategy**: All new files are additive; reverting the Export
+Data tab's new panel/imports in `QRAResultWorkspace.tsx` restores the
+prior tab exactly, with no schema/migration to undo.
+
+**Revisit condition**: If `changeCaseStatus()` itself should eventually
+enforce per-module signoff requirements generically (reading each
+module's own declared `required_signoff_fields_for_final_issue`), that
+is real, valuable, but separately-scoped future work — revisit once a
+second module declares its own such requirement and the generic pattern
+is clear from two real examples, not one.
+
+### Decision — scope: report assembly + a real gate, not the full spec
+
+**Options considered**:
+1. Build the full `REPORTING_AND_EXPORT_SPEC.md` scope: rendered map
+   figures with north arrow/scale bar/legend, PDF/DOCX/XLSX rendering,
+   CSV/Excel exports for every section-3 category, GeoJSON/KML exports,
+   AI-assisted report-prose drafting (`AI_OUTPUT_ANALYST_SPEC.md`
+   section 15, already scoped out of Phase 7), and per-run sub-module
+   version capture threaded through `run_engine()`.
+2. Build the report-assembly function and a real, working Checked/
+   Approved/Issued gate now; defer document rendering, GIS export, and
+   per-run version threading with reasoning.
+
+**Recommendation**: Option 2, adopted.
+
+**Reason**: as with every prior phase's scoping decision, most of Option
+1 either needs infrastructure that does not exist yet or is independent,
+substantial work:
+- **Map figures** need a rendered map, which Phase 5 already deferred
+  (no map UI exists in this codebase). The report's
+  `riskContourSummary`/`individualRiskResults` carry the real numeric
+  data a map would visualize; the image itself is the Phase 5 revisit
+  trigger, unchanged.
+- **PDF/DOCX/XLSX rendering** is a document-generation subsystem in its
+  own right (templating, layout, pagination) — the Export Data tab
+  already honestly marks these "unavailable" today; this phase adds a
+  real, structured, downloadable JSON report (satisfying "controlled
+  exports" at a genuine, working level) without pretending to solve
+  document rendering in the same pass.
+- **CSV/Excel exports per section 3 category and GeoJSON/KML** (sections
+  3-4) are real, valuable, but separate export-format work building on
+  the same underlying data this phase's report already assembles —
+  natural next slices, not blocking this one.
+- **Per-run sub-module version capture**: threading real invoked-module
+  versions through `run_engine()`'s nested calls (rather than reading the
+  static portal catalogue) would touch `screening_kernels.py`'s shared
+  return contracts, used by every caller of those functions — exactly
+  the kind of shared, physics-adjacent code this programme has
+  consistently avoided touching without strong justification (Phase 8's
+  gas-dispersion fix was justified by a measured, provable, single-
+  function correctness proof; this would be a larger, riskier plumbing
+  change for a labelling improvement). Recorded honestly (see
+  `versionSource` in "What was built") rather than silently
+  approximated.
+- **AI-assisted report drafting** was already explicitly scoped out of
+  Phase 7 for the same reason: it should build on a proven grounding
+  pipeline, not run ahead of it.
+
+**Migration impact / test plan / rollback**: as in the decision above.
+
+### Verification
+
+- New tests: 8 `qraReport.test.ts`.
+- `tsc --noEmit`: clean. `eslint` on all new/changed files: clean, no
+  warnings. Full `vitest run`: 201 tests pass across 37 files, no
+  regressions.
+- Live end-to-end proof through the real running app: rebuilt with
+  `next build --webpack`, started `prod`, fetched
+  `/api/calculations/qra/report/24` directly for the same real,
+  previously-verified QRA run used throughout this programme. Confirmed
+  real, correct output: `reportStatus: "DRAFT"` with the exact three
+  blocking reasons (workflow status `Draft`; `checked_by` empty;
+  `approved_by` empty); `individualRiskResults.maxIndividualRiskPerYear`
+  and `pllPerYear` matching this run's already-verified stored values
+  exactly; a model/version register correctly showing QRA's own recorded
+  version, `gas-dispersion-screening`/`jet-fire-radiation`/
+  `explosion-screening-kernel` correctly detected as invoked (matching
+  this project's real scenario configuration) and
+  `pool-fire-thermal-radiation` correctly detected as **not** invoked.
+  Then verified the full UI path: loaded the same case/run in
+  `QRAResultWorkspace.tsx`'s Export Data tab, clicked "Generate QRA
+  report", and confirmed the same `DRAFT`/blocking-reasons banner and the
+  Model/version register card rendered correctly in the live page.
+
+## Phase 10+ — not started
+
+`PHASED_IMPLEMENTATION_PLAN.md`'s Phase 10+ (new physical models —
+pool evaporation/rainout, flashing/two-phase detail, flash fire, general
+VCE, and further priorities, each requiring its own separate engineering
+specification and validation package) has not been started. None of it
+is claimed complete. This section will be updated as work proceeds,
+matching this document's Phase 1-9 entries.

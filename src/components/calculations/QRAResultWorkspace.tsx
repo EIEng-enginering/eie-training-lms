@@ -238,6 +238,39 @@ export function QRAResultWorkspace({ caseRecord }: { caseRecord: CaseRecord }) {
   const [interpretationBusy, setInterpretationBusy] = useState(false)
   const [interpretationError, setInterpretationError] = useState<string | null>(null)
 
+  // Integrated QRA programme, Phase 9 (docs/consequence/INTEGRATED_QRA_PROGRAMME.md):
+  // integrated QRA report state. Purely a read/display of an already-
+  // assembled report from the server; nothing here is calculated
+  // client-side.
+  const [report, setReport] = useState<Record<string, unknown> | null>(null)
+  const [reportBusy, setReportBusy] = useState(false)
+  const [reportError, setReportError] = useState<string | null>(null)
+
+  async function loadQraReport() {
+    if (!caseRecord.result) return
+    setReportBusy(true)
+    setReportError(null)
+    try {
+      const result = await api.getQraReport(caseRecord.result.id)
+      setReport(result)
+    } catch (error) {
+      setReportError(error instanceof Error ? error.message : 'Could not generate the QRA report.')
+    } finally {
+      setReportBusy(false)
+    }
+  }
+
+  function downloadQraReport() {
+    if (!report) return
+    const blob = new Blob([JSON.stringify(report, null, 2)], { type: 'application/json' })
+    const url = URL.createObjectURL(blob)
+    const link = document.createElement('a')
+    link.href = url
+    link.download = `${caseRecord.title || 'qra-report'}.report.json`
+    link.click()
+    URL.revokeObjectURL(url)
+  }
+
   async function askAiAnalyst() {
     if (!caseRecord.result) return
     setInterpretationBusy(true)
@@ -527,6 +560,41 @@ export function QRAResultWorkspace({ caseRecord }: { caseRecord: CaseRecord }) {
             </button>
           </div>
           <ObjectCard title="Review / approval gating" description="Saved final-report gating notes." value={reviewApproval} />
+
+          <Panel
+            title="Integrated QRA report"
+            description="Assembles this run's own stored results into the report content REPORTING_AND_EXPORT_SPEC.md asks for -- project/facility basis, methodology, sources, frequency/event-tree/weather/population basis, consequence and vulnerability basis, individual-risk results, PLL, F-N curve, top contributors, sensitivity results, assumptions, warnings, limitations, a model/version register, and the review/approval record. No map figure image is produced yet (Phase 5's geospatial subsystem covers numeric contour data, not a rendered map)."
+          >
+            <div className="button-row">
+              <button className="secondary-button" type="button" disabled={reportBusy} onClick={() => void loadQraReport()}>
+                {reportBusy ? 'Generating...' : report ? 'Regenerate report' : 'Generate QRA report'}
+              </button>
+              {report ? (
+                <button className="secondary-button" type="button" onClick={downloadQraReport}>
+                  Download report JSON
+                </button>
+              ) : null}
+            </div>
+            {reportError ? <InfoBanner tone="warning">{reportError}</InfoBanner> : null}
+            {report
+              ? (() => {
+                  const reviewApprovalReport = asRecord(report.reviewApproval) ?? {}
+                  const blockingReasons = asArray(reviewApprovalReport.blockingReasons).map((value) => String(value))
+                  return (
+                    <div className="stack">
+                      <InfoBanner tone={report.reportStatus === 'FINAL' ? 'default' : 'warning'}>
+                        Report status: <strong>{String(report.reportStatus)}</strong>.{' '}
+                        {blockingReasons.length
+                          ? `Not ready for final issue: ${blockingReasons.join(' ')}`
+                          : 'All final-issue review/approval prerequisites are satisfied.'}
+                      </InfoBanner>
+                      <ObjectCard title="Review / approval" value={reviewApprovalReport} />
+                      <ObjectCard title="Model / version register" value={{ modules: report.modelVersionRegister }} />
+                    </div>
+                  )
+                })()
+              : null}
+          </Panel>
         </div>
       ) : null}
     </div>
