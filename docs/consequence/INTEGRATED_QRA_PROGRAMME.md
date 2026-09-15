@@ -417,6 +417,53 @@ behavior exactly — no schema/migration to undo.
   demo data's real event-tree branches, confirming they already sum to
   1.0 as expected.
 
+### Self-audit — what Phase 3 deliberately does NOT claim
+
+`PHASED_IMPLEMENTATION_PLAN.md`'s Phase 3 task list also names "add
+event-tree visualization data contract" and `EVENT_TREE_FREQUENCY_SPEC.md`
+section 10 lists seven project-level reconciliation checks; this phase
+built two of them (branch-group-probability summation via
+`check_branch_group_probabilities()`, and ledger arithmetic reconciliation
+via `reconcile_ledger()`). Rechecked against the real repository before
+starting Phase 4:
+
+- **Physical-outcome applicability is already connected to event-tree
+  branches** — not newly built, confirmed pre-existing: `_evaluate_scenario_modes()`
+  only populates `mode_results` for outcomes that reach `COMPLETE`; a
+  `NOT_APPLICABLE`/`FAILED` outcome is excluded from `mode_results` (and
+  surfaced as a warning) before `_dominant_radius()`/
+  `_individual_vulnerability_by_mode()` ever see it, so an inapplicable
+  physical outcome cannot contribute frequency-weighted risk. This was
+  true before this programme started.
+- **Duplicate-scenario / unallocated-frequency / probability-leakage
+  detection** (the other five items in `EVENT_TREE_FREQUENCY_SPEC.md`
+  section 10) are deliberately deferred, not built. `EVENT_TREE_FREQUENCY_SPEC.md`
+  itself only asks the architecture to "provide project-level checks" —
+  it does not mandate a delivery phase — and correctly detecting
+  overlapping-scenario frequency overcounting requires reasoning about
+  `scenario.applies_to_system`/`applies_to_hole_size_classes` filter
+  overlap across every scenario pair, a genuinely new piece of arithmetic
+  logic, not a reporting adapter over existing values like this phase's
+  other two checks. Building it now, untested against any real multi-
+  scenario overlap case, risks exactly the kind of speculative,
+  not-yet-needed complexity this programme has consistently deferred
+  (matching Phase 2's `spatial.py` decision). Revisit when a real project
+  with overlapping scenario definitions surfaces the need.
+- **The event-tree visualization data contract is deferred**, for the
+  same reason Phase 2 deferred TypeScript mirrors of `spatial.py`: the
+  consequence/QRA subsystem's UI is still the generic JSON-field
+  calculation-run page (no event-tree diagram UI exists to consume such a
+  contract yet), and `EVENT_TREE_FREQUENCY_SPEC.md`'s own body text never
+  mentions visualization at all — only the phase-plan's terse task list
+  does. Revisit when Phase 5 (risk-map UI) or a dedicated event-tree UI
+  introduces a real consumer.
+- **Schema conformance checked**: `frequency_ledger.py`'s `to_dict()`
+  output was compared field-by-field against the supplied
+  `schemas/frequency_ledger.schema.json` — exact match (`ledgerId`,
+  `releaseCaseId`, `baseFrequencyPerYear`, `factors[].{name,value,
+  sourceRef,branchGroup,notes}`, `outcomeFrequencyPerYear`, `formula`,
+  `warnings`, `additionalProperties: false`).
+
 ## Phases 4-10+ — not started
 
 Everything from `PHASED_IMPLEMENTATION_PLAN.md`'s Phase 4 onward
