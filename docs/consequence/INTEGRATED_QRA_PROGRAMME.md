@@ -1,8 +1,8 @@
 # Integrated Consequence, QRA, Risk Mapping and ChatGPT Engineering Assistant Programme
 
-Status: **in progress. Phase 0 and Phase 1 complete and verified. Phases
-2-10+ not started.** This is a living document — update it in the same
-commit as the code it describes, matching the discipline established in
+Status: **in progress. Phases 0-2 complete and verified. Phases 3-10+ not
+started.** This is a living document — update it in the same commit as
+the code it describes, matching the discipline established in
 `KNOWN_LIMITATIONS_AND_TODOS.md` for the prior consequence-engine work.
 
 ## Source of this programme
@@ -180,14 +180,124 @@ whether it should then also consume `scenario_service.py`.
   (confirmed `COMPLETE`/`NOT_APPLICABLE`/`NOT_IMPLEMENTED` node states as
   expected for a gas-phase scenario).
 
-## Phases 2-10+ — not started
+## Phase 2 — Canonical contracts, units and applicability (done)
 
-Everything from `PHASED_IMPLEMENTATION_PLAN.md`'s Phase 2 onward
-(canonical contracts/units/applicability, event-tree/frequency ledger
-integration, receptor/vulnerability modernization, the geospatial
-risk-map subsystem, the two ChatGPT assistants, batch/performance,
-reporting/review workflow, and new physical models) has not been started.
-None of it is claimed complete. This section will be updated, phase by
-phase, as work proceeds — each phase gets its own dated entry here with
-what was built, what decision records were written, and how it was
-verified, matching this document's Phase 1 entry.
+### What was built
+
+Three new modules in `calculations/app/calculations/consequence/`:
+
+**`canonical_variables.py`** — a `CanonicalVariable` registry covering
+the full minimum variable list `MASTER_CODING_PROMPT.md`/
+`MATERIAL_UNITS_PROPERTY_SPEC.md` specify (pressure absolute/gauge,
+temperature, mass, flows, hole/pool geometry, density, molecular weight,
+weather, LFL/UFL, concentration, heat flux, overpressure, toxic dose,
+probability, frequency, coordinates — 34 entries), each with a
+definition, dimension, SI unit, allowed input units, conversion notes,
+and — only where a real, verified connection exists — producer/consumer
+modules. Six real, tested unit-conversion functions
+(`bar_gauge_to_pa_absolute`, `celsius_to_kelvin`, `mm_to_m`, etc.) extract
+a pattern that was independently duplicated, with the *exact same magic
+numbers* (`1.01325`, `273.15`, `1000.0`/`1e5`), across six existing files
+— confirmed by `grep` before writing the module, not assumed.
+`ARCHITECTURE.md` section 3 had proposed this exact file (`units.py`)
+during Phase 1 of the original consequence-engine work and explicitly
+deferred building it until a second real integration existed to justify
+it; that integration (the pool-formation edge) now exists.
+
+**`applicability.py`** — formalizes the `VALID`/`VALID_WITH_WARNING`/
+`OUTSIDE_RECOMMENDED_RANGE`/`NOT_APPLICABLE`/`NOT_IMPLEMENTED` vocabulary
+from `MODEL_ORCHESTRATION_AND_DAG_SPEC.md` section 10 and the supplied
+`consequence_node_result.schema.json`, as a real typed `Applicability`
+dataclass. Wired into `scenario_service.py`'s `OutcomeOutput` (new
+`applicability` field): a `COMPLETE` outcome gets `VALID`, a
+`NOT_APPLICABLE` pool-fire outcome (wrong phase / unconfigured
+confinement) gets `NOT_APPLICABLE` with the matching reason, a `FAILED`
+outcome gets `None` (execution itself did not complete, so no
+applicability judgement is possible).
+
+**`spatial.py`** — a `SpatialGeometry`/`CoordinateSpace` contract
+matching the supplied `spatial_geometry.schema.json` exactly (including
+`to_dict()`'s camelCase field names, ready for eventual JSON/TypeScript
+interchange), ahead of the Phase 5 geospatial subsystem.
+
+### Decision record — what this phase deliberately does NOT claim
+
+**`applicability.py` does not add real range-checking.**
+`docs/consequence/KNOWN_LIMITATIONS_AND_TODOS.md` already documented,
+before this phase, that none of the wired physics modules expose a
+queryable "is this input inside my correlation's valid range" signal.
+Inventing arbitrary range thresholds to make `OUTSIDE_RECOMMENDED_RANGE`/
+`VALID_WITH_WARNING` look implemented would be exactly the kind of
+fabricated engineering basis `RISKS_DECISIONS_NON_GOALS.md` item 1
+forbids. `VALID` on a `COMPLETE` outcome carries the same, already-honest
+caveat `engine.py::run_engine()`'s pre-existing `validity.applicable`
+field has always carried (true only when "the call succeeded", not
+"verified within a validated range") — this phase restates that existing
+limitation under the new vocabulary, it does not remove it. Real
+per-correlation range data is separate, deliberate future engineering
+work, one module at a time.
+
+**`canonical_variables.py`'s `producer_modules`/`consumer_modules` are
+only ever populated for `massFlowRate` and `poolArea`** — the two
+variables actually registered in `consequence/mappings.py`'s
+`CHAIN_MAPPINGS` today (`test_producer_consumer_claims_are_only_made_for_the_two_real_mapped_edges`
+pins this). Every other one of the 34 registered variables is computed
+internally by one or more existing modules under its own local field
+name, honestly recorded in each entry's `notes`, without asserting a
+cross-module data flow that does not exist.
+
+**No existing validated physics module was edited to use the new
+conversion functions.** `MATERIAL_UNITS_PROPERTY_SPEC.md` section 6:
+"Do not immediately replace all existing modules... migrate
+progressively." `release_flow_rates.py`, `jet_fire_radiation.py`,
+`gas_dispersion_screening.py`, `pool_fire_thermal_radiation.py`, and
+`smoke_fire_visibility.py` still each compute `barg -> Pa(a)`/
+`degC -> K`/`mm -> m` inline exactly as before. Migrating a validated
+module's internals onto the shared helpers is a separate, deliberate,
+individually-regression-tested change per module — not bundled into
+building the registry itself.
+
+**`spatial.py` has no real producer.** No registered module currently
+outputs anything spatially richer than a scalar radius/distance. This is
+scaffolding for Phase 5, not a claim that directional footprints exist.
+
+**Python/TypeScript contract parity is deferred, not built speculatively.**
+`PHASED_IMPLEMENTATION_PLAN.md`'s Phase 2 lists "establish Python/
+TypeScript contract parity where needed." None of Phase 2's three new
+modules have a real TypeScript consumer yet — the consequence subsystem's
+UI is still the generic JSON-field calculation-run page (an explicit
+Phase 1 non-goal, never revisited). Building unused TypeScript mirror
+types now, with no real consumer to keep them honest against, would be
+exactly the kind of speculative-ahead-of-need infrastructure this
+codebase has consistently avoided (e.g. the DAG-framework decision in
+Phase 1's `KNOWN_LIMITATIONS_AND_TODOS.md` history). Revisit when Phase 5
+(risk-map UI) or Phase 6/7 (ChatGPT assistants) introduces the first real
+TypeScript consumer of any of these contracts.
+
+### Verification
+
+- 27 new tests (15 `canonical_variables.py`, 5 `applicability.py`, 7
+  `spatial.py`) — including tests that pin the conversion functions
+  against the *exact* inline arithmetic already present in
+  `release_flow_rates.py`, `jet_fire_radiation.py`, and
+  `gas_dispersion_screening.py`, not just round-trip self-consistency.
+- Full suite: 120 tests pass, `preflight.py` green.
+- The exact same QRA regression scenario used to verify Phase 1
+  (liquid material, bunded pool-fire) was re-run live through the real
+  running app after Phase 2's changes: **byte-for-byte identical**
+  results (`jet_fire.radius_m = 59.792789`,
+  `pool_fire.radius_m = 15.356273660679665`,
+  `pool_fire.pool_area_m2 = 40`) — confirming the new `applicability`
+  field is genuinely additive and changed nothing observable.
+
+## Phases 3-10+ — not started
+
+Everything from `PHASED_IMPLEMENTATION_PLAN.md`'s Phase 3 onward
+(event-tree/frequency ledger integration, receptor/vulnerability
+modernization, the geospatial risk-map subsystem, the two ChatGPT
+assistants, batch/performance, reporting/review workflow, and new
+physical models) has not been started. None of it is claimed complete.
+This section will be updated, phase by phase, as work proceeds — each
+phase gets its own dated entry here with what was built, what decision
+records were written, and how it was verified, matching this document's
+Phase 1 and Phase 2 entries.

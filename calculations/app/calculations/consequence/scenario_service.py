@@ -36,12 +36,21 @@ screening during a QRA or Fire and Explosion Study run would propagate
 as an unhandled exception rather than a graceful per-mode `FAILED`
 result with a warning -- this closes that gap for all four modes
 consistently.
+
+Phase 2 addition: `OutcomeOutput` now also carries an `applicability`
+(`consequence/applicability.py::Applicability`) alongside its execution
+`status` -- a genuinely separate concept (an outcome can execute
+successfully while still being physically questionable). See
+`applicability.py`'s own docstring for exactly what this does and does
+not assert; it does not add real range-checking, only formalizes the
+vocabulary and wires it using information already honestly available.
 """
 from __future__ import annotations
 
 from dataclasses import dataclass
 from typing import Any
 
+from .applicability import Applicability, not_applicable, valid
 from .screening_kernels import (
     CONFINEMENT_MODES,
     ScreeningMaterial,
@@ -67,11 +76,15 @@ class OutcomeOutput:
     kernel's own native output dict (unchanged field names) when
     status == "COMPLETE"; both `result` and `reason` are optional so
     callers can build their own warning/log text from `reason` alone
-    without needing to inspect `result`."""
+    without needing to inspect `result`. `applicability` is `None` for a
+    `FAILED` outcome (execution itself did not complete, so no
+    applicability judgement is possible) and set for `COMPLETE`/
+    `NOT_APPLICABLE`."""
 
     status: str
     result: dict[str, Any] | None = None
     reason: str | None = None
+    applicability: Applicability | None = None
 
     def __post_init__(self) -> None:
         if self.status not in OUTCOME_STATUSES:
@@ -88,7 +101,7 @@ def evaluate_dispersion_outcome(
         result = run_dispersion_screening(material, source_term, weather, target_concentration_ppm)
     except ValueError as exc:
         return OutcomeOutput(status="FAILED", reason=str(exc))
-    return OutcomeOutput(status="COMPLETE", result=result)
+    return OutcomeOutput(status="COMPLETE", result=result, applicability=valid())
 
 
 def evaluate_jet_fire_outcome(
@@ -100,7 +113,7 @@ def evaluate_jet_fire_outcome(
         result = run_jet_fire_screening(material, source_term, threshold_kw_m2)
     except ValueError as exc:
         return OutcomeOutput(status="FAILED", reason=str(exc))
-    return OutcomeOutput(status="COMPLETE", result=result)
+    return OutcomeOutput(status="COMPLETE", result=result, applicability=valid())
 
 
 def evaluate_explosion_outcome(
@@ -114,7 +127,7 @@ def evaluate_explosion_outcome(
         result = run_explosion_screening(material, source_term, dispersion_seed, threshold_kpa, damage_radius_factor)
     except ValueError as exc:
         return OutcomeOutput(status="FAILED", reason=str(exc))
-    return OutcomeOutput(status="COMPLETE", result=result)
+    return OutcomeOutput(status="COMPLETE", result=result, applicability=valid())
 
 
 def evaluate_pool_fire_outcome(
@@ -132,21 +145,17 @@ def evaluate_pool_fire_outcome(
     already checked, identically, by both callers before this extraction
     -- moved here verbatim, not altered."""
     if source_term.get("regime") != "liquid":
-        return OutcomeOutput(
-            status="NOT_APPLICABLE",
-            reason=(
-                f"the source term regime is {source_term.get('regime')!r}, not liquid; "
-                "pool formation only applies to a clean liquid-phase release."
-            ),
+        reason = (
+            f"the source term regime is {source_term.get('regime')!r}, not liquid; "
+            "pool formation only applies to a clean liquid-phase release."
         )
+        return OutcomeOutput(status="NOT_APPLICABLE", reason=reason, applicability=not_applicable(reason))
     if confinement_mode not in CONFINEMENT_MODES:
-        return OutcomeOutput(
-            status="NOT_APPLICABLE",
-            reason=(
-                "confinement_mode is not set to 'bunded' or 'unconfined' -- pool-fire screening is not "
-                "configured (see docs/consequence/POOL_FORMATION_MODEL_SCOPE.md)."
-            ),
+        reason = (
+            "confinement_mode is not set to 'bunded' or 'unconfined' -- pool-fire screening is not "
+            "configured (see docs/consequence/POOL_FORMATION_MODEL_SCOPE.md)."
         )
+        return OutcomeOutput(status="NOT_APPLICABLE", reason=reason, applicability=not_applicable(reason))
     try:
         result = run_pool_fire_screening(
             material, source_term, threshold_kw_m2,
@@ -157,4 +166,4 @@ def evaluate_pool_fire_outcome(
         )
     except ValueError as exc:
         return OutcomeOutput(status="FAILED", reason=str(exc))
-    return OutcomeOutput(status="COMPLETE", result=result)
+    return OutcomeOutput(status="COMPLETE", result=result, applicability=valid())

@@ -8,6 +8,7 @@ from __future__ import annotations
 import unittest
 from unittest.mock import patch
 
+from app.calculations.consequence.applicability import Applicability
 from app.calculations.consequence.scenario_service import (
     OutcomeOutput,
     evaluate_dispersion_outcome,
@@ -81,6 +82,7 @@ class DispersionOutcomeTests(unittest.TestCase):
         self.assertEqual(outcome.status, "COMPLETE")
         self.assertIn("distance_m", outcome.result)
         self.assertIsNone(outcome.reason)
+        self.assertEqual(outcome.applicability, Applicability(status="VALID"))
 
     def test_kernel_valueerror_becomes_a_failed_outcome_not_an_exception(self):
         source_term = _gas_source_term()
@@ -92,6 +94,7 @@ class DispersionOutcomeTests(unittest.TestCase):
         self.assertEqual(outcome.status, "FAILED")
         self.assertIsNone(outcome.result)
         self.assertIn("simulated engine error", outcome.reason)
+        self.assertIsNone(outcome.applicability)
 
 
 class JetFireOutcomeTests(unittest.TestCase):
@@ -136,6 +139,8 @@ class PoolFireOutcomeTests(unittest.TestCase):
         )
         self.assertEqual(outcome.status, "NOT_APPLICABLE")
         self.assertIn("liquid", outcome.reason)
+        self.assertEqual(outcome.applicability.status, "NOT_APPLICABLE")
+        self.assertEqual(outcome.applicability.reason, outcome.reason)
 
     def test_unconfigured_confinement_mode_is_not_applicable(self):
         outcome = evaluate_pool_fire_outcome(_LiquidMaterial(), _liquid_source_term(), 12.5, confinement_mode=None)
@@ -153,6 +158,7 @@ class PoolFireOutcomeTests(unittest.TestCase):
         )
         self.assertEqual(outcome.status, "COMPLETE")
         self.assertGreater(outcome.result["pool_area_m2"], 0)
+        self.assertEqual(outcome.applicability.status, "VALID")
 
     def test_bunded_mode_completes(self):
         outcome = evaluate_pool_fire_outcome(
