@@ -1,6 +1,6 @@
 # Integrated Consequence, QRA, Risk Mapping and ChatGPT Engineering Assistant Programme
 
-Status: **in progress. Phases 0-2 complete and verified. Phases 3-10+ not
+Status: **in progress. Phases 0-3 complete and verified. Phases 4-10+ not
 started.** This is a living document — update it in the same commit as
 the code it describes, matching the discipline established in
 `KNOWN_LIMITATIONS_AND_TODOS.md` for the prior consequence-engine work.
@@ -290,14 +290,140 @@ TypeScript consumer of any of these contracts.
   `pool_fire.pool_area_m2 = 40`) — confirming the new `applicability`
   field is genuinely additive and changed nothing observable.
 
-## Phases 3-10+ — not started
+## Phase 3 — Event-tree and frequency ledger integration (done)
 
-Everything from `PHASED_IMPLEMENTATION_PLAN.md`'s Phase 3 onward
-(event-tree/frequency ledger integration, receptor/vulnerability
-modernization, the geospatial risk-map subsystem, the two ChatGPT
-assistants, batch/performance, reporting/review workflow, and new
-physical models) has not been started. None of it is claimed complete.
-This section will be updated, phase by phase, as work proceeds — each
-phase gets its own dated entry here with what was built, what decision
-records were written, and how it was verified, matching this document's
-Phase 1 and Phase 2 entries.
+### What was built
+
+New module: `calculations/app/calculations/consequence/frequency_ledger.py`.
+
+Before this phase, `qra_module.py`'s `_scenario_frequency_components()`
+and the scenario-row assembly loop in `execute()` already computed every
+factor `EVENT_TREE_FREQUENCY_SPEC.md` section 8 asks a frequency ledger to
+expose — `leak_frequency_per_year * event_tree_probability_product *
+weather_multiplier` was already the exact formula producing
+`weather_conditioned_frequency_per_year`, and `branch_trace`/
+`frequency_conditioning_trace` already carried every factor's name, value,
+and `source_ref` — confirmed by reading `_scenario_frequency_components()`
+and the assembly loop directly before writing anything, not assumed. This
+phase does not change that arithmetic. It adds:
+
+- `FrequencyFactor` / `FrequencyLedger` — typed, schema-matching
+  dataclasses for the ledger contract (`ledgerId`, `releaseCaseId`,
+  `baseFrequencyPerYear`, `factors[]`, `outcomeFrequencyPerYear`,
+  `formula`, `warnings[]`).
+- `qra_scenario_row_to_frequency_ledger(scenario_row)` — a pure adapter
+  that reads QRA's already-computed scenario-row fields and represents
+  them in the standardized ledger shape. Zero new arithmetic.
+- `reconcile_ledger(ledger)` — genuine verification, not a restatement:
+  multiplies `base_frequency_per_year` by every factor's value and checks
+  the product matches `outcome_frequency_per_year` within tolerance,
+  returning human-readable warnings (never raising — a mismatch is a
+  data-quality finding for human review, per
+  `EVENT_TREE_FREQUENCY_SPEC.md` section 10).
+- `check_branch_group_probabilities(branches)` — groups event-tree
+  branches by `(tree_name, branch_group)` and checks each group sums to
+  ~1.0, per `EVENT_TREE_FREQUENCY_SPEC.md` section 4. Returns warnings
+  only, never blocks a run — a deliberately non-exhaustive group is valid
+  QRA usage, not an error this function can distinguish from a real
+  mistake; a human must judge that.
+
+`qra_module.py` wiring is two additions: `_scenario_frequency_rows()`
+seeds its `warnings` list with `check_branch_group_probabilities(...)`
+over the run's event-tree branches, and each `scenario_row` gets a
+`frequency_ledger` dict attached (via the adapter) immediately before
+being appended, with only genuine reconciliation-mismatch warnings (the
+`"does not reconcile"` ones) promoted to the run-level `warnings` list —
+the routine, expected-by-design occupancy-exclusion note (see below) stays
+scoped to the ledger and does not pollute run-level warnings once per
+scenario row.
+
+**Occupancy is deliberately excluded from the ledger's `factors`.**
+`_scenario_frequency_components()`'s `conditioning_trace` includes an
+`occupancy` entry labelled "occupancy factor applied to exposure and PLL
+only" — confirmed by direct reading that `weather_conditioned_frequency`
+(the ledger's `outcome_frequency_per_year`) is computed *without*
+multiplying by the occupancy factor at all; occupancy only enters later,
+in the per-population-point `conditional_fatalities` calculation. Including
+it as a ledger *factor* would misrepresent it as having contributed to the
+frequency number when it demonstrably did not
+(`EVENT_TREE_FREQUENCY_SPEC.md` section 9: "physical event frequency
+excludes occupancy"). The adapter surfaces it instead as an explicit
+`warnings` entry, so it stays visible without being misclassified.
+
+**No new double-counting fix was needed.** Confirmed by direct reading
+that `_individual_vulnerability_by_mode()` already aggregates sibling
+outcomes (e.g. jet fire and flash fire from the same release) by taking
+the maximum, not summing — the double-counting prevention
+`EVENT_TREE_FREQUENCY_SPEC.md` section 7 asks for already existed. This
+phase formalizes/exposes the frequency arithmetic in a standard contract;
+it does not fix a bug that was never there.
+
+### Decision record — strictly additive, adapter-only
+
+**Current behaviour**: QRA's frequency arithmetic already correctly
+excludes occupancy from physical event frequency and already prevents
+outcome double-counting via max-not-sum aggregation.
+
+**Options considered**:
+1. Refactor `_scenario_frequency_components()` itself to build and return
+   a `FrequencyLedger` directly, replacing its existing return shape.
+2. Add a pure adapter (`qra_scenario_row_to_frequency_ledger()`) that
+   reads the already-assembled `scenario_row` and produces a ledger
+   alongside the existing fields, with zero changes to the existing
+   arithmetic or return shape.
+
+**Recommendation**: Option 2, adopted.
+
+**Reason**: The existing arithmetic is correct and already verified in
+production use; rewriting `_scenario_frequency_components()`'s internals
+to natively emit the new contract would risk the exact kind of
+unnecessary, high-blast-radius change this programme's own rules
+disfavor (§ "least disruption to historical calculations") for a phase
+whose actual goal is exposing an audit trail, not changing frequency
+values. Option 2 gets the same auditable contract with a rollback that is
+a two-line revert and zero risk to any historical run's frequency number.
+
+**Migration impact**: None. `scenario_row["frequency_ledger"]` is a new
+key; no existing key changed shape or value.
+
+**Test plan**: New unit tests for the module in isolation
+(`test_frequency_ledger.py`, using a scenario-row fixture copied
+field-for-field from `qra_module.py`'s real shape, confirmed by reading
+`execute()` before writing the fixture); full existing regression suite;
+live regression proof through the real running app (see Verification).
+
+**Rollback strategy**: Reverting the two-line import/wiring change in
+`qra_module.py` and deleting `frequency_ledger.py` restores prior
+behavior exactly — no schema/migration to undo.
+
+### Verification
+
+- 16 new tests (`test_frequency_ledger.py`) — including
+  `check_branch_group_probabilities()` tests for a summing-to-one group, a
+  non-summing group, and independent reconciliation across multiple
+  `(tree, branch_group)` keys, plus adapter tests against a real-shaped
+  scenario row proving occupancy exclusion, factor completeness, and both
+  the reconciling and deliberately-mismatched cases.
+- Full suite: 136 tests pass, `preflight.py` green.
+- Live regression proof: the exact same QRA scenario used for Phase 1/2
+  verification was re-run live through the real running app (runId 24).
+  The persisted `frequency_ledger` on the real scenario row has the
+  expected shape, and its factors' product
+  (0.0000304 × 0.05 × 0.85 × 0.1 × 0.45 × 0.25) reconciles exactly to
+  `outcomeFrequencyPerYear` (1.4535000000000002e-8) — genuine, real-data
+  confirmation, not just synthetic fixtures. The run's top-level
+  `warnings` contained no spurious per-row occupancy noise, and
+  `check_branch_group_probabilities()` produced no warnings against the
+  demo data's real event-tree branches, confirming they already sum to
+  1.0 as expected.
+
+## Phases 4-10+ — not started
+
+Everything from `PHASED_IMPLEMENTATION_PLAN.md`'s Phase 4 onward
+(receptor/vulnerability modernization, the geospatial risk-map subsystem,
+the two ChatGPT assistants, batch/performance, reporting/review workflow,
+and new physical models) has not been started. None of it is claimed
+complete. This section will be updated, phase by phase, as work proceeds —
+each phase gets its own dated entry here with what was built, what
+decision records were written, and how it was verified, matching this
+document's Phase 1-3 entries.

@@ -12,6 +12,7 @@ import numpy as np
 from pydantic import BaseModel, Field, ValidationError, model_validator
 
 from .base import CalculationModule
+from .consequence.frequency_ledger import check_branch_group_probabilities, qra_scenario_row_to_frequency_ledger
 from .consequence.scenario_service import (
     evaluate_dispersion_outcome,
     evaluate_explosion_outcome,
@@ -932,7 +933,11 @@ def _scenario_frequency_rows(
     scenario_rows: list[dict[str, Any]] = []
     scenario_summaries: list[dict[str, Any]] = []
     fn_input_rows: list[dict[str, Any]] = []
-    warnings: list[str] = []
+    # Reporting-only reconciliation check (Integrated QRA programme, Phase 3
+    # -- docs/consequence/INTEGRATED_QRA_PROGRAMME.md). Never blocks the run:
+    # a deliberately non-exhaustive branch group is valid QRA usage; this
+    # only surfaces groups that don't sum to ~1.0 for human review.
+    warnings: list[str] = list(check_branch_group_probabilities(payload.event_tree_branches))
     population_points = _population_points(payload)
     source_records_used: list[dict[str, Any]] = []
 
@@ -1073,6 +1078,17 @@ def _scenario_frequency_rows(
                     "calculation_formula": row.get("calculation_formula"),
                 },
             }
+            # Integrated QRA programme Phase 3: a standardized frequency
+            # ledger built from fields already computed above -- no new
+            # arithmetic (docs/consequence/INTEGRATED_QRA_PROGRAMME.md).
+            # Only genuine reconciliation mismatches are promoted to the
+            # run's own warnings list -- the ledger's routine "occupancy
+            # excluded" note is expected on every row (by design, not a
+            # data-quality problem) and stays inside the ledger itself,
+            # not repeated N times as a run-level alarm.
+            ledger = qra_scenario_row_to_frequency_ledger(scenario_row)
+            scenario_row["frequency_ledger"] = ledger.to_dict()
+            warnings.extend(w for w in ledger.warnings if "does not reconcile" in w)
             scenario_rows.append(scenario_row)
             fn_input_rows.append(
                 {
