@@ -629,6 +629,10 @@ export function QRAManualForm({ schema, values, onChange, caseId }: Props) {
           <input type="checkbox" checked={booleanValue(consequenceSettings.enable_toxic_screening, false)} onChange={(event) => onChange('consequence_settings', { ...consequenceSettings, enable_toxic_screening: event.target.checked })} />
           <span>Enable toxic screening</span>
         </label>
+        <label className="checkbox-field">
+          <input type="checkbox" checked={booleanValue(consequenceSettings.enable_pool_fire_screening, false)} onChange={(event) => onChange('consequence_settings', { ...consequenceSettings, enable_pool_fire_screening: event.target.checked })} />
+          <span>Enable pool fire screening</span>
+        </label>
         <label className="field">
           <span>Flammable endpoint (ppm)</span>
           <input type="number" value={stringValue(consequenceSettings.target_flammable_concentration_ppm)} onChange={(event) => onChange('consequence_settings', { ...consequenceSettings, target_flammable_concentration_ppm: event.target.value })} />
@@ -640,6 +644,30 @@ export function QRAManualForm({ schema, values, onChange, caseId }: Props) {
         <label className="field">
           <span>Explosion threshold (kPa)</span>
           <input type="number" value={stringValue(consequenceSettings.explosion_overpressure_threshold_kpa)} onChange={(event) => onChange('consequence_settings', { ...consequenceSettings, explosion_overpressure_threshold_kpa: event.target.value })} />
+        </label>
+        <label className="field">
+          <span>Pool fire threshold (kW/m²)</span>
+          <input type="number" value={stringValue(consequenceSettings.pool_fire_threshold_kw_m2)} onChange={(event) => onChange('consequence_settings', { ...consequenceSettings, pool_fire_threshold_kw_m2: event.target.value })} />
+        </label>
+        <label className="field">
+          <span>Pool fire confinement mode</span>
+          <select value={stringValue(consequenceSettings.pool_fire_confinement_mode)} onChange={(event) => onChange('consequence_settings', { ...consequenceSettings, pool_fire_confinement_mode: event.target.value })}>
+            <option value="">Not configured</option>
+            <option value="bunded">Bunded</option>
+            <option value="unconfined">Unconfined</option>
+          </select>
+        </label>
+        <label className="field">
+          <span>Pool fire bund area (m²)</span>
+          <input type="number" value={stringValue(consequenceSettings.pool_fire_bund_area_m2)} onChange={(event) => onChange('consequence_settings', { ...consequenceSettings, pool_fire_bund_area_m2: event.target.value })} />
+        </label>
+        <label className="field">
+          <span>Pool fire bund wall height (m)</span>
+          <input type="number" value={stringValue(consequenceSettings.pool_fire_bund_wall_height_m)} onChange={(event) => onChange('consequence_settings', { ...consequenceSettings, pool_fire_bund_wall_height_m: event.target.value })} />
+        </label>
+        <label className="field">
+          <span>Pool fire unconfined depth (m)</span>
+          <input type="number" value={stringValue(consequenceSettings.pool_fire_unconfined_depth_m)} onChange={(event) => onChange('consequence_settings', { ...consequenceSettings, pool_fire_unconfined_depth_m: event.target.value })} />
         </label>
         <label className="field">
           <span>Occupancy default</span>

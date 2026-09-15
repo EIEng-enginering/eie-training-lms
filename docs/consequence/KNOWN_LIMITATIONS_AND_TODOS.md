@@ -1,7 +1,7 @@
 # Consequence Modelling Engine — Known Limitations and TODOs
 
 Honest status as of Phase 1 (release-flow → gas-dispersion/jet-fire) plus
-eight follow-up passes: (1) `qra_module.py`'s gas-phase source-term bypass
+nine follow-up passes: (1) `qra_module.py`'s gas-phase source-term bypass
 fix, (2) extracting a shared `consequence/screening_kernels.py` so
 `fire_explosion_study_module.py` no longer depends on `qra_module.py`'s
 private functions — which also surfaced and fixed a real, pre-existing
@@ -14,10 +14,12 @@ grid, (6) a real third edge: `release-flow-rates → poolFire`, backed by a
 new `estimate_pool_formation()` kernel, (7) closing two gaps a self-audit
 found in pass 6's own work: the `poolFire` edge wasn't registered in the
 typed mapping table, and its `pool_area_m2` didn't support case overrides
-the way every other mapped value does, and (8) giving `qra_module.py` and
+the way every other mapped value does, (8) giving `qra_module.py` and
 `fire_explosion_study_module.py` their own pool-fire consequence mode,
 reusing the same shared kernel rather than a third independent
-implementation (see below).
+implementation, and (9) closing a gap pass 8 itself left behind: the new
+pool-fire settings weren't reachable from either module's actual manual
+entry form (see below).
 Read alongside `EXISTING_MODULE_AUDIT.md` (what was found) and
 `ARCHITECTURE.md` (what was designed and why). Nothing in this file should
 be treated as "will be fixed automatically" — each item needs deliberate
@@ -308,6 +310,50 @@ result for the same scenario; a Fire and Explosion Study scenario with
 unconfined pool-fire screening produced a real result
 (`pool_area_m2≈157`, `radius_m≈24.6`) and correctly became the scenario's
 `dominant_mode`.
+
+**Follow-up pass 9**: pass 8's own settings were fully functional through
+the API but unreachable through either module's actual manual-entry form
+— a gap found by checking `src/components/calculations/QRAManualForm.tsx`
+and `FireExplosionStudyManualForm.tsx` directly rather than assuming
+"backend done" meant "feature done." Both modules' `consequence_modes`
+field was already free-text/comma-separated, so a user could already type
+`pool_fire` as a mode with no code change — but `enable_pool_fire_screening`,
+`pool_fire_threshold_kw_m2`, and the three confinement fields weren't in
+either form's field list, so a user could select the mode but not
+configure or enable it without editing raw JSON.
+
+Fixed by adding the same fields both modules' backends already accept:
+`QRAManualForm.tsx` gained a checkbox and five inputs (one `<select>` for
+confinement mode, matching this file's existing `facility_type`/
+`study_purpose` select pattern; four number inputs) in the "Consequence
+Model Setup" section, next to the existing jet-fire/explosion threshold
+fields. `FireExplosionStudyManualForm.tsx` gained four entries in its
+existing `[key, label].map(...)` numeric-field array plus one `<select>`
+next to the existing `review_status`/`provenance_mode` selects; the
+"Add manual scenario" button's default row object was also updated so a
+newly-added scenario has the same fields as an edited one.
+
+Verified with `tsc --noEmit` (clean) and live through the real running
+app (rebuilt via `next build`, not just the pure-Python re-sync shortcut
+used for backend-only changes, since this is a frontend change): the new
+QRA checkbox toggled correctly, the new confinement `<select>` and number
+inputs updated React state correctly, and a full click-through run
+(Run model → results page) saved a real run with
+`enable_pool_fire_screening: true`, `pool_fire_confinement_mode: "bunded"`,
+`pool_fire_bund_area_m2: "40"`, `pool_fire_bund_wall_height_m: "0.6"` in
+its persisted inputs — confirming the form, not just the API, now drives
+this feature end to end. The Fire and Explosion Study form's new fields
+were confirmed to render and default correctly (confinement `<select>`
+defaults to `""`, matching the backend's "no default, require the field"
+convention) via the same rebuild.
+
+(Incidental finding during this verification, not a regression: the
+`dev` Next.js server on this machine intermittently stalls at "Loading
+calculation inputs..." for a module page — confirmed on `jet-fire`, a
+module untouched by any pass in this document, so it's a pre-existing
+environment quirk, not something introduced here. The `prod` standalone
+build did not exhibit it. Not investigated further as out of scope for
+this pass.)
 
 ## Explicit non-goals this phase, per the development prompt's own scope
 

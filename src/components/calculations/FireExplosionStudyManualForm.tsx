@@ -463,6 +463,10 @@ export function FireExplosionStudyManualForm({ schema, values, onChange, caseId 
                 ['jet_fire_threshold_kw_m2', 'Jet fire threshold (kW/m2)'],
                 ['explosion_overpressure_threshold_kpa', 'Explosion threshold (kPa)'],
                 ['explosion_damage_radius_factor', 'Explosion radius factor'],
+                ['pool_fire_threshold_kw_m2', 'Pool fire threshold (kW/m2)'],
+                ['pool_fire_bund_area_m2', 'Pool fire bund area (m2)'],
+                ['pool_fire_bund_wall_height_m', 'Pool fire bund wall height (m)'],
+                ['pool_fire_unconfined_depth_m', 'Pool fire unconfined depth (m)'],
                 ['draft_confidence', 'Draft confidence'],
               ].map(([key, label]) => (
                 <label key={key} className="field">
@@ -488,6 +492,14 @@ export function FireExplosionStudyManualForm({ schema, values, onChange, caseId 
                       {option}
                     </option>
                   ))}
+                </select>
+              </label>
+              <label className="field">
+                <span>Pool fire confinement mode</span>
+                <select value={stringValue(row.pool_fire_confinement_mode)} onChange={(event) => onChange('fire_explosion_scenarios', updateArrayRow(scenarios, index, 'pool_fire_confinement_mode', event.target.value))}>
+                  <option value="">Not configured</option>
+                  <option value="bunded">Bunded</option>
+                  <option value="unconfined">Unconfined</option>
                 </select>
               </label>
               <label className="field field-span-2">
@@ -519,7 +531,7 @@ export function FireExplosionStudyManualForm({ schema, values, onChange, caseId 
           </div>
         )
       })}
-      <button className="secondary-button" type="button" onClick={() => onChange('fire_explosion_scenarios', pushRow(scenarios, { scenario_id: `FEA-${scenarios.length + 1}`, area_id: '', operating_mode_id: '', hazard_theme: 'manual_case', scenario_title: 'Manual scenario', scenario_statement: '', representative_material_id: materials[0] && typeof materials[0] === 'object' && !Array.isArray(materials[0]) ? stringValue((materials[0] as Record<string, InputValue>).material_id) : '', release_kind: 'gas', release_rate_mode: 'manual', nominal_hole_mm: 25, operating_pressure_barg: 10, operating_temperature_c: 25, inventory_kg: 1000, release_duration_s: 300, release_height_m: 3, manual_mass_rate_kg_s: 5, weather_case_name: 'Stability D / 3.5 m/s', stability_class: 'D', wind_speed_m_s: 3.5, wind_direction_probability: 1, consequence_modes: ['dispersion', 'jet_fire'], target_concentration_ppm: 25000, jet_fire_threshold_kw_m2: 12.5, explosion_overpressure_threshold_kpa: 7, explosion_damage_radius_factor: 0.45, existing_barriers: [], recommendations: [], required_follow_up_studies: [], data_gaps: [], assumptions: [], source_reference_ids: [], source_evidence_summary: '', provenance_mode: 'manual', draft_confidence: 0, review_status: 'manual' }))}>
+      <button className="secondary-button" type="button" onClick={() => onChange('fire_explosion_scenarios', pushRow(scenarios, { scenario_id: `FEA-${scenarios.length + 1}`, area_id: '', operating_mode_id: '', hazard_theme: 'manual_case', scenario_title: 'Manual scenario', scenario_statement: '', representative_material_id: materials[0] && typeof materials[0] === 'object' && !Array.isArray(materials[0]) ? stringValue((materials[0] as Record<string, InputValue>).material_id) : '', release_kind: 'gas', release_rate_mode: 'manual', nominal_hole_mm: 25, operating_pressure_barg: 10, operating_temperature_c: 25, inventory_kg: 1000, release_duration_s: 300, release_height_m: 3, manual_mass_rate_kg_s: 5, weather_case_name: 'Stability D / 3.5 m/s', stability_class: 'D', wind_speed_m_s: 3.5, wind_direction_probability: 1, consequence_modes: ['dispersion', 'jet_fire'], target_concentration_ppm: 25000, jet_fire_threshold_kw_m2: 12.5, explosion_overpressure_threshold_kpa: 7, explosion_damage_radius_factor: 0.45, pool_fire_threshold_kw_m2: 12.5, pool_fire_confinement_mode: '', pool_fire_bund_area_m2: 0, pool_fire_bund_wall_height_m: 0, pool_fire_unconfined_depth_m: 0, existing_barriers: [], recommendations: [], required_follow_up_studies: [], data_gaps: [], assumptions: [], source_reference_ids: [], source_evidence_summary: '', provenance_mode: 'manual', draft_confidence: 0, review_status: 'manual' }))}>
         Add manual scenario
       </button>
 
