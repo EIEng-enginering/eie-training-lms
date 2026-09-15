@@ -1,6 +1,6 @@
 # Integrated Consequence, QRA, Risk Mapping and ChatGPT Engineering Assistant Programme
 
-Status: **in progress. Phases 0-4 complete and verified. Phases 5-10+ not
+Status: **in progress. Phases 0-5 complete and verified. Phases 6-10+ not
 started.** This is a living document — update it in the same commit as
 the code it describes, matching the discipline established in
 `KNOWN_LIMITATIONS_AND_TODOS.md` for the prior consequence-engine work.
@@ -602,13 +602,177 @@ mandatory layout.
   `frequency_ledger` all matched **exactly** — confirming the vulnerability
   extraction changed no historical or new calculation result.
 
-## Phases 5-10+ — not started
+## Phase 5 — Geospatial risk-map subsystem, first slice (done)
 
-Everything from `PHASED_IMPLEMENTATION_PLAN.md`'s Phase 5 onward (the
-geospatial risk-map subsystem, the two ChatGPT assistants,
-batch/performance, reporting/review workflow, and new physical models)
-has not been started. None of it is claimed complete. This section will
-be updated, phase by phase, as work proceeds — each phase gets its own
-dated entry here with what was built, what decision records were
-written, and how it was verified, matching this document's Phase 1-4
-entries.
+`GEOSPATIAL_RISK_MAPPING_SPEC.md` is the largest single-phase spec in
+this programme (coordinate systems, plot-plan calibration, contour
+topology upgrade, directional footprints, full map/layer UI, multiple
+export formats). This phase deliberately builds the smallest real,
+testable, high-value slice — the pieces the master prompt itself names
+as mandatory and that do not depend on a map UI that does not exist yet
+— and honestly defers the rest. See the decision record below for what
+was left out and why.
+
+### What was built
+
+**Baseline regression tests for the existing contour algorithm.**
+`GEOSPATIAL_RISK_MAPPING_SPEC.md` section 7: "The current QRA source has
+`_risk_contour_segments()` using a marching-squares-style grid-cell
+interpolation. Preserve/regression-test this behavior initially. Refactor
+... only after baseline tests exist." No such tests existed before this
+phase (confirmed by `grep` across `tests/`). `test_qra_risk_contours.py`
+pins the existing, unchanged implementation across every marching-squares
+case that actually occurs (empty cell, full cell, a clean split, a
+single-corner cut, the ambiguous saddle case, and independent segments
+across adjacent cells) — real regression coverage now exists ahead of any
+future refactor, as the spec requires.
+
+**Default contour levels extended to match the spec's standard set.**
+`GEOSPATIAL_RISK_MAPPING_SPEC.md` section 6 specifies default levels
+`1E-3 .. 1E-7`. `GRID_CONTOUR_LEVELS` only had four
+(`1e-6, 1e-5, 1e-4, 1e-3}` — missing `1e-7`). Fixed to the full five-level
+set. This is not cosmetic: live-verified against the real demo project
+(see Verification), its maximum individual risk (`2.08e-7`/yr) was below
+every one of the old four levels, so the QRA risk-contour map was
+silently producing **zero** contour segments for this project before this
+fix — a real, previously-invisible gap this one-line change closes.
+
+**`consequence/risk_point_breakdown.py`** — a `RiskPointBreakdown`
+contract matching the supplied `schemas/risk_point_breakdown.schema.json`
+exactly, and `compute_risk_point_breakdown(scenario_rows, x_m, y_m)`, a
+pure function that recomputes, from already-computed QRA scenario rows,
+exactly which scenarios/hazards/equipment/weather cases contribute
+individual risk at a point — reusing Phase 4's
+`legacy_radius_screening_vulnerability()` for the same distance-to-
+vulnerability arithmetic the risk grid itself already uses. This answers
+`GEOSPATIAL_RISK_MAPPING_SPEC.md` section 11 ("map-point interrogation")
+and the master prompt's own named-mandatory requirement — "risk-map point
+attribution mandatory — must trace to stored numerical contribution data,
+never inferred from the image" — with real stored-data traceability, not
+visual inference. `qra_module.py` wires this in for exactly one point per
+run: the grid's own peak individual-risk location (found by the new,
+read-only `_grid_location_of_max_value()` helper), attached as
+`risk_grid.risk_point_breakdown_at_max_individual_risk`. See Decision
+below for why this is one point per run, not every grid cell.
+
+**Coordinate-space metadata.** `risk_grid.coordinate_space` now carries
+Phase 2's `spatial.py::LOCAL_XY` constant (`{"type": "LOCAL_XY", "crs":
+null, "origin": null, "plantNorthDegrees": null}`), honestly stating what
+was always true — QRA has no georeferencing today — per
+`GEOSPATIAL_RISK_MAPPING_SPEC.md` section 5's "project CRS/local
+coordinate metadata" requirement and section 2's "never guess a CRS from
+raw numbers."
+
+### Decision — this phase scopes to point-attribution + contour baseline, and defers the rest
+
+**Current behaviour**: QRA already computes a numerical risk grid and
+contour segments; there is no map UI, no plot-plan/raster support, no
+contour topology (line strings/polygons), and no directional consequence
+footprints anywhere in this codebase.
+
+**Options considered**:
+1. Build the full `GEOSPATIAL_RISK_MAPPING_SPEC.md` scope in this phase:
+   CRS transforms, plot-plan calibration workflow, contour line-string/
+   polygon stitching, directional footprints, the full map/layer UI,
+   PNG/SVG/PDF/GeoJSON/KML export.
+2. Build only the pieces the master prompt names as mandatory
+   ("risk-map point attribution... must trace to stored numerical
+   contribution data") plus the spec's own explicit prerequisite
+   (baseline contour tests before any contour refactor), and record the
+   rest as a documented, reasoned deferral.
+
+**Recommendation**: Option 2, adopted.
+
+**Reason**: Most of Option 1's scope is either blocked by a missing
+upstream capability or is genuine, large, UI-facing work with no real
+consumer yet in this codebase — building it speculatively would repeat
+exactly the anti-pattern this programme has consistently avoided
+(Phase 2's `spatial.py`, Phase 4's receptor/vulnerability deferrals).
+Specifically:
+- **Directional footprints** (section 9) are blocked, not merely
+  deferred: no registered consequence module outputs anything spatially
+  richer than a scalar radius (confirmed in Phase 2's `spatial.py`
+  docstring, rechecked here — still true). There is nothing to make
+  directional yet.
+- **Contour topology upgrade** (section 8: line strings, closed
+  rings/polygons, disconnected islands, deterministic stitching) is a
+  real, substantial geometry algorithm in its own right. Attempting it in
+  the same pass as writing the *first* regression tests for the existing
+  algorithm — with no tests yet proving the current segment output is
+  even fully understood — would violate section 7's own explicit
+  sequencing rule.
+- **Plot-plan calibration, raster backgrounds, the map/layer UI, and
+  export formats** all require a real map-rendering surface that does
+  not exist in this codebase today (confirmed by reading
+  `QRAResultWorkspace.tsx`: risk-grid data is shown as a plain data
+  table, not a map). Building calibration/export/layer-control code with
+  no map to plug into is speculative-ahead-of-need infrastructure, the
+  exact thing this programme's `spatial.py`/Phase 2 decision record
+  already established as out of scope until a real consumer exists.
+- **Point attribution**, by contrast, is explicitly named mandatory by
+  the master prompt, has a supplied authoritative schema
+  (`risk_point_breakdown.schema.json`), and is answerable today purely
+  from already-stored scenario-row data with zero new physics or UI
+  dependency — the right-sized piece for this phase.
+
+**Migration impact**: None. All three changes (contour levels, coordinate
+metadata, breakdown field) are additive; no existing field's value or
+shape changed (confirmed live, see Verification).
+
+**Test plan**: `test_qra_risk_contours.py` (marching-squares baseline +
+the new contour-level set), `test_risk_point_breakdown.py` (contract
+shape + real attribution arithmetic); full regression suite; live
+before/after comparison through the real running app.
+
+**Rollback strategy**: Each change is independently revertible —
+`GRID_CONTOUR_LEVELS` is a one-line constant, `risk_point_breakdown.py`
+is additive and unused elsewhere, `coordinate_space`/
+`risk_point_breakdown_at_max_individual_risk` are two dict keys in
+`execute()`'s `risk_grid` output with no other reader yet.
+
+**Revisit condition**: A real map UI (section 10's layer controls,
+section 11's click-to-interrogate) is the natural trigger for the next
+geospatial slice — contour topology stitching, plot-plan calibration,
+and export formats all become real, testable-against-a-consumer work
+once that UI exists. Directional footprints require a physics-side
+change to at least one consequence module first (Phase 2's `spatial.py`
+revisit condition, unchanged).
+
+### Verification
+
+- 18 new tests (10 `test_qra_risk_contours.py`, 8
+  `test_risk_point_breakdown.py`).
+- Full suite: 183 tests pass, `preflight.py` green.
+- Live regression proof: the same QRA project used for Phase 1-4
+  verification was re-run live through the real running app (new run 26,
+  same inputs as run 24/25). Every pre-existing field compared
+  field-by-field matched **exactly**: `dominant_radius_m`,
+  `conditional_expected_fatalities`, the full `population_impacts`
+  array, `max_individual_risk_per_year`, the summed risk grid, and the
+  full `x_grid_m`/`y_grid_m` arrays.
+- The new fields were confirmed live, not just against synthetic
+  fixtures: `contour_levels_per_year` now includes `1e-7`; the real demo
+  project's contour segment count went from **0** (old 4-level set,
+  confirmed too coarse for this project's actual risk magnitude) to
+  **12** (new 5-level set) — a genuine, previously-hidden gap closed, not
+  a cosmetic change. `risk_point_breakdown_at_max_individual_risk`
+  contains real, traceable numbers at the grid's peak-risk cell: a
+  `totalIndividualRiskPerYear` of `2.0767756872925962e-7` (matching
+  `max_individual_risk_per_year`'s `2.0767756872925964e-7` to within
+  floating-point summation-order rounding — the breakdown independently
+  re-sums each contributing scenario row rather than reading the
+  accumulated grid cell, so a last-digit difference from
+  floating-point non-associativity is expected, not a discrepancy), a
+  63.6%/36.4% jet-fire/explosion hazard split, 16 real contributing
+  scenario rows correctly ranked by contribution, and 12 real
+  `calculationRefs` tracing back to the underlying frequency records.
+
+## Phases 6-10+ — not started
+
+Everything from `PHASED_IMPLEMENTATION_PLAN.md`'s Phase 6 onward (the two
+ChatGPT assistants, batch/performance, reporting/review workflow, and new
+physical models) has not been started. None of it is claimed complete.
+This section will be updated, phase by phase, as work proceeds — each
+phase gets its own dated entry here with what was built, what decision
+records were written, and how it was verified, matching this document's
+Phase 1-5 entries.

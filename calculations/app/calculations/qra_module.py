@@ -13,6 +13,8 @@ from pydantic import BaseModel, Field, ValidationError, model_validator
 
 from .base import CalculationModule
 from .consequence.frequency_ledger import check_branch_group_probabilities, qra_scenario_row_to_frequency_ledger
+from .consequence.risk_point_breakdown import compute_risk_point_breakdown
+from .consequence.spatial import LOCAL_XY
 from .consequence.vulnerability import legacy_radius_screening_vulnerability
 from .consequence.scenario_service import (
     evaluate_dispersion_outcome,
@@ -56,7 +58,10 @@ LIMITATIONS = [
     "The draft custom-code runner currently uses a controlled local worker pathway. It should not be described as a hardened container sandbox until such an execution mode is actually implemented.",
 ]
 APPROVED_REFERENCE_CODE = "REF-IOGP-434-01"
-GRID_CONTOUR_LEVELS = [1e-6, 1e-5, 1e-4, 1e-3]
+# Integrated QRA programme, Phase 5 (docs/consequence/INTEGRATED_QRA_PROGRAMME.md):
+# extended to match GEOSPATIAL_RISK_MAPPING_SPEC.md section 6's standard
+# 1E-3..1E-7 default contour-level set (was missing 1e-7).
+GRID_CONTOUR_LEVELS = [1e-7, 1e-6, 1e-5, 1e-4, 1e-3]
 JET_FIRE_THRESHOLD_DEFAULT = 12.5
 EXPLOSION_THRESHOLD_DEFAULT = 7.0
 POOL_FIRE_THRESHOLD_DEFAULT = 12.5
@@ -1181,6 +1186,20 @@ def _fn_curve_rows(event_rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
     return rows
 
 
+def _grid_location_of_max_value(grid: list[list[float]], x_grid: list[float], y_grid: list[float]) -> tuple[float, float] | None:
+    # Integrated QRA programme, Phase 5: locates the peak individual-risk
+    # cell so a real risk_point_breakdown can be computed there. Read-only
+    # over the already-computed risk grid; does not change it.
+    best_value: float | None = None
+    best_location: tuple[float, float] | None = None
+    for y_index, row in enumerate(grid):
+        for x_index, value in enumerate(row):
+            if best_value is None or value > best_value:
+                best_value = value
+                best_location = (x_grid[x_index], y_grid[y_index])
+    return best_location
+
+
 def _risk_contour_segments(risk_grid: list[list[float]], x_grid: list[float], y_grid: list[float], level: float) -> list[dict[str, float]]:
     segments: list[dict[str, float]] = []
     for y_index in range(len(y_grid) - 1):
@@ -1502,6 +1521,21 @@ class QRAModule(CalculationModule):
                     level,
                 )
             )
+        # Integrated QRA programme, Phase 5 (docs/consequence/INTEGRATED_QRA_PROGRAMME.md):
+        # a real, traceable risk_point_breakdown at the grid's own peak
+        # individual-risk location -- GEOSPATIAL_RISK_MAPPING_SPEC.md section 11
+        # ("map-point interrogation") and the master prompt's "risk-map point
+        # attribution mandatory" requirement. Computed from the same stored
+        # scenario_rows the grid itself was built from, not inferred from the
+        # rendered grid/contours.
+        max_risk_location = _grid_location_of_max_value(
+            scenario_payload["risk_grid_per_year"], scenario_payload["x_grid_m"], scenario_payload["y_grid_m"]
+        )
+        risk_point_breakdown_at_max_individual_risk = (
+            compute_risk_point_breakdown(scenario_payload["scenario_rows"], max_risk_location[0], max_risk_location[1]).to_dict()
+            if max_risk_location is not None
+            else None
+        )
         warnings = list(
             dict.fromkeys(
                 [
@@ -1596,6 +1630,8 @@ class QRAModule(CalculationModule):
                 "contour_levels_per_year": GRID_CONTOUR_LEVELS,
                 "contour_segments": contour_segments,
                 "max_individual_risk_per_year": scenario_payload["max_individual_risk_per_year"],
+                "coordinate_space": LOCAL_XY.to_dict(),
+                "risk_point_breakdown_at_max_individual_risk": risk_point_breakdown_at_max_individual_risk,
             },
             "fn_curve_rows": fn_curve_rows,
             "sensitivity_rows": sensitivity_rows,
