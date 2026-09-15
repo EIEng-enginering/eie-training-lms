@@ -1,6 +1,6 @@
 # Integrated Consequence, QRA, Risk Mapping and ChatGPT Engineering Assistant Programme
 
-Status: **in progress. Phases 0-7 complete and verified. Phases 8-10+ not
+Status: **in progress. Phases 0-8 complete and verified. Phases 9-10+ not
 started.** This is a living document — update it in the same commit as
 the code it describes, matching the discipline established in
 `KNOWN_LIMITATIONS_AND_TODOS.md` for the prior consequence-engine work.
@@ -1156,12 +1156,184 @@ build comparative analysis (section 13) as its own phase.
   the UI rendered the interpretation in a clearly separate panel below
   the deterministic metric cards, never merged with them.
 
-## Phases 8-10+ — not started
+## Phase 8 — Batch QRA/performance, first slice: a real measured fix + a reusable fingerprint utility (done)
 
-Everything from `PHASED_IMPLEMENTATION_PLAN.md`'s Phase 8 onward
-(batch/performance, reporting/review workflow, and new physical models)
-has not been started. None of it is claimed complete. This section will
-be updated, phase by phase, as work proceeds — each phase gets its own
-dated entry here with what was built, what decision records were
-written, and how it was verified, matching this document's Phase 1-7
-entries.
+`PHASED_IMPLEMENTATION_PLAN.md`'s Phase 8 task list names six items:
+deterministic fingerprints, result caching, a batch execution service,
+parallel independent calculations, resume/partial state, and large
+spatial data performance. This phase grounds itself in an actual
+measurement rather than guessing which of these matters most, fixes the
+real bottleneck it found, builds a reusable fingerprint primitive, and
+honestly defers the higher-risk, larger-scope items. See the decision
+record below for what was left out and why.
+
+### What was built
+
+**A real, measured performance fix — `gas_dispersion_screening.py`'s
+`_ground_concentration_grid()`.** Before touching anything, the real demo
+QRA project (32 scenario rows, 41×31 risk grid) was profiled with
+`cProfile`: `QRAModule.execute()` took **8.67 seconds**, and 703,248 of
+its calls were to `_pasquill_gifford_sigmas()` — 8.9 of those 19.6
+profiled seconds were inside `_ground_concentration_grid()` alone. Reading
+that function found the actual bug: it recomputed `sigma_y`/`sigma_z`
+once per `(x, y)` grid cell, even though `_pasquill_gifford_sigmas(x_m,
+stability_class)`'s own signature takes no `y` argument at all — the
+value is constant across every `y` row for a given `x`, so a 120×120
+concentration grid (this module's own fixed visualization resolution)
+was computing sigma 14,400 times instead of 120. The fix precomputes
+sigma once per `x` value and reuses it across every `y` row — same
+function, same inputs, same floating-point operations at each cell, only
+the number of redundant calls changes.
+
+**No physics changed.** Verified three independent ways before
+committing: (1) a dedicated regression test
+(`test_gas_dispersion_grid_performance.py`) checks the optimized
+function's output against a preserved copy of the exact unoptimized
+nested-loop reference implementation, cell-by-cell, across every
+stability class; (2) the *entire* QRA module output and the *entire*
+standalone `gas-dispersion-screening` module output were each diffed,
+before-fix-vs-after-fix, field-by-field across the full nested JSON tree
+(git-archiving the pre-fix tree to run both versions side by side) —
+both **exactly equal** except the expected volatile
+`calculation_timestamp`; (3) live through the real running app: the same
+QRA regression project used throughout this programme was re-run
+(new run 27 vs. the historical run 24, computed before this fix), and
+the **entire `scenario_rows` array** — all 32 rows, including every
+embedded dispersion concentration result — matched **exactly**.
+`execute()` dropped from 8.67s to 4.60s in isolated timing (a ~47%
+reduction); the profiled hot path inside `_ground_concentration_grid()`
+now calls `_pasquill_gifford_sigmas()` `len(x_grid)` times instead of
+`len(x_grid) × len(y_grid)` times, pinned by a dedicated call-count test.
+
+**`src/lib/calculations/canonical.ts`** — `stableJsonStringify()`
+(recursively sorts object keys before serializing, so two inputs with
+the same data in different key order hash identically),
+`sha256Utf8()`, and `canonicalInputFingerprint()`, satisfying
+`PHASED_IMPLEMENTATION_PLAN.md`'s "deterministic fingerprints" task as a
+real, tested, reusable primitive. Deliberately mirrors (not imports)
+`src/lib/fds/canonical.ts`'s proven implementation — see Decision below
+for why duplicated rather than shared, and why its cache-effect is not
+yet wired into the shared run path.
+
+### Decision — a real fix over a speculative one
+
+**Options considered**:
+1. Attempt to vectorize/optimize the risk-grid or scenario-evaluation
+   loops QRA itself owns (`_scenario_frequency_rows()`'s per-scenario ×
+   per-grid-point accumulation, or the marching-squares contour
+   function), on the assumption that QRA's own "large spatial data" is
+   the likely bottleneck.
+2. Profile the real demo project first, fix whatever the profile
+   actually shows, and document the finding either way.
+
+**Recommendation**: Option 2, adopted.
+
+**Reason**: Option 1's assumption was wrong. Profiling showed QRA's own
+grid-accumulation and contour code cost a small fraction of total run
+time; the dominant cost was inside `gas-dispersion-screening`, a
+standalone, independently-registered, pre-existing module QRA calls
+through `run_engine()` — the one authoritative execution path
+(`docs/consequence/ARCHITECTURE.md` section 1). Optimizing the wrong
+code based on assumption would have wasted effort and risked
+unnecessary changes to QRA's own historically-validated arithmetic for
+no real gain, exactly what this programme's discipline (measure, don't
+guess; least disruption) argues against. Fixing the real, measured
+bottleneck — in a shared module, benefiting every standalone caller of
+`gas-dispersion-screening`, not just QRA — is the correct, evidence-led
+scope for a phase literally named "performance."
+
+### Decision — fingerprint utility built now, cache-hit short-circuit deferred
+
+**Options considered**:
+1. Wire a full result-caching short-circuit into
+   `/api/calculations/run/route.ts` and `case-db.ts` now: canonicalize
+   inputs, look up a prior completed run with an identical fingerprint
+   for the same case, verify the *current* module version still matches
+   (via the already-existing, cheap `schema` CLI command — no new Python
+   needed) before trusting it, and skip re-invoking `run_engine()` on a
+   genuine cache hit.
+2. Build only the fingerprint primitive now (real, tested, reusable),
+   and defer wiring an actual cache-hit short-circuit into the shared
+   run-persistence path.
+
+**Recommendation**: Option 2, adopted.
+
+**Reason**: `saveCalculationCaseRun()`/`case-db.ts`'s run-persistence path
+is genuinely complex and shared by **every** calculation module in this
+portal, not QRA alone — it is transactional, handles case/project
+auto-creation on a first run, enforces workflow-status gating (an
+`Issued` case must be cloned before another run), and maintains a dual
+Prisma/in-memory-store implementation for tests. A caching short-circuit
+correct enough to trust there is real, valuable future work, but
+touching that shared path carries cross-cutting blast radius across
+every module in the portal (FDS, leak-frequency, all consequence
+modules) disproportionate to a phase scoped "Batch **QRA**/performance" —
+and this programme's own discipline (Phase 1's Decision 1, Phase 4 and
+5's deferrals) has consistently preferred a real, tested, narrowly-scoped
+piece over a broader change rushed into shared, critical code. The
+fingerprint utility itself is genuinely useful today independent of
+caching (e.g. detecting whether two saved runs had identical inputs) and
+is the correct, safe foundation to build the caching short-circuit on in
+a dedicated future pass.
+
+**Migration impact**: None for either decision. The gas-dispersion fix is
+a pure internal refactor with proven-identical output; `canonical.ts` is
+new, unused-elsewhere code.
+
+**Test plan**: `test_gas_dispersion_grid_performance.py` (4 tests:
+cell-by-cell correctness against a preserved unoptimized reference
+across every stability class, clamping behaviour, and the actual
+call-count performance property); `canonical.test.ts` (9 tests: key-order
+stability, recursive sorting, real value-change sensitivity); full
+Python suite (187 tests) and full `vitest run` (193 tests), both with no
+regressions; live end-to-end proof through the real running app (see
+Verification).
+
+**Rollback strategy**: The gas-dispersion fix is a single function's
+internal refactor with proven-identical output — revertible by restoring
+the prior nested loop. `canonical.ts` is additive and unused elsewhere.
+
+**Revisit condition**: Build the cache-hit short-circuit as its own,
+carefully-scoped, carefully-tested phase once there is real demand for
+it (e.g. a batch/sensitivity workflow that would benefit materially).
+Build the batch execution service, parallel execution, and resume/
+partial-state once the caching foundation exists to make redundant work
+in a batch cheap to skip.
+
+**Deferred, not built this phase**: batch execution service (a new
+UI/persistence/orchestration surface for running many cases/scenarios
+together — substantial, independent product work); parallel independent
+calculations (`runner.ts` spawns one Python subprocess per run today;
+making concurrent runs safe needs its own investigation into shared
+mutable state/resource contention before parallelizing, not assumed
+safe); resume/partial state (depends on the batch execution service
+existing first).
+
+### Verification
+
+- New tests: 4 `test_gas_dispersion_grid_performance.py`, 9
+  `canonical.test.ts`.
+- Full Python suite: 187 tests pass (was 183), `preflight.py` green.
+  `tsc --noEmit`: clean. `eslint`: clean, no warnings. Full `vitest run`:
+  193 tests pass across 36 files (was 184), no regressions.
+- Correctness proven three independent ways (see "What was built" above):
+  a dedicated unit-test oracle, a full before/after JSON diff of both the
+  QRA and standalone gas-dispersion-screening module outputs, and a live
+  before/after comparison through the real running app (historical run 24
+  vs. new run 27) — **the entire `scenario_rows` array matched exactly**.
+- Performance improvement measured directly, not estimated:
+  `QRAModule.execute()` on the real demo project dropped from 8.67s to
+  4.60s in isolated timing (both measured with the same interpreter,
+  same machine, same inputs); the profiled call count inside
+  `_ground_concentration_grid()` dropped from 14,400 sigma calls per
+  120×120 concentration grid to 120, pinned by a dedicated regression
+  test so a future change cannot silently reintroduce the redundancy.
+
+## Phases 9-10+ — not started
+
+Everything from `PHASED_IMPLEMENTATION_PLAN.md`'s Phase 9 onward
+(reporting/review workflow and new physical models) has not been
+started. None of it is claimed complete. This section will be updated,
+phase by phase, as work proceeds — each phase gets its own dated entry
+here with what was built, what decision records were written, and how it
+was verified, matching this document's Phase 1-8 entries.

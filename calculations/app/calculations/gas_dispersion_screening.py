@@ -1056,11 +1056,23 @@ def _ground_concentration_grid(
     mixture_mw_kg_mol: float,
     slice_height_m: float = 1.0,
 ) -> list[list[float]]:
+    # Performance (Integrated QRA programme, Phase 8 -- docs/consequence/
+    # INTEGRATED_QRA_PROGRAMME.md): sigma_y/sigma_z depend only on x_val and
+    # stability_class -- confirmed by reading _pasquill_gifford_sigmas()'s
+    # signature, which takes no y argument -- so they were being needlessly
+    # recomputed once per (x_val, y_val) grid cell instead of once per
+    # x_val. Precomputing them once per x_val and reusing across every
+    # y_val row produces bit-for-bit identical output to the previous
+    # nested-loop version (same function, same inputs, same floating-point
+    # operations at each cell) -- only the number of redundant calls
+    # changes. Profiled on the real demo QRA project before this change:
+    # this was 703,248 of the run's calls to _pasquill_gifford_sigmas
+    # across its dispersion-mode scenarios.
+    sigmas_by_x = [_pasquill_gifford_sigmas(max(x_val, 1.0), stability_class) for x_val in x_grid]
     rows: list[list[float]] = []
     for y_val in y_grid:
         row: list[float] = []
-        for x_val in x_grid:
-            sigma_y, sigma_z = _pasquill_gifford_sigmas(max(x_val, 1.0), stability_class)
+        for sigma_y, sigma_z in sigmas_by_x:
             c_mass = _gaussian_concentration(
                 q_kg_s=mass_rate_kg_s,
                 u_m_s=wind_speed_m_s,
