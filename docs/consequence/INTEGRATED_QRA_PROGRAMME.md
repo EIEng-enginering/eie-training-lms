@@ -1,6 +1,6 @@
 # Integrated Consequence, QRA, Risk Mapping and ChatGPT Engineering Assistant Programme
 
-Status: **in progress. Phases 0-3 complete and verified. Phases 4-10+ not
+Status: **in progress. Phases 0-4 complete and verified. Phases 5-10+ not
 started.** This is a living document — update it in the same commit as
 the code it describes, matching the discipline established in
 `KNOWN_LIMITATIONS_AND_TODOS.md` for the prior consequence-engine work.
@@ -464,13 +464,151 @@ starting Phase 4:
   sourceRef,branchGroup,notes}`, `outcomeFrequencyPerYear`, `formula`,
   `warnings`, `additionalProperties: false`).
 
-## Phases 4-10+ — not started
+## Phase 4 — Receptor/vulnerability modernization (done)
 
-Everything from `PHASED_IMPLEMENTATION_PLAN.md`'s Phase 4 onward
-(receptor/vulnerability modernization, the geospatial risk-map subsystem,
-the two ChatGPT assistants, batch/performance, reporting/review workflow,
-and new physical models) has not been started. None of it is claimed
-complete. This section will be updated, phase by phase, as work proceeds —
-each phase gets its own dated entry here with what was built, what
-decision records were written, and how it was verified, matching this
-document's Phase 1-3 entries.
+### What was built
+
+Two new modules in `calculations/app/calculations/consequence/`:
+
+**`receptors.py`** — a common `Receptor` contract answering
+`CURRENT_STATE_AND_GAPS.md` item 4 ("No common receptor model shared with
+the consequence engine") and `TARGET_ARCHITECTURE.md`'s shared-type list
+(`Receptor` alongside `FrequencyLedger`, `ConsequenceFootprint`, etc.).
+`RECEPTOR_CLASSES` covers all 12 types `RECEPTOR_VULNERABILITY_SPEC.md`
+section 2 lists (individual point, worker group, outdoor population
+point, outdoor population area, public/residential polygon, occupied
+building, equipment item, temporary refuge, muster point/area, escape
+route, helideck, lifeboat station — the spec's "point/area" and
+"point/area" combined bullets are split into distinct classes since
+geometry kind is a real, separate fact worth keeping explicit). The
+`Receptor` dataclass carries every field spec section 3 asks for
+(geometry/elevation via `spatial.py`'s existing `CoordinateSpace`,
+receptor class, population/occupancy, indoor/outdoor fraction, protection
+factors, source/provenance, review state). `review_state`/
+`provenance_type` reuse the exact vocabulary already defined in
+`DATA_PROVENANCE_AND_REVIEW_SPEC.md` sections 8 and 2, not an invented
+one. `qra_population_point_to_receptor()` adapts QRA's existing
+`QRAPopulationPoint` into this contract for traceability — pure
+representation, confirmed to add no new computation.
+
+**`vulnerability.py`** — a `VulnerabilityOutcome` contract formalizing the
+four-way split `RECEPTOR_VULNERABILITY_SPEC.md` section 1 demands
+("Do not treat a consequence radius as equivalent to fatality
+probability"): consequence (physical footprint, already existed),
+exposure (distance/population/indoor fraction, already existed),
+vulnerability (probability of harm given exposure — now a named,
+swappable contract) and risk (frequency × vulnerability, already
+existed) — confirmed by reading `_scenario_frequency_rows()` before
+writing this module that QRA's real code already kept these four
+concepts numerically distinct; this phase names that separation, it does
+not invent it. `legacy_radius_screening_vulnerability()` is
+`qra_module.py`'s pre-existing `_vulnerability()` +
+`_individual_vulnerability_by_mode()` extracted verbatim — identical
+formula (`peak * ratio**0.7` falloff), identical per-mode peak values
+(jet_fire 0.95, explosion 0.85, dispersion 0.75, default 0.60) — now
+explicitly labelled `method="SCREENING_LEGACY"`, per
+`RECEPTOR_VULNERABILITY_SPEC.md` section 10's instruction to keep the
+existing generic radius-based method available as a clearly labelled
+screening/legacy method rather than silently reinterpreting historical
+runs. `qra_module.py`'s `_individual_vulnerability_by_mode()` is now a
+two-line delegating wrapper around the shared function; no other call
+site changed.
+
+`thermal_dose_vulnerability()`, `blast_overpressure_vulnerability()` and
+`toxic_dose_vulnerability()` are real, callable, tested functions with the
+signatures `RECEPTOR_VULNERABILITY_SPEC.md` sections 4-6 describe
+(heat-flux/duration; peak-overpressure/impulse; toxic dose/dose-basis),
+each honestly returning `status="NOT_IMPLEMENTED"` with a reason. See
+Decision below.
+
+### Decision — thermal/blast/toxic vulnerability methods are `NOT_IMPLEMENTED`, not invented
+
+**Current behaviour**: QRA's only vulnerability method is the generic
+radius-based screening falloff (now `SCREENING_LEGACY`). No thermal-dose,
+blast-overpressure or toxic-dose probit/fatality correlation exists
+anywhere in this codebase — confirmed by `grep`ping the whole
+`calculations/` tree for "probit" before writing this module: the only
+hit is a definition-note on the `toxicDose` canonical variable
+(`canonical_variables.py`, Phase 2), not an implementation.
+
+**Options considered**:
+1. Implement TNO Green Book / CCPS-style probit correlations now, using
+   commonly published coefficients.
+2. Build the interface (signature + contract) with an honest
+   `NOT_IMPLEMENTED` outcome, and stop there for this phase.
+
+**Recommendation**: Option 2, adopted.
+
+**Reason**: This is the master prompt's own definition of a genuine
+external blocker — "unavailable proprietary correlation needed for new
+physics." `RECEPTOR_VULNERABILITY_SPEC.md` sections 4-6 explicitly ask
+for "approved" models; no project-approved reference or dataset has been
+supplied to this programme. Picking published probit coefficients
+unilaterally, without an approved reference tying them to this project's
+methodology, is exactly the fabricated engineering basis
+`RISKS_DECISIONS_NON_GOALS.md` item 1 forbids — a wrong-but-confident
+fatality model is worse than an honest `NOT_IMPLEMENTED`, per this
+programme's own governing rule ("never lower engineering quality to
+finish faster").
+
+**Migration impact**: None. No existing call site invokes these
+functions; QRA continues using `SCREENING_LEGACY` exactly as before.
+
+**Test plan**: `test_vulnerability.py` pins the extracted legacy formula
+against the exact numbers `qra_module.py` produced before extraction, and
+asserts each hazard-specific method returns `NOT_IMPLEMENTED` with a
+non-null reason rather than a fabricated number.
+
+**Rollback strategy**: `vulnerability.py`/`receptors.py` are additive;
+reverting the import and the two-line body of
+`_individual_vulnerability_by_mode()` in `qra_module.py` restores the
+prior inline implementation exactly.
+
+**Revisit condition**: When an approved thermal/blast/toxic probit
+correlation (or project-specific validated threshold set) is supplied,
+implement the corresponding function for real and wire it in as an
+additional selectable method alongside `SCREENING_LEGACY` — never
+replacing it silently for historical runs.
+
+### Decision — file location deviates from the spec package's non-authoritative starter file plan
+
+The spec package's own `IMPLEMENTATION_FILE_PLAN.md` suggests
+`calculations/app/calculations/qra/receptors.py` and
+`.../qra/vulnerability.py` (a QRA-only subpackage). This phase places
+both under `calculations/app/calculations/consequence/` instead, for
+consistency with every other shared contract built this programme
+(`scenario_service.py`, `frequency_ledger.py`, `spatial.py`,
+`applicability.py`) and because `CURRENT_STATE_AND_GAPS.md` item 4 and
+`TARGET_ARCHITECTURE.md` both frame the receptor model as shared with the
+consequence engine, not QRA-private — a `qra/` location would misstate
+that. `README_FIRST.md`/`PACKAGE_MANIFEST.json` mark the starter
+contracts and file plan as non-authoritative scaffolding, not a
+mandatory layout.
+
+### Verification
+
+- 29 new tests (15 `test_vulnerability.py`, 14 `test_receptors.py`),
+  including a test that pins `legacy_radius_screening_vulnerability()`
+  against the literal formula `qra_module.py` used before extraction.
+- Full suite: 165 tests pass, `preflight.py` green.
+- Live regression proof: the same QRA project used for Phase 1-3
+  verification was re-run live through the real running app (new run 25,
+  same inputs as run 24). Compared field-by-field against run 24's
+  stored output: `dominant_radius_m`, `conditional_expected_fatalities`,
+  `annual_pll_contribution_per_year`, the full `population_impacts` array
+  (including a real non-zero vulnerability value,
+  `0.46224201267203857`, at a jet-fire-affected population point),
+  `max_individual_risk_per_year`, the full risk grid's summed value, and
+  `frequency_ledger` all matched **exactly** — confirming the vulnerability
+  extraction changed no historical or new calculation result.
+
+## Phases 5-10+ — not started
+
+Everything from `PHASED_IMPLEMENTATION_PLAN.md`'s Phase 5 onward (the
+geospatial risk-map subsystem, the two ChatGPT assistants,
+batch/performance, reporting/review workflow, and new physical models)
+has not been started. None of it is claimed complete. This section will
+be updated, phase by phase, as work proceeds — each phase gets its own
+dated entry here with what was built, what decision records were
+written, and how it was verified, matching this document's Phase 1-4
+entries.

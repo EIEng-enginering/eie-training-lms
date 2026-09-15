@@ -13,6 +13,7 @@ from pydantic import BaseModel, Field, ValidationError, model_validator
 
 from .base import CalculationModule
 from .consequence.frequency_ledger import check_branch_group_probabilities, qra_scenario_row_to_frequency_ledger
+from .consequence.vulnerability import legacy_radius_screening_vulnerability
 from .consequence.scenario_service import (
     evaluate_dispersion_outcome,
     evaluate_explosion_outcome,
@@ -710,15 +711,6 @@ def _distance(x1: float, y1: float, x2: float, y2: float) -> float:
     return math.hypot(x2 - x1, y2 - y1)
 
 
-def _vulnerability(distance_m: float, radius_m: float, *, peak: float = 1.0) -> float:
-    if radius_m <= 0:
-        return 0.0
-    if distance_m >= radius_m:
-        return 0.0
-    ratio = max(0.0, 1.0 - distance_m / radius_m)
-    return min(peak, peak * ratio**0.7)
-
-
 def _weather_case_lookup(payload: QRAPayload) -> dict[str, QRAWeatherCase]:
     return {case.name: case for case in payload.weather_sets}
 
@@ -901,24 +893,13 @@ def _dominant_radius(mode_results: dict[str, Any]) -> float:
 
 
 def _individual_vulnerability_by_mode(distance_m: float, mode_results: dict[str, Any]) -> tuple[float, str | None]:
-    best_vulnerability = 0.0
-    best_mode = None
-    for mode_name, result in mode_results.items():
-        if not isinstance(result, dict):
-            continue
-        radius = safe_float(result.get("radius_m")) or 0.0
-        if mode_name == "jet_fire":
-            vulnerability = _vulnerability(distance_m, radius, peak=0.95)
-        elif mode_name == "explosion":
-            vulnerability = _vulnerability(distance_m, radius, peak=0.85)
-        elif mode_name == "dispersion":
-            vulnerability = _vulnerability(distance_m, radius, peak=0.75)
-        else:
-            vulnerability = _vulnerability(distance_m, radius, peak=0.60)
-        if vulnerability > best_vulnerability:
-            best_vulnerability = vulnerability
-            best_mode = mode_name
-    return best_vulnerability, best_mode
+    # Integrated QRA programme, Phase 4 (docs/consequence/INTEGRATED_QRA_PROGRAMME.md):
+    # delegates to the shared, explicitly-labelled SCREENING_LEGACY vulnerability
+    # method. Same formula, same per-mode peak values as before -- no arithmetic
+    # changed, only extracted so it can be shared with future receptor/vulnerability
+    # wiring rather than staying a QRA-private inline function.
+    outcome = legacy_radius_screening_vulnerability(distance_m, mode_results)
+    return outcome.probability or 0.0, outcome.dominant_mode
 
 
 def _scenario_frequency_rows(
