@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 
 import { api } from './portal-api'
+import { QRARiskContourPlot } from './QRARiskContourPlot'
 import type { CaseRecord } from './types'
 import { EmptyState, InfoBanner, MetricCard, Panel, StatusPill } from './ui'
 
@@ -479,6 +480,12 @@ export function QRAResultWorkspace({ caseRecord }: { caseRecord: CaseRecord }) {
 
       {selectedTab === 'contours' ? (
         <div className="stack">
+          <QRARiskContourPlot
+            riskGrid={riskGrid ?? {}}
+            contourSegments={contourSegments}
+            systems={systems}
+            populationSets={populationSets}
+          />
           <div className="two-column">
             <ObjectCard title="Risk grid" description="Engineering XY risk-grid metadata and maximum individual risk." value={riskGrid} />
             <ObjectCard title="Audit contour basis" description="Audit-trail result summary for the risk engine." value={asRecord(auditTrail?.results)} />
