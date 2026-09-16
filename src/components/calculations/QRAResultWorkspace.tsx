@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 
 import { api } from './portal-api'
 import { QRARiskContourPlot } from './QRARiskContourPlot'
+import { QRAAiConsequenceReportExportPanel } from './QRAAiConsequenceReportExportPanel'
 import type { CaseRecord } from './types'
 import { EmptyState, InfoBanner, MetricCard, Panel, StatusPill } from './ui'
 
@@ -566,6 +567,7 @@ export function QRAResultWorkspace({ caseRecord }: { caseRecord: CaseRecord }) {
               Export JSON
             </button>
           </div>
+          <QRAAiConsequenceReportExportPanel runId={caseRecord.result.id} />
           <ObjectCard title="Review / approval gating" description="Saved final-report gating notes." value={reviewApproval} />
 
           <Panel

@@ -150,6 +150,7 @@ def estimate_source_term(
     cd = 0.62
     phase = (material.phase or "gas").lower()
     density_kg_m3: float | None = None
+    source_model_detail: dict[str, Any] = {}
 
     if "liquid" in phase:
         from ..release_flow_rates import FlowCalculator, ScreeningThermo
@@ -161,6 +162,23 @@ def estimate_source_term(
         result = flow.liquid_discharge(pressure_pa, p2, hole_m, cd, rho)
         regime = "liquid"
         density_kg_m3 = rho
+        source_model_detail = {
+            "module_key": "release-flow-rates/liquid-discharge-kernel",
+            "module_version": None,
+            "method": "FlowCalculator.liquid_discharge",
+            "inputs": {
+                "upstream_pressure_pa": pressure_pa,
+                "downstream_pressure_pa": p2,
+                "hole_diameter_m": hole_m,
+                "discharge_coefficient": cd,
+                "density_kg_m3": rho,
+            },
+            "outputs": dict(result),
+            "limitation": (
+                "Legacy QRA liquid source-term branch uses the material stated/fallback liquid density directly; "
+                "it is not yet unified with release-flow-rates Liquid Leak / Restriction composition-flash density."
+            ),
+        }
     else:
         from ..release_flow_rates import ReleaseFlowRatesModule
 
@@ -182,8 +200,15 @@ def estimate_source_term(
             engine_result = run_engine("release-flow-rates", payload, actor_name="Consequence screening kernel", node_id="source-term")
         except EngineExecutionError as exc:
             raise ValueError(f"release-flow-rates source-term estimate failed: {exc.error}") from exc
-        result = engine_result.outputs["module_result"]["outputs"]
+        release_engine_output = engine_result.outputs
+        result = release_engine_output["module_result"]["outputs"]
         regime = str(result.get("regime") or "gas")
+        source_model_detail = {
+            "module_key": engine_result.module_key,
+            "module_version": engine_result.module_version,
+            "method": "run_engine(release-flow-rates, mode=Auto (Regime-Detected))",
+            "raw_engine_result": release_engine_output,
+        }
 
     mass_rate = safe_float(result.get("mass_flow_kg_s")) or 0.0
     released_mass_kg = min(
@@ -210,6 +235,7 @@ def estimate_source_term(
         # re-read the material's liquid_density_kg_m3 fallback a second
         # time just to call estimate_pool_formation().
         "density_kg_m3": density_kg_m3,
+        "source_model_detail": source_model_detail,
     }
 
 

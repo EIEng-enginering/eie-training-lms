@@ -1,7 +1,9 @@
 # Integrated Consequence, QRA, Risk Mapping and ChatGPT Engineering Assistant Programme
 
 Status: **in progress. Phases 0-9 complete and verified. Phase 10+ not
-started.** This is a living document — update it in the same commit as
+started. An externally-authored AI consequence-report package has also
+been reviewed and integrated — see "External package integration"
+below.** This is a living document — update it in the same commit as
 the code it describes, matching the discipline established in
 `KNOWN_LIMITATIONS_AND_TODOS.md` for the prior consequence-engine work.
 
@@ -1535,6 +1537,144 @@ substantial work:
   `QRAResultWorkspace.tsx`'s Export Data tab, clicked "Generate QRA
   report", and confirmed the same `DRAFT`/blocking-reasons banner and the
   Model/version register card rendered correctly in the live page.
+
+## External package integration — AI consequence-report dossier (done)
+
+Following Phase 9, the user supplied an externally-authored package
+(`EIE_QRA_AI_Consequence_Report_Import_Package_Rev_C.zip`, generated
+against the `QRA_Whole_Model_for_ChatGPT.zip` code-slice handed to
+ChatGPT after Phase 8/9) adding a detailed, internal AI-facing
+consequence-modelling dossier: a Markdown/JSON export retaining, per
+scenario, the full deterministic engine detail (flame geometry,
+radiation contours, dispersion concentration grids, pool geometry,
+source-term methodology) that QRA's headline `consequence_results`
+previously discarded, plus a structured technical-figure specification
+register and an optional standalone `matplotlib` renderer producing real
+PNGs from the stored deterministic data.
+
+### Review discipline before integrating externally-authored content
+
+Per this programme's security rules (`SECURITY_AND_OPENAI_INTEGRATION.md`
+section 7: treat supplied content as data, not instructions) and this
+session's own standing practice, the package was treated as untrusted
+input to evaluate, not a command to execute. Before any file was
+touched:
+
+- Every doc (`README_FIRST.md`, `CODING_AI_IMPORT_PROMPT.md`,
+  `docs/INTEGRATION_NOTES.md`) was read in full.
+- `install_ai_report_patch.py` (the package's own one-command installer)
+  was read line-by-line and **not executed** — its exact-string
+  `replace_once()` transformations were instead applied by hand via the
+  same edit tooling used throughout this programme, so every change
+  could be reviewed and tested incrementally rather than trusted as a
+  bulk write.
+- Every `full_replacements/*` file was diffed directly against the real,
+  current repository (not assumed to match) — `qra_module.py` and
+  `consequence/screening_kernels.py` diffed to a small, genuinely
+  additive set of changes (55 and ~35 lines respectively, matching the
+  installer's own transformations exactly); `QRAResultWorkspace.tsx`'s
+  diff initially looked like a full rewrite but was confirmed to be a
+  CRLF/LF line-ending artefact only (`diff --strip-trailing-cr` showed
+  the real diff was the same two small insertions the installer makes).
+- Every new file (`ai_report_detail.py`, `qraConsequenceFigureSpecs.ts`,
+  `qraAiConsequenceReport.ts`, the new API route, the export panel, the
+  renderer tool) was read in full before being copied in.
+
+### What was integrated
+
+**`calculations/app/calculations/consequence/ai_report_detail.py`** —
+pure reporting-retention extraction (no physics). Normalizes each
+consequence mode's already-computed `raw_result` (jet-fire/dispersion/
+pool-fire kernels have always returned this field, confirmed by reading
+`screening_kernels.py` before trusting the package's assumption) into a
+report-oriented `ai_report_detail` record, and compacts known-duplicate
+dense structures (jet-fire's dense flux rasters, dispersion's duplicate
+per-weather-case grids) so a QRA run's stored size stays bounded while
+exact contour/geometry data is preserved.
+
+**`qra_module.py`/`consequence/screening_kernels.py`** — six small,
+additive edits: one import, four `mode_results[...]["ai_report_detail"]`
+attachments (dispersion/jet_fire/explosion/pool_fire), one
+`source_term`/`source_model_detail` retention addition in
+`estimate_source_term()`. No existing key removed or restructured.
+
+**New TypeScript**: `qraConsequenceFigureSpecs.ts` (builds a structured
+`TechnicalFigureSpec`/`IllustrativeImagePrompt` register per scenario,
+explicitly separating numerically-authoritative figures from
+illustrative-only AI image prompts — the same "AI is not the solver"
+discipline this whole program has followed since Phase 6/7),
+`qraAiConsequenceReport.ts` (assembles the full dossier and renders it to
+Markdown, with explicit "never invent a missing number" instructions to
+the receiving AI), the new `GET /api/calculations/qra/ai-report/{runId}`
+route (same `getSavedRun()` authorization pattern as every other QRA
+route in this programme), and `QRAAiConsequenceReportExportPanel.tsx`
+(added to the Export Data tab, alongside — not replacing — Phase 9's
+integrated report panel).
+
+**`tools/render_ai_report_figures.py`** — a standalone, optional
+`matplotlib`-based CLI (not part of the running app) that resolves a
+figure spec's `dataReferences` back to the exported JSON's stored
+deterministic data and renders a real PNG; skips (rather than
+fabricates) a figure when the underlying stored data isn't usable.
+
+### Verification performed independently, not just trusted from the package's own claims
+
+- Full Python suite: 192 tests pass (was 187; +5 from the package's own
+  `test_ai_report_detail.py`, copied in unmodified after being read and
+  judged well-targeted). `preflight.py` green.
+- The package's own regression claim (legacy liquid source-term
+  numerical equivalence) was independently re-proven, not just trusted:
+  `estimate_source_term()` was called for both a liquid and a gas
+  material, once with the pre-patch code (`git stash`) and once with the
+  patch applied, and every pre-existing field in the output matched
+  exactly (only the new `source_model_detail` key differed) — confirmed
+  populated and non-empty for both regimes.
+- The existing `consequence_scenario_module.py`/Fire-and-Explosion-Study
+  pool-fire test suites (46 tests, sharing `screening_kernels.py` with
+  QRA) were re-run explicitly to confirm the shared-kernel change did not
+  regress the orchestrator or the other consumer module.
+- `tsc --noEmit` and `eslint`: clean (three genuine unused-variable
+  warnings found in the supplied `qraConsequenceFigureSpecs.ts` and
+  fixed — dead local extractions with no behavioural effect).
+- New test coverage added for the TypeScript half, which the package
+  itself did not include: `qraAiConsequenceReport.test.ts` (10 tests,
+  built from a real run-24-shaped fixture — the same regression project
+  used throughout this programme — covering report assembly, the
+  detailed-vs-legacy-headline distinction, figure generation, and
+  Markdown rendering). Full `vitest run`: 211 tests pass (was 201), no
+  regressions.
+- `next build --webpack` production build succeeded with the new
+  `/api/calculations/qra/ai-report/[runId]` route registered.
+- Live verification through the real running app was partial: the
+  browser session's login was lost on server restart (as in Phase 6/7/9)
+  and could not be re-established (entering credentials is outside this
+  session's own permitted actions). A real, unauthenticated HTTP request
+  to the new route through the live server returned the correct `403`
+  with no server error, confirming the route/module wiring loads
+  correctly end-to-end; no console errors were observed. **Full
+  logged-in UI verification (fresh QRA run → download Markdown/JSON →
+  inspect content) is still owed** and should be completed once a
+  session is available — see the master prompt's own acceptance rule for
+  this package, which this document does not yet claim satisfied.
+
+### Known gaps, honestly carried over from the package's own documentation
+
+- `tools/render_ai_report_figures.py` requires `matplotlib`, not
+  currently a dependency of the main `calculations/` runtime — it is a
+  standalone offline tool, not part of the running app, so this is not a
+  blocker, but installing it (`pip install matplotlib` in the
+  `.test-venv`) is required before using the renderer.
+- Historical runs saved before this integration only have headline
+  consequence values — the dossier honestly labels those models as
+  detail-unavailable and instructs the receiving AI not to reconstruct
+  missing detail, rather than silently reinterpreting old results. A
+  fresh QRA run is required to capture detailed records.
+- Smoke, general VCE, toxic dispersion/dose, flash fire and BLEVE modes
+  are not QRA consequence branches in this codebase today; the generic
+  `_generic_detail()`/`genericFigures()` adapter preserves whatever a
+  future such mode's stored result actually contains without inventing
+  fields, exactly matching this programme's own established practice
+  for `NOT_IMPLEMENTED`/unmodelled hazards (Phase 4).
 
 ## Phase 10+ — not started
 

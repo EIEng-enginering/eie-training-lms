@@ -13,6 +13,7 @@ from pydantic import BaseModel, Field, ValidationError, model_validator
 
 from .base import CalculationModule
 from .consequence.frequency_ledger import check_branch_group_probabilities, qra_scenario_row_to_frequency_ledger
+from .consequence.ai_report_detail import build_ai_consequence_detail, build_source_term_report_detail
 from .consequence.risk_point_breakdown import compute_risk_point_breakdown
 from .consequence.spatial import LOCAL_XY
 from .consequence.vulnerability import legacy_radius_screening_vulnerability
@@ -834,6 +835,7 @@ def _evaluate_scenario_modes(
                 "endpoint_ppm": target_ppm,
                 "cloud_width_m": dispersion["cloud_width_m"],
                 "cloud_height_m": dispersion["cloud_height_m"],
+                "ai_report_detail": build_ai_consequence_detail("dispersion", dispersion),
             }
     if "jet_fire" in scenario.consequence_modes and settings.enable_jet_fire:
         outcome = evaluate_jet_fire_outcome(material, source_term, settings.jet_fire_threshold_kw_m2)
@@ -845,6 +847,7 @@ def _evaluate_scenario_modes(
                 "radius_m": jet_fire["radius_m"],
                 "threshold_kw_m2": settings.jet_fire_threshold_kw_m2,
                 "max_selected_radiation_kw_m2": jet_fire["max_selected_radiation_kw_m2"],
+                "ai_report_detail": build_ai_consequence_detail("jet_fire", jet_fire),
             }
     if "explosion" in scenario.consequence_modes and settings.enable_explosion_screening:
         dispersion_seed = mode_results.get("dispersion", {"radius_m": 0.0})
@@ -859,6 +862,7 @@ def _evaluate_scenario_modes(
                 "threshold_kpa": settings.explosion_overpressure_threshold_kpa,
                 "peak_overpressure_kpa": explosion["peak_overpressure_kpa"],
                 "screening_basis": explosion["screening_basis"],
+                "ai_report_detail": build_ai_consequence_detail("explosion", explosion),
             }
     if "pool_fire" in scenario.consequence_modes and settings.enable_pool_fire_screening:
         outcome = evaluate_pool_fire_outcome(
@@ -880,8 +884,12 @@ def _evaluate_scenario_modes(
                 "radius_m": pool_fire["radius_m"],
                 "threshold_kw_m2": settings.pool_fire_threshold_kw_m2,
                 "pool_area_m2": pool_fire["pool_area_m2"],
+                "pool_depth_m": pool_fire.get("pool_depth_m"),
+                "diameter_used_m": pool_fire.get("diameter_used_m"),
+                "bund_overflow": pool_fire.get("bund_overflow"),
                 "confinement_mode": pool_fire["confinement_mode"],
                 "max_selected_radiation_kw_m2": pool_fire["max_selected_radiation_kw_m2"],
+                "ai_report_detail": build_ai_consequence_detail("pool_fire", pool_fire),
             }
     return {"mode_results": mode_results, "warnings": warnings}
 
@@ -1024,6 +1032,7 @@ def _scenario_frequency_rows(
                 "mass_rate_kg_s": source_term["mass_rate_kg_s"],
                 "released_mass_kg": source_term["released_mass_kg"],
                 "release_height_m": source_term["release_height_m"],
+                "source_term": build_source_term_report_detail(source_term),
                 "source_document_ref": row.get("source_document_ref"),
                 "source_title": row.get("source_title"),
                 "source_version_label": row.get("source_version_label"),
