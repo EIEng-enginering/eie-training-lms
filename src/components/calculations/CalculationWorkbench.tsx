@@ -12,6 +12,7 @@ import { LeakFrequencyManualForm } from "@/components/calculations/LeakFrequency
 import { OilSpillManualForm } from "@/components/calculations/OilSpillManualForm";
 import { PoolFireManualForm } from "@/components/calculations/PoolFireManualForm";
 import { ProcessSafetyMonteCarloLabManualForm } from "@/components/calculations/ProcessSafetyMonteCarloLabManualForm";
+import { ProcessThermodynamicsManualForm } from "@/components/calculations/ProcessThermodynamicsManualForm";
 import { QRAManualForm } from "@/components/calculations/QRAManualForm";
 import { ReleaseFlowManualForm } from "@/components/calculations/ReleaseFlowManualForm";
 import { SmokeFireManualForm } from "@/components/calculations/SmokeFireManualForm";
@@ -229,6 +230,9 @@ export function CalculationWorkbench({
           ) : null}
           {!loading && module.key === "process-safety-monte-carlo-lab" ? (
             <ProcessSafetyMonteCarloLabManualForm values={values} onChange={onChange} />
+          ) : null}
+          {!loading && module.key === "process-thermodynamics" ? (
+            <ProcessThermodynamicsManualForm schema={schema} values={values} onChange={onChange} />
           ) : null}
         </div>
         {!hasCardRun ? (

@@ -10,6 +10,7 @@ import { PoolFireResultWorkspace } from './PoolFireResultWorkspace'
 import { LeakFrequencyResultWorkspace } from './LeakFrequencyResultWorkspace'
 import { OilSpillResultWorkspace } from './OilSpillResultWorkspace'
 import { ProcessSafetyMonteCarloLabResultWorkspace } from './ProcessSafetyMonteCarloLabResultWorkspace'
+import { ProcessThermodynamicsResultWorkspace } from './ProcessThermodynamicsResultWorkspace'
 import { QRAResultWorkspace } from './QRAResultWorkspace'
 import { ReleaseFlowResultWorkspace } from './ReleaseFlowResultWorkspace'
 import type { CaseRecord } from './types'
@@ -2385,6 +2386,10 @@ export function ResultWorkspace({
 
   if (caseRecord.module.key === 'qra') {
     return <QRAResultWorkspace caseRecord={caseRecord} />
+  }
+
+  if (caseRecord.module.key === 'process-thermodynamics') {
+    return <ProcessThermodynamicsResultWorkspace caseRecord={caseRecord} />
   }
 
   if (caseRecord.module.key === 'escape-evacuation-rescue') {

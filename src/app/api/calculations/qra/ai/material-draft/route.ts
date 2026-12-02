@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { canAccessCalculationModule, getCalculationApiUser } from "@/lib/calculations/access";
 import { getCalculationModule } from "@/lib/calculations/catalog";
-import { getQraAiProvider } from "@/lib/calculations/qraAiProvider";
+import { QRA_AI_DESCRIPTION_MAX_CHARS, getQraAiProvider } from "@/lib/calculations/qraAiProvider";
 
 export const dynamic = "force-dynamic";
 
@@ -30,8 +30,8 @@ export async function POST(request: Request) {
   if (!description) {
     return NextResponse.json({ error: "description is required." }, { status: 400 });
   }
-  if (description.length > 8000) {
-    return NextResponse.json({ error: "description is too long (max 8000 characters)." }, { status: 400 });
+  if (description.length > QRA_AI_DESCRIPTION_MAX_CHARS) {
+    return NextResponse.json({ error: `description is too long (max ${QRA_AI_DESCRIPTION_MAX_CHARS.toLocaleString("en-US")} characters).` }, { status: 400 });
   }
 
   try {

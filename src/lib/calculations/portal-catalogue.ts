@@ -128,6 +128,14 @@ export const portalCatalogue = [
     badge: "Active",
   },
   {
+    slug: "process-thermodynamics",
+    name: "Process & Thermodynamics",
+    category: "Process Safety Calculations",
+    shortDescription: "AI-guided stream, thermodynamic, vessel, compression, line-inventory and heat-duty screening calculations with traceable deterministic outputs.",
+    version: "v0.1.0",
+    badge: "Development",
+  },
+  {
     slug: "consequence",
     name: "Integrated Consequence Scenario",
     category: "Fire and Explosion Modelling",
