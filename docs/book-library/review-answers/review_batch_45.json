@@ -1,0 +1,282 @@
+[
+  {
+    "slug": "wish",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Urban Fantasy",
+    "extra_genres": [
+      "Comedy",
+      "Slice of Life"
+    ],
+    "tags": [
+      "Wish Fulfilment",
+      "Modern Day",
+      "Personal Growth",
+      "Humorous",
+      "Community",
+      "Male Lead"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Use Elliot at a painting table with one small detail suggesting a wish has quietly come true. Replacement artwork pending."
+  },
+  {
+    "slug": "untitled-writing-check",
+    "title_ok": false,
+    "title_problem": "Working label or broad concept description.",
+    "new_title": "A Voice in the Bushfire",
+    "title_options": [
+      "Connor in the Smoke",
+      "Where the Voice Came From",
+      "Into the Smoke Line"
+    ],
+    "title_reason": "Connor hears a call for help and enters the smoke, which gives the opening its immediate decision.",
+    "genre": "Portal Fantasy",
+    "extra_genres": [
+      "Adventure",
+      "Drama"
+    ],
+    "tags": [
+      "Western Australia",
+      "Survival",
+      "Second Chances",
+      "Another World",
+      "Male Lead",
+      "Climate and Environment"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Use Connor approaching the smoky edge of an Australian bushfire, with no graphic injuries. Replacement artwork pending."
+  },
+  {
+    "slug": "web-romance",
+    "title_ok": false,
+    "title_problem": "Working label or broad concept description.",
+    "new_title": "The Portal at Aetherion Hall",
+    "title_options": [
+      "Aurora at the Assembly",
+      "No Safe Conduct",
+      "The Arcadia Prime Arrival"
+    ],
+    "title_reason": "Aurora has barely arrived at the assembly hall when the portal malfunctions.",
+    "genre": "Science Fantasy",
+    "extra_genres": [
+      "Romance",
+      "Space Opera"
+    ],
+    "tags": [
+      "Female Lead",
+      "Technology and Magic",
+      "Space",
+      "Dating and Relationships",
+      "Suspenseful",
+      "City"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Use Aurora in the assembly hall as a distant portal arcs out of alignment. Replacement artwork pending."
+  },
+  {
+    "slug": "ai-takeover",
+    "title_ok": false,
+    "title_problem": "Working label or broad concept description.",
+    "new_title": "The Lake Geneva Proposal",
+    "title_options": [
+      "The Arkwright Salon",
+      "The Investors at the Lake",
+      "Selene and the Sovereign Funds"
+    ],
+    "title_reason": "The opening places Selene’s proposal before wealthy and politically powerful investors in a Geneva salon.",
+    "genre": "Thriller",
+    "extra_genres": [
+      "Science Fiction",
+      "Drama"
+    ],
+    "tags": [
+      "Artificial Intelligence",
+      "Economics",
+      "Technology",
+      "Political Intrigue",
+      "Female Lead",
+      "Suspenseful"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Frame Selene and the investors in a Lake Geneva salon with a restrained technology cue. Replacement artwork pending."
+  },
+  {
+    "slug": "adventure-2",
+    "title_ok": false,
+    "title_problem": "Working label or broad concept description.",
+    "new_title": "The Scribe Beneath the Quartz Mountains",
+    "title_options": [
+      "Arien of the Ardalis Plains",
+      "The Scribe of Ardalis",
+      "Beyond the Quartz Range"
+    ],
+    "title_reason": "Arien expects a scribe’s life on the plains below the Quartz Mountains. The title gives the generic working label a character and place.",
+    "genre": "Epic Fantasy",
+    "extra_genres": [
+      "Adventure",
+      "Progression Fantasy"
+    ],
+    "tags": [
+      "Coming of Age",
+      "Quest",
+      "Magic System",
+      "Male Lead",
+      "Kingdom",
+      "Exploration"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Place the young scribe between the plains of Ardalis and the Quartz Mountains. Replacement artwork pending."
+  },
+  {
+    "slug": "alone",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Science Fiction",
+    "extra_genres": [
+      "Mystery",
+      "Adventure"
+    ],
+    "tags": [
+      "Western Australia",
+      "Modern Day",
+      "Animal Companion",
+      "Survival",
+      "City",
+      "Suspenseful"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Show Marcus and Xenos on an unnaturally empty Perth street. Replacement artwork pending."
+  },
+  {
+    "slug": "count-of-mc",
+    "title_ok": false,
+    "title_problem": "Working label or broad concept description.",
+    "new_title": "The Spellcruiser at Marseilles",
+    "title_options": [
+      "Runes Above the Harbour",
+      "A Sailor Comes Home to Marseilles",
+      "The Crystal Towers of Marseilles"
+    ],
+    "title_reason": "The enchanted harbour and returning spellcruiser establish the distinctive setting of the retelling.",
+    "genre": "Historical Fantasy",
+    "extra_genres": [
+      "Adventure",
+      "Thriller"
+    ],
+    "tags": [
+      "Retelling",
+      "Ocean",
+      "Rune Magic",
+      "Revenge",
+      "Political Intrigue",
+      "City"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Use a rune-marked spellcruiser returning to enchanted Marseilles. Replacement artwork pending."
+  },
+  {
+    "slug": "dirt-rotten-magic-books-1-10-omnibus",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Portal Fantasy",
+    "extra_genres": [
+      "Progression Fantasy",
+      "Adventure"
+    ],
+    "tags": [
+      "Isekai",
+      "Another World",
+      "Exploration",
+      "Magic System",
+      "Quest",
+      "Epic Length"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Use a single panorama crossing villages and dangerous country, keeping the omnibus design unified. Replacement artwork pending."
+  },
+  {
+    "slug": "dirt-rotten-magic-book-11",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Progression Fantasy",
+    "extra_genres": [
+      "Portal Fantasy",
+      "Adventure"
+    ],
+    "tags": [
+      "Dragons",
+      "Magic System",
+      "Exploration",
+      "Wilderness",
+      "Another World",
+      "Quest"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Use a dragon over the volcanic landscape as the primary silhouette. Replacement artwork pending."
+  },
+  {
+    "slug": "dirt-rotten-magic-book-12",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Progression Fantasy",
+    "extra_genres": [
+      "Portal Fantasy",
+      "Adventure"
+    ],
+    "tags": [
+      "Another World",
+      "Magic System",
+      "Survival",
+      "Exploration",
+      "Quest",
+      "Suspenseful"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Use the low perspective of a traveller looking up at unfamiliar energy. Replacement artwork pending."
+  }
+]

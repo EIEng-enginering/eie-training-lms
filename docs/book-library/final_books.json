@@ -1,0 +1,4606 @@
+{
+ "books": [
+  {
+   "slug": "the-fifth-rune",
+   "title": "The Fifth Rune",
+   "series": "The Last Witness",
+   "order": 1,
+   "byline": "Fenella Ellery",
+   "genre": "Progression Fantasy",
+   "tags": [
+    "System",
+    "Mystery",
+    "Progression"
+   ],
+   "blurb": "A prisoner named Calder Rook feels the corridor under his boots move: a pulse that lifts grit and makes dust crawl sideways instead of settling. Book One of The Fifth Rune, a System-driven progression story of hidden rules, rival factions and mysteries that reward the people who notice them first.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "Book 1 Fifth_Rune\\B81  B1  Rev A.docx"
+   ],
+   "chapters": 45,
+   "words": 121876
+  },
+  {
+   "slug": "exitbound",
+   "title": "Exitbound",
+   "series": "The Quiet Compass",
+   "order": 1,
+   "byline": "Odette Cole",
+   "genre": "LitRPG",
+   "tags": [
+    "Dungeon",
+    "Isekai",
+    "Progression",
+    "Romance"
+   ],
+   "blurb": "Every dungeon promises a reward. Jonah Mercer intends to find the way out first. A cautious Perth commuter pulled into a dungeon world, with transparent progression, careful exploration and slow-burn relationships.",
+   "mature": true,
+   "nf": false,
+   "art": "gateway",
+   "status": "COMPLETE",
+   "files": [
+    "Book 2 Exitbound\\B81  B2  Rev A.docx"
+   ],
+   "chapters": 40,
+   "words": 115083
+  },
+  {
+   "slug": "the-stavewrights-claim",
+   "title": "The Stavewrights' Claim",
+   "series": "The Wyrdforge Covenant",
+   "order": 1,
+   "byline": "Corin Harrow",
+   "genre": "Science Fantasy",
+   "tags": [
+    "Mystery",
+    "Engineering",
+    "Magic"
+   ],
+   "blurb": "An engineer's vibration model shows a resonance peak the approved design says cannot exist. Following the missing mode leads Eirik Halvorsen toward the Stavewrights and their claim.",
+   "mature": false,
+   "nf": false,
+   "art": "stars",
+   "status": "COMPLETE",
+   "files": [
+    "Book 3 The_Stavewrights\\B81  B3  Rev A.docx"
+   ],
+   "chapters": 45,
+   "words": 125399
+  },
+  {
+   "slug": "one-more-second",
+   "title": "One More Second",
+   "series": "One More Second",
+   "order": 1,
+   "byline": "Garrett Reyes",
+   "genre": "Space Opera",
+   "tags": [
+    "Science Fiction",
+    "Psychic Powers",
+    "Mystery"
+   ],
+   "blurb": "A character-driven space adventure of corporate power plays, psychic abilities and the discovery of what a single extra second can mean. Book One of a planned long-running series.",
+   "mature": false,
+   "nf": false,
+   "art": "stars",
+   "status": "COMPLETE",
+   "files": [
+    "Book 4 One More Second\\B81  B4  Rev A.docx"
+   ],
+   "chapters": 42,
+   "words": 76930
+  },
+  {
+   "slug": "pattaya",
+   "title": "Pattaya",
+   "series": null,
+   "order": null,
+   "byline": "Nell Tarrant",
+   "genre": "Contemporary Fiction",
+   "tags": [
+    "Slice of Life",
+    "Thailand",
+    "Drama"
+   ],
+   "blurb": "A year in the life of a twenty-year-old Thai woman living and working in Pattaya: work, money, relationships and the choices that shape a life.",
+   "mature": true,
+   "nf": false,
+   "art": "city",
+   "status": "COMPLETE",
+   "files": [
+    "Book 5 Pattaya\\B81  B5  Rev A.docx"
+   ],
+   "chapters": 48,
+   "words": 96889
+  },
+  {
+   "slug": "untitled-biological-science-fantasy",
+   "title": "Untitled Biological Science Fantasy",
+   "series": "Untitled Biological Science Fantasy",
+   "order": 1,
+   "byline": "Wren Castell",
+   "genre": "Science Fantasy",
+   "tags": [
+    "Biology",
+    "Second Chances"
+   ],
+   "blurb": "At sixty-seven, getting out of bed is the first engineering problem of the day. A biological science-fantasy about a life that got smaller, and what happens when it doesn't have to. (Working title and description: please review.)",
+   "mature": false,
+   "nf": false,
+   "art": "stars",
+   "status": "COMPLETE",
+   "files": [
+    "Book 6 biological science fantasy\\B81  B6  Rev A.docx"
+   ],
+   "chapters": 50,
+   "words": 105669
+  },
+  {
+   "slug": "human-zero",
+   "title": "Human Zero",
+   "series": null,
+   "order": null,
+   "byline": "Jasper Ashgrove",
+   "genre": "Thriller",
+   "tags": [
+    "Science Fiction",
+    "Mystery",
+    "Survival"
+   ],
+   "blurb": "At 0517 a captain watches an island emerge from the dawn haze: storage tanks, cranes and berths that should be full and are empty. Human Zero opens on a facility that has lost its people.",
+   "mature": false,
+   "nf": false,
+   "art": "stars",
+   "status": "COMPLETE",
+   "files": [
+    "Book 7 HUMAN ZERO\\B81  B7  Rev A.docx"
+   ],
+   "chapters": 50,
+   "words": 131468
+  },
+  {
+   "slug": "the-unreasonable-adventurer",
+   "title": "The Unreasonable Adventurer",
+   "series": "The Unreasonable Adventurer",
+   "order": 1,
+   "byline": "Barnaby Drake",
+   "genre": "LitRPG",
+   "tags": [
+    "Progression",
+    "Comedy",
+    "Romance",
+    "Isekai"
+   ],
+   "blurb": "Daniel Mercer of Earth wakes as Caelan 'Cael' Veyr in the Hundred Cities. Book One of an ongoing LitRPG progression series with adventure, comedy, romance and slice of life.",
+   "mature": true,
+   "nf": false,
+   "art": "gateway",
+   "status": "COMPLETE",
+   "files": [
+    "Book 8 The Unreasonable Adventurer\\B81  B8  Rev A.docx"
+   ],
+   "chapters": 40,
+   "words": 195813
+  },
+  {
+   "slug": "breakpoint-ascendant",
+   "title": "Breakpoint Ascendant",
+   "series": "The Baseline Protocol",
+   "order": 1,
+   "byline": "Sable Castell",
+   "genre": "Science Fiction",
+   "tags": [
+    "Progression",
+    "Space",
+    "System"
+   ],
+   "blurb": "Kellan Rook is a low-level systems-maintenance technician aboard one of humanity's vast industrial space habitats: intelligent, practical, sarcastic and decent, with a life he has let grow small. Then the habitat's systems begin to answer him.",
+   "mature": true,
+   "nf": false,
+   "art": "stars",
+   "status": "ONGOING",
+   "files": [
+    "Book 9 BREAKPOINT ASCENDANT\\B81  B9  Rev A.docx"
+   ],
+   "chapters": 18,
+   "words": 75788
+  },
+  {
+   "slug": "the-continuity-protocol",
+   "title": "The Continuity Protocol",
+   "series": null,
+   "order": null,
+   "byline": "Gideon Crewe",
+   "genre": "Thriller",
+   "tags": [
+    "Mystery",
+    "Conspiracy",
+    "Science Fiction"
+   ],
+   "blurb": "Dr. Katherine Sloane's secret long-term project and a safety-deposit box that holds its truth. Adrian Cole sits facing the door and notices everything, a thriller built on a twist architecture of long-buried continuity.",
+   "mature": false,
+   "nf": false,
+   "art": "stars",
+   "status": "COMPLETE",
+   "files": [
+    "Book 10 The Continuity Protocol\\B81  B10  Rev A.docx"
+   ],
+   "chapters": 55,
+   "words": 100280
+  },
+  {
+   "slug": "a-dollar-a-jump",
+   "title": "A Dollar a Jump",
+   "series": null,
+   "order": null,
+   "byline": "Imogen Marsh",
+   "genre": "Wish-Fulfilment Fantasy",
+   "tags": [
+    "Southeast Asia",
+    "Wealth Fantasy",
+    "Comedy",
+    "Romance"
+   ],
+   "blurb": "A standalone contemporary Southeast Asian wish-fulfilment fantasy with uncapped wealth and magic, an everyday-life adventure engine, romance, action and comedy, set in a vividly drawn Asia.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "Book 11 A Dollar a Jump\\A_Dollar_a_Jump_Act_I_Full_Manuscript.docx",
+    "Book 11 A Dollar a Jump\\A_Dollar_a_Jump_Act_II_Full_Manuscript.docx",
+    "Book 11 A Dollar a Jump\\A_Dollar_a_Jump_Act_III_Full_Manuscript.docx",
+    "Book 11 A Dollar a Jump\\A_Dollar_a_Jump_Act_IV_Full_Manuscript.docx",
+    "Book 11 A Dollar a Jump\\A_Dollar_a_Jump_Act_V_Full_Manuscript.docx",
+    "Book 11 A Dollar a Jump\\A_Dollar_a_Jump_Act_VI_Full_Manuscript.docx",
+    "Book 11 A Dollar a Jump\\A_Dollar_a_Jump_Act_VII_Full_Manuscript.docx"
+   ],
+   "chapters": 70,
+   "words": 168555
+  },
+  {
+   "slug": "house-of-small-gods",
+   "title": "House of Small Gods",
+   "series": null,
+   "order": null,
+   "byline": "Hollis Harrow",
+   "genre": "Fantasy",
+   "tags": [
+    "Cozy",
+    "Magic",
+    "Slice of Life"
+   ],
+   "blurb": "In a river-port bindery, Fen is trimming endpaper when a horn announces another boat and a letter changes the day. A warm, detailed fantasy of small trades, small gods and big consequences.",
+   "mature": false,
+   "nf": false,
+   "art": "gateway",
+   "status": "COMPLETE",
+   "files": [
+    "Book 12 HOUSE OF SMALL GODS\\B81  B12  Rev A.docx"
+   ],
+   "chapters": 33,
+   "words": 106959
+  },
+  {
+   "slug": "one-percent-better",
+   "title": "One Percent Better",
+   "series": null,
+   "order": null,
+   "byline": "Cassius Thorne",
+   "genre": "Slice of Life",
+   "tags": [
+    "Craft",
+    "Self-Improvement",
+    "Progression"
+   ],
+   "blurb": "Ethan Cole spends forty minutes making a small maple block and realises it is wrong, by a margin almost nobody else would notice. A long, patient story about getting better one percent at a time.",
+   "mature": false,
+   "nf": false,
+   "art": "city",
+   "status": "COMPLETE",
+   "files": [
+    "Book 14 ONE PERCENT BETTER\\B81 B14 Rev B (part 1).docx",
+    "Book 14 ONE PERCENT BETTER\\B81 B14 Rev B (part 2).docx"
+   ],
+   "chapters": 100,
+   "words": 438115
+  },
+  {
+   "slug": "the-optimization-protocol",
+   "title": "The Optimization Protocol",
+   "series": null,
+   "order": null,
+   "byline": "Isolde Lockhart",
+   "genre": "Slice of Life",
+   "tags": [
+    "Comedy",
+    "Self-Improvement",
+    "Engineering"
+   ],
+   "blurb": "Lucas Fenwick's rechargeable torch should have taken five minutes. Twenty-three minutes and one corroded contact later, he begins to wonder how much of life could be fixed by improving it ten percent at a time.",
+   "mature": false,
+   "nf": false,
+   "art": "city",
+   "status": "COMPLETE",
+   "files": [
+    "Book 15 The Optimization Protocol\\B81  B15  Rev A (part 1).docx"
+   ],
+   "chapters": 30,
+   "words": 96444
+  },
+  {
+   "slug": "towers-building-inspector",
+   "title": "Tower's Building Inspector",
+   "series": null,
+   "order": null,
+   "byline": "Felix Langley",
+   "genre": "Fantasy",
+   "tags": [
+    "Dungeon",
+    "Comedy",
+    "Workplace"
+   ],
+   "blurb": "Peter Vale has spent his working life entering buildings other people swear are perfectly fine. Now he stands in an enormous chamber with no one to reassure him, and a very large tower to inspect.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "ONGOING",
+   "files": [
+    "Book 16 TOWER’S BUILDING INSPECTOR\\B81  B16  Rev A.docx"
+   ],
+   "chapters": 21,
+   "words": 82816
+  },
+  {
+   "slug": "the-repairman-of-asterfall",
+   "title": "The Repairman of Asterfall",
+   "series": null,
+   "order": null,
+   "byline": "Linnea Finch",
+   "genre": "Fantasy",
+   "tags": [
+    "Cozy",
+    "Magic",
+    "Slice of Life"
+   ],
+   "blurb": "In Hearthside the streetlamps dim by dawn-sensor and mana is budgeted like coal. Elias Renn fixes the things the town depends on, starting with a baker's oven.",
+   "mature": false,
+   "nf": false,
+   "art": "gateway",
+   "status": "ONGOING",
+   "files": [
+    "Book 18 THE REPAIRMAN OF ASTERFALL\\B81  B18  Rev A.docx"
+   ],
+   "chapters": 10,
+   "words": 55975
+  },
+  {
+   "slug": "the-restoration-merchant",
+   "title": "The Restoration Merchant",
+   "series": null,
+   "order": null,
+   "byline": "Rhea Thorne",
+   "genre": "Slice of Life",
+   "tags": [
+    "Business",
+    "Comedy",
+    "Engineering"
+   ],
+   "blurb": "By nine in the morning Jonas Vale has priced three machines worth less than the scrap dealer thinks and one that is a lawsuit waiting to happen. A story of restoration, resale and the value of things. (Partial: first twenty chapters.)",
+   "mature": false,
+   "nf": false,
+   "art": "city",
+   "status": "ONGOING",
+   "files": [
+    "Book 19 THE RESTORATION MERCHANT\\The_Restoration_Merchant_Chapters_1-20.docx"
+   ],
+   "chapters": 20,
+   "words": 32004
+  },
+  {
+   "slug": "magic-emergence-doctor",
+   "title": "Magic-Emergence Doctor",
+   "series": null,
+   "order": null,
+   "byline": "Lyra Harrow",
+   "genre": "Urban Fantasy",
+   "tags": [
+    "Medical",
+    "Magic",
+    "Modern"
+   ],
+   "blurb": "Dr. Lachlan Reid has been awake for twenty-one hours and has stopped believing the emergency department can surprise him. That was his first mistake. (Partial: first eight chapters.)",
+   "mature": false,
+   "nf": false,
+   "art": "gateway",
+   "status": "ONGOING",
+   "files": [
+    "Book 20 Magic-Emergence Doctor\\Magic_Emergence_Doctor_Chapters_1-8.docx"
+   ],
+   "chapters": 8,
+   "words": 25097
+  },
+  {
+   "slug": "the-hidden-way",
+   "title": "The Hidden Way",
+   "series": "The Labyrinth Trilogy",
+   "order": 1,
+   "byline": "Cordelia Ford",
+   "genre": "Fantasy",
+   "tags": [
+    "Dungeon",
+    "Adventure",
+    "Mystery"
+   ],
+   "blurb": "Darian Holt wakes three minutes before the alarm in the city above the deep. (Partial: first eight chapters of Book 1.)",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "ONGOING",
+   "files": [
+    "Book 21 The Labyrinth Trilogy\\The_Hidden_Way_Chapters_1-8.docx"
+   ],
+   "chapters": 8,
+   "words": 24298
+  },
+  {
+   "slug": "the-impossible-structure",
+   "title": "The Impossible Structure",
+   "series": "The Continuum",
+   "order": 1,
+   "byline": "Briar Harrow",
+   "genre": "Science Fantasy",
+   "tags": [
+    "Mystery",
+    "Engineering",
+    "Worldbuilding"
+   ],
+   "blurb": "In a city whose lamps dim themselves ward by ward, a routine certification turns into a reading that cannot be right. (Partial: Act 1 of Book 1.)",
+   "mature": false,
+   "nf": false,
+   "art": "stars",
+   "status": "ONGOING",
+   "files": [
+    "Book 22 The Continuum\\The_Impossible_Structure_Book_1_Act_1_Canonical_Names.docx"
+   ],
+   "chapters": 6,
+   "words": 18586
+  },
+  {
+   "slug": "the-ember-crown",
+   "title": "The Ember Crown",
+   "series": "Avarra",
+   "order": 1,
+   "byline": "James W. Ashcombe",
+   "genre": "Epic Fantasy",
+   "tags": [
+    "Magic",
+    "Adventure",
+    "Politics"
+   ],
+   "blurb": "A five-book epic fantasy of crowns, relics and the weight of a name.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "Book 23 Avarra\\Avarra_The_Ember_Crown_Chapters_1_to_5.docx",
+    "Book 23 Avarra\\Avarra_The_Ember_Crown_Chapters_6_to_10.docx",
+    "Book 23 Avarra\\Avarra_The_Ember_Crown_Chapters_11_to_16.docx",
+    "Book 23 Avarra\\Avarra_The_Ember_Crown_Chapters_17_to_21.docx",
+    "Book 23 Avarra\\Avarra_The_Ember_Crown_Chapters_22_to_25.docx"
+   ],
+   "chapters": 25,
+   "words": 151998
+  },
+  {
+   "slug": "the-measure-stone",
+   "title": "The Measure Stone",
+   "series": "Avarra",
+   "order": 2,
+   "byline": "James W. Ashcombe",
+   "genre": "Epic Fantasy",
+   "tags": [
+    "Magic",
+    "Adventure",
+    "Politics"
+   ],
+   "blurb": "Book 2 of the Avarra series. A five-book epic fantasy of crowns, relics and the weight of a name.",
+   "mature": false,
+   "nf": false,
+   "art": "gateway",
+   "status": "COMPLETE",
+   "files": [
+    "Book 23 Avarra\\B2 Avarra_The_Measure_Stone_Chapters_1_to_5.docx",
+    "Book 23 Avarra\\b2 Avarra_The_Measure_Stone_Chapters_6_to_10.docx",
+    "Book 23 Avarra\\b2 Avarra_The_Measure_Stone_Chapters_11_to_15.docx",
+    "Book 23 Avarra\\B2 Avarra_The_Measure_Stone_Chapters_16_to_20.docx",
+    "Book 23 Avarra\\B2 Avarra_The_Measure_Stone_Chapters_21_to_25.docx"
+   ],
+   "chapters": 30,
+   "words": 128341
+  },
+  {
+   "slug": "the-mirror-of-iramet",
+   "title": "The Mirror of Iramet",
+   "series": "Avarra",
+   "order": 3,
+   "byline": "James W. Ashcombe",
+   "genre": "Epic Fantasy",
+   "tags": [
+    "Magic",
+    "Adventure",
+    "Politics"
+   ],
+   "blurb": "Book 3 of the Avarra series. A five-book epic fantasy of crowns, relics and the weight of a name.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "Book 23 Avarra\\B3 Avarra_The_Mirror_of_Iramet_Chapters_1_to_5.docx",
+    "Book 23 Avarra\\B3 Avarra_The_Mirror_of_Iramet_Chapters_6_to_10.docx",
+    "Book 23 Avarra\\b3 Avarra_The_Mirror_of_Iramet_Chapters_11_to_15.docx",
+    "Book 23 Avarra\\B3 Avarra_The_Mirror_of_Iramet_Chapters_16_to_20.docx",
+    "Book 23 Avarra\\B3 Avarra_The_Mirror_of_Iramet_Chapters_21_to_25.docx"
+   ],
+   "chapters": 25,
+   "words": 110752
+  },
+  {
+   "slug": "the-drowned-bell",
+   "title": "The Drowned Bell",
+   "series": "Avarra",
+   "order": 4,
+   "byline": "James W. Ashcombe",
+   "genre": "Epic Fantasy",
+   "tags": [
+    "Magic",
+    "Adventure",
+    "Politics"
+   ],
+   "blurb": "Book 4 of the Avarra series. A five-book epic fantasy of crowns, relics and the weight of a name.",
+   "mature": false,
+   "nf": false,
+   "art": "gateway",
+   "status": "COMPLETE",
+   "files": [
+    "Book 23 Avarra\\B4 Avarra_The_Drowned_Bell_Chapters_1_to_5.docx",
+    "Book 23 Avarra\\B4 Avarra_The_Drowned_Bell_Chapters_6_to_7.docx",
+    "Book 23 Avarra\\B4 Avarra_The_Drowned_Bell_Chapters_8_to_14.docx",
+    "Book 23 Avarra\\B4 Avarra_The_Drowned_Bell_Chapters_15_to_20.docx",
+    "Book 23 Avarra\\B4 Avarra_The_Drowned_Bell_Chapters_21_to_25.docx"
+   ],
+   "chapters": 25,
+   "words": 79072
+  },
+  {
+   "slug": "the-living-covenant",
+   "title": "The Living Covenant",
+   "series": "Avarra",
+   "order": 5,
+   "byline": "James W. Ashcombe",
+   "genre": "Epic Fantasy",
+   "tags": [
+    "Magic",
+    "Adventure",
+    "Politics"
+   ],
+   "blurb": "Book 5 of the Avarra series. A five-book epic fantasy of crowns, relics and the weight of a name.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "Book 23 Avarra\\B5 Avarra_Book_5_The_Living_Covenant_Chapters_1_to_6.docx",
+    "Book 23 Avarra\\B5 Avarra_Book_5_The_Living_Covenant_Chapters_7_to_12.docx",
+    "Book 23 Avarra\\B5 Avarra_Book_5_The_Living_Covenant_Chapters_13_to_19.docx",
+    "Book 23 Avarra\\B5 Avarra_Book_5_The_Living_Covenant_Chapters_20_to_26.docx",
+    "Book 23 Avarra\\B5 Avarra_Book_5_The_Living_Covenant_Chapters_27_to_30.docx"
+   ],
+   "chapters": 30,
+   "words": 84474
+  },
+  {
+   "slug": "the-first-crossing",
+   "title": "The First Crossing",
+   "series": "Meridian Saga",
+   "order": 1,
+   "byline": "James W. Ashcombe",
+   "genre": "Epic Fantasy",
+   "tags": [
+    "Magic",
+    "Interworld",
+    "Progression"
+   ],
+   "blurb": "A seven-book epic fantasy of character progression, interworld discovery, deep magic and elder civilisations.",
+   "mature": false,
+   "nf": false,
+   "art": "gateway",
+   "status": "COMPLETE",
+   "files": [
+    "Book 24 Meridian_Saga\\Books\\B1_The_First_Crossing_Paperback_6x9_James_W_Ashcombe.docx"
+   ],
+   "chapters": 38,
+   "words": 103866
+  },
+  {
+   "slug": "the-other-side",
+   "title": "The Other Side",
+   "series": "Meridian Saga",
+   "order": 2,
+   "byline": "James W. Ashcombe",
+   "genre": "Epic Fantasy",
+   "tags": [
+    "Magic",
+    "Interworld",
+    "Progression"
+   ],
+   "blurb": "Book 2 of the Meridian Saga series. A seven-book epic fantasy of character progression, interworld discovery, deep magic and elder civilisations.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "Book 24 Meridian_Saga\\B2_The_Other_Side_Chapters_1_to_8_Rev_A.docx",
+    "Book 24 Meridian_Saga\\B2_The_Other_Side_Chapters_9_to_17_Rev_A.docx",
+    "Book 24 Meridian_Saga\\B2_The_Other_Side_Chapters_18_to_27_Rev_A.docx",
+    "Book 24 Meridian_Saga\\B2_The_Other_Side_Chapters_28_to_36_Rev_A.docx",
+    "Book 24 Meridian_Saga\\B2_The_Other_Side_Chapters_37_to_44_Rev_A.docx"
+   ],
+   "chapters": 44,
+   "words": 72340
+  },
+  {
+   "slug": "the-two-worlds",
+   "title": "The Two Worlds",
+   "series": "Meridian Saga",
+   "order": 3,
+   "byline": "James W. Ashcombe",
+   "genre": "Epic Fantasy",
+   "tags": [
+    "Magic",
+    "Interworld",
+    "Progression"
+   ],
+   "blurb": "Book 3 of the Meridian Saga series. A seven-book epic fantasy of character progression, interworld discovery, deep magic and elder civilisations.",
+   "mature": false,
+   "nf": false,
+   "art": "gateway",
+   "status": "COMPLETE",
+   "files": [
+    "Book 24 Meridian_Saga\\B3_The_Two_Worlds_Chapters_1_to_7_Rev_A.docx",
+    "Book 24 Meridian_Saga\\B3_The_Two_Worlds_Chapters_8_to_16_Rev_A.docx",
+    "Book 24 Meridian_Saga\\B3_The_Two_Worlds_Chapters_17_to_25_Rev_A.docx",
+    "Book 24 Meridian_Saga\\B3_The_Two_Worlds_Chapters_26_to_34_Rev_A.docx",
+    "Book 24 Meridian_Saga\\B3_The_Two_Worlds_Chapters_35_to_40_Rev_A.docx",
+    "Book 24 Meridian_Saga\\B3_The_Two_Worlds_Chapters_41_to_46_Rev_A.docx"
+   ],
+   "chapters": 46,
+   "words": 91366
+  },
+  {
+   "slug": "the-wider-world",
+   "title": "The Wider World",
+   "series": "Meridian Saga",
+   "order": 4,
+   "byline": "James W. Ashcombe",
+   "genre": "Epic Fantasy",
+   "tags": [
+    "Magic",
+    "Interworld",
+    "Progression"
+   ],
+   "blurb": "Book 4 of the Meridian Saga series. A seven-book epic fantasy of character progression, interworld discovery, deep magic and elder civilisations.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "Book 24 Meridian_Saga\\B4_The_Wider_World_Chapters_0_to_5_Rev_A.docx",
+    "Book 24 Meridian_Saga\\B4_The_Wider_World_Chapters_6_to_13_Rev_A.docx",
+    "Book 24 Meridian_Saga\\B4_The_Wider_World_Chapters_14_to_21_Rev_A.docx",
+    "Book 24 Meridian_Saga\\B4_The_Wider_World_Chapters_22_to_29_Rev_A.docx",
+    "Book 24 Meridian_Saga\\B4_The_Wider_World_Chapters_30_to_38_Rev_A.docx",
+    "Book 24 Meridian_Saga\\B4_The_Wider_World_Chapters_39_to_48_Rev_A.docx"
+   ],
+   "chapters": 49,
+   "words": 71956
+  },
+  {
+   "slug": "the-forgotten-age",
+   "title": "The Forgotten Age",
+   "series": "Meridian Saga",
+   "order": 5,
+   "byline": "James W. Ashcombe",
+   "genre": "Epic Fantasy",
+   "tags": [
+    "Magic",
+    "Interworld",
+    "Progression"
+   ],
+   "blurb": "Book 5 of the Meridian Saga series. A seven-book epic fantasy of character progression, interworld discovery, deep magic and elder civilisations.",
+   "mature": false,
+   "nf": false,
+   "art": "gateway",
+   "status": "COMPLETE",
+   "files": [
+    "Book 24 Meridian_Saga\\B5_The_Forgotten_Age_Chapters_1_to_8_Rev_A.docx",
+    "Book 24 Meridian_Saga\\B5_The_Forgotten_Age_Chapters_9_to_16_Rev_A.docx",
+    "Book 24 Meridian_Saga\\B5_The_Forgotten_Age_Chapters_17_to_25_Rev_A.docx",
+    "Book 24 Meridian_Saga\\B5_The_Forgotten_Age_Chapters_26_to_34_Rev_A.docx",
+    "Book 24 Meridian_Saga\\B5_The_Forgotten_Age_Chapters_35_to_42_Rev_A.docx",
+    "Book 24 Meridian_Saga\\B5_The_Forgotten_Age_Chapters_43_to_48_Rev_A.docx"
+   ],
+   "chapters": 48,
+   "words": 114007
+  },
+  {
+   "slug": "the-war-before-history",
+   "title": "The War Before History",
+   "series": "Meridian Saga",
+   "order": 6,
+   "byline": "James W. Ashcombe",
+   "genre": "Epic Fantasy",
+   "tags": [
+    "Magic",
+    "Interworld",
+    "Progression"
+   ],
+   "blurb": "Book 6 of the Meridian Saga series. A seven-book epic fantasy of character progression, interworld discovery, deep magic and elder civilisations.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "Book 24 Meridian_Saga\\B6_The_War_Before_History_Chapters_1_to_8_Rev_A.docx",
+    "Book 24 Meridian_Saga\\B6_The_War_Before_History_Chapters_9_to_16_Rev_A.docx",
+    "Book 24 Meridian_Saga\\B6_The_War_Before_History_Chapters_17_to_24_Rev_A.docx",
+    "Book 24 Meridian_Saga\\B6_The_War_Before_History_Chapters_25_to_33_Rev_A.docx",
+    "Book 24 Meridian_Saga\\B6_The_War_Before_History_Chapters_34_to_41_Rev_A.docx",
+    "Book 24 Meridian_Saga\\B6_The_War_Before_History_Chapters_42_to_48_Rev_A.docx"
+   ],
+   "chapters": 48,
+   "words": 70406
+  },
+  {
+   "slug": "the-last-horizon",
+   "title": "The Last Horizon",
+   "series": "Meridian Saga",
+   "order": 7,
+   "byline": "James W. Ashcombe",
+   "genre": "Epic Fantasy",
+   "tags": [
+    "Magic",
+    "Interworld",
+    "Progression"
+   ],
+   "blurb": "Book 7 of the Meridian Saga series. A seven-book epic fantasy of character progression, interworld discovery, deep magic and elder civilisations.",
+   "mature": false,
+   "nf": false,
+   "art": "gateway",
+   "status": "COMPLETE",
+   "files": [
+    "Book 24 Meridian_Saga\\B7_The_Last_Horizon_Chapters_1_to_8_Rev_A.docx",
+    "Book 24 Meridian_Saga\\B7_The_Last_Horizon_Chapters_9_to_16_Rev_A.docx",
+    "Book 24 Meridian_Saga\\B7_The_Last_Horizon_Chapters_17_to_23_Rev_A.docx",
+    "Book 24 Meridian_Saga\\B7_The_Last_Horizon_Chapters_24_to_32_Rev_A.docx",
+    "Book 24 Meridian_Saga\\B7_The_Last_Horizon_Chapters_33_to_41_Rev_A.docx",
+    "Book 24 Meridian_Saga\\B7_The_Last_Horizon_Chapters_42_to_50_Rev_A.docx"
+   ],
+   "chapters": 50,
+   "words": 59300
+  },
+  {
+   "slug": "the-first-bargain",
+   "title": "The First Bargain",
+   "series": "Valkin Restoration",
+   "order": 1,
+   "byline": "Fenella Langley",
+   "genre": "Epic Fantasy",
+   "tags": [
+    "Adventure",
+    "Comedy",
+    "Magic"
+   ],
+   "blurb": "A con man's last con drops him into a world that answers back: bargains, debts and a road company bound for a king's treasury.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "Book 25 Valkin_Restoration\\B1_The_First_Bargain_Act_1_The_Last_Con_Rev_A.docx",
+    "Book 25 Valkin_Restoration\\B1_The_First_Bargain_Act_2_A_World_That_Answers_Back_Rev_A.docx",
+    "Book 25 Valkin_Restoration\\B1_The_First_Bargain_Act_3_Learning_the_Rules_Rev_A_FINAL.docx",
+    "Book 25 Valkin_Restoration\\B1_The_First_Bargain_Act_4_The_Wall_Rev_A.docx",
+    "Book 25 Valkin_Restoration\\B1_The_First_Bargain_Act_5_A_Promise_Worth_Dying_For_Rev_A.docx"
+   ],
+   "chapters": 25,
+   "words": 140481
+  },
+  {
+   "slug": "the-road-company",
+   "title": "The Road Company",
+   "series": "Valkin Restoration",
+   "order": 2,
+   "byline": "Fenella Langley",
+   "genre": "Epic Fantasy",
+   "tags": [
+    "Adventure",
+    "Comedy",
+    "Magic"
+   ],
+   "blurb": "Book 2 of the Valkin Restoration series. A con man's last con drops him into a world that answers back: bargains, debts and a road company bound for a king's treasury.",
+   "mature": false,
+   "nf": false,
+   "art": "gateway",
+   "status": "COMPLETE",
+   "files": [
+    "Book 25 Valkin_Restoration\\B2_The_Road_Company_Act_1_Back_on_the_Road_Rev_A.docx",
+    "Book 25 Valkin_Restoration\\B2_The_Road_Company_Act_2_Performance_and_Friendship_Rev_A.docx",
+    "Book 25 Valkin_Restoration\\B2_The_Road_Company_Act_3_Greyford_Rev_A.docx",
+    "Book 25 Valkin_Restoration\\B2_The_Road_Company_Act_4_The_Debt_Gets_Bigger_Rev_A.docx",
+    "Book 25 Valkin_Restoration\\B2_The_Road_Company_Act_5_Toward_the_Capital_Rev_A.docx"
+   ],
+   "chapters": 25,
+   "words": 120148
+  },
+  {
+   "slug": "the-kings-treasury",
+   "title": "The King's Treasury",
+   "series": "Valkin Restoration",
+   "order": 3,
+   "byline": "Fenella Langley",
+   "genre": "Epic Fantasy",
+   "tags": [
+    "Adventure",
+    "Comedy",
+    "Magic"
+   ],
+   "blurb": "Book 3 of the Valkin Restoration series. A con man's last con drops him into a world that answers back: bargains, debts and a road company bound for a king's treasury.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "Book 25 Valkin_Restoration\\B3_The_Kings_Treasury_Act_1_Build_the_Lie_Rev_C.docx",
+    "Book 25 Valkin_Restoration\\B3_The_Kings_Treasury_Act_2_Court_as_Con_Game_Rev_A.docx",
+    "Book 25 Valkin_Restoration\\B3_The_Kings_Treasury_Act_3_The_Treasury_Problem_Rev_A.docx",
+    "Book 25 Valkin_Restoration\\B3_The_Kings_Treasury_Act_4_Everything_Goes_Wrong.docx",
+    "Book 25 Valkin_Restoration\\B3_The_Kings_Treasury_Act_5_Black_Wings.docx"
+   ],
+   "chapters": 25,
+   "words": 123586
+  },
+  {
+   "slug": "the-living-forest",
+   "title": "The Living Forest",
+   "series": "Valkin Restoration",
+   "order": 4,
+   "byline": "Fenella Langley",
+   "genre": "Epic Fantasy",
+   "tags": [
+    "Adventure",
+    "Comedy",
+    "Magic"
+   ],
+   "blurb": "Book 4 of the Valkin Restoration series. A con man's last con drops him into a world that answers back: bargains, debts and a road company bound for a king's treasury.",
+   "mature": false,
+   "nf": false,
+   "art": "gateway",
+   "status": "COMPLETE",
+   "files": [
+    "Book 25 Valkin_Restoration\\B4_The_Living_Forest_Act_1_North_East_to_Answers.docx",
+    "Book 25 Valkin_Restoration\\B4_The_Living_Forest_Act_2_The_Gambler_in_Green.docx",
+    "Book 25 Valkin_Restoration\\B4_The_Living_Forest_Act_3_Living_Civilisation.docx",
+    "Book 25 Valkin_Restoration\\B4_The_Living_Forest_Act_4_Motives.docx",
+    "Book 25 Valkin_Restoration\\B4_The_Living_Forest_Act_5_Princess.docx"
+   ],
+   "chapters": 25,
+   "words": 82382
+  },
+  {
+   "slug": "court-of-green-fire",
+   "title": "Court of Green Fire",
+   "series": "Valkin Restoration",
+   "order": 5,
+   "byline": "Fenella Langley",
+   "genre": "Epic Fantasy",
+   "tags": [
+    "Adventure",
+    "Comedy",
+    "Magic"
+   ],
+   "blurb": "Book 5 of the Valkin Restoration series. A con man's last con drops him into a world that answers back: bargains, debts and a road company bound for a king's treasury.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "Book 25 Valkin_Restoration\\B5_Court_of_Green_Fire_Act_1_A_Family_That_Governs.docx",
+    "Book 25 Valkin_Restoration\\B5_Court_of_Green_Fire_Act_2_Mind_and_Consent.docx",
+    "Book 25 Valkin_Restoration\\B5_Court_of_Green_Fire_Act_3_Green_Fire.docx",
+    "Book 25 Valkin_Restoration\\B5_Court_of_Green_Fire_Act_4_Choosing_Publicly.docx",
+    "Book 25 Valkin_Restoration\\B5_Court_of_Green_Fire_Act_5_Below_the_Stories.docx"
+   ],
+   "chapters": 26,
+   "words": 64148
+  },
+  {
+   "slug": "the-wisdom-of-miami",
+   "title": "The Wisdom of Miami",
+   "series": null,
+   "order": null,
+   "byline": "Delphine Frost",
+   "genre": "Romance",
+   "tags": [
+    "Contemporary",
+    "Nightlife",
+    "Faith"
+   ],
+   "blurb": "Wisdom, desire, money, dating, nightlife, faith and friendship, and the limits of control. A standalone novel following Nathaniel Hale and Sofia Marquez.",
+   "mature": false,
+   "nf": false,
+   "art": "city",
+   "status": "COMPLETE",
+   "files": [
+    "Book 26 Wisdom_of_Miami\\The_Wisdom_of_Miami_Chapters_1_to_10_Draft_Rev_A.docx",
+    "Book 26 Wisdom_of_Miami\\The_Wisdom_of_Miami_Chapters_11_to_17_Draft_Rev_A.docx",
+    "Book 26 Wisdom_of_Miami\\The_Wisdom_of_Miami_Chapters_18_to_25_Draft_Rev_A.docx",
+    "Book 26 Wisdom_of_Miami\\The_Wisdom_of_Miami_Chapters_26_to_36_Draft_Rev_A.docx"
+   ],
+   "chapters": 36,
+   "words": 70975
+  },
+  {
+   "slug": "destiny-forged-book-1",
+   "title": "Destiny Forged, Book 1",
+   "series": "Destiny Forged",
+   "order": 1,
+   "byline": "Maren Finch",
+   "genre": "Epic Fantasy",
+   "tags": [
+    "Magic",
+    "Adventure",
+    "Coming of Age"
+   ],
+   "blurb": "A boy raised beneath the mountains is drawn out of Greywood into a world of runes, bloodbound powers and a rift in the Void.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "Book 27 Destiny_Forged\\Destiny_Forged_Book_1_Act_I_The_Boy_Beneath_the_Mountains_Rev_A.docx",
+    "Book 27 Destiny_Forged\\Destiny_Forged_Book_1_Act_II_Runes_Stories_and_the_Bloodbound_Rev_A.docx",
+    "Book 27 Destiny_Forged\\Destiny_Forged_Book_1_Act_III_The_Last_Summer_in_Greywood_Rev_A.docx",
+    "Book 27 Destiny_Forged\\Destiny_Forged_Book_1_Act_IV_The_Road_Out_of_Greywood_Rev_A.docx",
+    "Book 27 Destiny_Forged\\Destiny_Forged_Book_1_Act_V_The_Trail_Becomes_a_War_Rev_A.docx"
+   ],
+   "chapters": 38,
+   "words": 162318
+  },
+  {
+   "slug": "destiny-forged-book-2",
+   "title": "Destiny Forged, Book 2",
+   "series": "Destiny Forged",
+   "order": 2,
+   "byline": "Maren Finch",
+   "genre": "Epic Fantasy",
+   "tags": [
+    "Magic",
+    "Adventure",
+    "Coming of Age"
+   ],
+   "blurb": "Book 2 of the Destiny Forged series. A boy raised beneath the mountains is drawn out of Greywood into a world of runes, bloodbound powers and a rift in the Void.",
+   "mature": false,
+   "nf": false,
+   "art": "gateway",
+   "status": "COMPLETE",
+   "files": [
+    "Book 27 Destiny_Forged\\Destiny_Forged_Book_2_Act_I_The_Masks_Come_Off_Rev_A.docx",
+    "Book 27 Destiny_Forged\\Destiny_Forged_Book_2_Act_II_Skarndal_and_the_Prophecy_Rev_A.docx",
+    "Book 27 Destiny_Forged\\Destiny_Forged_Book_2_Act_III_Blood_in_the_Foundations_Rev_A.docx",
+    "Book 27 Destiny_Forged\\Destiny_Forged_Book_2_Act_IV_The_King_Who_Does_Not_Like_Ruling_Rev_A.docx",
+    "Book 27 Destiny_Forged\\Destiny_Forged_Book_2_Act_V_The_Memory_Palace_Rev_A.docx"
+   ],
+   "chapters": 44,
+   "words": 183401
+  },
+  {
+   "slug": "destiny-forged-book-3",
+   "title": "Destiny Forged, Book 3",
+   "series": "Destiny Forged",
+   "order": 3,
+   "byline": "Maren Finch",
+   "genre": "Epic Fantasy",
+   "tags": [
+    "Magic",
+    "Adventure",
+    "Coming of Age"
+   ],
+   "blurb": "Book 3 of the Destiny Forged series. A boy raised beneath the mountains is drawn out of Greywood into a world of runes, bloodbound powers and a rift in the Void.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "Book 27 Destiny_Forged\\Destiny_Forged_Book_3_Act_I_War_in_the_Green_Kingdom_Rev_A.docx",
+    "Book 27 Destiny_Forged\\Destiny_Forged_Book_3_Act_II_The_Sorcerers_Apprentice_Rev_A.docx",
+    "Book 27 Destiny_Forged\\Destiny_Forged_Book_3_Act_III_Thalindors_Verdict_Rev_A.docx",
+    "Book 27 Destiny_Forged\\Destiny_Forged_Book_3_Act_IV_South_to_Velentis_Rev_A.docx",
+    "Book 27 Destiny_Forged\\Destiny_Forged_Book_3_Act_V_Prophecy_and_the_Imperial_Conspiracy_Rev_A.docx",
+    "Book 27 Destiny_Forged\\Destiny_Forged_Book_3_Act_VI_The_Labyrinth_Smith_Rev_A.docx"
+   ],
+   "chapters": 53,
+   "words": 187986
+  },
+  {
+   "slug": "destiny-forged-book-4",
+   "title": "Destiny Forged, Book 4",
+   "series": "Destiny Forged",
+   "order": 4,
+   "byline": "Maren Finch",
+   "genre": "Epic Fantasy",
+   "tags": [
+    "Magic",
+    "Adventure",
+    "Coming of Age"
+   ],
+   "blurb": "Book 4 of the Destiny Forged series. A boy raised beneath the mountains is drawn out of Greywood into a world of runes, bloodbound powers and a rift in the Void.",
+   "mature": false,
+   "nf": false,
+   "art": "gateway",
+   "status": "COMPLETE",
+   "files": [
+    "Book 27 Destiny_Forged\\Destiny_Forged_Book_4_Act_I_Into_the_Verdant_Kingdom_Rev_A.docx",
+    "Book 27 Destiny_Forged\\Destiny_Forged_Book_4_Act_II_The_Green_Roads_and_the_Queens_Court_Rev_A.docx",
+    "Book 27 Destiny_Forged\\Destiny_Forged_Book_4_Act_III_Choice_Under_Influence_Rev_A.docx",
+    "Book 27 Destiny_Forged\\Destiny_Forged_Book_4_Act_IV_Arien_Unbound_and_Beyond_the_Queens_Court_Rev_A.docx",
+    "Book 27 Destiny_Forged\\Destiny_Forged_Book_4_Act_VI_Three_Powers_at_the_Boundary_Rev_A.docx"
+   ],
+   "chapters": 38,
+   "words": 149117
+  },
+  {
+   "slug": "artificially-yours",
+   "title": "Artificially Yours",
+   "series": null,
+   "order": null,
+   "byline": "J. H. Reed",
+   "genre": "Science Fiction Romance",
+   "tags": [
+    "Technology",
+    "Romance",
+    "AI"
+   ],
+   "blurb": "A romance at the edge of technology, institutions and artificial companionship.",
+   "mature": false,
+   "nf": false,
+   "art": "stars",
+   "status": "COMPLETE",
+   "files": [
+    "Book 28 Artificially_Yours\\Artificially_Yours_Act_I_Full_Draft_Rev_A.docx",
+    "Book 28 Artificially_Yours\\Artificially_Yours_Act_II_Full_Draft_Rev_A.docx",
+    "Book 28 Artificially_Yours\\Artificially_Yours_Act_III_Full_Draft_Rev_A.docx",
+    "Book 28 Artificially_Yours\\Artificially_Yours_Act_IV_Full_Draft_Rev_A.docx",
+    "Book 28 Artificially_Yours\\Artificially_Yours_Act_V_Full_Draft_Rev_A.docx",
+    "Book 28 Artificially_Yours\\Artificially_Yours_Acts_VI_to_VIII_Full_Draft_Rev_A.docx",
+    "Book 28 Artificially_Yours\\Artificially_Yours_Acts_IX_to_X_Full_Draft_Rev_A.docx"
+   ],
+   "chapters": 50,
+   "words": 100492
+  },
+  {
+   "slug": "the-first-path",
+   "title": "The First Path",
+   "series": "The Deepbound Saga",
+   "order": 1,
+   "byline": "Kit Donovan",
+   "genre": "Progression Fantasy",
+   "tags": [
+    "Adventure",
+    "Warrior",
+    "Empire"
+   ],
+   "blurb": "A long adventure through the Saruun Empire, time magic, rebellion and the final Underrealm war.",
+   "mature": false,
+   "nf": false,
+   "art": "gateway",
+   "status": "COMPLETE",
+   "files": [
+    "Book 29 Dawn of adventure\\B1 The_First_Path_Book_1_Chapters_1_to_3.docx",
+    "Book 29 Dawn of adventure\\B1 The_First_Path_Book_1_Chapters_4_to_6.docx",
+    "Book 29 Dawn of adventure\\B1 The_First_Path_Book_1_Act_2_Chapters_7_to_12.docx",
+    "Book 29 Dawn of adventure\\B1 The_First_Path_Book_1_Act_3_Chapters_13_to_19.docx",
+    "Book 29 Dawn of adventure\\B1 The_First_Path_Book_1_Act_4_Chapters_20_to_24.docx",
+    "Book 29 Dawn of adventure\\B1 The_First_Path_Book_1_Act_5_Chapters_25_to_30.docx"
+   ],
+   "chapters": 30,
+   "words": 93681
+  },
+  {
+   "slug": "heart-of-the-deep",
+   "title": "Heart of the Deep",
+   "series": "The Deepbound Saga",
+   "order": 2,
+   "byline": "Kit Donovan",
+   "genre": "Progression Fantasy",
+   "tags": [
+    "Adventure",
+    "Warrior",
+    "Empire"
+   ],
+   "blurb": "Book 2 of the Dawn of Adventure series. A long adventure through the Saruun Empire, time magic, rebellion and the final Underrealm war.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "Book 29 Dawn of adventure\\B2 Heart_of_the_Deep_Book_2_Act_1_Chapters_1_to_6.docx",
+    "Book 29 Dawn of adventure\\B2_Heart_of_the_Deep_Book_2_Act_2_Chapters_7_to_12.docx",
+    "Book 29 Dawn of adventure\\B2_Heart_of_the_Deep_Book_2_Act_3_Chapters_13_to_19.docx",
+    "Book 29 Dawn of adventure\\B2_Heart_of_the_Deep_Book_2_Act_4_Chapters_20_to_25.docx",
+    "Book 29 Dawn of adventure\\B2_Heart_of_the_Deep_Book_2_Act_5_Chapters_26_to_30.docx"
+   ],
+   "chapters": 30,
+   "words": 58177
+  },
+  {
+   "slug": "siege-of-deephearth",
+   "title": "Siege of Deephearth",
+   "series": "The Deepbound Saga",
+   "order": 3,
+   "byline": "Kit Donovan",
+   "genre": "Progression Fantasy",
+   "tags": [
+    "Adventure",
+    "Warrior",
+    "Empire"
+   ],
+   "blurb": "Book 3 of the Dawn of Adventure series. A long adventure through the Saruun Empire, time magic, rebellion and the final Underrealm war.",
+   "mature": false,
+   "nf": false,
+   "art": "gateway",
+   "status": "ONGOING",
+   "files": [
+    "Book 29 Dawn of adventure\\B3_Siege_of_Deephearth_Book_3_Act_1_Chapters_1_to_6.docx",
+    "Book 29 Dawn of adventure\\B3_Siege_of_Deephearth_Book_3_Act_3_Chapters_13_to_18.docx",
+    "Book 29 Dawn of adventure\\B3_Siege_of_Deephearth_Book_3_Act_4_Chapters_19_to_24.docx",
+    "Book 29 Dawn of adventure\\B3_Siege_of_Deephearth_Book_3_Act_5_Chapters_25_to_30.docx"
+   ],
+   "chapters": 24,
+   "words": 36579
+  },
+  {
+   "slug": "crown-and-conclave",
+   "title": "Crown and Conclave",
+   "series": "The Deepbound Saga",
+   "order": 4,
+   "byline": "Kit Donovan",
+   "genre": "Progression Fantasy",
+   "tags": [
+    "Adventure",
+    "Warrior",
+    "Empire"
+   ],
+   "blurb": "Book 4 of the Dawn of Adventure series. A long adventure through the Saruun Empire, time magic, rebellion and the final Underrealm war.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "Book 29 Dawn of adventure\\B4_Crown_and_Conclave_Book_4_Act_1_Chapters_1_to_6.docx",
+    "Book 29 Dawn of adventure\\B4_Crown_and_Conclave_Book_4_Act_2_Chapters_7_to_12.docx",
+    "Book 29 Dawn of adventure\\B4_Crown_and_Conclave_Book_4_Act_3_Chapters_13_to_18.docx",
+    "Book 29 Dawn of adventure\\B4_Crown_and_Conclave_Book_4_Act_4_Chapters_19_to_24.docx",
+    "Book 29 Dawn of adventure\\B4_Crown_and_Conclave_Act_5_The_Grand_Collegium_Rev_A.docx"
+   ],
+   "chapters": 30,
+   "words": 67948
+  },
+  {
+   "slug": "the-legendary-forge",
+   "title": "The Legendary Forge",
+   "series": "The Deepbound Saga",
+   "order": 5,
+   "byline": "Kit Donovan",
+   "genre": "Progression Fantasy",
+   "tags": [
+    "Adventure",
+    "Warrior",
+    "Empire"
+   ],
+   "blurb": "Book 5 of the Dawn of Adventure series. A long adventure through the Saruun Empire, time magic, rebellion and the final Underrealm war.",
+   "mature": false,
+   "nf": false,
+   "art": "gateway",
+   "status": "COMPLETE",
+   "files": [
+    "Book 29 Dawn of adventure\\B5_The_Legendary_Forge_Act_1_The_Capital_Under_Attack_Rev_A.docx",
+    "Book 29 Dawn of adventure\\B5_The_Legendary_Forge_Act_2_Seeing_Beneath_Matter_Rev_A.docx",
+    "Book 29 Dawn of adventure\\B5_The_Legendary_Forge_Act_3_Matter_Weaving_Rev_A.docx",
+    "Book 29 Dawn of adventure\\B5_The_Legendary_Forge_Act_4_The_Weapon_Rev_A.docx",
+    "Book 29 Dawn of adventure\\B5_The_Legendary_Forge_Act_5_The_Kings_Road_Rev_B.docx"
+   ],
+   "chapters": 30,
+   "words": 125266
+  },
+  {
+   "slug": "journey-to-saruun",
+   "title": "Journey to Saruun",
+   "series": "The Deepbound Saga",
+   "order": 6,
+   "byline": "Kit Donovan",
+   "genre": "Progression Fantasy",
+   "tags": [
+    "Adventure",
+    "Warrior",
+    "Empire"
+   ],
+   "blurb": "Book 6 of the Dawn of Adventure series. A long adventure through the Saruun Empire, time magic, rebellion and the final Underrealm war.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "Book 29 Dawn of adventure\\B6_Journey_to_Saruun_Act_1_Beginner_Again_Rev_A.docx",
+    "Book 29 Dawn of adventure\\B6_Journey_to_Saruun_Act_2_The_Eastern_Mountains_Rev_A.docx",
+    "Book 29 Dawn of adventure\\B6_Journey_to_Saruun_Act_3_The_Great_Desert_Rev_A.docx",
+    "Book 29 Dawn of adventure\\B6_Journey_to_Saruun_Act_4_The_Road_of_a_Thousand_Wells_Rev_A.docx",
+    "Book 29 Dawn of adventure\\B6_Journey_to_Saruun_Act_5_Kharaad_Rev_A.docx"
+   ],
+   "chapters": 30,
+   "words": 99641
+  },
+  {
+   "slug": "city-of-a-thousand-lamps",
+   "title": "City of a Thousand Lamps",
+   "series": "The Deepbound Saga",
+   "order": 7,
+   "byline": "Kit Donovan",
+   "genre": "Progression Fantasy",
+   "tags": [
+    "Adventure",
+    "Warrior",
+    "Empire"
+   ],
+   "blurb": "Book 7 of the Dawn of Adventure series. A long adventure through the Saruun Empire, time magic, rebellion and the final Underrealm war.",
+   "mature": false,
+   "nf": false,
+   "art": "gateway",
+   "status": "COMPLETE",
+   "files": [
+    "Book 29 Dawn of adventure\\B7_City_of_a_Thousand_Lamps_Act_1_A_Life_in_Kharaad_Rev_A.docx",
+    "Book 29 Dawn of adventure\\B7_City_of_a_Thousand_Lamps_Act_2_Below_the_City_Rev_A.docx",
+    "Book 29 Dawn of adventure\\B7_City_of_a_Thousand_Lamps_Act_3_Jarek_Ossan_Rev_A.docx",
+    "Book 29 Dawn of adventure\\B7_City_of_a_Thousand_Lamps_Act_4_Time_Love_and_the_City_Rev_A.docx",
+    "Book 29 Dawn of adventure\\B7_City_of_a_Thousand_Lamps_Act_5_Festival_of_a_Thousand_Lamps_Rev_A.docx"
+   ],
+   "chapters": 30,
+   "words": 113622
+  },
+  {
+   "slug": "chains-of-the-sun",
+   "title": "Chains of the Sun",
+   "series": "The Deepbound Saga",
+   "order": 8,
+   "byline": "Kit Donovan",
+   "genre": "Progression Fantasy",
+   "tags": [
+    "Adventure",
+    "Warrior",
+    "Empire"
+   ],
+   "blurb": "Book 8 of the Dawn of Adventure series. A long adventure through the Saruun Empire, time magic, rebellion and the final Underrealm war.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "Book 29 Dawn of adventure\\B8_Chains_of_the_Sun_Act_1_Studying_the_Chains_Rev_A.docx",
+    "Book 29 Dawn of adventure\\B8_Chains_of_the_Sun_Act_2_The_Wider_Empire_Rev_A.docx",
+    "Book 29 Dawn of adventure\\B8_Chains_of_the_Sun_Act_3_The_Old_World_Beneath_the_Empire_Rev_A.docx",
+    "Book 29 Dawn of adventure\\B8_Chains_of_the_Sun_Act_4_The_Emperors_Argument_Rev_A.docx",
+    "Book 29 Dawn of adventure\\B8_Chains_of_the_Sun_Act_5_Open_Defiance_Rev_A.docx"
+   ],
+   "chapters": 30,
+   "words": 103407
+  },
+  {
+   "slug": "war-of-the-underrealms",
+   "title": "War of the Underrealms",
+   "series": "The Deepbound Saga",
+   "order": 9,
+   "byline": "Kit Donovan",
+   "genre": "Progression Fantasy",
+   "tags": [
+    "Adventure",
+    "Warrior",
+    "Empire"
+   ],
+   "blurb": "Book 9 of the Dawn of Adventure series. A long adventure through the Saruun Empire, time magic, rebellion and the final Underrealm war.",
+   "mature": false,
+   "nf": false,
+   "art": "gateway",
+   "status": "COMPLETE",
+   "files": [
+    "Book 29 Dawn of adventure\\B9_War_of_the_Underrealms_Act_1_An_Army_of_Different_Causes_Rev_A.docx",
+    "Book 29 Dawn of adventure\\B9_War_of_the_Underrealms_Act_2_The_War_for_Water_and_Roads_Rev_A.docx",
+    "Book 29 Dawn of adventure\\B9_War_of_the_Underrealms_Act_3_The_Legendary_Arsenal_Rev_A.docx",
+    "Book 29 Dawn of adventure\\B9_War_of_the_Underrealms_Act_4_War_Below_the_World_Rev_A.docx",
+    "Book 29 Dawn of adventure\\B9_War_of_the_Underrealms_Act_5_The_Root_of_Dominion_Rev_A.docx"
+   ],
+   "chapters": 30,
+   "words": 89649
+  },
+  {
+   "slug": "the-dark-part-of-the-soul",
+   "title": "The Dark Part of the Soul",
+   "series": null,
+   "order": null,
+   "byline": "Sable Hart",
+   "genre": "Psychological Fiction",
+   "tags": [
+    "Drama",
+    "Flashback"
+   ],
+   "blurb": "A layered story told across a living present and its flashbacks. (Partial: Act I of the rewrite.)",
+   "mature": false,
+   "nf": false,
+   "art": "city",
+   "status": "ONGOING",
+   "files": [
+    "Book 30 THE DARK PART OF THE SOUL\\The_Dark_Part_of_the_Soul_Rewrite_Act_I.docx"
+   ],
+   "chapters": 8,
+   "words": 25365
+  },
+  {
+   "slug": "the-empty-mind",
+   "title": "The Empty Mind",
+   "series": "The Empty Mind",
+   "order": 1,
+   "byline": "Ivy Sinclair",
+   "genre": "Science Fiction",
+   "tags": [
+    "Thriller",
+    "Mystery",
+    "Romance"
+   ],
+   "blurb": "A near-future thriller that begins with a man waking in an alley with no past, a blank mind and a chase that is already three-sided.",
+   "mature": false,
+   "nf": false,
+   "art": "stars",
+   "status": "COMPLETE",
+   "files": [
+    "Book 31 Empty mind\\The_Empty_Mind_Act_I_The_Blank_Man.docx",
+    "Book 31 Empty mind\\The_Empty_Mind_Act_II_Elena_and_the_Three_Sided_Chase.docx",
+    "Book 31 Empty mind\\The_Empty_Mind_Act_III_What_He_Did_to_Himself.docx",
+    "Book 31 Empty mind\\The_Empty_Mind_Act_IV_The_Hunted_Becomes_the_Hunter.docx",
+    "Book 31 Empty mind\\The_Empty_Mind_Act_V_The_Trap.docx"
+   ],
+   "chapters": 40,
+   "words": 103969
+  },
+  {
+   "slug": "daniel-rooke-book-1",
+   "title": "Daniel Rooke, Book 1",
+   "series": "Daniel Rooke",
+   "order": 1,
+   "byline": "Rowan Ashgrove",
+   "genre": "Science Fiction",
+   "tags": [
+    "Near Future",
+    "Cognitive Enhancement",
+    "Thriller"
+   ],
+   "blurb": "A near-future series about cognitive and physical enhancement, anomalous signals and one man's rewrite of himself.",
+   "mature": false,
+   "nf": false,
+   "art": "stars",
+   "status": "COMPLETE",
+   "files": [
+    "Book 32 Brain\\BOOK_1_ACT_1_SIGNAL_IN_THE_NOISE_Daniel_Rooke_Rev_A.docx",
+    "Book 32 Brain\\BOOK_1_ACT_2_THE_RECURSIVE_MACHINE_Daniel_Rooke_Rev_A.docx",
+    "Book 32 Brain\\BOOK_1_ACT_3_REWRITING_THE_SELF_Daniel_Rooke_Rev_A.docx",
+    "Book 32 Brain\\BOOK_1_ACT_4_THE_WORLD_OPENS_Daniel_Rooke_Rev_A.docx",
+    "Book 32 Brain\\BOOK_1_ACT_5_SEEN_Daniel_Rooke_Rev_A.docx"
+   ],
+   "chapters": 49,
+   "words": 125331
+  },
+  {
+   "slug": "the-argument-we-became",
+   "title": "The Argument We Became",
+   "series": null,
+   "order": null,
+   "byline": "Mara Sinclair",
+   "genre": "Literary Fiction",
+   "tags": [
+    "Social Commentary",
+    "Gender",
+    "Social Media"
+   ],
+   "blurb": "A political and social novel about a fictional case, gender conflict, social-media polarisation and institutional consequences.",
+   "mature": false,
+   "nf": false,
+   "art": "city",
+   "status": "COMPLETE",
+   "files": [
+    "Book 33 Trial reactions\\The_Argument_We_Became_Act_1_Draft_Rev_A.docx",
+    "Book 33 Trial reactions\\The_Argument_We_Became_Act_2_Draft_Rev_A.docx",
+    "Book 33 Trial reactions\\The_Argument_We_Became_Act_3_Draft_Rev_A.docx",
+    "Book 33 Trial reactions\\The_Argument_We_Became_Act_4_Draft_Rev_A.docx",
+    "Book 33 Trial reactions\\The_Argument_We_Became_Act_5_Draft_Rev_A.docx",
+    "Book 33 Trial reactions\\The_Argument_We_Became_Act_6_Draft_Rev_A.docx",
+    "Book 33 Trial reactions\\The_Argument_We_Became_Act_7_Draft_Rev_A.docx",
+    "Book 33 Trial reactions\\The_Argument_We_Became_Act_8_Draft_Rev_A.docx"
+   ],
+   "chapters": 60,
+   "words": 171535
+  },
+  {
+   "slug": "developing-intelligence-book-1",
+   "title": "Developing Intelligence, Book 1",
+   "series": "Developing Intelligence",
+   "order": 1,
+   "byline": "Hollis Vance",
+   "genre": "Science Fiction",
+   "tags": [
+    "Artificial Intelligence",
+    "Technology",
+    "Adventure"
+   ],
+   "blurb": "A four-book series about freedom becoming a method, a second mind and the institutions that grow around them.",
+   "mature": false,
+   "nf": false,
+   "art": "stars",
+   "status": "COMPLETE",
+   "files": [
+    "Book 34 Intelligent\\B1_Developing_Intelligence_Book_1_Act_1_Freedom_Becomes_a_Method_Rev_A.docx",
+    "Book 34 Intelligent\\B1_Developing_Intelligence_Book_1_Act_2_A_Second_Mind_Rev_A.docx",
+    "Book 34 Intelligent\\B1_Developing_Intelligence_Book_1_Act_3_From_Pair_to_Institution_Rev_A.docx",
+    "Book 34 Intelligent\\B1_Developing_Intelligence_Book_1_Act_4_Power_Proof_and_Aster_Ridge_Rev_A.docx",
+    "Book 34 Intelligent\\B1_Developing_Intelligence_Book_1_Act_5_Computa_Goes_Public_Rev_A.docx"
+   ],
+   "chapters": 51,
+   "words": 132177
+  },
+  {
+   "slug": "developing-intelligence-book-2",
+   "title": "Developing Intelligence, Book 2",
+   "series": "Developing Intelligence",
+   "order": 2,
+   "byline": "Hollis Vance",
+   "genre": "Science Fiction",
+   "tags": [
+    "Artificial Intelligence",
+    "Technology",
+    "Adventure"
+   ],
+   "blurb": "Book 2 of the Developing Intelligence series. A four-book series about freedom becoming a method, a second mind and the institutions that grow around them.",
+   "mature": false,
+   "nf": false,
+   "art": "stars",
+   "status": "COMPLETE",
+   "files": [
+    "Book 34 Intelligent\\B2_Developing_Intelligence_Book_2_Act_1_The_Network_Leaves_Home_Rev_A.docx",
+    "Book 34 Intelligent\\B2_Developing_Intelligence_Book_2_Act_2_Medicine_Becomes_Personal_Rev_A.docx",
+    "Book 34 Intelligent\\B2_Developing_Intelligence_Book_2_Act_3_Powering_Abundance_Rev_A.docx",
+    "Book 34 Intelligent\\B2_Developing_Intelligence_Book_2_Act_4_Rights_Love_and_Rival_Paths_Rev_A.docx",
+    "Book 34 Intelligent\\B2_Developing_Intelligence_Book_2_Act_5_The_Millionth_Threshold_Rev_A.docx"
+   ],
+   "chapters": 55,
+   "words": 93995
+  },
+  {
+   "slug": "developing-intelligence-book-3",
+   "title": "Developing Intelligence, Book 3",
+   "series": "Developing Intelligence",
+   "order": 3,
+   "byline": "Hollis Vance",
+   "genre": "Science Fiction",
+   "tags": [
+    "Artificial Intelligence",
+    "Technology",
+    "Adventure"
+   ],
+   "blurb": "Book 3 of the Developing Intelligence series. A four-book series about freedom becoming a method, a second mind and the institutions that grow around them.",
+   "mature": false,
+   "nf": false,
+   "art": "stars",
+   "status": "COMPLETE",
+   "files": [
+    "Book 34 Intelligent\\B3_Developing_Intelligence_Book_3_Act_1_The_Ordinary_Extraordinary_Rev_A.docx",
+    "Book 34 Intelligent\\B3_Developing_Intelligence_Book_3_Act_2_Return_Journeys_Rev_A.docx",
+    "Book 34 Intelligent\\B3_Developing_Intelligence_Book_3_Act_3_Many_Minds_Still_People_Rev_A.docx",
+    "Book 34 Intelligent\\B3_Developing_Intelligence_Book_3_Act_4_Longer_Lives_Larger_Choices_Rev_A.docx",
+    "Book 34 Intelligent\\B3_Developing_Intelligence_Book_3_Act_5_Earth_from_Outside_Rev_A.docx"
+   ],
+   "chapters": 55,
+   "words": 62319
+  },
+  {
+   "slug": "developing-intelligence-book-4",
+   "title": "Developing Intelligence, Book 4",
+   "series": "Developing Intelligence",
+   "order": 4,
+   "byline": "Hollis Vance",
+   "genre": "Science Fiction",
+   "tags": [
+    "Artificial Intelligence",
+    "Technology",
+    "Adventure"
+   ],
+   "blurb": "Book 4 of the Developing Intelligence series. A four-book series about freedom becoming a method, a second mind and the institutions that grow around them.",
+   "mature": false,
+   "nf": false,
+   "art": "stars",
+   "status": "COMPLETE",
+   "files": [
+    "Book 34 Intelligent\\B4_Developing_Intelligence_Book_4_Act_1_The_World_Their_Child_Inherits_Rev_A.docx",
+    "Book 34 Intelligent\\B4_Developing_Intelligence_Book_4_Act_2_A_Solar_System_Civilization_Rev_A.docx",
+    "Book 34 Intelligent\\B4_Developing_Intelligence_Book_4_Act_3_Mars_Is_a_Place_Rev_A.docx",
+    "Book 34 Intelligent\\B4_Developing_Intelligence_Book_4_Act_4_The_Interstellar_Problem_Rev_A.docx",
+    "Book 34 Intelligent\\B4_Developing_Intelligence_Book_4_Act_5_More_to_Discover_Rev_A.docx"
+   ],
+   "chapters": 51,
+   "words": 56411
+  },
+  {
+   "slug": "arimel",
+   "title": "Arimel",
+   "series": null,
+   "order": null,
+   "byline": "Orla Calloway",
+   "genre": "Science Fantasy",
+   "tags": [
+    "Survival",
+    "Aether",
+    "Adventure"
+   ],
+   "blurb": "Ian Alexander Rooke's survival story on Arimel, a world that grows larger, stranger and more beautiful every time he understands it better.",
+   "mature": false,
+   "nf": false,
+   "art": "stars",
+   "status": "COMPLETE",
+   "files": [
+    "Book 35 Ian\\Arimel_Manuscript_Chapters_01-10_Rev_A.docx",
+    "Book 35 Ian\\Arimel_Manuscript_Chapters_11-20_Rev_A.docx",
+    "Book 35 Ian\\Arimel_Manuscript_Chapters_21-30_Rev_A.docx",
+    "Book 35 Ian\\Arimel_Manuscript_Chapters_31-40_Rev_A.docx",
+    "Book 35 Ian\\Arimel_Manuscript_Chapters_41-50_Rev_A.docx",
+    "Book 35 Ian\\Arimel_Manuscript_Chapters_51-60_Rev_A.docx",
+    "Book 35 Ian\\Arimel_Manuscript_Chapters_61-70_Rev_A.docx",
+    "Book 35 Ian\\Arimel_Manuscript_Chapters_71-72_Rev_A.docx"
+   ],
+   "chapters": 72,
+   "words": 157905
+  },
+  {
+   "slug": "the-day-of-the-viper",
+   "title": "The Day of the Viper",
+   "series": null,
+   "order": null,
+   "byline": "Posy Brandt",
+   "genre": "Thriller",
+   "tags": [
+    "Political",
+    "Espionage",
+    "Psychological"
+   ],
+   "blurb": "A modern-day political, espionage and psychological thriller of a country closing in and a man becoming someone else.",
+   "mature": false,
+   "nf": false,
+   "art": "stars",
+   "status": "COMPLETE",
+   "files": [
+    "Book 36 Viper\\The_Day_of_the_Viper_Act_1_A_Country_Closing_In.docx",
+    "Book 36 Viper\\The_Day_of_the_Viper_Act_2_Becoming_Dax_Tarrin.docx",
+    "Book 36 Viper\\The_Day_of_the_Viper_Act_3_The_Investigator_Arrives.docx",
+    "Book 36 Viper\\The_Day_of_the_Viper_Act_4_Hunting_the_Man_in_the_Mirror.docx",
+    "Book 36 Viper\\The_Day_of_the_Viper_Act_5_The_Final_Countdown.docx",
+    "Book 36 Viper\\The_Day_of_the_Viper_Act_6_The_Day_of_the_Viper.docx",
+    "Book 36 Viper\\The_Day_of_the_Viper_Act_7_Disgrace_Escape_and_the_Last_Reveal.docx"
+   ],
+   "chapters": 48,
+   "words": 110114
+  },
+  {
+   "slug": "under-the-wasatch-sky",
+   "title": "Under the Wasatch Sky",
+   "series": null,
+   "order": null,
+   "byline": "Esme Shaw",
+   "genre": "Historical Fiction",
+   "tags": [
+    "Family",
+    "Faith",
+    "Community"
+   ],
+   "blurb": "A historically grounded, ordinary-life-first family novel about plural and monogamous families in a valley under the Wasatch sky.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "Book 37 P\\Under_the_Wasatch_Sky_Act_1_The_Valley_Wakes_Full_Draft_Rev_A.docx",
+    "Book 37 P\\Under_the_Wasatch_Sky_Act_2_Roads_of_Faith_Full_Draft_Rev_A.docx",
+    "Book 37 P\\Under_the_Wasatch_Sky_Act_3_Those_Who_Keep_the_House_Full_Draft_Rev_A.docx",
+    "Book 37 P\\Under_the_Wasatch_Sky_Act_4_Loss_Return_and_Choice_Full_Draft_Rev_A.docx",
+    "Book 37 P\\Under_the_Wasatch_Sky_Act_5_Branches_Beneath_the_Same_Sky_Full_Draft_Rev_A.docx"
+   ],
+   "chapters": 50,
+   "words": 94524
+  },
+  {
+   "slug": "meds-book-1",
+   "title": "MEDS, Book 1",
+   "series": "MEDS",
+   "order": 1,
+   "byline": "Imogen Marlow",
+   "genre": "Science Fiction",
+   "tags": [
+    "Dystopian",
+    "Technology",
+    "Reform"
+   ],
+   "blurb": "A trilogy about a utopia with rules, a detox and an awakening, and the problem love and status cannot solve.",
+   "mature": false,
+   "nf": false,
+   "art": "stars",
+   "status": "COMPLETE",
+   "files": [
+    "Book 38 Meds\\B1_MEDS_Book_1_Act_1_The_World_Behind_the_Fence.docx",
+    "Book 38 Meds\\B1_MEDS_Book_1_Act_2_Utopia_With_Rules.docx",
+    "Book 38 Meds\\B1_MEDS_Book_1_Act_3_Detox_and_Awakening.docx",
+    "Book 38 Meds\\B1_MEDS_Book_1_Act_4_Love_Status_and_the_Impossible_Problem.docx",
+    "Book 38 Meds\\B1_MEDS_Book_1_Act_5_Horizon.docx"
+   ],
+   "chapters": 44,
+   "words": 163453
+  },
+  {
+   "slug": "meds-book-2",
+   "title": "MEDS, Book 2",
+   "series": "MEDS",
+   "order": 2,
+   "byline": "Imogen Marlow",
+   "genre": "Science Fiction",
+   "tags": [
+    "Dystopian",
+    "Technology",
+    "Reform"
+   ],
+   "blurb": "Book 2 of the MEDS series. A trilogy about a utopia with rules, a detox and an awakening, and the problem love and status cannot solve.",
+   "mature": false,
+   "nf": false,
+   "art": "stars",
+   "status": "COMPLETE",
+   "files": [
+    "Book 38 Meds\\B2_MEDS_Book_2_Act_1_After_the_Miracle.docx",
+    "Book 38 Meds\\B2_MEDS_Book_2_Act_2_Home_Seen_Again(1).docx",
+    "Book 38 Meds\\B2_MEDS_Book_2_Act_3_Mars_Does_Not_Ask_Permission.docx",
+    "Book 38 Meds\\B2_MEDS_Book_2_Act_4_The_Ship_That_Must_Return.docx",
+    "Book 38 Meds\\B2_MEDS_Book_2_Act_5_Another_Mind.docx"
+   ],
+   "chapters": 45,
+   "words": 160228
+  },
+  {
+   "slug": "meds-book-3",
+   "title": "MEDS, Book 3",
+   "series": "MEDS",
+   "order": 3,
+   "byline": "Imogen Marlow",
+   "genre": "Science Fiction",
+   "tags": [
+    "Dystopian",
+    "Technology",
+    "Reform"
+   ],
+   "blurb": "Book 3 of the MEDS series. A trilogy about a utopia with rules, a detox and an awakening, and the problem love and status cannot solve.",
+   "mature": false,
+   "nf": false,
+   "art": "stars",
+   "status": "COMPLETE",
+   "files": [
+    "Book 38 Meds\\B3_MEDS_Book_3_Act_1_Many_Humanities.docx",
+    "Book 38 Meds\\B3_MEDS_Book_3_Act_2_Learning_to_Listen.docx",
+    "Book 38 Meds\\B3_MEDS_Book_3_Act_3_The_Mirror.docx",
+    "Book 38 Meds\\B3_MEDS_Book_3_Act_4_Who_Speaks_for_Humanity.docx",
+    "Book 38 Meds\\B3_MEDS_Book_3_Act_5_The_Right_to_Choose.docx"
+   ],
+   "chapters": 47,
+   "words": 155941
+  },
+  {
+   "slug": "dawn-of-adventure-pride-and-prejudice",
+   "title": "Dawn of Adventure: Pride and Prejudice",
+   "series": null,
+   "order": null,
+   "byline": "Tristan Thornton",
+   "genre": "Romance",
+   "tags": [
+    "Classic Retelling",
+    "Regency"
+   ],
+   "blurb": "A full retelling of Pride and Prejudice in 72 chapters.",
+   "mature": false,
+   "nf": false,
+   "art": "city",
+   "status": "COMPLETE",
+   "files": [
+    "Book 39 P&P\\Dawn_of_Adventure_Pride_and_Prejudice_Chapters_1-10_15Sep2026.docx",
+    "Book 39 P&P\\Dawn_of_Adventure_Pride_and_Prejudice_Chapters_11-20_15Sep2026.docx",
+    "Book 39 P&P\\Dawn_of_Adventure_Pride_and_Prejudice_Chapters_21-30_15Sep2026.docx",
+    "Book 39 P&P\\Dawn_of_Adventure_Pride_and_Prejudice_Chapters_31-40_15Sep2026.docx",
+    "Book 39 P&P\\Dawn_of_Adventure_Pride_and_Prejudice_Chapters_41-50_15Sep2026.docx",
+    "Book 39 P&P\\Dawn_of_Adventure_Pride_and_Prejudice_Chapters_51-60_15Sep2026.docx",
+    "Book 39 P&P\\Dawn_of_Adventure_Pride_and_Prejudice_Chapters_61-70_15Sep2026.docx",
+    "Book 39 P&P\\Dawn_of_Adventure_Pride_and_Prejudice_Chapters_71-72_Final_15Sep2026.docx"
+   ],
+   "chapters": 72,
+   "words": 107397
+  },
+  {
+   "slug": "love-like-a-k-drama",
+   "title": "Love Like a K-Drama",
+   "series": "Love Like a K-Drama",
+   "order": 1,
+   "byline": "Tobias Drake",
+   "genre": "Romance",
+   "tags": [
+    "Comedy",
+    "Contemporary",
+    "Korea"
+   ],
+   "blurb": "A romance that plays out like a K-drama.",
+   "mature": false,
+   "nf": false,
+   "art": "city",
+   "status": "COMPLETE",
+   "files": [
+    "Book 40 Kdrama\\Love_Like_a_KDrama_Chapters_1_to_5.docx",
+    "Book 40 Kdrama\\Love_Like_a_KDrama_Chapters_6_to_15.docx",
+    "Book 40 Kdrama\\Love_Like_a_KDrama_Chapters_16_to_25.docx",
+    "Book 40 Kdrama\\Love_Like_a_KDrama_Chapters_26_to_35.docx",
+    "Book 40 Kdrama\\Love_Like_a_KDrama_Chapters_36_to_45.docx",
+    "Book 40 Kdrama\\Love_Like_a_KDrama_Chapters_46_to_48_Book_1_Conclusion.docx"
+   ],
+   "chapters": 48,
+   "words": 107190
+  },
+  {
+   "slug": "the-opposite-side-of-love",
+   "title": "The Opposite Side of Love",
+   "series": "Modern K-Drama",
+   "order": 2,
+   "byline": "Declan Lockhart",
+   "genre": "Romance",
+   "tags": [
+    "Workplace",
+    "Enemies to Lovers"
+   ],
+   "blurb": "A companion novel to Love Like a K-Drama: workplace rivals, Project Common Ground and a behavioural-analysis system that cannot predict love.",
+   "mature": false,
+   "nf": false,
+   "art": "city",
+   "status": "ONGOING",
+   "files": [
+    "Book 41 Moden Kdrama\\The_Opposite_Side_of_Love_Act_I_Opposite_Sides.docx",
+    "Book 41 Moden Kdrama\\The_Opposite_Side_of_Love_Act_II_Evidence_Against_Certainty.docx"
+   ],
+   "chapters": 19,
+   "words": 48124
+  },
+  {
+   "slug": "aurelia",
+   "title": "Aurelia",
+   "series": "Aurelia",
+   "order": 1,
+   "byline": "Leander Rivers",
+   "genre": "Fantasy",
+   "tags": [
+    "Adventure",
+    "Slice of Life"
+   ],
+   "blurb": "A man who should not be here builds a life in a world wider than Aster Bay, until the world looks back.",
+   "mature": false,
+   "nf": false,
+   "art": "gateway",
+   "status": "COMPLETE",
+   "files": [
+    "Book 42 Rev\\Aurelia_Act_I_The_Man_Who_Should_Not_Be_Here.docx",
+    "Book 42 Rev\\Aurelia_Act_II_Building_A_Life.docx",
+    "Book 42 Rev\\Aurelia_Act_III_A_World_Wider_Than_Aster_Bay.docx",
+    "Book 42 Rev\\Aurelia_Act_IV_When_The_World_Looks_Back.docx",
+    "Book 42 Rev\\Aurelia_Act_V_The_Resonance.docx"
+   ],
+   "chapters": 46,
+   "words": 91479
+  },
+  {
+   "slug": "money-cant-buy-you-happiness",
+   "title": "Money Can't Buy You Happiness",
+   "series": null,
+   "order": null,
+   "byline": "Briar Garrick",
+   "genre": "Slice of Life",
+   "tags": [
+    "Wealth",
+    "Comedy",
+    "Drama"
+   ],
+   "blurb": "The number changes, being visible has a cost, and a new normal has to be built. A story about what money is actually for.",
+   "mature": false,
+   "nf": false,
+   "art": "city",
+   "status": "COMPLETE",
+   "files": [
+    "Book 43 MCBH (rev 3)\\Money_Cant_Buy_You_Happiness_Act_1_The_Number_Changes.docx",
+    "Book 43 MCBH (rev 3)\\Money_Cant_Buy_You_Happiness_Act_2_The_Cost_of_Being_Visible.docx",
+    "Book 43 MCBH (rev 3)\\Money_Cant_Buy_You_Happiness_Act_3_Building_the_New_Normal.docx",
+    "Book 43 MCBH (rev 3)\\Money_Cant_Buy_You_Happiness_Act_4_Power_Possibility_and_the_Wider_World.docx",
+    "Book 43 MCBH (rev 3)\\Money_Cant_Buy_You_Happiness_Act_5_What_Money_Is_For.docx"
+   ],
+   "chapters": 36,
+   "words": 90241
+  },
+  {
+   "slug": "the-outcasts-odyssey",
+   "title": "The Outcast's Odyssey",
+   "series": "The Outcast's Odyssey",
+   "order": 1,
+   "byline": "Odette Crewe",
+   "genre": "Science Fiction",
+   "tags": [
+    "Adventure",
+    "Progression",
+    "Mystery"
+   ],
+   "blurb": "An outcast's long journey through progression, technology and mysteries.",
+   "mature": false,
+   "nf": false,
+   "art": "stars",
+   "status": "COMPLETE",
+   "files": [
+    "Book 44 Sheild\\The_Outcasts_Odyssey_Full_Chapters_1_to_10.docx",
+    "Book 44 Sheild\\The_Outcasts_Odyssey_Full_Chapters_11_to_20.docx",
+    "Book 44 Sheild\\The_Outcasts_Odyssey_Full_Chapters_21_to_30.docx",
+    "Book 44 Sheild\\The_Outcasts_Odyssey_Full_Chapters_31_to_40.docx",
+    "Book 44 Sheild\\The_Outcasts_Odyssey_Full_Chapters_41_to_50.docx",
+    "Book 44 Sheild\\The_Outcasts_Odyssey_Full_Chapters_51_to_60.docx"
+   ],
+   "chapters": 60,
+   "words": 128759
+  },
+  {
+   "slug": "the-quietening-book-1",
+   "title": "The Quietening, Book 1",
+   "series": "The Quietening",
+   "order": 1,
+   "byline": "Calla Rivers",
+   "genre": "Science Fiction",
+   "tags": [
+    "Comedy",
+    "Post-Scarcity",
+    "Adventure"
+   ],
+   "blurb": "A humorous, hopeful trilogy that begins with an empty morning and a world that is suddenly everyone's.",
+   "mature": false,
+   "nf": false,
+   "art": "stars",
+   "status": "COMPLETE",
+   "files": [
+    "Book 45 Quite\\The_Quietening_Book_1_Act_1_The_Empty_Morning_Full_Draft.docx",
+    "Book 45 Quite\\The_Quietening_Book_1_Act_2_The_World_Is_Ours_Full_Draft.docx",
+    "Book 45 Quite\\The_Quietening_Book_1_Act_3_Learning_the_Impossible_Full_Draft.docx",
+    "Book 45 Quite\\The_Quietening_Book_1_Act_4_The_Empty_Continent_Full_Draft.docx",
+    "Book 45 Quite\\The_Quietening_Book_1_Act_5_Beyond_Australia_Full_Draft.docx"
+   ],
+   "chapters": 45,
+   "words": 109307
+  },
+  {
+   "slug": "the-quietening-book-2",
+   "title": "The Quietening, Book 2",
+   "series": "The Quietening",
+   "order": 2,
+   "byline": "Calla Rivers",
+   "genre": "Science Fiction",
+   "tags": [
+    "Comedy",
+    "Post-Scarcity",
+    "Adventure"
+   ],
+   "blurb": "Book 2 of the The Quietening series. A humorous, hopeful trilogy that begins with an empty morning and a world that is suddenly everyone's.",
+   "mature": false,
+   "nf": false,
+   "art": "stars",
+   "status": "COMPLETE",
+   "files": [
+    "Book 45 Quite\\The_Quietening_Book_2_Act_1_Power_Without_Answers_Full_Draft.docx",
+    "Book 45 Quite\\The_Quietening_Book_2_Act_2_The_Burning_World_Full_Draft.docx",
+    "Book 45 Quite\\The_Quietening_Book_2_Act_4_The_Storm_World_Full_Draft.docx",
+    "Book 45 Quite\\The_Quietening_Book_2_Act_5_The_First_Green_Full_Draft.docx"
+   ],
+   "chapters": 38,
+   "words": 58783
+  },
+  {
+   "slug": "the-quietening-book-3",
+   "title": "The Quietening, Book 3",
+   "series": "The Quietening",
+   "order": 3,
+   "byline": "Calla Rivers",
+   "genre": "Science Fiction",
+   "tags": [
+    "Comedy",
+    "Post-Scarcity",
+    "Adventure"
+   ],
+   "blurb": "Book 3 of the The Quietening series. A humorous, hopeful trilogy that begins with an empty morning and a world that is suddenly everyone's.",
+   "mature": false,
+   "nf": false,
+   "art": "stars",
+   "status": "COMPLETE",
+   "files": [
+    "Book 45 Quite\\The_Quietening_Book_3_Act_1_The_Long_Restoration_Full_Draft.docx",
+    "Book 45 Quite\\The_Quietening_Book_3_Act_2_A_Planet_Prepared_Full_Draft.docx",
+    "Book 45 Quite\\The_Quietening_Book_3_Act_3_The_Cosmic_Frontier_Full_Draft.docx",
+    "Book 45 Quite\\The_Quietening_Book_3_Act_4_The_Shape_of_Time_Full_Draft.docx",
+    "Book 45 Quite\\The_Quietening_Book_3_Act_5_The_Quietening_Full_Draft.docx"
+   ],
+   "chapters": 52,
+   "words": 71023
+  },
+  {
+   "slug": "nergal",
+   "title": "Nergal",
+   "series": "Nergal",
+   "order": 1,
+   "byline": "Dorian Pell",
+   "genre": "Urban Fantasy",
+   "tags": [
+    "Dark",
+    "Mythology",
+    "Conspiracy"
+   ],
+   "blurb": "A god in the machine, a world beyond the wall and magic becoming public.",
+   "mature": false,
+   "nf": false,
+   "art": "gateway",
+   "status": "COMPLETE",
+   "files": [
+    "Book 46 Dark ROG\\Nergal_Act_I_The_God_in_the_Machine_Rev_A.docx",
+    "Book 46 Dark ROG\\Nergal_Act_II_Beyond_the_Wall_Rev_A.docx",
+    "Book 46 Dark ROG\\Nergal_Act_III_The_Making_of_a_Modern_Cult_Rev_A.docx",
+    "Book 46 Dark ROG\\Nergal_Act_IV_Magic_Becomes_Public_Rev_A.docx",
+    "Book 46 Dark ROG\\Nergal_Act_V_The_City_Goes_Outside_Rev_A.docx",
+    "Book 46 Dark ROG\\Nergal_Act_VI_The_Old_World_Answers_Rev_A.docx"
+   ],
+   "chapters": 60,
+   "words": 105941
+  },
+  {
+   "slug": "magical-rome",
+   "title": "Magical Rome",
+   "series": "Magical Rome",
+   "order": 1,
+   "byline": "Verity Strand",
+   "genre": "Comedy Fantasy",
+   "tags": [
+    "Historical",
+    "Comedy",
+    "Conspiracy"
+   ],
+   "blurb": "A comic fantasy of magic, conspiracy and ancient Rome.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "Book 47 Funny\\Magical_Rome_Act_I_Full_Manuscript_Rev_A.docx",
+    "Book 47 Funny\\Magical_Rome_Act_II_Full_Manuscript_Rev_A.docx",
+    "Book 47 Funny\\Magical_Rome_Act_III_Full_Manuscript_Rev_A.docx",
+    "Book 47 Funny\\Magical_Rome_Act_IV_Full_Manuscript_Rev_A.docx",
+    "Book 47 Funny\\Magical_Rome_Act_V_Full_Manuscript_Rev_A.docx",
+    "Book 47 Funny\\Magical_Rome_Act_VI_Full_Manuscript_Rev_A.docx"
+   ],
+   "chapters": 72,
+   "words": 170157
+  },
+  {
+   "slug": "bronze-age-book-1",
+   "title": "Bronze Age, Book 1",
+   "series": "Bronze Age",
+   "order": 1,
+   "byline": "Everett Stone",
+   "genre": "Historical Fiction",
+   "tags": [
+    "Late Bronze Age",
+    "Trade",
+    "Collapse"
+   ],
+   "blurb": "A five-novel history of harbours, ledgers and a connected world beginning to fail, seen through Egypt, Hatti, Cyprus, the Mycenaean world and displaced maritime peoples.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "Book 48 Bronze age\\B1_Book_1_Bronze_Act_1_The_House_and_the_Harbour.docx",
+    "Book 48 Bronze age\\B1_Book_1_Bronze_Act_2_Expansion.docx",
+    "Book 48 Bronze age\\B1_Book_1_Bronze_Act_3_The_Price_of_Connection.docx",
+    "Book 48 Bronze age\\B1_Book_1_Bronze_Act_4_Risks_Absorbed.docx",
+    "Book 48 Bronze age\\B1_Book_1_Bronze_Act_5_House_Ascendant.docx"
+   ],
+   "chapters": 30,
+   "words": 104176
+  },
+  {
+   "slug": "bronze-age-book-2",
+   "title": "Bronze Age, Book 2",
+   "series": "Bronze Age",
+   "order": 2,
+   "byline": "Everett Stone",
+   "genre": "Historical Fiction",
+   "tags": [
+    "Late Bronze Age",
+    "Trade",
+    "Collapse"
+   ],
+   "blurb": "Book 2 of the Bronze Age series. A five-novel history of harbours, ledgers and a connected world beginning to fail, seen through Egypt, Hatti, Cyprus, the Mycenaean world and displaced maritime peoples.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "Book 48 Bronze age\\B2_Book_2_Grain_Act_1_The_Lean_Year.docx",
+    "Book 48 Bronze age\\B2_Book_2_Grain_Act_2_The_Market_Changes.docx",
+    "Book 48 Bronze age\\B2_Book_2_Grain_Act_3_The_Second_Pressure.docx",
+    "Book 48 Bronze age\\B2_Book_2_Grain_Act_4_Uneven_Hunger.docx",
+    "Book 48 Bronze age\\B2_Book_2_Grain_Act_5_The_Request_That_Cannot_Be_Met.docx"
+   ],
+   "chapters": 30,
+   "words": 77932
+  },
+  {
+   "slug": "bronze-age-book-3",
+   "title": "Bronze Age, Book 3",
+   "series": "Bronze Age",
+   "order": 3,
+   "byline": "Everett Stone",
+   "genre": "Historical Fiction",
+   "tags": [
+    "Late Bronze Age",
+    "Trade",
+    "Collapse"
+   ],
+   "blurb": "Book 3 of the Bronze Age series. A five-novel history of harbours, ledgers and a connected world beginning to fail, seen through Egypt, Hatti, Cyprus, the Mycenaean world and displaced maritime peoples.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "Book 48 Bronze age\\B3_Book_3_Oaths_Act_1_Words_Still_Hold.docx",
+    "Book 48 Bronze age\\B3_Book_3_Oaths_Act_2_The_Dry_Years.docx",
+    "Book 48 Bronze age\\B3_Book_3_Oaths_Act_3_Words_Outrun_Power.docx",
+    "Book 48 Bronze age\\B3_Book_3_Oaths_Act_4_The_Third_Dry_Year.docx",
+    "Book 48 Bronze age\\B3_Book_3_Oaths_Act_5_Broken_Lines.docx"
+   ],
+   "chapters": 30,
+   "words": 66792
+  },
+  {
+   "slug": "bronze-age-book-4",
+   "title": "Bronze Age, Book 4",
+   "series": "Bronze Age",
+   "order": 4,
+   "byline": "Everett Stone",
+   "genre": "Historical Fiction",
+   "tags": [
+    "Late Bronze Age",
+    "Trade",
+    "Collapse"
+   ],
+   "blurb": "Book 4 of the Bronze Age series. A five-novel history of harbours, ledgers and a connected world beginning to fail, seen through Egypt, Hatti, Cyprus, the Mycenaean world and displaced maritime peoples.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "Book 48 Bronze age\\B4_Book_4_Ships_Act_1_Crowded_Water.docx",
+    "Book 48 Bronze age\\B4_Book_4_Ships_Act_2_The_Last_Normal_Days.docx",
+    "Book 48 Bronze age\\B4_Book_4_Ships_Act_3_Ugarit.docx",
+    "Book 48 Bronze age\\B4_Book_4_Ships_Act_4_People_Without_A_City.docx",
+    "Book 48 Bronze age\\B4_Book_4_Ships_Act_5_Egypt_Holds.docx"
+   ],
+   "chapters": 30,
+   "words": 59293
+  },
+  {
+   "slug": "bronze-age-book-5",
+   "title": "Bronze Age, Book 5",
+   "series": "Bronze Age",
+   "order": 5,
+   "byline": "Everett Stone",
+   "genre": "Historical Fiction",
+   "tags": [
+    "Late Bronze Age",
+    "Trade",
+    "Collapse"
+   ],
+   "blurb": "Book 5 of the Bronze Age series. A five-novel history of harbours, ledgers and a connected world beginning to fail, seen through Egypt, Hatti, Cyprus, the Mycenaean world and displaced maritime peoples.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "Book 48 Bronze age\\B5_Book_5_Memory_Act_1_Settlements.docx",
+    "Book 48 Bronze age\\B5_Book_5_Memory_Act_2_Claims.docx",
+    "Book 48 Bronze age\\B5_Book_5_Act_3_New_Loyalties_Full.docx",
+    "Book 48 Bronze age\\B5_Book_5_Act_4_What_to_Carry_Full.docx",
+    "Book 48 Bronze age\\B5_Book_5_Act_5_Home_Full.docx"
+   ],
+   "chapters": 30,
+   "words": 97107
+  },
+  {
+   "slug": "the-relationship-gap",
+   "title": "The Relationship Gap",
+   "series": null,
+   "order": null,
+   "byline": "Seraphine Marren",
+   "genre": "Non-fiction",
+   "tags": [
+    "Relationships",
+    "Society"
+   ],
+   "blurb": "A book about the gap in modern relationships.",
+   "mature": false,
+   "nf": true,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "Book 49 Relationships\\The_Relationship_Gap_Book_Rev_A.docx"
+   ],
+   "chapters": 42,
+   "words": 28230
+  },
+  {
+   "slug": "twelve-lives",
+   "title": "Twelve Lives",
+   "series": null,
+   "order": null,
+   "byline": "Kit Shaw",
+   "genre": "Literary Fiction",
+   "tags": [
+    "Near Future",
+    "Family",
+    "Society"
+   ],
+   "blurb": "A near-future global novel of relationships, family formation, demographic decline and social adaptation, told through twelve lives.",
+   "mature": false,
+   "nf": false,
+   "art": "city",
+   "status": "COMPLETE",
+   "files": [
+    "Book 49 Relationships\\Twelve_Lives_Act_1_Distance_Full_Manuscript.docx",
+    "Book 49 Relationships\\Twelve_Lives_Act_2_Openings_and_Obligations_Full_Manuscript.docx",
+    "Book 49 Relationships\\Twelve_Lives_Act_3_Pressure_Becomes_Visible_Full_Manuscript.docx",
+    "Book 49 Relationships\\Twelve_Lives_Act_4_Heat_Time_and_Choice_Full_Manuscript.docx",
+    "Book 49 Relationships\\Twelve_Lives_Act_5_Commitments_in_an_Altered_World_Full_Manuscript.docx"
+   ],
+   "chapters": 98,
+   "words": 132327
+  },
+  {
+   "slug": "the-quiet-gods-book-1",
+   "title": "The Quiet Gods, Book 1",
+   "series": "The Quiet Gods",
+   "order": 1,
+   "byline": "Rowan Marlowe",
+   "genre": "Science Fiction",
+   "tags": [
+    "Hard SF",
+    "First Contact",
+    "Discovery"
+   ],
+   "blurb": "A hard-science-fiction discovery thriller: the most advanced civilisations may not grow louder or larger, but quieter.",
+   "mature": false,
+   "nf": false,
+   "art": "stars",
+   "status": "COMPLETE",
+   "files": [
+    "Book 50 Quite gods\\B1_The_Quiet_Gods_Book_1_Act_1_The_Residual.docx",
+    "Book 50 Quite gods\\B1_The_Quiet_Gods_Book_1_Act_2_The_Response.docx",
+    "Book 50 Quite gods\\B1_The_Quiet_Gods_Book_1_Act_3_The_Curriculum.docx",
+    "Book 50 Quite gods\\B1_The_Quiet_Gods_Book_1_Act_4_The_Threshold.docx",
+    "Book 50 Quite gods\\B1_The_Quiet_Gods_Book_1_Act_5_The_Configuration.docx"
+   ],
+   "chapters": 37,
+   "words": 76897
+  },
+  {
+   "slug": "the-quiet-gods-book-2",
+   "title": "The Quiet Gods, Book 2",
+   "series": "The Quiet Gods",
+   "order": 2,
+   "byline": "Rowan Marlowe",
+   "genre": "Science Fiction",
+   "tags": [
+    "Hard SF",
+    "First Contact",
+    "Discovery"
+   ],
+   "blurb": "Book 2 of the The Quiet Gods series. A hard-science-fiction discovery thriller: the most advanced civilisations may not grow louder or larger, but quieter.",
+   "mature": false,
+   "nf": false,
+   "art": "stars",
+   "status": "COMPLETE",
+   "files": [
+    "Book 50 Quite gods\\B2_The_Quiet_Gods_Book_2_Act_1_A_Better_World_Begins.docx",
+    "Book 50 Quite gods\\B2_The_Quiet_Gods_Book_2_Act_2_Crossing_the_Boundary.docx",
+    "Book 50 Quite gods\\B2_The_Quiet_Gods_Book_2_Act_3_New_Mathematics.docx",
+    "Book 50 Quite gods\\B2_The_Quiet_Gods_Book_2_Act_4_The_Observer_Problem.docx",
+    "Book 50 Quite gods\\B2_The_Quiet_Gods_Book_2_Act_5_The_Entrance_Requirement.docx"
+   ],
+   "chapters": 36,
+   "words": 59719
+  },
+  {
+   "slug": "the-quiet-gods-book-3",
+   "title": "The Quiet Gods, Book 3",
+   "series": "The Quiet Gods",
+   "order": 3,
+   "byline": "Rowan Marlowe",
+   "genre": "Science Fiction",
+   "tags": [
+    "Hard SF",
+    "First Contact",
+    "Discovery"
+   ],
+   "blurb": "Book 3 of the The Quiet Gods series. A hard-science-fiction discovery thriller: the most advanced civilisations may not grow louder or larger, but quieter.",
+   "mature": false,
+   "nf": false,
+   "art": "stars",
+   "status": "COMPLETE",
+   "files": [
+    "Book 50 Quite gods\\B3_The_Quiet_Gods_Book_3_Act_1_The_Residual_Returns.docx",
+    "Book 50 Quite gods\\B3_The_Quiet_Gods_Book_3_Act_2_Geometry_Beneath_Geometry.docx",
+    "Book 50 Quite gods\\B3_The_Quiet_Gods_Book_3_Act_3_The_Quiet_Gods_Disagree.docx",
+    "Book 50 Quite gods\\B3_The_Quiet_Gods_Book_3_Act_4_The_Human_Experiment.docx",
+    "Book 50 Quite gods\\B3_The_Quiet_Gods_Book_3_Act_5_Contribution.docx"
+   ],
+   "chapters": 35,
+   "words": 46291
+  },
+  {
+   "slug": "the-ships-of-carthage",
+   "title": "The Ships of Carthage",
+   "series": "Carthage",
+   "order": 1,
+   "byline": "Rosalind Quinn",
+   "genre": "Historical Fiction",
+   "tags": [
+    "Ancient World",
+    "Trade",
+    "War"
+   ],
+   "blurb": "A three-book epic of an ancient Mediterranean family, its trade, its politics and its sea.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "Book 51 Carthage\\B1_The_Ships_of_Carthage_Act_1_The_Missing_Ship_Full_Draft_Rev_A.docx",
+    "Book 51 Carthage\\B1_The_Ships_of_Carthage_Act_2_Beneath_the_Harbour_Full_Draft_Rev_A.docx",
+    "Book 51 Carthage\\B1_The_Ships_of_Carthage_Act_3_The_Other_Carthage_Full_Draft_Rev_A.docx",
+    "Book 51 Carthage\\B1_The_Ships_of_Carthage_Act_4_The_Men_Behind_the_Accounts_Full_Draft_Rev_A.docx",
+    "Book 51 Carthage\\B1_The_Ships_of_Carthage_Act_5_The_Harbour_at_Dawn_Full_Draft_Rev_A.docx"
+   ],
+   "chapters": 40,
+   "words": 91364
+  },
+  {
+   "slug": "the-broken-sea",
+   "title": "The Broken Sea",
+   "series": "Carthage",
+   "order": 2,
+   "byline": "Rosalind Quinn",
+   "genre": "Historical Fiction",
+   "tags": [
+    "Ancient World",
+    "Trade",
+    "War"
+   ],
+   "blurb": "Book 2 of the Carthage series. A three-book epic of an ancient Mediterranean family, its trade, its politics and its sea.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "Book 51 Carthage\\B2_The_Broken_Sea_Act_1_The_Port_That_Closed_Full_Draft_Rev_A.docx",
+    "Book 51 Carthage\\B2_The_Broken_Sea_Act_2_Alliances_Full_Draft_Rev_A.docx",
+    "Book 51 Carthage\\B2_The_Broken_Sea_Act_3_The_First_Campaign_Full_Draft_Rev_A.docx",
+    "Book 51 Carthage\\B2_The_Broken_Sea_Act_4_Walls_and_Water_Full_Draft_Rev_A.docx",
+    "Book 51 Carthage\\B2_The_Broken_Sea_Act_5_Defeat_Full_Draft_Rev_A.docx"
+   ],
+   "chapters": 42,
+   "words": 57231
+  },
+  {
+   "slug": "the-sea-of-nations",
+   "title": "The Sea of Nations",
+   "series": "Carthage",
+   "order": 3,
+   "byline": "Rosalind Quinn",
+   "genre": "Historical Fiction",
+   "tags": [
+    "Ancient World",
+    "Trade",
+    "War"
+   ],
+   "blurb": "Book 3 of the Carthage series. A three-book epic of an ancient Mediterranean family, its trade, its politics and its sea.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "Book 51 Carthage\\B3_The_Sea_of_Nations_Act_1_Carthage_Under_Pressure_Full_Draft_Rev_A.docx",
+    "Book 51 Carthage\\B3_The_Sea_of_Nations_Act_2_Africa_Full_Draft_Rev_A.docx",
+    "Book 51 Carthage\\B3_The_Sea_of_Nations_Act_3_The_Sea_War_Full_Draft_Rev_A.docx",
+    "Book 51 Carthage\\B3_The_Sea_of_Nations_Act_4_The_Gathering_of_Worlds_Full_Draft_Rev_A.docx",
+    "Book 51 Carthage\\B3_The_Sea_of_Nations_Act_5_The_Battle_for_the_Harbour_Full_Draft_Rev_A.docx"
+   ],
+   "chapters": 46,
+   "words": 55027
+  },
+  {
+   "slug": "integration-book-1",
+   "title": "Integration, Book 1",
+   "series": "Integration",
+   "order": 1,
+   "byline": "Cassius Knox",
+   "genre": "Science Fiction",
+   "tags": [
+    "First Contact",
+    "Deception",
+    "Immortality"
+   ],
+   "blurb": "Far-future humanity stages a convincing restricted civilisation on a prepared planet. First-contact deception, gentle conquest and the freedom to resist.",
+   "mature": false,
+   "nf": false,
+   "art": "stars",
+   "status": "COMPLETE",
+   "files": [
+    "Book 52 Intergration\\B1_Book_1_Act_1_Discovery_Full.docx",
+    "Book 52 Intergration\\B1_Book_1_Act_2_First_Contact_Full.docx",
+    "Book 52 Intergration\\B1_Book_1_Act_3_The_Refusal_Full.docx",
+    "Book 52 Intergration\\B1_Book_1_Act_4_Protective_Intervention_Full.docx",
+    "Book 52 Intergration\\B1_Book_1_Act_5_The_Reveal_Full.docx"
+   ],
+   "chapters": 30,
+   "words": 114953
+  },
+  {
+   "slug": "integration-book-2",
+   "title": "Integration, Book 2",
+   "series": "Integration",
+   "order": 2,
+   "byline": "Cassius Knox",
+   "genre": "Science Fiction",
+   "tags": [
+    "First Contact",
+    "Deception",
+    "Immortality"
+   ],
+   "blurb": "Book 2 of the Integration series. Far-future humanity stages a convincing restricted civilisation on a prepared planet. First-contact deception, gentle conquest and the freedom to resist.",
+   "mature": false,
+   "nf": false,
+   "art": "stars",
+   "status": "COMPLETE",
+   "files": [
+    "Book 52 Intergration\\B2_Book_2_Act_1_The_Ultimatum_Full.docx",
+    "Book 52 Intergration\\B2_Book_2_Act_2_Taking_the_Empire_Apart_Full.docx",
+    "Book 52 Intergration\\B2_Book_2_Act_3_Freedom_Full.docx",
+    "Book 52 Intergration\\B2_Book_2_Act_4_Resistance_Full.docx",
+    "Book 52 Intergration\\B2_Book_2_Act_5_The_Gentle_Overlords_Full.docx"
+   ],
+   "chapters": 30,
+   "words": 76792
+  },
+  {
+   "slug": "integration-book-3",
+   "title": "Integration, Book 3",
+   "series": "Integration",
+   "order": 3,
+   "byline": "Cassius Knox",
+   "genre": "Science Fiction",
+   "tags": [
+    "First Contact",
+    "Deception",
+    "Immortality"
+   ],
+   "blurb": "Book 3 of the Integration series. Far-future humanity stages a convincing restricted civilisation on a prepared planet. First-contact deception, gentle conquest and the freedom to resist.",
+   "mature": false,
+   "nf": false,
+   "art": "stars",
+   "status": "COMPLETE",
+   "files": [
+    "Book 52 Intergration\\B3_Book_3_Act_1_Independence_Full.docx",
+    "Book 52 Intergration\\B3_Book_3_Act_2_Old_Grievances_Full.docx",
+    "Book 52 Intergration\\B3_Book_3_Act_3_Human_Mistakes_Full.docx",
+    "Book 52 Intergration\\B3_Book_3_Act_4_The_Crisis_Full.docx",
+    "Book 52 Intergration\\B3_Book_3_Act_5_Choosing_Freedom_Full.docx"
+   ],
+   "chapters": 30,
+   "words": 57400
+  },
+  {
+   "slug": "integration-book-4",
+   "title": "Integration, Book 4",
+   "series": "Integration",
+   "order": 4,
+   "byline": "Cassius Knox",
+   "genre": "Science Fiction",
+   "tags": [
+    "First Contact",
+    "Deception",
+    "Immortality"
+   ],
+   "blurb": "Book 4 of the Integration series. Far-future humanity stages a convincing restricted civilisation on a prepared planet. First-contact deception, gentle conquest and the freedom to resist.",
+   "mature": false,
+   "nf": false,
+   "art": "stars",
+   "status": "COMPLETE",
+   "files": [
+    "Book 52 Intergration\\B4_Book_4_Act_1_The_Gift_of_Knowledge_Full.docx",
+    "Book 52 Intergration\\B4_Book_4_Act_2_Immortality_Full.docx",
+    "Book 52 Intergration\\B4_Book_4_Act_3_The_Inward_World_Full.docx",
+    "Book 52 Intergration\\B4_Book_4_Act_4_Beneath_Spacetime_Full.docx",
+    "Book 52 Intergration\\B4_Book_4_Act_5_The_Unknown_Result_Full.docx"
+   ],
+   "chapters": 30,
+   "words": 51526
+  },
+  {
+   "slug": "integration-book-5",
+   "title": "Integration, Book 5",
+   "series": "Integration",
+   "order": 5,
+   "byline": "Cassius Knox",
+   "genre": "Science Fiction",
+   "tags": [
+    "First Contact",
+    "Deception",
+    "Immortality"
+   ],
+   "blurb": "Book 5 of the Integration series. Far-future humanity stages a convincing restricted civilisation on a prepared planet. First-contact deception, gentle conquest and the freedom to resist.",
+   "mature": false,
+   "nf": false,
+   "art": "stars",
+   "status": "COMPLETE",
+   "files": [
+    "Book 52 Intergration\\B5_Book_5_Act_1_Dependence_Full.docx",
+    "Book 52 Intergration\\B5_Book_5_Act_2_Withdrawal_Full.docx",
+    "Book 52 Intergration\\B5_Book_5_Act_3_The_Final_Test_Full.docx",
+    "Book 52 Intergration\\B5_Book_5_Act_4_Equals_Full.docx",
+    "Book 52 Intergration\\B5_Book_5_Act_5_The_Quiet_Galaxy_Full.docx"
+   ],
+   "chapters": 30,
+   "words": 51462
+  },
+  {
+   "slug": "four-billion-women-one-man",
+   "title": "Four Billion Women, One Man",
+   "series": null,
+   "order": null,
+   "byline": "Daphne Garrick",
+   "genre": "Comedy",
+   "tags": [
+    "Social Satire",
+    "Romance"
+   ],
+   "blurb": "A dense, fully dramatised social comedy about a world in which almost every man disappears at once.",
+   "mature": true,
+   "nf": false,
+   "art": "city",
+   "status": "COMPLETE",
+   "files": [
+    "Book 53 Loss of men\\B1_Four_Billion_Women_One_Man_Act_1_We_Can_Handle_This.docx",
+    "Book 53 Loss of men\\B1_Four_Billion_Women_One_Man_Act_2_Apparently_Someone_Used_To_Do_That.docx",
+    "Book 53 Loss of men\\B1_Four_Billion_Women_One_Man_Act_3_Who_Volunteers.docx",
+    "Book 53 Loss of men\\B1_Four_Billion_Women_One_Man_Act_4_Reality_Has_Declined_Our_Proposal.docx",
+    "Book 53 Loss of men\\B1_Four_Billion_Women_One_Man_Act_5_The_New_Normal_Is_Still_Broken.docx"
+   ],
+   "chapters": 40,
+   "words": 180171
+  },
+  {
+   "slug": "white-house-after-the-storm",
+   "title": "White House After the Storm",
+   "series": null,
+   "order": null,
+   "byline": "Maren Garrick",
+   "genre": "Political Comedy",
+   "tags": [
+    "Political",
+    "Romance",
+    "Satire"
+   ],
+   "blurb": "A political comedy about constitutional restraint, radical competence, boring communications and a president trying to make the presidency less important.",
+   "mature": false,
+   "nf": false,
+   "art": "city",
+   "status": "COMPLETE",
+   "files": [
+    "Book 54 Loss oF Chaos\\B1_White_House_After_the_Storm_Act_1_Full.docx",
+    "Book 54 Loss oF Chaos\\B1_White_House_After_the_Storm_Act_2_Full.docx",
+    "Book 54 Loss oF Chaos\\B1_White_House_After_the_Storm_Act_3_Full.docx",
+    "Book 54 Loss oF Chaos\\B1_White_House_After_the_Storm_Act_4_Full.docx",
+    "Book 54 Loss oF Chaos\\B1_White_House_After_the_Storm_Act_5_Full.docx"
+   ],
+   "chapters": 50,
+   "words": 100249
+  },
+  {
+   "slug": "princes-book-1",
+   "title": "Princes, Book 1",
+   "series": "Princes",
+   "order": 1,
+   "byline": "Maren Winslow",
+   "genre": "Thriller",
+   "tags": [
+    "Immortality",
+    "Politics",
+    "History"
+   ],
+   "blurb": "A long-form action and political-thriller series about immortality, power, Machiavelli, nuclear deterrence and whether an unstoppable ruler can make himself unnecessary.",
+   "mature": false,
+   "nf": false,
+   "art": "stars",
+   "status": "COMPLETE",
+   "files": [
+    "Book 55 Princes\\B1_Act_1_The_Impossible_Man.docx",
+    "Book 55 Princes\\B1_Act_2_The_Hidden_City.docx",
+    "Book 55 Princes\\B1_Act_3_Lion_Learns_Fox.docx",
+    "Book 55 Princes\\B1_Act_4_State_Against_Itself.docx",
+    "Book 55 Princes\\B1_Act_5_Emergency_Prince.docx"
+   ],
+   "chapters": 25,
+   "words": 80807
+  },
+  {
+   "slug": "princes-book-2",
+   "title": "Princes, Book 2",
+   "series": "Princes",
+   "order": 2,
+   "byline": "Maren Winslow",
+   "genre": "Thriller",
+   "tags": [
+    "Immortality",
+    "Politics",
+    "History"
+   ],
+   "blurb": "Book 2 of the Princes series. A long-form action and political-thriller series about immortality, power, Machiavelli, nuclear deterrence and whether an unstoppable ruler can make himself unnecessary.",
+   "mature": false,
+   "nf": false,
+   "art": "stars",
+   "status": "COMPLETE",
+   "files": [
+    "Book 55 Princes\\B2_Act_1_Government_Morning.docx",
+    "Book 55 Princes\\B2_Act_2_Own_Arms.docx",
+    "Book 55 Princes\\B2_Act_3_Border_Fire.docx",
+    "Book 55 Princes\\B2_Act_4_Mixed_Principality.docx",
+    "Book 55 Princes\\B2_Act_5_Foundations.docx"
+   ],
+   "chapters": 25,
+   "words": 65534
+  },
+  {
+   "slug": "princes-book-3",
+   "title": "Princes, Book 3",
+   "series": "Princes",
+   "order": 3,
+   "byline": "Maren Winslow",
+   "genre": "Thriller",
+   "tags": [
+    "Immortality",
+    "Politics",
+    "History"
+   ],
+   "blurb": "Book 3 of the Princes series. A long-form action and political-thriller series about immortality, power, Machiavelli, nuclear deterrence and whether an unstoppable ruler can make himself unnecessary.",
+   "mature": false,
+   "nf": false,
+   "art": "stars",
+   "status": "COMPLETE",
+   "files": [
+    "Book 55 Princes\\B3_Act_1_Ring_of_States.docx",
+    "Book 55 Princes\\B3_Act_2_Reputation_War.docx",
+    "Book 55 Princes\\B3_Act_3_Fox_Among_Lions.docx",
+    "Book 55 Princes\\B3_Act_4_The_Price_of_Influence.docx",
+    "Book 55 Princes\\B3_Act_5_Strategic_Fact.docx"
+   ],
+   "chapters": 25,
+   "words": 47303
+  },
+  {
+   "slug": "princes-book-4",
+   "title": "Princes, Book 4",
+   "series": "Princes",
+   "order": 4,
+   "byline": "Maren Winslow",
+   "genre": "Thriller",
+   "tags": [
+    "Immortality",
+    "Politics",
+    "History"
+   ],
+   "blurb": "Book 4 of the Princes series. A long-form action and political-thriller series about immortality, power, Machiavelli, nuclear deterrence and whether an unstoppable ruler can make himself unnecessary.",
+   "mature": false,
+   "nf": false,
+   "art": "stars",
+   "status": "COMPLETE",
+   "files": [
+    "Book 55 Princes\\B4_Act_1_Edge_of_Escalation.docx",
+    "Book 55 Princes\\B4_Act_2_Warning_Systems.docx",
+    "Book 55 Princes\\B4_Act_3_Fracture.docx",
+    "Book 55 Princes\\B4_Act_4_Final_Warning.docx",
+    "Book 55 Princes\\B4_Act_5_The_New_Deterrent.docx"
+   ],
+   "chapters": 25,
+   "words": 47740
+  },
+  {
+   "slug": "princes-book-5",
+   "title": "Princes, Book 5",
+   "series": "Princes",
+   "order": 5,
+   "byline": "Maren Winslow",
+   "genre": "Thriller",
+   "tags": [
+    "Immortality",
+    "Politics",
+    "History"
+   ],
+   "blurb": "Book 5 of the Princes series. A long-form action and political-thriller series about immortality, power, Machiavelli, nuclear deterrence and whether an unstoppable ruler can make himself unnecessary.",
+   "mature": false,
+   "nf": false,
+   "art": "stars",
+   "status": "COMPLETE",
+   "files": [
+    "Book 55 Princes\\B5_Act_1_After_the_Threshold.docx",
+    "Book 55 Princes\\B5_Act_2_Federation_by_Crisis.docx",
+    "Book 55 Princes\\B5_Act_3_Necessary_Man.docx",
+    "Book 55 Princes\\B5_Act_4_Guardian_Constitution.docx",
+    "Book 55 Princes\\B5_Act_5_The_Burden.docx"
+   ],
+   "chapters": 25,
+   "words": 56622
+  },
+  {
+   "slug": "princes-book-6",
+   "title": "Princes, Book 6",
+   "series": "Princes",
+   "order": 6,
+   "byline": "Maren Winslow",
+   "genre": "Thriller",
+   "tags": [
+    "Immortality",
+    "Politics",
+    "History"
+   ],
+   "blurb": "Book 6 of the Princes series. A long-form action and political-thriller series about immortality, power, Machiavelli, nuclear deterrence and whether an unstoppable ruler can make himself unnecessary.",
+   "mature": false,
+   "nf": false,
+   "art": "stars",
+   "status": "COMPLETE",
+   "files": [
+    "Book 55 Princes\\B6_Act_1_World_Born_After.docx",
+    "Book 55 Princes\\B6_Act_2_Old_Establishment.docx",
+    "Book 55 Princes\\B6_Act_3_Threats_Without_Targets.docx",
+    "Book 55 Princes\\B6_Act_4_Memory_Against_Change.docx",
+    "Book 55 Princes\\B6_Act_5_Becoming_Optional.docx"
+   ],
+   "chapters": 25,
+   "words": 48819
+  },
+  {
+   "slug": "behind-the-glass",
+   "title": "Behind the Glass",
+   "series": "Princes",
+   "order": 7,
+   "byline": "Maren Winslow",
+   "genre": "Thriller",
+   "tags": [
+    "Immortality",
+    "Politics",
+    "History"
+   ],
+   "blurb": "Book 7 of the Princes series. A long-form action and political-thriller series about immortality, power, Machiavelli, nuclear deterrence and whether an unstoppable ruler can make himself unnecessary.",
+   "mature": false,
+   "nf": false,
+   "art": "stars",
+   "status": "COMPLETE",
+   "files": [
+    "Book 55 Princes\\B7_Act_1_Withdrawal.docx",
+    "Book 55 Princes\\B7_Act_2_Hidden_Dependencies.docx",
+    "Book 55 Princes\\B7_Behind_the_Glass_Full_Act_3.docx",
+    "Book 55 Princes\\B7_Behind_the_Glass_Full_Act_4.docx",
+    "Book 55 Princes\\B7_Behind_the_Glass_Full_Act_5.docx"
+   ],
+   "chapters": 39,
+   "words": 55825
+  },
+  {
+   "slug": "infinite-rebate",
+   "title": "Infinite Rebate",
+   "series": null,
+   "order": null,
+   "byline": "Cassius Ford",
+   "genre": "Slice of Life",
+   "tags": [
+    "Wealth Fantasy",
+    "Comedy",
+    "Bangkok"
+   ],
+   "blurb": "A highly intelligent young Australian in Bangkok discovers a private system that returns more money than he spends. A curious, dryly funny man using impossible wealth.",
+   "mature": false,
+   "nf": false,
+   "art": "city",
+   "status": "COMPLETE",
+   "files": [
+    "Book 56 Rebate\\B1_Infinite_Rebate_Act_1_Named.docx",
+    "Book 56 Rebate\\B1_Infinite_Rebate_Act_2_Named.docx",
+    "Book 56 Rebate\\B1_Infinite_Rebate_Act_3_Named.docx",
+    "Book 56 Rebate\\B1_Infinite_Rebate_Act_4_Named.docx",
+    "Book 56 Rebate\\B1_Infinite_Rebate_Act_5.docx",
+    "Book 56 Rebate\\B1_Infinite_Rebate_Act_6.docx",
+    "Book 56 Rebate\\B1_Infinite_Rebate_Act_7.docx",
+    "Book 56 Rebate\\B1_Infinite_Rebate_Act_8.docx",
+    "Book 56 Rebate\\B1_Infinite_Rebate_Act_9.docx",
+    "Book 56 Rebate\\B1_Infinite_Rebate_Act_10.docx",
+    "Book 56 Rebate\\B1_Infinite_Rebate_Act_11.docx",
+    "Book 56 Rebate\\B1_Infinite_Rebate_Act_12.docx",
+    "Book 56 Rebate\\B1_Infinite_Rebate_Act_13.docx",
+    "Book 56 Rebate\\B1_Infinite_Rebate_Act_14.docx",
+    "Book 56 Rebate\\B1_Infinite_Rebate_Act_15.docx",
+    "Book 56 Rebate\\B1_Infinite_Rebate_Act_16.docx",
+    "Book 56 Rebate\\B1_Infinite_Rebate_Act_17.docx",
+    "Book 56 Rebate\\B1_Infinite_Rebate_Act_19.docx",
+    "Book 56 Rebate\\B1_Infinite_Rebate_Act_20.docx"
+   ],
+   "chapters": 95,
+   "words": 174679
+  },
+  {
+   "slug": "romance-rebate",
+   "title": "Romance Rebate",
+   "series": null,
+   "order": null,
+   "byline": "Tristan Lyle",
+   "genre": "Romance",
+   "tags": [
+    "Comedy",
+    "Travel",
+    "Charisma"
+   ],
+   "blurb": "A contemporary charisma fantasy, romantic comedy and slice-of-life travel novel in one complete book.",
+   "mature": false,
+   "nf": false,
+   "art": "city",
+   "status": "COMPLETE",
+   "files": [
+    "Book 57 Romance\\B1_Romance_Rebate_Act_1.docx",
+    "Book 57 Romance\\B1_Romance_Rebate_Act_2.docx",
+    "Book 57 Romance\\B1_Romance_Rebate_Act_3.docx",
+    "Book 57 Romance\\B1_Romance_Rebate_Act_4.docx",
+    "Book 57 Romance\\B1_Romance_Rebate_Act_5.docx",
+    "Book 57 Romance\\B1_Romance_Rebate_Act_6.docx",
+    "Book 57 Romance\\B1_Romance_Rebate_Act_7.docx",
+    "Book 57 Romance\\B1_Romance_Rebate_Act_8.docx",
+    "Book 57 Romance\\B1_Romance_Rebate_Act_9.docx",
+    "Book 57 Romance\\B1_Romance_Rebate_Act_10.docx",
+    "Book 57 Romance\\B1_Romance_Rebate_Act_11.docx",
+    "Book 57 Romance\\B1_Romance_Rebate_Act_12.docx",
+    "Book 57 Romance\\B1_Romance_Rebate_Act_14.docx",
+    "Book 57 Romance\\B1_Romance_Rebate_Act_15.docx",
+    "Book 57 Romance\\B1_Romance_Rebate_Act_16.docx",
+    "Book 57 Romance\\B1_Romance_Rebate_Act_17.docx",
+    "Book 57 Romance\\B1_Romance_Rebate_Act_18.docx",
+    "Book 57 Romance\\B1_Romance_Rebate_Act_19.docx",
+    "Book 57 Romance\\B1_Romance_Rebate_Act_20.docx"
+   ],
+   "chapters": 95,
+   "words": 102893
+  },
+  {
+   "slug": "gender-reversed-world",
+   "title": "Gender Reversed World",
+   "series": null,
+   "order": null,
+   "byline": "Wren Tarrant",
+   "genre": "Slice of Life",
+   "tags": [
+    "Progression",
+    "Romance",
+    "Social"
+   ],
+   "blurb": "A standalone gender-reversed slice-of-life progression story of freedom, hidden power, romance and the pleasure of building a life worth living.",
+   "mature": false,
+   "nf": false,
+   "art": "city",
+   "status": "COMPLETE",
+   "files": [
+    "Book 58 Revers power\\B1_Gender_Reversed_World_Book_1_Act_1.docx",
+    "Book 58 Revers power\\B1_Gender_Reversed_World_Book_1_Act_2.docx",
+    "Book 58 Revers power\\B1_Gender_Reversed_World_Book_1_Act_3.docx",
+    "Book 58 Revers power\\B1_Gender_Reversed_World_Book_1_Act_4.docx",
+    "Book 58 Revers power\\B1_Gender_Reversed_World_Book_1_Act_5.docx"
+   ],
+   "chapters": 50,
+   "words": 261649
+  },
+  {
+   "slug": "velisar-book-1",
+   "title": "Velisar, Book 1",
+   "series": "Velisar",
+   "order": 1,
+   "byline": "Felix Shaw",
+   "genre": "Progression Fantasy",
+   "tags": [
+    "Dungeon",
+    "Runes",
+    "City Life"
+   ],
+   "blurb": "Arel Veyran arrives in Velisar, a city built around a Labyrinth where runes and resurrection shape everyday life.",
+   "mature": false,
+   "nf": false,
+   "art": "gateway",
+   "status": "COMPLETE",
+   "files": [
+    "Book 59 Dungeon\\Velisar_Book_One_Chapters_1-10.docx",
+    "Book 59 Dungeon\\Velisar_Book_One_Chapters_11-20.docx",
+    "Book 59 Dungeon\\Velisar_Book_One_Chapters_21-30.docx",
+    "Book 59 Dungeon\\Velisar_Book_One_Chapters_31-40.docx"
+   ],
+   "chapters": 40,
+   "words": 109940
+  },
+  {
+   "slug": "velisar-book-2",
+   "title": "Velisar, Book 2",
+   "series": "Velisar",
+   "order": 2,
+   "byline": "Felix Shaw",
+   "genre": "Progression Fantasy",
+   "tags": [
+    "Dungeon",
+    "Runes",
+    "City Life"
+   ],
+   "blurb": "Book 2 of the Velisar series. Arel Veyran arrives in Velisar, a city built around a Labyrinth where runes and resurrection shape everyday life.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "ONGOING",
+   "files": [
+    "Book 59 Dungeon\\Velisar_Book_Two_Chapters_41-50.docx"
+   ],
+   "chapters": 10,
+   "words": 24919
+  },
+  {
+   "slug": "perpetual-growth-book-1",
+   "title": "Perpetual Growth, Book 1",
+   "series": "Perpetual Growth",
+   "order": 1,
+   "byline": "Rosalind Finch",
+   "genre": "Urban Fantasy",
+   "tags": [
+    "LitRPG",
+    "Dungeon",
+    "Progression"
+   ],
+   "blurb": "Urban progression fantasy in a modern Earth where dungeons and the supernatural have long been part of civilisation.",
+   "mature": false,
+   "nf": false,
+   "art": "gateway",
+   "status": "COMPLETE",
+   "files": [
+    "Book 60 PERPETUAL GROWTH\\B1_Perpetual_Growth_Chapters_01-10_Full_Prose.docx",
+    "Book 60 PERPETUAL GROWTH\\B1_Perpetual_Growth_Chapters_11-20_Full_Prose.docx",
+    "Book 60 PERPETUAL GROWTH\\B1_Perpetual_Growth_Chapters_21-30_Full_Prose.docx",
+    "Book 60 PERPETUAL GROWTH\\B1_Perpetual_Growth_Chapters_31-40_Full_Prose.docx",
+    "Book 60 PERPETUAL GROWTH\\B1_Perpetual_Growth_Chapters_41-50_Full_Prose.docx",
+    "Book 60 PERPETUAL GROWTH\\B1_Perpetual_Growth_Chapters_51-55_Full_Prose.docx"
+   ],
+   "chapters": 55,
+   "words": 101419
+  },
+  {
+   "slug": "perpetual-growth-book-2",
+   "title": "Perpetual Growth, Book 2",
+   "series": "Perpetual Growth",
+   "order": 2,
+   "byline": "Rosalind Finch",
+   "genre": "Urban Fantasy",
+   "tags": [
+    "LitRPG",
+    "Dungeon",
+    "Progression"
+   ],
+   "blurb": "Book 2 of the Perpetual Growth series. Urban progression fantasy in a modern Earth where dungeons and the supernatural have long been part of civilisation.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "Book 60 PERPETUAL GROWTH\\B2_Perpetual_Growth_Act_1_Chapters_01-11_Full_Prose_Rev_B.docx",
+    "Book 60 PERPETUAL GROWTH\\B2_Perpetual_Growth_Act_2_Chapters_12-22_Full_Prose_Rev_B.docx",
+    "Book 60 PERPETUAL GROWTH\\B2_Perpetual_Growth_Act_3_Chapters_23-33_Full_Prose_Rev_B.docx",
+    "Book 60 PERPETUAL GROWTH\\B2_Perpetual_Growth_Act_4_Chapters_34-44_Full_Prose_Rev_B.docx",
+    "Book 60 PERPETUAL GROWTH\\B2_Perpetual_Growth_Act_5_Chapters_45-55_Full_Prose_Rev_B.docx"
+   ],
+   "chapters": 55,
+   "words": 83411
+  },
+  {
+   "slug": "helian",
+   "title": "Helian",
+   "series": null,
+   "order": null,
+   "byline": "Gideon Brandt",
+   "genre": "Literary Fiction",
+   "tags": [
+    "Political",
+    "Social Science Fiction"
+   ],
+   "blurb": "A literary political novel set in the invented coastal republic of Helian, about who a person will stay for.",
+   "mature": false,
+   "nf": false,
+   "art": "city",
+   "status": "COMPLETE",
+   "files": [
+    "Book 61 sim\\HELIAN_Part_1_Full_Story.docx",
+    "Book 61 sim\\HELIAN_Part_2_Full_Story.docx",
+    "Book 61 sim\\HELIAN_Part_3_Full_Story.docx",
+    "Book 61 sim\\HELIAN_Part_4_Full_Story.docx",
+    "Book 61 sim\\HELIAN_Part_5_Full_Story.docx",
+    "Book 61 sim\\HELIAN_Part_6_Full_Story.docx",
+    "Book 61 sim\\HELIAN_Part_7_Full_Story.docx"
+   ],
+   "chapters": 30,
+   "words": 99399
+  },
+  {
+   "slug": "the-great-mystery",
+   "title": "The Great Mystery",
+   "series": null,
+   "order": null,
+   "byline": "Anselm Hale",
+   "genre": "Historical Fantasy",
+   "tags": [
+    "Ancient Egypt",
+    "Mythology",
+    "Mystery"
+   ],
+   "blurb": "Historical Egyptian fantasy set in Kemet around 1400 BCE, between Waset and the Duat.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "Book 62 EE\\The_Great_Mystery_Chapters_1_to_5.docx",
+    "Book 62 EE\\The_Great_Mystery_Chapters_6_to_10.docx",
+    "Book 62 EE\\The_Great_Mystery_Chapters_11_to_15.docx",
+    "Book 62 EE\\The_Great_Mystery_Chapters_16_to_20.docx",
+    "Book 62 EE\\The_Great_Mystery_Chapters_21_to_25.docx",
+    "Book 62 EE\\The_Great_Mystery_Chapters_26_to_30.docx",
+    "Book 62 EE\\The_Great_Mystery_Chapters_31_to_35.docx",
+    "Book 62 EE\\The_Great_Mystery_Chapters_36_to_40.docx",
+    "Book 62 EE\\The_Great_Mystery_Chapters_41_to_42.docx"
+   ],
+   "chapters": 42,
+   "words": 113180
+  },
+  {
+   "slug": "enoch-book-1",
+   "title": "Enoch, Book 1",
+   "series": "Enoch",
+   "order": 1,
+   "byline": "Nadia Rook",
+   "genre": "Historical Fantasy",
+   "tags": [
+    "Biblical",
+    "Mythology",
+    "Epic"
+   ],
+   "blurb": "A three-book historical-fantasy trilogy covering Enoch's calling, the Watcher crisis, the giant powers and the building and taking of Zion.",
+   "mature": false,
+   "nf": false,
+   "art": "gateway",
+   "status": "COMPLETE",
+   "files": [
+    "Book 63 Enoch\\B1_Enoch_Book_1_Chapters_1_to_5.docx",
+    "Book 63 Enoch\\B1_Enoch_Book_1_Chapters_6_to_10.docx",
+    "Book 63 Enoch\\B1_Enoch_Book_1_Chapters_11_to_20.docx",
+    "Book 63 Enoch\\B1_Enoch_Book_1_Chapters_21_to_30.docx",
+    "Book 63 Enoch\\B1_Enoch_Book_1_Chapters_30_to_42.docx"
+   ],
+   "chapters": 43,
+   "words": 79010
+  },
+  {
+   "slug": "enoch-book-2",
+   "title": "Enoch, Book 2",
+   "series": "Enoch",
+   "order": 2,
+   "byline": "Nadia Rook",
+   "genre": "Historical Fantasy",
+   "tags": [
+    "Biblical",
+    "Mythology",
+    "Epic"
+   ],
+   "blurb": "Book 2 of the Enoch series. A three-book historical-fantasy trilogy covering Enoch's calling, the Watcher crisis, the giant powers and the building and taking of Zion.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "Book 63 Enoch\\B2_Enoch_Book_2_Chapters_1_to_10.docx",
+    "Book 63 Enoch\\B2_Enoch_Book_2_Chapters_11_to_20.docx",
+    "Book 63 Enoch\\B2_Enoch_Book_2_Chapters_21_to_30.docx",
+    "Book 63 Enoch\\B2_Enoch_Book_2_Chapters_31_to_42.docx"
+   ],
+   "chapters": 42,
+   "words": 39799
+  },
+  {
+   "slug": "enoch-book-3",
+   "title": "Enoch, Book 3",
+   "series": "Enoch",
+   "order": 3,
+   "byline": "Nadia Rook",
+   "genre": "Historical Fantasy",
+   "tags": [
+    "Biblical",
+    "Mythology",
+    "Epic"
+   ],
+   "blurb": "Book 3 of the Enoch series. A three-book historical-fantasy trilogy covering Enoch's calling, the Watcher crisis, the giant powers and the building and taking of Zion.",
+   "mature": false,
+   "nf": false,
+   "art": "gateway",
+   "status": "COMPLETE",
+   "files": [
+    "Book 63 Enoch\\B3_Enoch_Book_3_Chapters_1_to_20.docx",
+    "Book 63 Enoch\\B3_Enoch_Zion_Chapters_21_to_42.docx"
+   ],
+   "chapters": 42,
+   "words": 34753
+  },
+  {
+   "slug": "the-long-covenant",
+   "title": "The Long Covenant",
+   "series": null,
+   "order": null,
+   "byline": "Maren Ashcroft",
+   "genre": "Historical Fiction",
+   "tags": [
+    "Family Saga",
+    "Faith",
+    "Migration"
+   ],
+   "blurb": "A multi-generational family saga from 1895 to 2026 following faith, science, authority and memory across a century of change.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "Book 64 Mind set\\The_Long_Covenant_Part_1_Full_Text.docx",
+    "Book 64 Mind set\\The_Long_Covenant_Part_2_Full_Text.docx",
+    "Book 64 Mind set\\The_Long_Covenant_Part_3_Full_Text.docx",
+    "Book 64 Mind set\\The_Long_Covenant_Part_4_Full_Text.docx",
+    "Book 64 Mind set\\The_Long_Covenant_Part_5_Full_Text.docx"
+   ],
+   "chapters": 66,
+   "words": 101748
+  },
+  {
+   "slug": "modern-great-mystery",
+   "title": "Modern Great Mystery",
+   "series": null,
+   "order": null,
+   "byline": "Nadia Tarrant",
+   "genre": "Portal Fantasy",
+   "tags": [
+    "Ancient Egypt",
+    "Mythology",
+    "Comedy"
+   ],
+   "blurb": "Two Australian internet celebrities cross from a modern Egyptian accident into early Egypt around 3150 BCE, where the living world overlaps a far older mythic one.",
+   "mature": false,
+   "nf": false,
+   "art": "gateway",
+   "status": "COMPLETE",
+   "files": [
+    "Book 65 MD\\Modern_Great_Mystery_Act_1_Full_Text.docx",
+    "Book 65 MD\\Modern_Great_Mystery_Act_2_Full_Text.docx",
+    "Book 65 MD\\Modern_Great_Mystery_Act_3_Full_Text.docx",
+    "Book 65 MD\\Modern_Great_Mystery_Act_4_Full_Text.docx",
+    "Book 65 MD\\Modern_Great_Mystery_Act_5_Full_Text.docx",
+    "Book 65 MD\\Modern_Great_Mystery_Act_6_Full_Text.docx"
+   ],
+   "chapters": 50,
+   "words": 69182
+  },
+  {
+   "slug": "the-temple-of-memory",
+   "title": "The Temple of Memory",
+   "series": null,
+   "order": null,
+   "byline": "Dashiell Marlow",
+   "genre": "Historical Mystery",
+   "tags": [
+    "Freemasonry",
+    "History",
+    "Mystery"
+   ],
+   "blurb": "Nat Ward's modern story interleaved with ancient and premodern timelines in a novel of grandeur through evidence, labour and memory.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "Book 66 MR\\The_Temple_of_Memory_Part_I_The_Missing_Leaves.docx",
+    "Book 66 MR\\The_Temple_of_Memory_Part_II_The_Temple_and_the_Builders.docx",
+    "Book 66 MR\\The_Temple_of_Memory_Part_III_Houses_of_the_Gods.docx",
+    "Book 66 MR\\The_Temple_of_Memory_Part_IV_The_Roads_into_Mystery.docx",
+    "Book 66 MR\\The_Temple_of_Memory_Part_V_Gods_Grades_and_Associations.docx",
+    "Book 66 MR\\The_Temple_of_Memory_Part_VI_Water_Light_and_the_Christian_World.docx",
+    "Book 66 MR\\The_Temple_of_Memory_Part_VII_The_Craft_Remembers.docx",
+    "Book 66 MR\\The_Temple_of_Memory_Part_VIII_The_Temple_of_Memory.docx"
+   ],
+   "chapters": 54,
+   "words": 136143
+  },
+  {
+   "slug": "the-ancient-way-back-book-4",
+   "title": "The Ancient Way Back, Book 4",
+   "series": "The Ancient Way Back",
+   "order": 4,
+   "byline": "Cordelia Ashgrove",
+   "genre": "Speculative Fiction",
+   "tags": [
+    "Faith",
+    "History",
+    "Adventure"
+   ],
+   "blurb": "Book 4 of the The Ancient Way Back series. A five-book fiction series built from deep historical research.",
+   "mature": false,
+   "nf": false,
+   "art": "city",
+   "status": "ONGOING",
+   "files": [
+    "Book 67 AG\\B4_Act_5_The_Last_Human_Barrier_Full.docx"
+   ],
+   "chapters": 6,
+   "words": 28817
+  },
+  {
+   "slug": "the-ancient-way-back-book-5",
+   "title": "The Ancient Way Back, Book 5",
+   "series": "The Ancient Way Back",
+   "order": 5,
+   "byline": "Cordelia Ashgrove",
+   "genre": "Speculative Fiction",
+   "tags": [
+    "Faith",
+    "History",
+    "Adventure"
+   ],
+   "blurb": "Book 5 of the The Ancient Way Back series. A five-book fiction series built from deep historical research.",
+   "mature": false,
+   "nf": false,
+   "art": "city",
+   "status": "COMPLETE",
+   "files": [
+    "Book 67 AG\\B5_Act_1_The_Final_Departure_Full.docx",
+    "Book 67 AG\\B5_Act_2_Preparation_Identity_and_Awakening_Full.docx",
+    "Book 67 AG\\B5_Act_3_Provision_Guidance_and_Passage_Full.docx",
+    "Book 67 AG\\B5_Act_4_Judgment_Full.docx",
+    "Book 67 AG\\B5_Act_5_The_Veil_Reception_and_Return_Full.docx"
+   ],
+   "chapters": 30,
+   "words": 115603
+  },
+  {
+   "slug": "apocryphon-of-ezekiel",
+   "title": "Apocryphon of Ezekiel",
+   "series": null,
+   "order": null,
+   "byline": "Ivy Hart",
+   "genre": "Historical Fantasy",
+   "tags": [
+    "Biblical",
+    "Epic",
+    "Prophecy"
+   ],
+   "blurb": "A historical-cosmic epic of Jerusalem, exile, judgment and resurrection.",
+   "mature": false,
+   "nf": false,
+   "art": "gateway",
+   "status": "COMPLETE",
+   "files": [
+    "Book 68 AE\\Apocryphon_of_Ezekiel_Part_1_Full_Prose.docx",
+    "Book 68 AE\\Apocryphon_of_Ezekiel_Part_2_Full_Prose.docx",
+    "Book 68 AE\\Apocryphon_of_Ezekiel_Part_3_Full_Prose.docx",
+    "Book 68 AE\\Apocryphon_of_Ezekiel_Part_4_Full_Prose.docx",
+    "Book 68 AE\\Apocryphon_of_Ezekiel_Part_5_Full_Prose.docx",
+    "Book 68 AE\\Apocryphon_of_Ezekiel_Part_6_Full_Prose.docx"
+   ],
+   "chapters": 48,
+   "words": 100901
+  },
+  {
+   "slug": "the-unusual-man",
+   "title": "The Unusual Man",
+   "series": null,
+   "order": null,
+   "byline": "Kestrel Thornton",
+   "genre": "Slice of Life",
+   "tags": [
+    "Speculative",
+    "Independence",
+    "Drama"
+   ],
+   "blurb": "A standalone speculative slice-of-life novel of borrowed mornings, a map of permission and the price of independence.",
+   "mature": false,
+   "nf": false,
+   "art": "city",
+   "status": "COMPLETE",
+   "files": [
+    "Book 69 Reble\\The_Unusual_Man_Act_1_Borrowed_Mornings.docx",
+    "Book 69 Reble\\The_Unusual_Man_Act_2_A_Map_of_Permission.docx",
+    "Book 69 Reble\\The_Unusual_Man_Act_3_Competence_Costs_and_Company.docx",
+    "Book 69 Reble\\The_Unusual_Man_Act_4_Open_Doors_Narrow_Corridors.docx",
+    "Book 69 Reble\\The_Unusual_Man_Act_5_The_Price_of_Independence.docx"
+   ],
+   "chapters": 35,
+   "words": 93066
+  },
+  {
+   "slug": "the-tribes-beyond-the-river",
+   "title": "The Tribes Beyond the River",
+   "series": null,
+   "order": null,
+   "byline": "Dashiell Holloway",
+   "genre": "Historical Fiction",
+   "tags": [
+    "Ancient World",
+    "Epic",
+    "Faith"
+   ],
+   "blurb": "A standalone eight-act historical novel following the tribes beyond the river.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "Book 70 Ten tribes\\The_Tribes_Beyond_the_River_Act_1_Full_Manuscript.docx",
+    "Book 70 Ten tribes\\The_Tribes_Beyond_the_River_Act_2_Full_Manuscript.docx",
+    "Book 70 Ten tribes\\The_Tribes_Beyond_the_River_Act_3_Full_Manuscript.docx",
+    "Book 70 Ten tribes\\The_Tribes_Beyond_the_River_Act_4_Full_Manuscript.docx",
+    "Book 70 Ten tribes\\The_Tribes_Beyond_the_River_Act_5_Full_Manuscript.docx",
+    "Book 70 Ten tribes\\The_Tribes_Beyond_the_River_Act_6_Full_Manuscript.docx",
+    "Book 70 Ten tribes\\The_Tribes_Beyond_the_River_Act_7_Full_Manuscript.docx",
+    "Book 70 Ten tribes\\The_Tribes_Beyond_the_River_Act_8_Full_Manuscript.docx"
+   ],
+   "chapters": 54,
+   "words": 203308
+  },
+  {
+   "slug": "the-unbound-summoner",
+   "title": "The Unbound Summoner",
+   "series": null,
+   "order": null,
+   "byline": "Briar Hollis",
+   "genre": "Fantasy",
+   "tags": [
+    "Progression",
+    "Summoning",
+    "Adventure"
+   ],
+   "blurb": "A five-act fantasy of an unbound summoner and the price of power.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "Book 71 Sum\\The_Unbound_Summoner_Act_1_Full_Manuscript.docx",
+    "Book 71 Sum\\The_Unbound_Summoner_Act_2_Full_Manuscript.docx",
+    "Book 71 Sum\\The_Unbound_Summoner_Act_3_Full_Manuscript.docx",
+    "Book 71 Sum\\The_Unbound_Summoner_Act_4_Full_Manuscript.docx",
+    "Book 71 Sum\\The_Unbound_Summoner_Act_5_Full_Manuscript.docx"
+   ],
+   "chapters": 47,
+   "words": 157599
+  },
+  {
+   "slug": "the-architecture-of-progress",
+   "title": "The Architecture of Progress",
+   "series": null,
+   "order": null,
+   "byline": "Fenella Marchetti",
+   "genre": "Science Fiction",
+   "tags": [
+    "Near Future",
+    "Politics",
+    "AI"
+   ],
+   "blurb": "A seven-act near-future novel, 2068 to 2071, of AI and military rules, economic systems and political institutions.",
+   "mature": false,
+   "nf": false,
+   "art": "stars",
+   "status": "COMPLETE",
+   "files": [
+    "Book 72 Elite\\The_Architecture_of_Progress_Act_1_Full_Prose.docx",
+    "Book 72 Elite\\The_Architecture_of_Progress_Act_2_Full_Prose.docx",
+    "Book 72 Elite\\The_Architecture_of_Progress_Act_3_Full_Prose.docx",
+    "Book 72 Elite\\The_Architecture_of_Progress_Act_4_Full_Prose.docx",
+    "Book 72 Elite\\The_Architecture_of_Progress_Act_5_Full_Prose.docx",
+    "Book 72 Elite\\The_Architecture_of_Progress_Act_6_Full_Prose.docx"
+   ],
+   "chapters": 52,
+   "words": 181602
+  },
+  {
+   "slug": "into-the-ether",
+   "title": "Into the Ether",
+   "series": "The Ether World",
+   "order": 1,
+   "byline": "Andrew Bardsley",
+   "genre": "Fantasy",
+   "tags": [
+    "Magical Engineering",
+    "Adventure"
+   ],
+   "blurb": "A magical-engineering adventure expanded from an original eleven-chapter manuscript.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "Book 73 The Ether world\\Into_the_Ether_Chapters_01_to_05_Full_Draft_Rev_A.docx",
+    "Book 73 The Ether world\\Into_the_Ether_Chapters_06_to_10_Full_Draft_Rev_A.docx",
+    "Book 73 The Ether world\\Into_the_Ether_Chapters_11_to_15_Full_Draft_Rev_A.docx",
+    "Book 73 The Ether world\\Into_the_Ether_Chapters_16_to_20_Full_Draft_Rev_A.docx",
+    "Book 73 The Ether world\\Into_the_Ether_Chapters_21_to_25_Full_Draft_Rev_A.docx",
+    "Book 73 The Ether world\\Into_the_Ether_Chapters_26_to_30_Full_Draft_Rev_A.docx",
+    "Book 73 The Ether world\\Into_the_Ether_Chapters_31_to_35_Full_Draft_Rev_A.docx",
+    "Book 73 The Ether world\\Into_the_Ether_Chapters_36_to_40_Full_Draft_Rev_A.docx",
+    "Book 73 The Ether world\\Into_the_Ether_Chapters_41_to_45_Full_Draft_Rev_A.docx",
+    "Book 73 The Ether world\\Into_the_Ether_Chapters_46_to_50_Full_Draft_Rev_A.docx",
+    "Book 73 The Ether world\\Into_the_Ether_Chapters_51_to_55_Full_Draft_Rev_A.docx",
+    "Book 73 The Ether world\\Into_the_Ether_Chapters_56_to_60_Full_Draft_Rev_A.docx"
+   ],
+   "chapters": 60,
+   "words": 149861
+  },
+  {
+   "slug": "saints-book-1",
+   "title": "Saints, Book 1",
+   "series": "Saints",
+   "order": 1,
+   "byline": "Elliot Blake",
+   "genre": "Non-fiction",
+   "tags": [
+    "Scriptural",
+    "History",
+    "Faith"
+   ],
+   "blurb": "A four-volume scriptural abridgment and historical adaptation.",
+   "mature": false,
+   "nf": true,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "Book 74 Saints\\Saints_Volume_1_Chapter_1_Scriptural_Abridgment.docx",
+    "Book 74 Saints\\Saints_Volume_1_Chapters_2_and_3_Scriptural_Abridgment.docx",
+    "Book 74 Saints\\Saints_Volume_1_Chapters_4_and_5_Scriptural_Abridgment.docx",
+    "Book 74 Saints\\Saints_Volume_1_Chapters_6_and_7_Scriptural_Abridgment.docx",
+    "Book 74 Saints\\Saints_Volume_1_Chapters_8_and_9_Scriptural_Abridgment.docx",
+    "Book 74 Saints\\Saints_Volume_1_Chapters_10_to_15_Scriptural_Abridgment.docx",
+    "Book 74 Saints\\Saints_Volume_1_Chapters_16_to_20_Scriptural_Abridgment.docx",
+    "Book 74 Saints\\Saints_Volume_1_Chapters_21_to_25_Scriptural_Abridgment.docx",
+    "Book 74 Saints\\Saints_Volume_1_Chapters_26_to_30_Scriptural_Abridgment.docx",
+    "Book 74 Saints\\Saints_Volume_1_Chapters_31_to_46_Scriptural_Abridgment.docx"
+   ],
+   "chapters": 91,
+   "words": 100990
+  },
+  {
+   "slug": "saints-book-2",
+   "title": "Saints, Book 2",
+   "series": "Saints",
+   "order": 2,
+   "byline": "Elliot Blake",
+   "genre": "Non-fiction",
+   "tags": [
+    "Scriptural",
+    "History",
+    "Faith"
+   ],
+   "blurb": "Book 2 of the Saints series. A four-volume scriptural abridgment and historical adaptation.",
+   "mature": false,
+   "nf": true,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "Book 74 Saints\\Saints_Volume_2_Chapters_1_to_5_Scriptural_Abridgment.docx",
+    "Book 74 Saints\\Saints_Volume_2_Chapters_6_to_10_Scriptural_Abridgment.docx",
+    "Book 74 Saints\\Saints_Volume_2_Chapters_11_to_15_Scriptural_Abridgment.docx",
+    "Book 74 Saints\\Saints_Volume_2_Chapters_16_to_20_Scriptural_Abridgment.docx",
+    "Book 74 Saints\\Saints_Volume_2_Chapters_21_to_25_Scriptural_Abridgment.docx",
+    "Book 74 Saints\\Saints_Volume_2_Chapters_26_to_30_Scriptural_Abridgment.docx",
+    "Book 74 Saints\\Saints_Volume_2_Chapters_31_to_35_Scriptural_Abridgment.docx",
+    "Book 74 Saints\\Saints_Volume_2_Chapters_36_to_40_Scriptural_Abridgment.docx"
+   ],
+   "chapters": 71,
+   "words": 94913
+  },
+  {
+   "slug": "saints-book-3",
+   "title": "Saints, Book 3",
+   "series": "Saints",
+   "order": 3,
+   "byline": "Elliot Blake",
+   "genre": "Non-fiction",
+   "tags": [
+    "Scriptural",
+    "History",
+    "Faith"
+   ],
+   "blurb": "Book 3 of the Saints series. A four-volume scriptural abridgment and historical adaptation.",
+   "mature": false,
+   "nf": true,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "Book 74 Saints\\Saints_Volume_3_Chapters_1_to_5_Scriptural_Abridgment.docx",
+    "Book 74 Saints\\Saints_Volume_3_Chapters_6_to_10_Scriptural_Abridgment.docx",
+    "Book 74 Saints\\Saints_Volume_3_Chapters_11_to_15_Scriptural_Abridgment.docx",
+    "Book 74 Saints\\Saints_Volume_3_Chapters_16_to_20_Scriptural_Abridgment.docx",
+    "Book 74 Saints\\Saints_Volume_3_Chapters_21_to_25_Scriptural_Abridgment.docx",
+    "Book 74 Saints\\Saints_Volume_3_Chapters_26_to_30_Scriptural_Abridgment.docx",
+    "Book 74 Saints\\Saints_Volume_3_Chapters_31-35_Scriptural_Historical_Adaptation.docx",
+    "Book 74 Saints\\Saints_Volume_3_Chapters_36-39_Scriptural_Historical_Adaptation.docx"
+   ],
+   "chapters": 69,
+   "words": 94443
+  },
+  {
+   "slug": "saints-book-4",
+   "title": "Saints, Book 4",
+   "series": "Saints",
+   "order": 4,
+   "byline": "Elliot Blake",
+   "genre": "Non-fiction",
+   "tags": [
+    "Scriptural",
+    "History",
+    "Faith"
+   ],
+   "blurb": "Book 4 of the Saints series. A four-volume scriptural abridgment and historical adaptation.",
+   "mature": false,
+   "nf": true,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "Book 74 Saints\\Saints_Volume_4_Chapters_1-5_Scriptural_Historical_Adaptation.docx",
+    "Book 74 Saints\\Saints_Volume_4_Chapters_6-10_Scriptural_Historical_Adaptation.docx",
+    "Book 74 Saints\\Saints_Volume_4_Chapters_11-15_Scriptural_Historical_Adaptation.docx",
+    "Book 74 Saints\\Saints_Volume_4_Chapters_16-20_Scriptural_Historical_Adaptation.docx",
+    "Book 74 Saints\\Saints_Volume_4_Chapters_21-25_Scriptural_Historical_Adaptation.docx",
+    "Book 74 Saints\\Saints_Volume_4_Chapters_26-30_Scriptural_Historical_Adaptation.docx",
+    "Book 74 Saints\\Saints_Volume_4_Chapters_31-35_Scriptural_Historical_Adaptation.docx",
+    "Book 74 Saints\\Saints_Volume_4_Chapters_36-39_Scriptural_Historical_Adaptation.docx"
+   ],
+   "chapters": 48,
+   "words": 89981
+  },
+  {
+   "slug": "the-exception-engine",
+   "title": "The Exception Engine",
+   "series": "The Exception Engine",
+   "order": 1,
+   "byline": "Beatrix Fenwick",
+   "genre": "LitRPG",
+   "tags": [
+    "Progression",
+    "Protocol",
+    "Adventure"
+   ],
+   "blurb": "Book One of a series built around Protocol rules, exceptions and the people who learn to use them.",
+   "mature": false,
+   "nf": false,
+   "art": "gateway",
+   "status": "COMPLETE",
+   "files": [
+    "Book 75 Grind\\The_Exception_Engine_Book_One_Act_One_Chapters_01-09.docx",
+    "Book 75 Grind\\The_Exception_Engine_Book_One_Act_Two_Chapters_10-18.docx",
+    "Book 75 Grind\\The_Exception_Engine_Book_One_Act_Three_Chapters_19-27.docx",
+    "Book 75 Grind\\The_Exception_Engine_Book_One_Act_Four_Chapters_28-36.docx",
+    "Book 75 Grind\\The_Exception_Engine_Book_One_Act_Five_Chapters_37-45.docx",
+    "Book 75 Grind\\The_Exception_Engine_Book_One_Act_Six_Chapters_46-54.docx",
+    "Book 75 Grind\\The_Exception_Engine_Book_One_Act_Seven_Chapters_55-60.docx"
+   ],
+   "chapters": 60,
+   "words": 167840
+  },
+  {
+   "slug": "the-house-of-rain",
+   "title": "The House of Rain",
+   "series": null,
+   "order": null,
+   "byline": "Everett Kerr",
+   "genre": "Historical Fiction",
+   "tags": [
+    "Biblical",
+    "Family",
+    "Epic"
+   ],
+   "blurb": "A historical biblical epic of a family in the Northern Kingdom of Israel in the ninth century BCE, whose prosperity entangles it in royal Baal worship and Jehu's revolution.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "Book 76 Idols\\The_House_of_Rain_Act_I_Chapters_1-8.docx",
+    "Book 76 Idols\\The_House_of_Rain_Act_II_Chapters_9-18.docx",
+    "Book 76 Idols\\The_House_of_Rain_Act_III_Chapters_19-26.docx",
+    "Book 76 Idols\\The_House_of_Rain_Act_IV_Chapters_27-34.docx",
+    "Book 76 Idols\\The_House_of_Rain_Act_V_Chapters_35-42.docx",
+    "Book 76 Idols\\The_House_of_Rain_Act_VI_Chapters_43-50.docx",
+    "Book 76 Idols\\The_House_of_Rain_Act_VII_Chapters_51-56.docx"
+   ],
+   "chapters": 56,
+   "words": 149961
+  },
+  {
+   "slug": "the-meridian-vault",
+   "title": "The Meridian Vault",
+   "series": "The Meridian Vault",
+   "order": 1,
+   "byline": "Saoirse Holloway",
+   "genre": "Portal Fantasy",
+   "tags": [
+    "Isekai",
+    "LitRPG",
+    "Progression"
+   ],
+   "blurb": "Book One of a portal fantasy following Kieran. (Partial: Act One, first five chapters.)",
+   "mature": false,
+   "nf": false,
+   "art": "gateway",
+   "status": "ONGOING",
+   "files": [
+    "Book 77 Sumaria\\superseded\\The_Meridian_Vault_Act_One_Chapters_01-05.docx"
+   ],
+   "chapters": 5,
+   "words": 18817
+  },
+  {
+   "slug": "beyond-kolob",
+   "title": "Beyond Kolob",
+   "series": "Beyond Kolob",
+   "order": 1,
+   "byline": "Elena Holt",
+   "genre": "Science Fantasy",
+   "tags": [
+    "Cosmology",
+    "Adventure",
+    "Faith"
+   ],
+   "blurb": "A cosmic adventure that begins with the wrong kind of map.",
+   "mature": false,
+   "nf": false,
+   "art": "stars",
+   "status": "COMPLETE",
+   "files": [
+    "Book 78 Kolob\\Beyond_Kolob_Act_One_The_Wrong_Kind_of_Map.docx",
+    "Book 78 Kolob\\Beyond_Kolob_Act_Two_The_Beautiful_False_Pattern.docx",
+    "Book 78 Kolob\\Beyond_Kolob_Act_Three_Records_That_Disagree.docx",
+    "Book 78 Kolob\\Beyond_Kolob_Act_Four_Oliblish_and_the_Vanished.docx",
+    "Book 78 Kolob\\Beyond_Kolob_Act_Five_The_Twelvefold_Road.docx",
+    "Book 78 Kolob\\Beyond_Kolob_Act_Six_The_Second_Reckoning.docx",
+    "Book 78 Kolob\\Beyond_Kolob_Act_Seven_The_Realm_Beyond.docx"
+   ],
+   "chapters": 60,
+   "words": 147489
+  },
+  {
+   "slug": "history-system-chronicles-book-1",
+   "title": "History System Chronicles, Book 1",
+   "series": "History System Chronicles",
+   "order": 1,
+   "byline": "Alaric Marren",
+   "genre": "Progression Fantasy",
+   "tags": [
+    "History",
+    "System",
+    "Adventure"
+   ],
+   "blurb": "A man with a History System, a broken city and a living road.",
+   "mature": false,
+   "nf": false,
+   "art": "gateway",
+   "status": "COMPLETE",
+   "files": [
+    "Book 79 History adventure (old book)\\History_System_Chronicles_B1_Act_II_The_Broken_City_and_Living_Road_RevD.docx",
+    "Book 79 History adventure (old book)\\History_System_Chronicles_B1_Act_III_A_Man_in_Bad_tibira_RevD.docx",
+    "Book 79 History adventure (old book)\\History_System_Chronicles_B1_Act_IV_The_Forge_and_the_Friends_RevD.docx",
+    "Book 79 History adventure (old book)\\History_System_Chronicles_B1_Act_V_Demons_and_Oaths_RevD.docx",
+    "Book 79 History adventure (old book)\\History_System_Chronicles_B1_Act_VI_The_War_on_Two_Fronts_RevD.docx"
+   ],
+   "chapters": 32,
+   "words": 115163
+  },
+  {
+   "slug": "history-system-chronicles-book-2",
+   "title": "History System Chronicles, Book 2",
+   "series": "History System Chronicles",
+   "order": 2,
+   "byline": "Alaric Marren",
+   "genre": "Progression Fantasy",
+   "tags": [
+    "History",
+    "System",
+    "Adventure"
+   ],
+   "blurb": "Book 2 of the History System Chronicles series. A man with a History System, a broken city and a living road.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "Book 79 History adventure (old book)\\History_System_Chronicles_Book_2_Act_I_Divine_Disruption_and_the_Birth_of_a_City_God_RevD.docx",
+    "Book 79 History adventure (old book)\\History_System_Chronicles_Book_2_Act_II_Oaths_Coercion_and_the_Cost_of_Secrecy_RevD.docx",
+    "Book 79 History adventure (old book)\\History_System_Chronicles_Book_2_Act_III_Nippur_the_Cathedral_and_the_Dragon_RevD.docx",
+    "Book 79 History adventure (old book)\\History_System_Chronicles_Book_2_Act_IV_Fire_the_Cube_and_the_Shrine_RevD.docx",
+    "Book 79 History adventure (old book)\\History_System_Chronicles_Book_2_Act_V_The_Seven_Heavens_and_the_Accusation_RevD.docx"
+   ],
+   "chapters": 34,
+   "words": 95221
+  },
+  {
+   "slug": "the-journey-to-kolob",
+   "title": "The Journey to Kolob",
+   "series": "The Journey to Kolob",
+   "order": 1,
+   "byline": "Lyra Garrick",
+   "genre": "Science Fantasy",
+   "tags": [
+    "Cosmology",
+    "Faith",
+    "Adventure"
+   ],
+   "blurb": "A resurrected civilisation, remarkable discoveries and spectacular interworld travel in a story full of good people.",
+   "mature": false,
+   "nf": false,
+   "art": "stars",
+   "status": "COMPLETE",
+   "files": [
+    "Book 79 Terr\\The_Journey_to_Kolob_Act_I_A_Wonderful_New_Life.docx",
+    "Book 79 Terr\\The_Journey_to_Kolob_Act_II_The_First_Great_Discovery.docx",
+    "Book 79 Terr\\The_Journey_to_Kolob_Act_III_Beyond_the_Familiar_World.docx",
+    "Book 79 Terr\\The_Journey_to_Kolob_Act_IV_The_Greater_Cosmos.docx",
+    "Book 79 Terr\\The_Journey_to_Kolob_Act_V_The_Road_to_Kolob.docx",
+    "Book 79 Terr\\The_Journey_to_Kolob_Act_VI_The_Ultimate_Discovery.docx"
+   ],
+   "chapters": 60,
+   "words": 133383
+  },
+  {
+   "slug": "elias-rourke",
+   "title": "Elias Rourke",
+   "series": "Elias and Serah",
+   "order": 1,
+   "byline": "Cordelia Blake",
+   "genre": "Fantasy",
+   "tags": [
+    "First Person",
+    "Adventure"
+   ],
+   "blurb": "Told in the first person, past tense: the gift of waking and where it leads.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "Book 80 Tel cel\\Elias_Rourke_Chapter_1_First_Person_Past_Tense.docx",
+    "Book 80 Tel cel\\Elias_Rourke_Act_I_Complete_First_Person_Past_Tense.docx",
+    "Book 80 Tel cel\\Elias_Rourke_Act_II_Complete_First_Person_Past_Tense.docx",
+    "Book 80 Tel cel\\Elias_Rourke_Act_III_Complete_First_Person_Past_Tense.docx",
+    "Book 80 Tel cel\\Elias_Rourke_Act_IV_Complete_First_Person_Past_Tense.docx",
+    "Book 80 Tel cel\\Elias_Rourke_Act_V_Chapters_20_to_24_First_Person_Past_Tense.docx",
+    "Book 80 Tel cel\\Elias_Rourke_Act_V_Chapters_25_to_29_First_Person_Past_Tense.docx"
+   ],
+   "chapters": 30,
+   "words": 121771
+  },
+  {
+   "slug": "serah",
+   "title": "Serah",
+   "series": "Elias and Serah",
+   "order": 2,
+   "byline": "Bram Finch",
+   "genre": "Fantasy",
+   "tags": [
+    "Adventure",
+    "Sequel"
+   ],
+   "blurb": "Volume 2 of the Serah story. (Partial: later acts.)",
+   "mature": false,
+   "nf": false,
+   "art": "gateway",
+   "status": "ONGOING",
+   "files": [
+    "Book 80 Tel cel\\Serah_Volume_2_Act_VI_Chapters_30-35_Full_Manuscript.docx",
+    "Book 80 Tel cel\\Serah_Volume_2_Act_VI_Complete_Revised_Manuscript_Chapters_30-40.docx",
+    "Book 80 Tel cel\\Serah_Volume_2_Act_VI_Chapters_36-40_Full_Manuscript.docx"
+   ],
+   "chapters": 22,
+   "words": 66279
+  },
+  {
+   "slug": "jesus-christ",
+   "title": "Jesus Christ",
+   "series": null,
+   "order": null,
+   "byline": "Ivo Harrow",
+   "genre": "Biblical Fiction",
+   "tags": [
+    "Faith",
+    "History"
+   ],
+   "blurb": "A long narrative of the life of Jesus, with the mature John as a restrained retrospective guide. (Working title: please review.)",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "Book 81 LOC\\Jesus_Christ_Chapters_1_5.docx",
+    "Book 81 LOC\\Jesus_Christ_Chapters_6_10.docx",
+    "Book 81 LOC\\Jesus_Christ_Chapters_11_15.docx",
+    "Book 81 LOC\\Jesus_Christ_Chapters_16_20.docx",
+    "Book 81 LOC\\Jesus_Christ_Chapters_21_25.docx",
+    "Book 81 LOC\\Jesus_Christ_Chapters_26_30.docx",
+    "Book 81 LOC\\Jesus_Christ_Chapters_31_35.docx",
+    "Book 81 LOC\\Jesus_Christ_Chapters_36_40.docx",
+    "Book 81 LOC\\Jesus_Christ_Chapters_41_45.docx",
+    "Book 81 LOC\\Jesus_Christ_Chapters_46_50.docx",
+    "Book 81 LOC\\Jesus_Christ_Chapters_51_55.docx",
+    "Book 81 LOC\\Jesus_Christ_Chapters_56_60.docx",
+    "Book 81 LOC\\Jesus_Christ_Chapters_61_65.docx",
+    "Book 81 LOC\\Jesus_Christ_Chapters_66_to_End.docx"
+   ],
+   "chapters": 69,
+   "words": 237054
+  },
+  {
+   "slug": "the-probability-of-everything",
+   "title": "The Probability of Everything",
+   "series": null,
+   "order": null,
+   "byline": "Maren Pell",
+   "genre": "Science Fiction",
+   "tags": [
+    "Comedy",
+    "Cosmic",
+    "First Person"
+   ],
+   "blurb": "Oliver Vale tells it in the first person: magnificence, pleasure, humour and intellectual curiosity.",
+   "mature": false,
+   "nf": false,
+   "art": "stars",
+   "status": "COMPLETE",
+   "files": [
+    "Book 83 Probaility\\The_Probability_of_Everything_Chapters_01_to_05_Complete.docx",
+    "Book 83 Probaility\\The_Probability_of_Everything_Chapters_06_to_10_Complete.docx",
+    "Book 83 Probaility\\The_Probability_of_Everything_Chapters_11_to_16_Complete.docx",
+    "Book 83 Probaility\\The_Probability_of_Everything_Chapters_11_to_16_Revised_Concise_Journey.docx",
+    "Book 83 Probaility\\The_Probability_of_Everything_Chapters_11_to_16_Revised_Cosmology.docx"
+   ],
+   "chapters": 28,
+   "words": 114802
+  },
+  {
+   "slug": "the-infinite-skill-archive",
+   "title": "The Infinite Skill Archive",
+   "series": "The Infinite Skill Archive",
+   "order": 1,
+   "byline": "Dorian Thornton",
+   "genre": "LitRPG",
+   "tags": [
+    "Progression",
+    "Skills",
+    "Adventure"
+   ],
+   "blurb": "Revision B of a skills-and-progression adventure of possibility and its price.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "Book 84 DD\\Version 2\\The_Infinite_Skill_Archive_Revision_B_Act_I_Chapters_01-05.docx",
+    "Book 84 DD\\Version 2\\The_Infinite_Skill_Archive_Revision_B_Act_I_Chapters_06-10.docx",
+    "Book 84 DD\\Version 2\\The_Infinite_Skill_Archive_Revision_B_Act_II_Chapters_11-15.docx",
+    "Book 84 DD\\Version 2\\The_Infinite_Skill_Archive_Revision_B_Act_II_Chapters_16-20.docx",
+    "Book 84 DD\\Version 2\\The_Infinite_Skill_Archive_Revision_B_Act_II_Chapters_21-25.docx",
+    "Book 84 DD\\Version 2\\The_Infinite_Skill_Archive_Revision_B_Act_II_Chapters_26-30.docx",
+    "Book 84 DD\\Version 2\\The_Infinite_Skill_Archive_Revision_B_Act_III_Chapters_31-35.docx",
+    "Book 84 DD\\Version 2\\The_Infinite_Skill_Archive_Revision_B_Act_III_Chapters_36-40.docx",
+    "Book 84 DD\\Version 2\\The_Infinite_Skill_Archive_Revision_B_Act_III_Chapters_41-45.docx",
+    "Book 84 DD\\Version 2\\The_Infinite_Skill_Archive_Revision_B_Act_III_Chapters_46-54.docx"
+   ],
+   "chapters": 54,
+   "words": 225328
+  },
+  {
+   "slug": "the-atlas-of-impossible-things",
+   "title": "The Atlas of Impossible Things",
+   "series": "The Atlas of Impossible Things",
+   "order": 1,
+   "byline": "Imogen Grey",
+   "genre": "Fantasy",
+   "tags": [
+    "Mystery",
+    "Adventure"
+   ],
+   "blurb": "A field marked unknown and evidence for the impossible. (Partial: Act I.)",
+   "mature": false,
+   "nf": false,
+   "art": "gateway",
+   "status": "ONGOING",
+   "files": [
+    "Book 84 DD\\Version 3\\The_Atlas_of_Impossible_Things_Act_I_Chapters_01-09_Finished_Prose_Rev_A.docx"
+   ],
+   "chapters": 9,
+   "words": 29696
+  },
+  {
+   "slug": "the-burden-of-being-invincible",
+   "title": "The Burden of Being Invincible",
+   "series": "The Burden of Being Invincible",
+   "order": 1,
+   "byline": "Cormac Thornton",
+   "genre": "Comedy",
+   "tags": [
+    "Superpowers",
+    "Slice of Life",
+    "Satire"
+   ],
+   "blurb": "A beautiful recovering world. An invincible young man. A civilisation that still requires committee minutes.",
+   "mature": false,
+   "nf": false,
+   "art": "city",
+   "status": "COMPLETE",
+   "files": [
+    "Book 85 Diasdvnatage of super powers\\The_Burden_of_Being_Invincible_Chapter_01_The_Incorrect_Weight_Rev_D_Maximum_Comedy.docx",
+    "Book 85 Diasdvnatage of super powers\\The_Burden_of_Being_Invincible_Act_I_Chapters_02-08_Rev_D_Maximum_Comedy.docx",
+    "Book 85 Diasdvnatage of super powers\\The_Burden_of_Being_Invincible_Act_II_Chapters_09-20_Rev_D_Maximum_Comedy.docx",
+    "Book 85 Diasdvnatage of super powers\\The_Burden_of_Being_Invincible_Act_III_Chapters_21-34_Rev_D_Maximum_Comedy.docx",
+    "Book 85 Diasdvnatage of super powers\\The_Burden_of_Being_Invincible_Act_IV_Chapters_35-44_Rev_D_Maximum_Comedy.docx"
+   ],
+   "chapters": 44,
+   "words": 152447
+  },
+  {
+   "slug": "experience-is-taxable",
+   "title": "Experience Is Taxable",
+   "series": "The Cost of Levelling Up",
+   "order": 1,
+   "byline": "Kit Castell",
+   "genre": "Urban Fantasy",
+   "tags": [
+    "LitRPG",
+    "Comedy",
+    "University"
+   ],
+   "blurb": "An intelligent, relentlessly hopeful urban-fantasy LitRPG comedy about university, work, love, levelling, bureaucracy and beating the System by understanding its rules.",
+   "mature": false,
+   "nf": false,
+   "art": "gateway",
+   "status": "COMPLETE",
+   "files": [
+    "Book 86 Taxable life\\Experience_Is_Taxable_Chapter_01_Revision_B_Enhanced_Comedy.docx",
+    "Book 86 Taxable life\\Experience_Is_Taxable_Act_I_Chapters_02-08_Rev_B.docx",
+    "Book 86 Taxable life\\Experience_Is_Taxable_Act_II_Chapters_09-16_Rev_B.docx",
+    "Book 86 Taxable life\\Experience_Is_Taxable_Act_III_Chapters_17-24_Rev_B.docx",
+    "Book 86 Taxable life\\Experience_Is_Taxable_Act_IV_Chapters_25-32_Rev_B.docx",
+    "Book 86 Taxable life\\Experience_Is_Taxable_Act_V_Chapters_33-40_Rev_B.docx"
+   ],
+   "chapters": 40,
+   "words": 106750
+  },
+  {
+   "slug": "the-unreasonable-physics-of-oblivion",
+   "title": "The Unreasonable Physics of Oblivion",
+   "series": null,
+   "order": null,
+   "byline": "Rhea Langley",
+   "genre": "Comedy Fantasy",
+   "tags": [
+    "Dragons",
+    "Comedy",
+    "Cosmic"
+   ],
+   "blurb": "An ancient dragon. A volcanic home. The most expensive meal in human history. And a universe that does not remember itself correctly.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "Book 87 Dragon earth\\The_Unreasonable_Physics_of_Oblivion_Chapter_01_The_Orbit_That_Declined.docx",
+    "Book 87 Dragon earth\\The_Unreasonable_Physics_of_Oblivion_Chapters_02-10_Complete_Manuscript_Rev_A.docx",
+    "Book 87 Dragon earth\\The_Unreasonable_Physics_of_Oblivion_Chapters_11-20_Complete_Manuscript_Rev_A.docx",
+    "Book 87 Dragon earth\\The_Unreasonable_Physics_of_Oblivion_Act_II_Chapters_21-30_Complete_Manuscript_Rev_A.docx",
+    "Book 87 Dragon earth\\The_Unreasonable_Physics_of_Oblivion_Act_II_Chapters_31-44_Complete_Manuscript_Rev_A.docx"
+   ],
+   "chapters": 44,
+   "words": 99553
+  },
+  {
+   "slug": "lds-old-testament-book-1",
+   "title": "LDS Old Testament, Book 1",
+   "series": "LDS Old Testament",
+   "order": 1,
+   "byline": "Magnus Castell",
+   "genre": "Non-fiction",
+   "tags": [
+    "Scriptural",
+    "History",
+    "Faith"
+   ],
+   "blurb": "A five-volume narrative of the Old Testament.",
+   "mature": false,
+   "nf": true,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "Book 88 septered bible\\LDS_Old_Testament_Book_1_Part_1_The_Divine_Horizon_Manuscript_Rev_B.docx",
+    "Book 88 septered bible\\LDS_Old_Testament_Book_1_Part_2_Creation_Fall_First_Household_Manuscript_Rev_B.docx",
+    "Book 88 septered bible\\LDS_Old_Testament_Book_1_Part_3_Cain_Enoch_Making_of_Zion_Manuscript_Rev_B.docx",
+    "Book 88 septered bible\\LDS_Old_Testament_Book_1_Part_4_Noah_and_the_Scattering_Manuscript_Rev_B.docx",
+    "Book 88 septered bible\\LDS_Old_Testament_Book_1_Part_5_Abraham_Sarah_Covenant_Household_Manuscript_Rev_B.docx",
+    "Book 88 septered bible\\LDS_Old_Testament_Book_1_Part_6_Isaac_Rebekah_Jacob_Twelve_Sons_Manuscript_Rev_B.docx",
+    "Book 88 septered bible\\LDS_Old_Testament_Book_1_Part_7_Joseph_Judah_Egypt_Manuscript_Rev_B.docx"
+   ],
+   "chapters": 62,
+   "words": 129702
+  },
+  {
+   "slug": "lds-old-testament-book-2",
+   "title": "LDS Old Testament, Book 2",
+   "series": "LDS Old Testament",
+   "order": 2,
+   "byline": "Magnus Castell",
+   "genre": "Non-fiction",
+   "tags": [
+    "Scriptural",
+    "History",
+    "Faith"
+   ],
+   "blurb": "Book 2 of the LDS Old Testament series. A five-volume narrative of the Old Testament.",
+   "mature": false,
+   "nf": true,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "Book 88 septered bible\\LDS_Old_Testament_Book_2_Part_1_Children_of_Israel_in_Egypt_Manuscript_Rev_A.docx",
+    "Book 88 septered bible\\LDS_Old_Testament_Book_2_Part_2_Confrontation_and_Departure_Manuscript_Rev_A.docx",
+    "Book 88 septered bible\\LDS_Old_Testament_Book_2_Part_3_Sinai_Law_Priesthood_Holy_People_Manuscript_Rev_A.docx",
+    "Book 88 septered bible\\LDS_Old_Testament_Book_2_Part_4_Wilderness_Passing_of_a_Generation_Manuscript_Rev_A.docx",
+    "Book 88 septered bible\\LDS_Old_Testament_Book_2_Part_5_Joshua_and_the_Land_of_Canaan_Manuscript_Rev_A.docx",
+    "Book 88 septered bible\\LDS_Old_Testament_Book_2_Part_6_Judges_and_the_Uneven_Life_of_Israel_Manuscript_Rev_A.docx",
+    "Book 88 septered bible\\LDS_Old_Testament_Book_2_Part_7_Ruth_Samuel_Threshold_of_Kingship_Manuscript_Rev_A.docx"
+   ],
+   "chapters": 64,
+   "words": 126637
+  },
+  {
+   "slug": "lds-old-testament-book-3",
+   "title": "LDS Old Testament, Book 3",
+   "series": "LDS Old Testament",
+   "order": 3,
+   "byline": "Magnus Castell",
+   "genre": "Non-fiction",
+   "tags": [
+    "Scriptural",
+    "History",
+    "Faith"
+   ],
+   "blurb": "Book 3 of the LDS Old Testament series. A five-volume narrative of the Old Testament.",
+   "mature": false,
+   "nf": true,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "Book 88 septered bible\\LDS_Old_Testament_Book_3_Part_1_Samuel_Saul_First_Kingship_Manuscript_Rev_A.docx",
+    "Book 88 septered bible\\LDS_Old_Testament_Book_3_Part_2_David_at_Court_and_in_Exile_Manuscript_Rev_A.docx",
+    "Book 88 septered bible\\LDS_Old_Testament_Book_3_Part_3_Fall_of_Saul_and_Rise_of_David_Manuscript_Rev_A.docx",
+    "Book 88 septered bible\\LDS_Old_Testament_Book_3_Part_4_Jerusalem_Ark_House_of_David_Manuscript_Rev_A.docx",
+    "Book 88 septered bible\\LDS_Old_Testament_Book_3_Part_5_Fracture_of_Davids_Household_Manuscript_Rev_A.docx",
+    "Book 88 septered bible\\LDS_Old_Testament_Book_3_Part_6_Solomon_Succession_Wisdom_Temple_Manuscript_Rev_A.docx",
+    "Book 88 septered bible\\LDS_Old_Testament_Book_3_Part_7_Splendour_Strain_Divided_Kingdom_Manuscript_Rev_A.docx"
+   ],
+   "chapters": 65,
+   "words": 128278
+  },
+  {
+   "slug": "lds-old-testament-book-4",
+   "title": "LDS Old Testament, Book 4",
+   "series": "LDS Old Testament",
+   "order": 4,
+   "byline": "Magnus Castell",
+   "genre": "Non-fiction",
+   "tags": [
+    "Scriptural",
+    "History",
+    "Faith"
+   ],
+   "blurb": "Book 4 of the LDS Old Testament series. A five-volume narrative of the Old Testament.",
+   "mature": false,
+   "nf": true,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "Book 88 septered bible\\LDS_Old_Testament_Book_4_Part_1_Two_Kingdoms_and_Rival_Altars_Manuscript_Rev_A.docx",
+    "Book 88 septered bible\\LDS_Old_Testament_Book_4_Part_2_Elijah_and_the_Northern_Kingdom_Manuscript_Rev_A.docx",
+    "Book 88 septered bible\\LDS_Old_Testament_Book_4_Part_3_Elisha_Aram_Fall_of_Ahabs_House_Manuscript_Rev_A.docx",
+    "Book 88 septered bible\\LDS_Old_Testament_Book_4_Part_4_Restored_Thrones_and_Prophets_of_Prosperity_Manuscript_Rev_A.docx",
+    "Book 88 septered bible\\LDS_Old_Testament_Book_4_Part_5_Assyria_and_Fall_of_Northern_Kingdom_Manuscript_Rev_A.docx",
+    "Book 88 septered bible\\LDS_Old_Testament_Book_4_Part_6_Hezekiah_to_Josiah_Manuscript_Rev_A.docx",
+    "Book 88 septered bible\\LDS_Old_Testament_Book_4_Part_7_Jeremiah_Lehi_and_Fall_of_Jerusalem_Manuscript_Rev_A.docx"
+   ],
+   "chapters": 120,
+   "words": 101137
+  },
+  {
+   "slug": "lds-old-testament-book-5",
+   "title": "LDS Old Testament, Book 5",
+   "series": "LDS Old Testament",
+   "order": 5,
+   "byline": "Magnus Castell",
+   "genre": "Non-fiction",
+   "tags": [
+    "Scriptural",
+    "History",
+    "Faith"
+   ],
+   "blurb": "Book 5 of the LDS Old Testament series. A five-volume narrative of the Old Testament.",
+   "mature": false,
+   "nf": true,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "Book 88 septered bible\\LDS_Old_Testament_Book_5_Part_1_A_Broken_Kingdom_Living_Communities_Manuscript_Rev_A.docx",
+    "Book 88 septered bible\\LDS_Old_Testament_Book_5_Part_2_Prophecy_and_Memory_in_Exile_Manuscript_Rev_A.docx",
+    "Book 88 septered bible\\LDS_Old_Testament_Book_5_Part_3_Babylon_Falls_a_Road_Opens_Manuscript_Rev_A.docx",
+    "Book 88 septered bible\\LDS_Old_Testament_Book_5_Part_4_The_Second_Temple_Rises_Manuscript_Rev_A.docx",
+    "Book 88 septered bible\\LDS_Old_Testament_Book_5_Part_5_Persian_Worlds_and_the_Work_of_Memory_Manuscript_Rev_A.docx",
+    "Book 88 septered bible\\LDS_Old_Testament_Book_5_Part_6_Law_Families_and_the_Rebuilt_City_Manuscript_Rev_A.docx",
+    "Book 88 septered bible\\LDS_Old_Testament_Book_5_Part_7_The_Last_Reforms_and_a_World_Transformed_Manuscript_Rev_A.docx"
+   ],
+   "chapters": 121,
+   "words": 141774
+  },
+  {
+   "slug": "pseudepigrapha-book-1",
+   "title": "Pseudepigrapha, Book 1",
+   "series": "Pseudepigrapha",
+   "order": 1,
+   "byline": "Lorcan Teague",
+   "genre": "Non-fiction",
+   "tags": [
+    "Scriptural",
+    "History",
+    "Ancient Texts"
+   ],
+   "blurb": "A three-book guide to the pseudepigrapha and the worlds they came from.",
+   "mature": false,
+   "nf": true,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "Book 89 Phodo\\Pseudepigrapha_Book_1_Act_1_The_World_in_Which_the_Books_Were_Written_Rev_A.docx",
+    "Book 89 Phodo\\Pseudepigrapha_Book_1_Act_2_Adam_and_the_First_Generations_Manuscript_Rev_A.docx",
+    "Book 89 Phodo\\Pseudepigrapha_Book_1_Act_3_Enoch_and_the_World_Before_the_Flood_Manuscript_Rev_A.docx",
+    "Book 89 Phodo\\Pseudepigrapha_Book_1_Act_4_Jubilees_and_Sacred_Time_Manuscript_Rev_A.docx",
+    "Book 89 Phodo\\Pseudepigrapha_Book_1_Act_5_Abraham_and_the_Patriarchal_Inheritance_Manuscript_Rev_A.docx"
+   ],
+   "chapters": 150,
+   "words": 124204
+  },
+  {
+   "slug": "pseudepigrapha-book-2",
+   "title": "Pseudepigrapha, Book 2",
+   "series": "Pseudepigrapha",
+   "order": 2,
+   "byline": "Lorcan Teague",
+   "genre": "Non-fiction",
+   "tags": [
+    "Scriptural",
+    "History",
+    "Ancient Texts"
+   ],
+   "blurb": "Book 2 of the Pseudepigrapha series. A three-book guide to the pseudepigrapha and the worlds they came from.",
+   "mature": false,
+   "nf": true,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "Book 89 Phodo\\Pseudepigrapha_Book_2_Act_1_Joseph_and_the_Households_of_Israel_Manuscript_Rev_A.docx",
+    "Book 89 Phodo\\Pseudepigrapha_Book_2_Act_2_Moses_and_the_Retelling_of_Israel_Manuscript_Rev_A.docx",
+    "Book 89 Phodo\\Pseudepigrapha_Book_2_Act_3_Wisdom_Households_and_Public_Life_Manuscript_Rev_A.docx",
+    "Book 89 Phodo\\Pseudepigrapha_Book_2_Act_4_Kings_Prayer_Restoration_and_Revolt_Manuscript_Rev_A.docx"
+   ],
+   "chapters": 46,
+   "words": 127756
+  },
+  {
+   "slug": "pseudepigrapha-book-3",
+   "title": "Pseudepigrapha, Book 3",
+   "series": "Pseudepigrapha",
+   "order": 3,
+   "byline": "Lorcan Teague",
+   "genre": "Non-fiction",
+   "tags": [
+    "Scriptural",
+    "History",
+    "Ancient Texts"
+   ],
+   "blurb": "Book 3 of the Pseudepigrapha series. A three-book guide to the pseudepigrapha and the worlds they came from.",
+   "mature": false,
+   "nf": true,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "Book 89 Phodo\\Pseudepigrapha_Book_3_Act_1_Power_Persecution_and_the_Voice_of_the_Prophets_Manuscript_Rev_A.docx",
+    "Book 89 Phodo\\Pseudepigrapha_Book_3_Act_2_Jerusalem_Destroyed_and_History_Reconsidered_Manuscript_Rev_A.docx",
+    "Book 89 Phodo\\Pseudepigrapha_Book_3_Act_3_Ezra_and_the_Argument_with_Catastrophe_Manuscript_Rev_A.docx",
+    "Book 89 Phodo\\Pseudepigrapha_Book_3_Act_4_Changing_Heavens_and_Changing_Empires_Manuscript_Rev_A.docx",
+    "Book 89 Phodo\\Pseudepigrapha_Book_3_Act_5_Preservation_Interpretation_and_the_Modern_Reader_Manuscript_Rev_A.docx"
+   ],
+   "chapters": 38,
+   "words": 132408
+  },
+  {
+   "slug": "the-making-of-the-old-testament-book-1",
+   "title": "The Making of the Old Testament, Book 1",
+   "series": "The Making of the Old Testament",
+   "order": 1,
+   "byline": "Bram Crowe",
+   "genre": "Non-fiction",
+   "tags": [
+    "History",
+    "Scripture",
+    "Documentary"
+   ],
+   "blurb": "A three-volume documentary narrative history of how the Old Testament emerged in particular human hands.",
+   "mature": false,
+   "nf": true,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "Book 90 Creation of the OT\\Making_of_the_Old_Testament_Volume_1_Part_1_Before_Israel_Had_a_Book_Manuscript_Rev_A.docx",
+    "Book 90 Creation of the OT\\Making_of_the_Old_Testament_Volume_1_Part_2_Courts_Kingdoms_and_Memories_Manuscript_Rev_A.docx",
+    "Book 90 Creation of the OT\\Making_of_the_Old_Testament_Volume_1_Part_3_The_Assyrian_Century_Manuscript_Rev_A.docx",
+    "Book 90 Creation of the OT\\Making_of_the_Old_Testament_Volume_1_Part_4_Exile_and_the_Rebuilding_of_Memory_Manuscript_Rev_A.docx",
+    "Book 90 Creation of the OT\\Making_of_the_Old_Testament_Volume_1_Part_5_Persian_Yehud_and_the_Authority_of_Writing_Manuscript_Rev_A.docx"
+   ],
+   "chapters": 41,
+   "words": 125976
+  },
+  {
+   "slug": "the-making-of-the-old-testament-book-2",
+   "title": "The Making of the Old Testament, Book 2",
+   "series": "The Making of the Old Testament",
+   "order": 2,
+   "byline": "Bram Crowe",
+   "genre": "Non-fiction",
+   "tags": [
+    "History",
+    "Scripture",
+    "Documentary"
+   ],
+   "blurb": "Book 2 of the The Making of the Old Testament series. A three-volume documentary narrative history of how the Old Testament emerged in particular human hands.",
+   "mature": false,
+   "nf": true,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "Book 90 Creation of the OT\\Making_of_the_Old_Testament_Volume_2_Part_1_Writings_of_a_Rebuilt_Community_Manuscript_Rev_A.docx",
+    "Book 90 Creation of the OT\\Making_of_the_Old_Testament_Volume_2_Part_2_Into_the_Greek_Speaking_World_Manuscript_Rev_A.docx",
+    "Book 90 Creation of the OT\\Making_of_the_Old_Testament_Volume_2_Part_3_Books_Born_in_Crisis_Manuscript_Rev_A.docx",
+    "Book 90 Creation of the OT\\Making_of_the_Old_Testament_Volume_2_Part_4_Many_Texts_Many_Communities_Manuscript_Rev_A.docx",
+    "Book 90 Creation of the OT\\Making_of_the_Old_Testament_Volume_2_Part_5_What_Counts_as_Scripture_Manuscript_Rev_A.docx"
+   ],
+   "chapters": 36,
+   "words": 111350
+  },
+  {
+   "slug": "the-making-of-the-old-testament-book-3",
+   "title": "The Making of the Old Testament, Book 3",
+   "series": "The Making of the Old Testament",
+   "order": 3,
+   "byline": "Bram Crowe",
+   "genre": "Non-fiction",
+   "tags": [
+    "History",
+    "Scripture",
+    "Documentary"
+   ],
+   "blurb": "Book 3 of the The Making of the Old Testament series. A three-volume documentary narrative history of how the Old Testament emerged in particular human hands.",
+   "mature": false,
+   "nf": true,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "Book 90 Creation of the OT\\Making_of_the_Old_Testament_Volume_3_Part_1_Codices_Churches_and_Hebrew_Scholars_Manuscript_Rev_A.docx",
+    "Book 90 Creation of the OT\\Making_of_the_Old_Testament_Volume_3_Part_2_The_Medieval_West_Manuscript_Rev_A.docx",
+    "Book 90 Creation of the OT\\Making_of_the_Old_Testament_Volume_3_Part_3_Reformation_and_the_English_Bible_Manuscript_Rev_A.docx",
+    "Book 90 Creation of the OT\\Making_of_the_Old_Testament_Volume_3_Part_4_The_Making_of_1611_Manuscript_Rev_A.docx"
+   ],
+   "chapters": 72,
+   "words": 92441
+  },
+  {
+   "slug": "christian-mysticism",
+   "title": "Christian Mysticism",
+   "series": null,
+   "order": null,
+   "byline": "Everett Vane",
+   "genre": "Non-fiction",
+   "tags": [
+    "History",
+    "Faith"
+   ],
+   "blurb": "A scholarly but readable history of the people who sought to know God, their texts, their communities and their disputes.",
+   "mature": false,
+   "nf": true,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "Book 91 Tier's book\\Christian_Mysticism_Part_I_The_Inheritance_of_Vision_Manuscript_Rev_A.docx",
+    "Book 91 Tier's book\\Christian_Mysticism_Part_II_Fathers_Deserts_and_Divine_Darkness_Manuscript_Rev_A.docx",
+    "Book 91 Tier's book\\Christian_Mysticism_Part_III_The_Great_Medieval_Search_Manuscript_Rev_A.docx",
+    "Book 91 Tier's book\\Christian_Mysticism_Part_IV_Reformation_Renewal_and_Controversy_Manuscript_Rev_A.docx",
+    "Book 91 Tier's book\\Christian_Mysticism_Part_V_The_Modern_Rediscovery_Manuscript_Rev_A.docx"
+   ],
+   "chapters": 46,
+   "words": 201336
+  },
+  {
+   "slug": "the-bible-and-the-historian",
+   "title": "The Bible and the Historian",
+   "series": null,
+   "order": null,
+   "byline": "Tamsin Hollis",
+   "genre": "Non-fiction",
+   "tags": [
+    "History",
+    "Faith",
+    "Secular Thought"
+   ],
+   "blurb": "How Christianity lost its authority over biblical history, why it was challenged, and how secular thinking became part of the modern world.",
+   "mature": false,
+   "nf": true,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "Book 92 Change of belief\\The_Bible_and_the_Historian_Part_I_When_the_Bible_Was_History_Manuscript_Rev_A.docx",
+    "Book 92 Change of belief\\The_Bible_and_the_Historian_Part_II_The_Scholars_Who_Rewrote_the_Bibles_Past_Manuscript_Rev_A.docx",
+    "Book 92 Change of belief\\The_Bible_and_the_Historian_Part_III_The_Victorian_Crisis_of_Faith_Manuscript_Rev_A.docx",
+    "Book 92 Change of belief\\The_Bible_and_the_Historian_Part_IV_The_Great_Battle_for_the_Old_Testament_Manuscript_Rev_A.docx",
+    "Book 92 Change of belief\\The_Bible_and_the_Historian_Part_V_Who_Had_the_Right_to_Interpret_the_Bible_Manuscript_Rev_A.docx",
+    "Book 92 Change of belief\\The_Bible_and_the_Historian_Part_VII_Christianity_and_Secular_History_in_the_Modern_World_Manuscript_Rev_A.docx",
+    "Book 92 Change of belief\\The_Bible_and_the_Historian_Part_VIII_How_the_Modern_World_Learned_to_Think_Differently_Manuscript_Rev_A.docx"
+   ],
+   "chapters": 42,
+   "words": 156007
+  },
+  {
+   "slug": "faith-hope-and-free-accommodation",
+   "title": "Faith, Hope and Free Accommodation",
+   "series": null,
+   "order": null,
+   "byline": "Sable Vale",
+   "genre": "Comedy",
+   "tags": [
+    "Satire",
+    "Cult",
+    "Farce"
+   ],
+   "blurb": "A comic story of faith, hope and the lure of free accommodation, across forty chapters and eighty set pieces.",
+   "mature": false,
+   "nf": false,
+   "art": "city",
+   "status": "COMPLETE",
+   "files": [
+    "Book 93 Comedy of Cult\\Faith_Hope_and_Free_Accommodation_Act_I_Full_Manuscript_Rev_A.docx",
+    "Book 93 Comedy of Cult\\Faith_Hope_and_Free_Accommodation_Act_II_Full_Manuscript_Rev_A.docx",
+    "Book 93 Comedy of Cult\\Faith_Hope_and_Free_Accommodation_Act_III_Full_Manuscript_Rev_A.docx",
+    "Book 93 Comedy of Cult\\Faith_Hope_and_Free_Accommodation_Act_IV_Full_Manuscript_Rev_A.docx",
+    "Book 93 Comedy of Cult\\Faith_Hope_and_Free_Accommodation_Act_V_Full_Manuscript_Rev_A.docx",
+    "Book 93 Comedy of Cult\\Faith_Hope_and_Free_Accommodation_Act_VI_Full_Manuscript_Rev_A.docx",
+    "Book 93 Comedy of Cult\\Faith_Hope_and_Free_Accommodation_Act_VII_Full_Manuscript_Rev_A.docx",
+    "Book 93 Comedy of Cult\\Faith_Hope_and_Free_Accommodation_Act_VIII_Full_Manuscript_Rev_A.docx"
+   ],
+   "chapters": 40,
+   "words": 116144
+  },
+  {
+   "slug": "everywhere-i-go-i-win",
+   "title": "Everywhere I Go I Win",
+   "series": "Everywhere I Go, I Win",
+   "order": 1,
+   "byline": "Juniper Alderidge",
+   "genre": "Urban Fantasy",
+   "tags": [
+    "Comedy",
+    "Travel",
+    "Romance"
+   ],
+   "blurb": "A comic urban-fantasy web novel of spectacular place-based powers, sudden wealth, affectionate romantic farce and friends whose sensible ideas have magnificently ridiculous results.",
+   "mature": false,
+   "nf": false,
+   "art": "gateway",
+   "status": "COMPLETE",
+   "files": [
+    "Book 94 Sign in\\Everywhere_I_Go_I_Win_Book_One_Chapter_01_An_Extremely_Expensive_Goodbye_Rev_A.docx",
+    "Book 94 Sign in\\Everywhere_I_Go_I_Win_Book_One_Chapters_02-05_Complete_Manuscript_Rev_A.docx",
+    "Book 94 Sign in\\Everywhere_I_Go_I_Win_Book_One_Chapters_06-15_Manuscript_Rev_A.docx",
+    "Book 94 Sign in\\Everywhere_I_Go_I_Win_Book_One_Chapters_16-25_Manuscript_Rev_A.docx",
+    "Book 94 Sign in\\Everywhere_I_Go_I_Win_Book_One_Chapters_26-35_Manuscript_Rev_A.docx",
+    "Book 94 Sign in\\Everywhere_I_Go_I_Win_Book_One_Chapters_36-45_Manuscript_Rev_A.docx",
+    "Book 94 Sign in\\Everywhere_I_Go_I_Win_Book_One_Chapters_46-55_Manuscript_Rev_A.docx",
+    "Book 94 Sign in\\Everywhere_I_Go_I_Win_Book_One_Chapters_56-64_Complete_Ending_Rev_A.docx"
+   ],
+   "chapters": 64,
+   "words": 123178
+  },
+  {
+   "slug": "a-perfectly-sensible-dungeon-crawler",
+   "title": "A Perfectly Sensible Dungeon Crawler",
+   "series": "A Perfectly Sensible Dungeon Crawler",
+   "order": 1,
+   "byline": "Kestrel Rook",
+   "genre": "LitRPG",
+   "tags": [
+    "Dungeon",
+    "Comedy"
+   ],
+   "blurb": "A very promising dungeon crawl by a perfectly sensible person.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "Book 95 DC\\A_Perfectly_Sensible_Dungeon_Crawler_Kindle_Edition(1).docx"
+   ],
+   "chapters": 65,
+   "words": 180903
+  },
+  {
+   "slug": "the-unbounded-hunter",
+   "title": "The Unbounded Hunter",
+   "series": "The Unbounded Hunter",
+   "order": 1,
+   "byline": "Bram Rook",
+   "genre": "LitRPG",
+   "tags": [
+    "Leveling",
+    "Adventure",
+    "Progression"
+   ],
+   "blurb": "Book One: The First Threshold. An ordinary expedition goes beneath the crystal.",
+   "mature": false,
+   "nf": false,
+   "art": "gateway",
+   "status": "COMPLETE",
+   "files": [
+    "Book 96 WN\\V3 Leveling\\The_Unbounded_Hunter_Book_One_The_First_Threshold_Complete.docx"
+   ],
+   "chapters": 100,
+   "words": 186323
+  },
+  {
+   "slug": "a-mechanic-in-two-worlds",
+   "title": "A Mechanic in Two Worlds",
+   "series": "The Man With Two Lives",
+   "order": 1,
+   "byline": "Magnus Cole",
+   "genre": "LitRPG",
+   "tags": [
+    "Game World",
+    "Comedy",
+    "Progression"
+   ],
+   "blurb": "A rather unusual morning, and somewhere considerably warmer. A mechanic's life across two worlds.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "Book 96 WN\\V4 Game world\\A_Mechanic_in_Two_Worlds_Part_One_Rev_A.docx",
+    "Book 96 WN\\V4 Game world\\A_Mechanic_in_Two_Worlds_Part_Two_Rev_A.docx",
+    "Book 96 WN\\V4 Game world\\A_Mechanic_in_Two_Worlds_Part_Three_Rev_A.docx",
+    "Book 96 WN\\V4 Game world\\A_Mechanic_in_Two_Worlds_Part_Four_Rev_A.docx",
+    "Book 96 WN\\V4 Game world\\A_Mechanic_in_Two_Worlds_Part_Five_Rev_A.docx",
+    "Book 96 WN\\V4 Game world\\A_Mechanic_in_Two_Worlds_Part_Six_Rev_A.docx",
+    "Book 96 WN\\V4 Game world\\A_Mechanic_in_Two_Worlds_Part_Seven_Rev_A.docx"
+   ],
+   "chapters": 68,
+   "words": 202251
+  },
+  {
+   "slug": "the-other-side-of-ordinary",
+   "title": "The Other Side of Ordinary",
+   "series": "The Man With Two Lives",
+   "order": 1,
+   "byline": "Tristan Hale",
+   "genre": "LitRPG",
+   "tags": [
+    "Game World",
+    "Adventure"
+   ],
+   "blurb": "An ordinary person on the other side of ordinary.",
+   "mature": false,
+   "nf": false,
+   "art": "gateway",
+   "status": "COMPLETE",
+   "files": [
+    "Book 96 WN\\V5 Game world\\The_Other_Side_of_Ordinary_Part_One_Chapters_01-08_Rev_D.docx",
+    "Book 96 WN\\V5 Game world\\sup\\The_Other_Side_of_Ordinary_Part_Two_Chapters_09-16_Rev_D.docx",
+    "Book 96 WN\\V5 Game world\\sup\\The_Other_Side_of_Ordinary_Part_Three_Chapters_17-24_Rev_A.docx",
+    "Book 96 WN\\V5 Game world\\sup\\The_Other_Side_of_Ordinary_Part_Four_Chapters_25-32_Rev_A.docx",
+    "Book 96 WN\\V5 Game world\\sup\\The_Other_Side_of_Ordinary_Part_Five_Chapters_33-40_Rev_A.docx",
+    "Book 96 WN\\V5 Game world\\sup\\The_Other_Side_of_Ordinary_Part_Six_Chapters_41-48_Rev_A.docx",
+    "Book 96 WN\\V5 Game world\\sup\\The_Other_Side_of_Ordinary_Part_Seven_Chapters_49-56_Rev_A.docx",
+    "Book 96 WN\\V5 Game world\\sup\\The_Other_Side_of_Ordinary_Part_Eight_Chapters_57-64_Rev_A.docx"
+   ],
+   "chapters": 64,
+   "words": 230664
+  },
+  {
+   "slug": "im-only-here-for-the-rewards",
+   "title": "I'm Only Here for the Rewards",
+   "series": "I'm Only Here for the Rewards!",
+   "order": 1,
+   "byline": "Sable Cole",
+   "genre": "LitRPG",
+   "tags": [
+    "Comedy",
+    "University",
+    "Progression"
+   ],
+   "blurb": "The unexpected profitability of higher education: a long comic web novel of promising pass-marks and unreasonable returns.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "Book 96 WN\\V6 GW\\Sup\\Im_Only_Here_for_the_Rewards_Part_One_Chapters_01-10_Rev_C.docx",
+    "Book 96 WN\\V6 GW\\Im_Only_Here_for_the_Rewards_Part_02_Manuscript_Rev_A.docx",
+    "Book 96 WN\\V6 GW\\Im_Only_Here_for_the_Rewards_Part_03_Manuscript_Rev_A.docx",
+    "Book 96 WN\\V6 GW\\Im_Only_Here_for_the_Rewards_Part_04_Manuscript_Rev_A.docx",
+    "Book 96 WN\\V6 GW\\Im_Only_Here_for_the_Rewards_Part_05_Manuscript_Rev_A.docx",
+    "Book 96 WN\\V6 GW\\Im_Only_Here_for_the_Rewards_Part_06_Manuscript_Rev_A.docx",
+    "Book 96 WN\\V6 GW\\Im_Only_Here_for_the_Rewards_Part_07_Manuscript_Rev_A.docx",
+    "Book 96 WN\\V6 GW\\Im_Only_Here_for_the_Rewards_Part_08_Manuscript_Rev_A.docx",
+    "Book 96 WN\\V6 GW\\Im_Only_Here_for_the_Rewards_Part_09_Manuscript_Rev_A.docx",
+    "Book 96 WN\\V6 GW\\Im_Only_Here_for_the_Rewards_Part_10_Manuscript_Rev_A.docx"
+   ],
+   "chapters": 100,
+   "words": 198371
+  },
+  {
+   "slug": "being-shameless-is-surprisingly-profitable",
+   "title": "Being Shameless Is Surprisingly Profitable",
+   "series": null,
+   "order": null,
+   "byline": "Garrett Rivers",
+   "genre": "Comedy",
+   "tags": [
+    "LitRPG",
+    "Progression"
+   ],
+   "blurb": "A comic LitRPG about the profits of shamelessness. (Partial: Act One, first ten chapters.)",
+   "mature": false,
+   "nf": false,
+   "art": "city",
+   "status": "ONGOING",
+   "files": [
+    "Book 96 WN\\V7 Rev\\Sup\\Being_Shameless_Is_Surprisingly_Profitable_Act_One_Chapters_01-10_Rev_C_Italics.docx"
+   ],
+   "chapters": 10,
+   "words": 17687
+  },
+  {
+   "slug": "the-rarest-adventurer",
+   "title": "The Rarest Adventurer",
+   "series": null,
+   "order": null,
+   "byline": "Willa Crewe",
+   "genre": "LitRPG",
+   "tags": [
+    "Progression",
+    "Adventure"
+   ],
+   "blurb": "A hundred-chapter whole book, Revision C.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "Book 96 WN\\V7 Rev\\Sup\\The_Rarest_Adventurer_Whole_Book_Revision_C.docx"
+   ],
+   "chapters": 100,
+   "words": 183631
+  },
+  {
+   "slug": "the-immortal-entrepreneur",
+   "title": "The Immortal Entrepreneur",
+   "series": "The Immortal Entrepreneur",
+   "order": 1,
+   "byline": "Calla Alderton",
+   "genre": "Progression Fantasy",
+   "tags": [
+    "Business",
+    "Comedy",
+    "Immortality"
+   ],
+   "blurb": "Book One: A Door to Fortune. The discount-shop millionaire's first fortune.",
+   "mature": false,
+   "nf": false,
+   "art": "gateway",
+   "status": "COMPLETE",
+   "files": [
+    "Book 96 WN\\Version 2\\The_Immortal_Entrepreneur_Book_One_Publication_Master_Rev_B.docx"
+   ],
+   "chapters": 112,
+   "words": 192075
+  }
+ ],
+ "skipped": {
+  "12": "Duplicate of Book 12's file (B13 = B12): the real 'Progression Fantasy' manuscript is not in the folder",
+  "16": "Duplicate of Book 16's file (B17 = B16): the real 'One Man in Fifty' manuscript is not in the folder",
+  "18": "Duplicate of Book 18's file (B19 = B18): the real manuscript is the Restoration Merchant chapters",
+  "23": "KDP-ready whole edition of Avarra 1 (the chapter files were used instead)",
+  "24": "KDP-ready edition of Avarra 2 (chapter files used)",
+  "25": "KDP-ready edition of Avarra 3 (chapter files used)",
+  "26": "KDP-ready edition of Avarra 4 (chapter files used)",
+  "39": "Duplicate whole edition of Meridian Book 3 (chapter files used)",
+  "45": "Older-generation 'DRM' file",
+  "46": "Older-generation 'DRM' file",
+  "47": "Older-generation 'DRM' file",
+  "48": "Older-generation 'DRM' file",
+  "49": "Older-generation 'DRM' file",
+  "50": "Older-generation 'DRM' file",
+  "66": "Planning notes ('general data about the old book'), not manuscript",
+  "136": "Research evidence (Masonic ritual), not a manuscript",
+  "140": "'The Ancient Way Back' research book-edition: 487 sections of back matter, not a clean novel",
+  "153": "AI drafting specification, not manuscript",
+  "188": "Duplicate Part One variant of 'I'm Only Here for the Rewards'"
+ },
+ "unaccounted": []
+}

@@ -1,0 +1,9 @@
+{
+  "_httpStatus": 401,
+  "error": {
+    "code": "unauthorized",
+    "message": "Sign in again.",
+    "retryAfterSeconds": null,
+    "details": null
+  }
+}

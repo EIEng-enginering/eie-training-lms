@@ -1,0 +1,282 @@
+[
+  {
+    "slug": "lds-old-testament-book-2",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Non-fiction",
+    "extra_genres": [
+      "History",
+      "Faith and Spirituality"
+    ],
+    "tags": [
+      "Old Testament",
+      "Biblical History",
+      "Latter-day Saint Scripture",
+      "Faith",
+      "Ancient World",
+      "Ancient Egypt"
+    ],
+    "new_tags": [],
+    "content_warnings": [
+      "Religious Content"
+    ],
+    "cover_action": "keep",
+    "cover_file": "",
+    "cover_notes": "An architectural threshold fits the movement from Genesis into the Exodus narrative."
+  },
+  {
+    "slug": "lds-old-testament-book-3",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Non-fiction",
+    "extra_genres": [
+      "History",
+      "Faith and Spirituality"
+    ],
+    "tags": [
+      "Old Testament",
+      "Biblical History",
+      "Latter-day Saint Scripture",
+      "Faith",
+      "Royalty",
+      "Ancient World"
+    ],
+    "new_tags": [],
+    "content_warnings": [
+      "Religious Content"
+    ],
+    "cover_action": "keep",
+    "cover_file": "",
+    "cover_notes": "Historical stonework and parchment keep the focus on scripture and its setting."
+  },
+  {
+    "slug": "lds-old-testament-book-4",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Non-fiction",
+    "extra_genres": [
+      "History",
+      "Faith and Spirituality"
+    ],
+    "tags": [
+      "Old Testament",
+      "Biblical History",
+      "Latter-day Saint Scripture",
+      "Faith",
+      "Kingdom",
+      "Ancient World"
+    ],
+    "new_tags": [],
+    "content_warnings": [
+      "Religious Content"
+    ],
+    "cover_action": "keep",
+    "cover_file": "",
+    "cover_notes": "The city beyond the arch gives the divided-kingdom narrative a distinct volume image."
+  },
+  {
+    "slug": "lds-old-testament-book-5",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Non-fiction",
+    "extra_genres": [
+      "History",
+      "Faith and Spirituality"
+    ],
+    "tags": [
+      "Old Testament",
+      "Biblical History",
+      "Latter-day Saint Scripture",
+      "Faith",
+      "Ancient World",
+      "Community"
+    ],
+    "new_tags": [],
+    "content_warnings": [
+      "Religious Content"
+    ],
+    "cover_action": "keep",
+    "cover_file": "",
+    "cover_notes": "The collected scrolls suit a volume concerned with cultural memory and exile."
+  },
+  {
+    "slug": "pseudepigrapha-book-1",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Non-fiction",
+    "extra_genres": [
+      "History",
+      "Faith and Spirituality"
+    ],
+    "tags": [
+      "Religious History",
+      "Biblical History",
+      "Ancient History",
+      "Biblical World",
+      "Old Testament",
+      "Educational"
+    ],
+    "new_tags": [],
+    "content_warnings": [
+      "Religious Content"
+    ],
+    "cover_action": "keep",
+    "cover_file": "",
+    "cover_notes": "A conservator-like manuscript still life suits the focus on writings around Enoch."
+  },
+  {
+    "slug": "pseudepigrapha-book-2",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Non-fiction",
+    "extra_genres": [
+      "History",
+      "Faith and Spirituality"
+    ],
+    "tags": [
+      "Religious History",
+      "Biblical History",
+      "Ancient Egypt",
+      "Biblical World",
+      "Old Testament",
+      "Educational"
+    ],
+    "new_tags": [],
+    "content_warnings": [
+      "Religious Content"
+    ],
+    "cover_action": "keep",
+    "cover_file": "",
+    "cover_notes": "The maps and written material lend the second cover a suitable historical emphasis."
+  },
+  {
+    "slug": "pseudepigrapha-book-3",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Non-fiction",
+    "extra_genres": [
+      "History",
+      "Faith and Spirituality"
+    ],
+    "tags": [
+      "Religious History",
+      "Biblical History",
+      "Ancient History",
+      "Biblical World",
+      "Old Testament",
+      "Educational"
+    ],
+    "new_tags": [],
+    "content_warnings": [
+      "Religious Content"
+    ],
+    "cover_action": "keep",
+    "cover_file": "",
+    "cover_notes": "The archival imagery and deep plum cloth distinguish this volume while keeping series identity."
+  },
+  {
+    "slug": "the-making-of-the-old-testament-book-1",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Non-fiction",
+    "extra_genres": [
+      "History",
+      "Faith and Spirituality"
+    ],
+    "tags": [
+      "Ancient History",
+      "Biblical History",
+      "Old Testament",
+      "Religious History",
+      "Educational",
+      "Ancient World"
+    ],
+    "new_tags": [],
+    "content_warnings": [
+      "Religious Content"
+    ],
+    "cover_action": "keep",
+    "cover_file": "",
+    "cover_notes": "The reed pen and writing surface suit the documentary history of recording and transmission."
+  },
+  {
+    "slug": "the-making-of-the-old-testament-book-2",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Non-fiction",
+    "extra_genres": [
+      "History",
+      "Faith and Spirituality"
+    ],
+    "tags": [
+      "Ancient History",
+      "Biblical History",
+      "Old Testament",
+      "Religious History",
+      "Educational",
+      "Biblical World"
+    ],
+    "new_tags": [],
+    "content_warnings": [
+      "Religious Content"
+    ],
+    "cover_action": "keep",
+    "cover_file": "",
+    "cover_notes": "Cool-toned scroll storage suits a volume on preserved scriptural traditions."
+  },
+  {
+    "slug": "the-making-of-the-old-testament-book-3",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Non-fiction",
+    "extra_genres": [
+      "History",
+      "Faith and Spirituality"
+    ],
+    "tags": [
+      "Ancient History",
+      "Biblical History",
+      "Old Testament",
+      "Religious History",
+      "Educational",
+      "Biblical World"
+    ],
+    "new_tags": [],
+    "content_warnings": [
+      "Religious Content"
+    ],
+    "cover_action": "keep",
+    "cover_file": "",
+    "cover_notes": "The manuscript fragments focus the jacket on the physical history of texts."
+  }
+]

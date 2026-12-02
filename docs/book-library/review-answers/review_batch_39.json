@@ -1,0 +1,285 @@
+[
+  {
+    "slug": "semele-science-fiction-retelling",
+    "title_ok": false,
+    "title_problem": "Working label or broad concept description.",
+    "new_title": "Lightning Over Aeolis",
+    "title_options": [
+      "Seren’s Interrupted Wedding",
+      "Lightning in the Swarm",
+      "The Bride of Aeolis"
+    ],
+    "title_reason": "Lightning interrupts Seren’s wedding in the Aeolis habitat, giving the retelling a specific opening image.",
+    "genre": "Science Fantasy",
+    "extra_genres": [
+      "Space Opera",
+      "Drama"
+    ],
+    "tags": [
+      "Myth Retelling",
+      "Space",
+      "Royalty",
+      "Technology and Magic",
+      "Ancient Greece",
+      "Suspenseful"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Show lightning interrupting Seren’s wedding beneath the habitat’s engineered sky. Replacement artwork pending."
+  },
+  {
+    "slug": "susanna-science-fiction-retelling",
+    "title_ok": false,
+    "title_problem": "Working label or broad concept description.",
+    "new_title": "Inara Beneath the Garden Sky",
+    "title_options": [
+      "Prayers Under an Engineered Sky",
+      "The Garden of the Source",
+      "Under the Sky of Inara"
+    ],
+    "title_reason": "Inara prays beneath an engineered sky. The title sets the focal character and the speculative setting beside each other.",
+    "genre": "Science Fantasy",
+    "extra_genres": [
+      "Space Opera",
+      "Drama"
+    ],
+    "tags": [
+      "Myth Retelling",
+      "Faith",
+      "Technology and Magic",
+      "Community",
+      "Female Lead",
+      "Social Commentary"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Frame Inara at prayer beneath the engineered sky, with the garden giving the setting texture. Replacement artwork pending."
+  },
+  {
+    "slug": "twice-born-the-fire-and-the-vine",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Historical Fantasy",
+    "extra_genres": [
+      "Drama"
+    ],
+    "tags": [
+      "Myth Retelling",
+      "Ancient Greece",
+      "Royalty",
+      "Faith",
+      "Family Drama",
+      "Gods and Religion"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Show Semele approaching Juno’s temple through the flower-strewn streets of Thebes. Replacement artwork pending."
+  },
+  {
+    "slug": "hard-sci-fi",
+    "title_ok": false,
+    "title_problem": "Working label or broad concept description.",
+    "new_title": "The Signals That Shouldn’t Exist",
+    "title_options": [
+      "Keira and the Impossible Signal",
+      "The Wrong Kind of Universe",
+      "Signals Against the Laws"
+    ],
+    "title_reason": "Keira and Mateo encounter signals the familiar laws do not explain. The title names the initial scientific problem.",
+    "genre": "Hard Science Fiction",
+    "extra_genres": [
+      "Thriller",
+      "Mystery"
+    ],
+    "tags": [
+      "Cosmology",
+      "Technology",
+      "Mathematics",
+      "Survival",
+      "Suspenseful",
+      "Thought-provoking"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Place the researchers beside instruments registering a troubling anomaly, without fabricated equations. Replacement artwork pending."
+  },
+  {
+    "slug": "the-lion-runed-empire",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Portal Fantasy",
+    "extra_genres": [
+      "Epic Fantasy",
+      "Progression Fantasy"
+    ],
+    "tags": [
+      "Isekai",
+      "Empire",
+      "Royalty",
+      "Rune Magic",
+      "Political Intrigue",
+      "Identity"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Show the veteran waking in a scarred emperor’s body, with lion runes in the marble surroundings. Replacement artwork pending."
+  },
+  {
+    "slug": "broadway-rests-on-migrant-lives",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Literary Fiction",
+    "extra_genres": [
+      "Drama",
+      "Contemporary Fiction"
+    ],
+    "tags": [
+      "Workplace",
+      "Community",
+      "Cross-cultural Relationships",
+      "Climate and Environment",
+      "Social Commentary",
+      "Modern Day"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Use Elías at work on a construction site, showing skilled labour and the city it supports. Replacement artwork pending."
+  },
+  {
+    "slug": "endless-worlds",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "GameLit",
+    "extra_genres": [
+      "LitRPG",
+      "Thriller"
+    ],
+    "tags": [
+      "Virtual World",
+      "Gamer",
+      "Family Drama",
+      "Survival",
+      "Economics",
+      "Underdog"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Contrast Kolya’s household obligations with the glow of the game he hopes can help pay the debt. Replacement artwork pending."
+  },
+  {
+    "slug": "untitled-litrpg-top",
+    "title_ok": false,
+    "title_problem": "Working label or broad concept description.",
+    "new_title": "Every Dollar Already Owed",
+    "title_options": [
+      "Erik’s Last Shift in Perth",
+      "The Cost of Another Shift",
+      "The Debt Before Payday"
+    ],
+    "title_reason": "Erik’s exhausting Perth shifts leave him no spending room because every dollar is committed before he earns it.",
+    "genre": "LitRPG",
+    "extra_genres": [
+      "Urban Fantasy",
+      "Progression Fantasy"
+    ],
+    "tags": [
+      "Western Australia",
+      "Modern Day",
+      "Economics",
+      "Underdog",
+      "Level System",
+      "Family Drama"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Use an exhausted Perth shift worker under city lights, with the System indicated by restrained geometry. Replacement artwork pending."
+  },
+  {
+    "slug": "magic-system",
+    "title_ok": false,
+    "title_problem": "Working label or broad concept description.",
+    "new_title": "Ren and the Memory of Another World",
+    "title_options": [
+      "A Second First Breath",
+      "The Cottage of Remembered Things",
+      "Memories Before the First Word"
+    ],
+    "title_reason": "Ren is born with memories of a technologically different life, and the title identifies the unusual starting point.",
+    "genre": "Progression Fantasy",
+    "extra_genres": [
+      "Portal Fantasy",
+      "Fantasy"
+    ],
+    "tags": [
+      "Reincarnation",
+      "Magic System",
+      "Clever Protagonist",
+      "Training and Mentorship",
+      "Another World",
+      "Personal Growth"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Use the modest cottage as the human scale for Ren’s extraordinary memories. Replacement artwork pending."
+  },
+  {
+    "slug": "magic-system-volume-2",
+    "title_ok": false,
+    "title_problem": "Working label or broad concept description.",
+    "new_title": "Frost at Valecrown",
+    "title_options": [
+      "The Wardens’ Examination",
+      "The Valecrown Test",
+      "Ren on the Frozen Ground"
+    ],
+    "title_reason": "Ren arrives on a frost-covered training field to face the Wardens’ examination.",
+    "genre": "Progression Fantasy",
+    "extra_genres": [
+      "Fantasy",
+      "Adventure"
+    ],
+    "tags": [
+      "Magic System",
+      "Training and Mentorship",
+      "Warrior",
+      "Personal Growth",
+      "Quest",
+      "Male Lead"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Place Ren at the frosted Valecrown training ground facing his examination. Replacement artwork pending."
+  }
+]

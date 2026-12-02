@@ -1,0 +1,273 @@
+[
+  {
+    "slug": "velisar-book-2",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Fantasy",
+    "extra_genres": [
+      "LitRPG",
+      "Progression Fantasy"
+    ],
+    "tags": [
+      "Dungeon",
+      "Rune Magic",
+      "City",
+      "Magic System",
+      "Community",
+      "Exploration"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "keep",
+    "cover_file": "",
+    "cover_notes": "The different entryway retains the green series identity and correct volume number."
+  },
+  {
+    "slug": "perpetual-growth-book-1",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Urban Fantasy",
+    "extra_genres": [
+      "Progression Fantasy",
+      "LitRPG"
+    ],
+    "tags": [
+      "Modern Day",
+      "Dungeon",
+      "City",
+      "Magic System",
+      "Personal Growth",
+      "Family Drama"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "keep",
+    "cover_file": "",
+    "cover_notes": "A city portal makes the coexistence of modern life and dungeons clear."
+  },
+  {
+    "slug": "perpetual-growth-book-2",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Urban Fantasy",
+    "extra_genres": [
+      "Progression Fantasy",
+      "Slice of Life"
+    ],
+    "tags": [
+      "Dungeon",
+      "Modern Day",
+      "Magic System",
+      "Community",
+      "Family Drama",
+      "Personal Growth"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "keep",
+    "cover_file": "",
+    "cover_notes": "The changed figure and view keep series continuity without repeating the exact image."
+  },
+  {
+    "slug": "helian",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Literary Fiction",
+    "extra_genres": [
+      "Drama",
+      "Contemporary Fiction"
+    ],
+    "tags": [
+      "Political Intrigue",
+      "City",
+      "Community",
+      "Identity",
+      "Social Commentary",
+      "Thought-provoking"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "keep",
+    "cover_file": "",
+    "cover_notes": "A coastal lighthouse puts the fictional republic’s geography ahead of generic political imagery."
+  },
+  {
+    "slug": "the-great-mystery",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Historical Fantasy",
+    "extra_genres": [
+      "Mystery",
+      "Adventure"
+    ],
+    "tags": [
+      "Ancient Egypt",
+      "Ancient History",
+      "Ancient World",
+      "Mythology",
+      "Gods and Religion",
+      "Exploration"
+    ],
+    "new_tags": [],
+    "content_warnings": [
+      "Religious Content"
+    ],
+    "cover_action": "keep",
+    "cover_file": "",
+    "cover_notes": "The Egyptian stonework and cool otherworldly passage connect Waset and the Duat visually."
+  },
+  {
+    "slug": "enoch-book-1",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Historical Fantasy",
+    "extra_genres": [
+      "Faith and Spirituality"
+    ],
+    "tags": [
+      "Biblical World",
+      "Old Testament",
+      "Faith",
+      "Ancient World",
+      "Myth Retelling",
+      "Male Lead"
+    ],
+    "new_tags": [],
+    "content_warnings": [
+      "Religious Content"
+    ],
+    "cover_action": "keep",
+    "cover_file": "",
+    "cover_notes": "The robed observer and red monumental landscape establish the historical-fantasy treatment."
+  },
+  {
+    "slug": "enoch-book-2",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Historical Fantasy",
+    "extra_genres": [
+      "Faith and Spirituality",
+      "Adventure"
+    ],
+    "tags": [
+      "Biblical World",
+      "Old Testament",
+      "Faith",
+      "Ancient World",
+      "Quest",
+      "Epic Scale"
+    ],
+    "new_tags": [],
+    "content_warnings": [
+      "Religious Content"
+    ],
+    "cover_action": "keep",
+    "cover_file": "",
+    "cover_notes": "The red landscape and figure with a luminous object fit the growing mythic pressure."
+  },
+  {
+    "slug": "enoch-book-3",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Historical Fantasy",
+    "extra_genres": [
+      "Faith and Spirituality",
+      "Drama"
+    ],
+    "tags": [
+      "Biblical World",
+      "Old Testament",
+      "Faith",
+      "Community",
+      "Ancient World",
+      "Engineering"
+    ],
+    "new_tags": [],
+    "content_warnings": [
+      "Religious Content"
+    ],
+    "cover_action": "keep",
+    "cover_file": "",
+    "cover_notes": "The walled city gives the building of Zion a distinct, relevant focal point."
+  },
+  {
+    "slug": "the-long-covenant",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Historical Fiction",
+    "extra_genres": [
+      "Drama",
+      "Literary Fiction"
+    ],
+    "tags": [
+      "Marriage and Family",
+      "Faith",
+      "Family Drama",
+      "Multiple Perspectives",
+      "Religious History",
+      "Thought-provoking"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "keep",
+    "cover_file": "",
+    "cover_notes": "The assembled generations and period architecture suit the historical family saga."
+  },
+  {
+    "slug": "modern-great-mystery",
+    "title_ok": false,
+    "title_problem": "Working label or broad concept description.",
+    "new_title": "When the Sun Was Wrong",
+    "title_options": [
+      "Before the First Dynasty",
+      "The Light Beyond the Lens",
+      "The Sun on the Other Side"
+    ],
+    "title_reason": "Lena notices the light change before the camera comes down. The title uses that early anomaly to signal the crossing into ancient Egypt.",
+    "genre": "Historical Fantasy",
+    "extra_genres": [
+      "Portal Fantasy",
+      "Adventure"
+    ],
+    "tags": [
+      "Ancient Egypt",
+      "Ancient World",
+      "Time Travel",
+      "Mythology",
+      "Social Media",
+      "Exploration"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "recreate",
+    "cover_file": "120-modern-great-mystery.png",
+    "cover_notes": "Replacement artwork typeset with the proposed title. Apply the cover with the corresponding title approval."
+  }
+]

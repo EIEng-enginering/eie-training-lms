@@ -32,6 +32,10 @@ export function getPostPurchaseRedirectPath(product: PurchaseRedirectProduct) {
       return product.module?.slug
         ? `/dashboard/modules/${product.module.slug}?purchased=1`
         : "/dashboard/courses?purchased=1";
+    case ProductType.FICTION_BOOK:
+      return "/books/library";
+    case ProductType.FICTION_CREDITS:
+      return "/books/credits";
     case ProductType.BUNDLE:
     case ProductType.SUBSCRIPTION:
     case ProductType.TEAM_LICENCE:

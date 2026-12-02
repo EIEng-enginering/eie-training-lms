@@ -1,0 +1,268 @@
+[
+  {
+    "slug": "saints-book-2",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Non-fiction",
+    "extra_genres": [
+      "History",
+      "Faith and Spirituality"
+    ],
+    "tags": [
+      "Latter-day Saint History",
+      "Religious History",
+      "Faith",
+      "Community",
+      "Survival",
+      "Based on Real Events"
+    ],
+    "new_tags": [],
+    "content_warnings": [
+      "Religious Content"
+    ],
+    "cover_action": "keep",
+    "cover_file": "",
+    "cover_notes": "The map and open volume suit the migration emphasis and distinguish the second jacket."
+  },
+  {
+    "slug": "saints-book-3",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Non-fiction",
+    "extra_genres": [
+      "History",
+      "Faith and Spirituality"
+    ],
+    "tags": [
+      "Latter-day Saint History",
+      "Religious History",
+      "Faith",
+      "Community",
+      "Economics",
+      "Based on Real Events"
+    ],
+    "new_tags": [],
+    "content_warnings": [
+      "Religious Content"
+    ],
+    "cover_action": "keep",
+    "cover_file": "",
+    "cover_notes": "The series treatment is consistent and the institutional setting suits the historical emphasis."
+  },
+  {
+    "slug": "saints-book-4",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Non-fiction",
+    "extra_genres": [
+      "History",
+      "Faith and Spirituality"
+    ],
+    "tags": [
+      "Latter-day Saint History",
+      "Religious History",
+      "Faith",
+      "Community",
+      "Multiple Perspectives",
+      "Based on Real Events"
+    ],
+    "new_tags": [],
+    "content_warnings": [
+      "Religious Content"
+    ],
+    "cover_action": "keep",
+    "cover_file": "",
+    "cover_notes": "The view beyond the window appropriately broadens the geographical scale while keeping the series look."
+  },
+  {
+    "slug": "the-exception-engine",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Science Fantasy",
+    "extra_genres": [
+      "Mystery",
+      "Progression Fantasy"
+    ],
+    "tags": [
+      "Engineering",
+      "Technology and Magic",
+      "Magic System",
+      "Clever Protagonist",
+      "Skill System",
+      "Exploration"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "keep",
+    "cover_file": "",
+    "cover_notes": "The doorway and geometric symbols present a world governed by rules and exceptions."
+  },
+  {
+    "slug": "the-house-of-rain",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Historical Fiction",
+    "extra_genres": [
+      "Faith and Spirituality",
+      "Drama"
+    ],
+    "tags": [
+      "Biblical World",
+      "Old Testament",
+      "Faith",
+      "Family Drama",
+      "Business and Trade",
+      "Ancient World"
+    ],
+    "new_tags": [],
+    "content_warnings": [
+      "Religious Content"
+    ],
+    "cover_action": "keep",
+    "cover_file": "",
+    "cover_notes": "A family within the worked landscape gives the court and worship conflict the right domestic grounding."
+  },
+  {
+    "slug": "the-meridian-vault",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Portal Fantasy",
+    "extra_genres": [
+      "Progression Fantasy",
+      "LitRPG"
+    ],
+    "tags": [
+      "Isekai",
+      "Another World",
+      "Magic System",
+      "Quest",
+      "Exploration",
+      "Level System"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "keep",
+    "cover_file": "",
+    "cover_notes": "Traveller and unfamiliar gateway communicate the portal-adventure setup."
+  },
+  {
+    "slug": "beyond-kolob",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Science Fantasy",
+    "extra_genres": [
+      "Adventure"
+    ],
+    "tags": [
+      "Cosmology",
+      "Exploration",
+      "Ancient World",
+      "Technology and Magic",
+      "Clever Protagonist",
+      "Quest"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "keep",
+    "cover_file": "",
+    "cover_notes": "A figure studying an instrument against a cosmic vista suits the measurement-and-discovery hook."
+  },
+  {
+    "slug": "history-system-chronicles-book-1",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Progression Fantasy",
+    "extra_genres": [
+      "Fantasy",
+      "Adventure"
+    ],
+    "tags": [
+      "Skill System",
+      "Ancient History",
+      "Magic System",
+      "City",
+      "Exploration",
+      "Artifacts"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "keep",
+    "cover_file": "",
+    "cover_notes": "The linked ruins and illuminated passage communicate a living past; the numbered title matches."
+  },
+  {
+    "slug": "history-system-chronicles-book-2",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Progression Fantasy",
+    "extra_genres": [
+      "Fantasy",
+      "Adventure"
+    ],
+    "tags": [
+      "Skill System",
+      "Ancient History",
+      "Magic System",
+      "Exploration",
+      "Artifacts",
+      "Survival"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "keep",
+    "cover_file": "",
+    "cover_notes": "The second scene keeps the green architectural motif while shifting the route and view; title matches."
+  },
+  {
+    "slug": "the-journey-to-kolob",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Science Fantasy",
+    "extra_genres": [
+      "Adventure"
+    ],
+    "tags": [
+      "Exploration",
+      "Another World",
+      "Technology and Magic",
+      "Cosmology",
+      "Hopeful",
+      "Community"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "keep",
+    "cover_file": "",
+    "cover_notes": "The group approaching a luminous gateway supports the hopeful scale of interworld discovery."
+  }
+]

@@ -1,0 +1,269 @@
+[
+  {
+    "slug": "super-ordinary",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Urban Fantasy",
+    "extra_genres": [
+      "Progression Fantasy",
+      "Comedy"
+    ],
+    "tags": [
+      "Superpowers",
+      "City",
+      "Underdog",
+      "Female Lead",
+      "Identity",
+      "Social Commentary"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Set Jane against a city celebrating conspicuously powerful people. Replacement artwork pending."
+  },
+  {
+    "slug": "survival-part-1",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Portal Fantasy",
+    "extra_genres": [
+      "Adventure",
+      "Progression Fantasy"
+    ],
+    "tags": [
+      "Another World",
+      "Survival",
+      "Wilderness",
+      "Exploration",
+      "Underdog",
+      "Male Lead"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Use the injured traveller’s view of unfamiliar terrain, with no graphic injury. Replacement artwork pending."
+  },
+  {
+    "slug": "survival-part-2",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Portal Fantasy",
+    "extra_genres": [
+      "Adventure",
+      "Progression Fantasy"
+    ],
+    "tags": [
+      "Another World",
+      "Survival",
+      "Animal Companion",
+      "Elves",
+      "Wilderness",
+      "Community"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Use Strider alerting the camp at night. Replacement artwork pending."
+  },
+  {
+    "slug": "untitled-t-book",
+    "title_ok": false,
+    "title_problem": "Working label or broad concept description.",
+    "new_title": "The Question Jessie Was Asked",
+    "title_options": [
+      "Jessie at the Gathering",
+      "An Invitation to Explain Herself",
+      "The Private Question in Public"
+    ],
+    "title_reason": "Jessie is pressed to discuss her private life at a social gathering.",
+    "genre": "Contemporary Fiction",
+    "extra_genres": [
+      "Drama"
+    ],
+    "tags": [
+      "Identity",
+      "Social Commentary",
+      "Modern Day",
+      "Female Lead",
+      "Personal Growth",
+      "Thought-provoking"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Show Jessie listening from the edge of a social gathering, giving her viewpoint priority. Replacement artwork pending."
+  },
+  {
+    "slug": "shadows-and-spells-of-the-subura",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Historical Fantasy",
+    "extra_genres": [
+      "Comedy",
+      "Adventure"
+    ],
+    "tags": [
+      "Ancient Rome",
+      "City",
+      "Magic System",
+      "Humorous",
+      "Underdog",
+      "Business and Trade"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Use a busy Subura street and Lucius spotting a practical opportunity. Replacement artwork pending."
+  },
+  {
+    "slug": "rome-funny-series-book-2",
+    "title_ok": false,
+    "title_problem": "Working label or broad concept description.",
+    "new_title": "Spells in the Etruscan Hills",
+    "title_options": [
+      "Lucius Rides Into Etruria",
+      "The Etruscan Ride",
+      "A Plebian’s Ride With Julia"
+    ],
+    "title_reason": "The sequel opens with Lucius demonstrating surprising horsemanship in the Etruscan hills.",
+    "genre": "Historical Fantasy",
+    "extra_genres": [
+      "Comedy",
+      "Adventure"
+    ],
+    "tags": [
+      "Ancient Rome",
+      "Magic System",
+      "Humorous",
+      "Exploration",
+      "Clever Protagonist",
+      "Ancient World"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Show Lucius and Julia riding through the Etruscan hills. Replacement artwork pending."
+  },
+  {
+    "slug": "the-four",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Portal Fantasy",
+    "extra_genres": [
+      "Progression Fantasy",
+      "Adventure"
+    ],
+    "tags": [
+      "Isekai",
+      "Another World",
+      "Second Chances",
+      "Superpowers",
+      "Survival",
+      "Male Lead"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Use the crossing and Jack’s moment of decision without depicting the collision. Replacement artwork pending."
+  },
+  {
+    "slug": "the-four-book-2",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Portal Fantasy",
+    "extra_genres": [
+      "Progression Fantasy",
+      "Adventure"
+    ],
+    "tags": [
+      "Another World",
+      "Superpowers",
+      "Survival",
+      "Friendship",
+      "Wilderness",
+      "Quest"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Show Jack keeping watch at dawn over the shelter. Replacement artwork pending."
+  },
+  {
+    "slug": "civilization-hackers",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Science Fiction",
+    "extra_genres": [
+      "Adventure",
+      "Progression Fantasy"
+    ],
+    "tags": [
+      "Technology",
+      "Engineering",
+      "Exploration",
+      "Artifacts",
+      "Identity",
+      "Thought-provoking"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Show unfamiliar equipment coming to life in the dark. Replacement artwork pending."
+  },
+  {
+    "slug": "the-nanotechnology-mind-saga-book-2",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Space Opera",
+    "extra_genres": [
+      "Military Science Fiction",
+      "Adventure"
+    ],
+    "tags": [
+      "Space",
+      "Technology",
+      "War",
+      "Resistance",
+      "Survival",
+      "Spaceships"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Use an inhabited system under growing pressure from the Usurper. Replacement artwork pending."
+  }
+]

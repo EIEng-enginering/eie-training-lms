@@ -1,0 +1,272 @@
+[
+  {
+    "slug": "beyond-the-neon",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Contemporary Fiction",
+    "extra_genres": [
+      "Drama"
+    ],
+    "tags": [
+      "City",
+      "Modern Day",
+      "Workplace",
+      "Cross-cultural Relationships",
+      "Social Commentary",
+      "Multiple Perspectives"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Frame the Bangkok documentary crew on location with the lives around them given equal visual weight. Replacement artwork pending."
+  },
+  {
+    "slug": "men-aboard-book-2",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Contemporary Fiction",
+    "extra_genres": [
+      "Slice of Life",
+      "Adventure"
+    ],
+    "tags": [
+      "City",
+      "Modern Day",
+      "Exploration",
+      "Cross-cultural Relationships",
+      "Economics",
+      "Male Lead"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Use Jack and his small suitcase outside the Bangkok terminal. Replacement artwork pending."
+  },
+  {
+    "slug": "men-aboard-book-3",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Urban Fantasy",
+    "extra_genres": [
+      "Adventure",
+      "Mystery"
+    ],
+    "tags": [
+      "City",
+      "Quest",
+      "Magic System",
+      "Modern Day",
+      "Suspenseful",
+      "Clever Protagonist"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Use the casino’s mirrored doorway as a distinct threshold into guild business. Replacement artwork pending."
+  },
+  {
+    "slug": "men-aboard-book-4",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Urban Fantasy",
+    "extra_genres": [
+      "Progression Fantasy",
+      "Comedy"
+    ],
+    "tags": [
+      "Mathematics",
+      "Economics",
+      "Modern Day",
+      "Clever Protagonist",
+      "Humorous",
+      "Personal Growth"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Give the ordinary receipt visual prominence and leave any accounting detail unreadable. Replacement artwork pending."
+  },
+  {
+    "slug": "untitled-3",
+    "title_ok": false,
+    "title_problem": "Working label or broad concept description.",
+    "new_title": "The Third Hour at Emergency",
+    "title_options": [
+      "Natalie on the Night Shift",
+      "Before Manhattan Wakes",
+      "The Ward at Three"
+    ],
+    "title_reason": "Natalie’s three-in-the-morning hospital shift anchors the opening in time and work.",
+    "genre": "Contemporary Fiction",
+    "extra_genres": [
+      "Drama",
+      "Thriller"
+    ],
+    "tags": [
+      "Workplace",
+      "City",
+      "Modern Day",
+      "Female Lead",
+      "Survival",
+      "Suspenseful"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Place Natalie in a Manhattan emergency corridor at three in the morning. Replacement artwork pending."
+  },
+  {
+    "slug": "the-heartless-algorithm",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Science Fiction",
+    "extra_genres": [
+      "Romance",
+      "Satire"
+    ],
+    "tags": [
+      "Artificial Intelligence",
+      "Dating and Relationships",
+      "Near Future",
+      "City",
+      "Technology",
+      "Social Commentary"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Show Ethan alone among glowing dating profiles in New Manhattan. Replacement artwork pending."
+  },
+  {
+    "slug": "swm",
+    "title_ok": false,
+    "title_problem": "Working label or broad concept description.",
+    "new_title": "How We Choose Each Other Online",
+    "title_options": [
+      "When Courtship Goes Online",
+      "The New Terms of Meeting",
+      "Considering a Match"
+    ],
+    "title_reason": "The collection examines how tools for meeting and evaluating partners affect relationships.",
+    "genre": "Non-fiction",
+    "extra_genres": [
+      "Politics and Society",
+      "Education and Reference"
+    ],
+    "tags": [
+      "Dating and Relationships",
+      "Psychology",
+      "Social Commentary",
+      "Modern Day",
+      "Technology",
+      "Thought-provoking"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Use a restrained jacket showing how digital interfaces mediate personal encounters. Replacement artwork pending."
+  },
+  {
+    "slug": "mothers",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Historical Fiction",
+    "extra_genres": [
+      "Drama"
+    ],
+    "tags": [
+      "Ancient Rome",
+      "Ancient World",
+      "Marriage and Family",
+      "Faith",
+      "Grief and Loss",
+      "Female Lead"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Show Aurelia approaching the observance of Juno Lucina with quiet attention to her personal stakes. Replacement artwork pending."
+  },
+  {
+    "slug": "murder-mystery",
+    "title_ok": false,
+    "title_problem": "Working label or broad concept description.",
+    "new_title": "A Fault in the Cybernetic City",
+    "title_options": [
+      "The Fatal Malfunction",
+      "Death in the Augmented City",
+      "A Death Without an Error Code"
+    ],
+    "title_reason": "The opening death appears to be a cybernetic malfunction. The title preserves uncertainty about what happened.",
+    "genre": "Mystery",
+    "extra_genres": [
+      "Cyberpunk",
+      "Thriller"
+    ],
+    "tags": [
+      "City",
+      "Near Future",
+      "Technology",
+      "Political Intrigue",
+      "Suspenseful",
+      "Social Commentary"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Use a futuristic interior where a failed cybernetic interface hints at a suspicious death. Replacement artwork pending."
+  },
+  {
+    "slug": "the-all-knowing-being",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Science Fiction",
+    "extra_genres": [
+      "Historical Fiction",
+      "Thriller"
+    ],
+    "tags": [
+      "Alternate History",
+      "Technology",
+      "Identity",
+      "Female Lead",
+      "Thought-provoking",
+      "Suspenseful"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Use Helen and the office news ticker as the focus, with no depiction of the bombing. Replacement artwork pending."
+  }
+]

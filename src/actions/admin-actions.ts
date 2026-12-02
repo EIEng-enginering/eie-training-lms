@@ -742,14 +742,22 @@ export async function approveBankTransferAction(formData: FormData) {
     redirect("/admin/bank-transfers?error=invalid_date");
   }
 
-  const result = await approveBankTransfer({
-    orderId,
-    adminUserId: actor.id,
-    amountReceivedAud: parsedAmountReceived,
-    customerBankReference: customerBankReference || undefined,
-    paymentDate: parsedPaymentDate,
-    adminNote: adminNote || undefined,
-  });
+  let result;
+  try {
+    result = await approveBankTransfer({
+      orderId,
+      adminUserId: actor.id,
+      amountReceivedAud: parsedAmountReceived,
+      customerBankReference: customerBankReference || undefined,
+      paymentDate: parsedPaymentDate,
+      adminNote: adminNote || undefined,
+    });
+  } catch (error) {
+    if (error instanceof Error && error.message === "Fiction transfer amount must match the order total.") {
+      redirect("/admin/bank-transfers?error=fiction_amount");
+    }
+    throw error;
+  }
 
   if (result.transitioned) {
     await recordAudit({

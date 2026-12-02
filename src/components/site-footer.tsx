@@ -7,7 +7,7 @@ export function SiteFooter() {
     <footer className="mt-20 border-t border-white/70 bg-slate-950 text-slate-200">
       <div className="container-shell grid gap-10 py-14 lg:grid-cols-[1.4fr_0.8fr_0.8fr]">
         <div className="space-y-5">
-          <LogoMark className="text-white" />
+          <LogoMark className="text-white" tone="dark" />
           <p className="max-w-xl text-sm leading-7 text-slate-400">
             EIE Training delivers professional process safety engineering training for
             individuals, technical teams, and enterprise licence holders across

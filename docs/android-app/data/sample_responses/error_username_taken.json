@@ -1,0 +1,9 @@
+{
+  "_httpStatus": 409,
+  "error": {
+    "code": "username_taken",
+    "message": "That username is taken.",
+    "retryAfterSeconds": null,
+    "details": null
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "_httpStatus": 403,
+  "error": {
+    "code": "email_not_verified",
+    "message": "Verify your email first.",
+    "retryAfterSeconds": null,
+    "details": null
+  }
+}

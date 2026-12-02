@@ -1,0 +1,262 @@
+[
+  {
+    "slug": "depthsight",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Urban Fantasy",
+    "extra_genres": [
+      "Thriller",
+      "Progression Fantasy"
+    ],
+    "tags": [
+      "City",
+      "Artifacts",
+      "Business and Trade",
+      "Modern Day",
+      "Clever Protagonist",
+      "Suspenseful"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Use the jewellery case secured to Ethan's wrist in a recognisable Bangkok streetscape. Replacement artwork pending."
+  },
+  {
+    "slug": "the-divine-lens-master-of-hidden-treasures",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Urban Fantasy",
+    "extra_genres": [
+      "Progression Fantasy",
+      "Mystery"
+    ],
+    "tags": [
+      "Artifacts",
+      "Business and Trade",
+      "Modern Day",
+      "Clever Protagonist",
+      "Workplace",
+      "Rags to Riches"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Place the damaged bronze qilin at the centre of a busy antiques table. Replacement artwork pending."
+  },
+  {
+    "slug": "the-aetheric-method",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Science Fantasy",
+    "extra_genres": [
+      "Mystery",
+      "Progression Fantasy"
+    ],
+    "tags": [
+      "Engineering",
+      "Technology and Magic",
+      "Workplace",
+      "Mathematical Magic",
+      "Clever Protagonist",
+      "Technology"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Focus on Nathan and a carefully mounted sample behaving impossibly under a laboratory instrument. Replacement artwork pending."
+  },
+  {
+    "slug": "neon-ascendant",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Cyberpunk",
+    "extra_genres": [
+      "Progression Fantasy",
+      "Science Fiction"
+    ],
+    "tags": [
+      "Technology",
+      "Identity",
+      "Second Chances",
+      "City",
+      "Survival",
+      "Dark"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Show Orin confronting his altered reflection in a dim hospital room. Replacement artwork pending."
+  },
+  {
+    "slug": "paths-beyond-the-gate",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Science Fiction",
+    "extra_genres": [
+      "Portal Fantasy",
+      "Adventure"
+    ],
+    "tags": [
+      "Another World",
+      "Engineering",
+      "Exploration",
+      "Technology",
+      "Workplace",
+      "Clever Protagonist"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Frame Nathan repairing life-support equipment with a view of the frontier beyond. Replacement artwork pending."
+  },
+  {
+    "slug": "the-worldscar-archive",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Science Fantasy",
+    "extra_genres": [
+      "Progression Fantasy",
+      "Adventure"
+    ],
+    "tags": [
+      "School",
+      "Engineering",
+      "Training and Mentorship",
+      "Exploration",
+      "Artifacts",
+      "Clever Protagonist"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Use an expeditionary test course with an anomalous support beam at the centre of the lead's attention. Replacement artwork pending."
+  },
+  {
+    "slug": "sovereign-freedom-system",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "LitRPG",
+    "extra_genres": [
+      "Urban Fantasy",
+      "Progression Fantasy"
+    ],
+    "tags": [
+      "Skill System",
+      "Entrepreneurship",
+      "Reincarnation",
+      "Identity",
+      "Wish Fulfilment",
+      "Business and Trade"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Show Shen Yuze waking in a luxurious car with the city changing beyond the glass. Replacement artwork pending."
+  },
+  {
+    "slug": "legacy-ascension-the-attribute-investor",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "LitRPG",
+    "extra_genres": [
+      "Progression Fantasy",
+      "Thriller"
+    ],
+    "tags": [
+      "Skill System",
+      "Economics",
+      "City",
+      "Technology",
+      "Clever Protagonist",
+      "Workplace"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Use Elias in a financial district office noticing one anomalous line in an abstract model. Replacement artwork pending."
+  },
+  {
+    "slug": "the-roads-between-worlds",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Portal Fantasy",
+    "extra_genres": [
+      "Adventure",
+      "Progression Fantasy"
+    ],
+    "tags": [
+      "Another World",
+      "Exploration",
+      "Wilderness",
+      "Friendship",
+      "Survival",
+      "Isekai"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Show a badly equipped hiking group at a path that opens onto unexpected terrain. Replacement artwork pending."
+  },
+  {
+    "slug": "wardens-of-the-broken-veil",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Urban Fantasy",
+    "extra_genres": [
+      "Science Fantasy",
+      "Thriller"
+    ],
+    "tags": [
+      "City",
+      "Engineering",
+      "Technology and Magic",
+      "Magic System",
+      "Workplace",
+      "Suspenseful"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Show the underground containment station with the crowded arena subtly visible above it. Replacement artwork pending."
+  }
+]

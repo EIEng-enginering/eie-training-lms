@@ -1,0 +1,398 @@
+{
+  "continueReading": [
+    {
+      "book": {
+        "slug": "the-lantern-road",
+        "title": "The Lantern Road",
+        "byline": "Maren Finch",
+        "coverUrl": "https://example.org/api/mobile/v1/books/the-lantern-road/cover?v=a1b2c3&w=300",
+        "genre": "Epic Fantasy",
+        "genres": [
+          "Portal Fantasy"
+        ],
+        "tags": [
+          "Found Family",
+          "Quest",
+          "Magic System"
+        ],
+        "status": "ONGOING",
+        "format": {
+          "serial": true,
+          "ebook": false
+        },
+        "series": {
+          "name": "The Lantern Road",
+          "order": 1,
+          "authorId": "cmauthor0001",
+          "slug": "the-lantern-road"
+        },
+        "authorId": "cmauthor0001",
+        "words": 162318,
+        "chapterCount": 38,
+        "rating": {
+          "average": 4.3,
+          "count": 28
+        },
+        "lastChapterAt": "2026-11-28T00:00:00Z",
+        "mature": false,
+        "blurbSnippet": "A lamplighter's apprentice finds a door in a road that does not exist."
+      },
+      "following": true,
+      "saved": false,
+      "progress": {
+        "position": 12,
+        "offset": 380,
+        "updatedAt": "2026-12-01T10:22:00Z"
+      },
+      "unreadChapters": 3,
+      "lastChapterAt": "2026-12-01T00:00:00Z"
+    }
+  ],
+  "newUpdates": [
+    {
+      "slug": "the-lantern-road",
+      "title": "The Lantern Road",
+      "byline": "Maren Finch",
+      "coverUrl": "https://example.org/api/mobile/v1/books/the-lantern-road/cover?v=a1b2c3&w=300",
+      "genre": "Epic Fantasy",
+      "genres": [
+        "Portal Fantasy"
+      ],
+      "tags": [
+        "Found Family",
+        "Quest",
+        "Magic System"
+      ],
+      "status": "ONGOING",
+      "format": {
+        "serial": true,
+        "ebook": false
+      },
+      "series": {
+        "name": "The Lantern Road",
+        "order": 1,
+        "authorId": "cmauthor0001",
+        "slug": "the-lantern-road"
+      },
+      "authorId": "cmauthor0001",
+      "words": 162318,
+      "chapterCount": 38,
+      "rating": {
+        "average": 4.3,
+        "count": 28
+      },
+      "lastChapterAt": "2026-11-28T00:00:00Z",
+      "mature": false,
+      "blurbSnippet": "A lamplighter's apprentice finds a door in a road that does not exist."
+    },
+    {
+      "slug": "salt-and-signal",
+      "title": "Salt and Signal",
+      "byline": "Tobiah Rook",
+      "coverUrl": "https://example.org/api/mobile/v1/books/salt-and-signal/cover?v=a1b2c3&w=300",
+      "genre": "Science Fiction",
+      "genres": [
+        "Thriller"
+      ],
+      "tags": [
+        "Artificial Intelligence",
+        "Near Future",
+        "Suspenseful"
+      ],
+      "status": "COMPLETE",
+      "format": {
+        "serial": true,
+        "ebook": false
+      },
+      "series": null,
+      "authorId": "cmauthor0001",
+      "words": 98450,
+      "chapterCount": 31,
+      "rating": {
+        "average": null,
+        "count": 0
+      },
+      "lastChapterAt": "2026-11-28T00:00:00Z",
+      "mature": false,
+      "blurbSnippet": "A harbour pilot receives a message that nobody on the coast sent."
+    }
+  ],
+  "popular": [
+    {
+      "slug": "the-lantern-road",
+      "title": "The Lantern Road",
+      "byline": "Maren Finch",
+      "coverUrl": "https://example.org/api/mobile/v1/books/the-lantern-road/cover?v=a1b2c3&w=300",
+      "genre": "Epic Fantasy",
+      "genres": [
+        "Portal Fantasy"
+      ],
+      "tags": [
+        "Found Family",
+        "Quest",
+        "Magic System"
+      ],
+      "status": "ONGOING",
+      "format": {
+        "serial": true,
+        "ebook": false
+      },
+      "series": {
+        "name": "The Lantern Road",
+        "order": 1,
+        "authorId": "cmauthor0001",
+        "slug": "the-lantern-road"
+      },
+      "authorId": "cmauthor0001",
+      "words": 162318,
+      "chapterCount": 38,
+      "rating": {
+        "average": 4.3,
+        "count": 28
+      },
+      "lastChapterAt": "2026-11-28T00:00:00Z",
+      "mature": false,
+      "blurbSnippet": "A lamplighter's apprentice finds a door in a road that does not exist."
+    },
+    {
+      "slug": "the-lantern-road-book-2",
+      "title": "The Lantern Road, Book 2",
+      "byline": "Maren Finch",
+      "coverUrl": "https://example.org/api/mobile/v1/books/the-lantern-road-book-2/cover?v=a1b2c3&w=300",
+      "genre": "Epic Fantasy",
+      "genres": [],
+      "tags": [
+        "Found Family",
+        "Court Politics",
+        "War"
+      ],
+      "status": "ONGOING",
+      "format": {
+        "serial": true,
+        "ebook": false
+      },
+      "series": {
+        "name": "The Lantern Road",
+        "order": 2,
+        "authorId": "cmauthor0001",
+        "slug": "the-lantern-road"
+      },
+      "authorId": "cmauthor0001",
+      "words": 183401,
+      "chapterCount": 44,
+      "rating": {
+        "average": 4.1,
+        "count": 17
+      },
+      "lastChapterAt": "2026-11-28T00:00:00Z",
+      "mature": false,
+      "blurbSnippet": "The road leads north to a court that wants the lamplighter's secret."
+    },
+    {
+      "slug": "salt-and-signal",
+      "title": "Salt and Signal",
+      "byline": "Tobiah Rook",
+      "coverUrl": "https://example.org/api/mobile/v1/books/salt-and-signal/cover?v=a1b2c3&w=300",
+      "genre": "Science Fiction",
+      "genres": [
+        "Thriller"
+      ],
+      "tags": [
+        "Artificial Intelligence",
+        "Near Future",
+        "Suspenseful"
+      ],
+      "status": "COMPLETE",
+      "format": {
+        "serial": true,
+        "ebook": false
+      },
+      "series": null,
+      "authorId": "cmauthor0001",
+      "words": 98450,
+      "chapterCount": 31,
+      "rating": {
+        "average": null,
+        "count": 0
+      },
+      "lastChapterAt": "2026-11-28T00:00:00Z",
+      "mature": false,
+      "blurbSnippet": "A harbour pilot receives a message that nobody on the coast sent."
+    },
+    {
+      "slug": "a-field-guide-to-quiet",
+      "title": "A Field Guide to Quiet",
+      "byline": "Ottilie Alderidge",
+      "coverUrl": "https://example.org/api/mobile/v1/books/a-field-guide-to-quiet/cover?v=a1b2c3&w=300",
+      "genre": "Non-fiction",
+      "genres": [
+        "Self-Help and Personal Growth"
+      ],
+      "tags": [
+        "Personal Growth",
+        "Philosophy of Science"
+      ],
+      "status": "COMPLETE",
+      "format": {
+        "serial": false,
+        "ebook": true
+      },
+      "series": null,
+      "authorId": "cmauthor0001",
+      "words": 41200,
+      "chapterCount": 14,
+      "rating": {
+        "average": 4.6,
+        "count": 9
+      },
+      "lastChapterAt": "2026-11-28T00:00:00Z",
+      "mature": false,
+      "blurbSnippet": "Short essays on noticing the world without hurrying it."
+    }
+  ],
+  "newReleases": [
+    {
+      "slug": "salt-and-signal",
+      "title": "Salt and Signal",
+      "byline": "Tobiah Rook",
+      "coverUrl": "https://example.org/api/mobile/v1/books/salt-and-signal/cover?v=a1b2c3&w=300",
+      "genre": "Science Fiction",
+      "genres": [
+        "Thriller"
+      ],
+      "tags": [
+        "Artificial Intelligence",
+        "Near Future",
+        "Suspenseful"
+      ],
+      "status": "COMPLETE",
+      "format": {
+        "serial": true,
+        "ebook": false
+      },
+      "series": null,
+      "authorId": "cmauthor0001",
+      "words": 98450,
+      "chapterCount": 31,
+      "rating": {
+        "average": null,
+        "count": 0
+      },
+      "lastChapterAt": "2026-11-28T00:00:00Z",
+      "mature": false,
+      "blurbSnippet": "A harbour pilot receives a message that nobody on the coast sent."
+    },
+    {
+      "slug": "a-field-guide-to-quiet",
+      "title": "A Field Guide to Quiet",
+      "byline": "Ottilie Alderidge",
+      "coverUrl": "https://example.org/api/mobile/v1/books/a-field-guide-to-quiet/cover?v=a1b2c3&w=300",
+      "genre": "Non-fiction",
+      "genres": [
+        "Self-Help and Personal Growth"
+      ],
+      "tags": [
+        "Personal Growth",
+        "Philosophy of Science"
+      ],
+      "status": "COMPLETE",
+      "format": {
+        "serial": false,
+        "ebook": true
+      },
+      "series": null,
+      "authorId": "cmauthor0001",
+      "words": 41200,
+      "chapterCount": 14,
+      "rating": {
+        "average": 4.6,
+        "count": 9
+      },
+      "lastChapterAt": "2026-11-28T00:00:00Z",
+      "mature": false,
+      "blurbSnippet": "Short essays on noticing the world without hurrying it."
+    }
+  ],
+  "topRated": [
+    {
+      "slug": "a-field-guide-to-quiet",
+      "title": "A Field Guide to Quiet",
+      "byline": "Ottilie Alderidge",
+      "coverUrl": "https://example.org/api/mobile/v1/books/a-field-guide-to-quiet/cover?v=a1b2c3&w=300",
+      "genre": "Non-fiction",
+      "genres": [
+        "Self-Help and Personal Growth"
+      ],
+      "tags": [
+        "Personal Growth",
+        "Philosophy of Science"
+      ],
+      "status": "COMPLETE",
+      "format": {
+        "serial": false,
+        "ebook": true
+      },
+      "series": null,
+      "authorId": "cmauthor0001",
+      "words": 41200,
+      "chapterCount": 14,
+      "rating": {
+        "average": 4.6,
+        "count": 9
+      },
+      "lastChapterAt": "2026-11-28T00:00:00Z",
+      "mature": false,
+      "blurbSnippet": "Short essays on noticing the world without hurrying it."
+    },
+    {
+      "slug": "the-lantern-road",
+      "title": "The Lantern Road",
+      "byline": "Maren Finch",
+      "coverUrl": "https://example.org/api/mobile/v1/books/the-lantern-road/cover?v=a1b2c3&w=300",
+      "genre": "Epic Fantasy",
+      "genres": [
+        "Portal Fantasy"
+      ],
+      "tags": [
+        "Found Family",
+        "Quest",
+        "Magic System"
+      ],
+      "status": "ONGOING",
+      "format": {
+        "serial": true,
+        "ebook": false
+      },
+      "series": {
+        "name": "The Lantern Road",
+        "order": 1,
+        "authorId": "cmauthor0001",
+        "slug": "the-lantern-road"
+      },
+      "authorId": "cmauthor0001",
+      "words": 162318,
+      "chapterCount": 38,
+      "rating": {
+        "average": 4.3,
+        "count": 28
+      },
+      "lastChapterAt": "2026-11-28T00:00:00Z",
+      "mature": false,
+      "blurbSnippet": "A lamplighter's apprentice finds a door in a road that does not exist."
+    }
+  ],
+  "genres": [
+    {
+      "name": "Fantasy",
+      "count": 157
+    },
+    {
+      "name": "LitRPG",
+      "count": 112
+    },
+    {
+      "name": "Non-fiction",
+      "count": 85
+    }
+  ]
+}

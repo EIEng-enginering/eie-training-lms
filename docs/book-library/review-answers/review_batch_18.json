@@ -1,0 +1,262 @@
+[
+  {
+    "slug": "drone-shadow-protocol",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Thriller",
+    "extra_genres": [
+      "Science Fiction",
+      "Mystery"
+    ],
+    "tags": [
+      "Near Future",
+      "City",
+      "Technology",
+      "Survival",
+      "Suspenseful",
+      "Military History"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "171-drone-shadow-protocol.png",
+    "cover_notes": "Use a lone figure watching an unsettling drone silhouette over a connected city at night."
+  },
+  {
+    "slug": "murder-in-babylons-holy-city",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Mystery",
+    "extra_genres": [
+      "Historical Fiction",
+      "Thriller"
+    ],
+    "tags": [
+      "Ancient World",
+      "Ancient History",
+      "Court Politics",
+      "Gods and Religion",
+      "Political Intrigue",
+      "Suspenseful"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "172-murder-in-babylons-holy-city.png",
+    "cover_notes": "Focus on the fallen golden cup at the Babylonian temple on festival day."
+  },
+  {
+    "slug": "shadows-in-the-pharaohs-court",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Historical Fiction",
+    "extra_genres": [
+      "Mystery",
+      "Thriller"
+    ],
+    "tags": [
+      "Ancient Egypt",
+      "Ancient World",
+      "Diplomacy",
+      "Political Intrigue",
+      "Court Politics",
+      "Suspenseful"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "173-shadows-in-the-pharaohs-court.png",
+    "cover_notes": "Use a royal summons and an Egyptian court corridor to frame the diplomatic mystery."
+  },
+  {
+    "slug": "the-rune-scribe",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Historical Fantasy",
+    "extra_genres": [
+      "Progression Fantasy",
+      "LitRPG"
+    ],
+    "tags": [
+      "Ancient World",
+      "Ancient History",
+      "Rune Magic",
+      "Artifacts",
+      "Magic System",
+      "Training and Mentorship"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "174-the-rune-scribe.png",
+    "cover_notes": "The apprentice's ring seal and a responding tablet should form the focal point."
+  },
+  {
+    "slug": "hero-of-the-reverse-world",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Progression Fantasy",
+    "extra_genres": [
+      "Portal Fantasy",
+      "Romance"
+    ],
+    "tags": [
+      "Isekai",
+      "Male Rarity",
+      "Superpowers",
+      "Monsters",
+      "City",
+      "Dating and Relationships"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "175-hero-of-the-reverse-world.png",
+    "cover_notes": "Show a lone arrival outside the walls of Aegis City with danger beyond."
+  },
+  {
+    "slug": "city-of-blackmail",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Progression Fantasy",
+    "extra_genres": [
+      "Fantasy",
+      "Romance"
+    ],
+    "tags": [
+      "Superpowers",
+      "Male Rarity",
+      "City",
+      "Political Intrigue",
+      "Dating and Relationships",
+      "Quest"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "176-city-of-blackmail.png",
+    "cover_notes": "Show two travellers approaching glittering Cyralis with threatening figures in the depth of the image."
+  },
+  {
+    "slug": "hero-of-the-reverse-world-book-3",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Progression Fantasy",
+    "extra_genres": [
+      "Fantasy",
+      "Adventure"
+    ],
+    "tags": [
+      "Superpowers",
+      "Monsters",
+      "Diplomacy",
+      "Community",
+      "Exploration",
+      "Political Intrigue"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "177-hero-of-the-reverse-world-book-3.png",
+    "cover_notes": "Frame the two travellers among routes joining distant protected city-states."
+  },
+  {
+    "slug": "hero-of-the-reverse-world-book-4",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Progression Fantasy",
+    "extra_genres": [
+      "Fantasy",
+      "Romance"
+    ],
+    "tags": [
+      "Superpowers",
+      "City",
+      "Community",
+      "Dating and Relationships",
+      "Political Intrigue",
+      "Personal Growth"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "178-hero-of-the-reverse-world-book-4.png",
+    "cover_notes": "Use the rebuilt city gate and a carriage bearing the returning pair through scattered petals."
+  },
+  {
+    "slug": "judge-fortune-and-the-slag-heap",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Urban Fantasy",
+    "extra_genres": [
+      "Mystery",
+      "Progression Fantasy"
+    ],
+    "tags": [
+      "City",
+      "Technology and Magic",
+      "Clever Protagonist",
+      "Monsters",
+      "Social Commentary",
+      "Suspenseful"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "179-judge-fortune-and-the-slag-heap.png",
+    "cover_notes": "Put the composed street judge against a crowded industrial megacity with a restrained magical accent."
+  },
+  {
+    "slug": "the-sundergate-exile",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Epic Fantasy",
+    "extra_genres": [
+      "Adventure",
+      "Progression Fantasy"
+    ],
+    "tags": [
+      "Kingdom",
+      "Rune Magic",
+      "Court Politics",
+      "Political Intrigue",
+      "Magic System",
+      "Coming of Age"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "180-the-sundergate-exile.png",
+    "cover_notes": "Show High Solaar Keep in a storm with the sovereign and illuminated stonework as the focus."
+  }
+]

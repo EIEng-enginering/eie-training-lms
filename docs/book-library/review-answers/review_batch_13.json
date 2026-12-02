@@ -1,0 +1,261 @@
+[
+  {
+    "slug": "the-temple-of-memory",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Historical Fiction",
+    "extra_genres": [
+      "Literary Fiction",
+      "Mystery"
+    ],
+    "tags": [
+      "Ancient History",
+      "Engineering",
+      "Multiple Perspectives",
+      "Identity",
+      "Thought-provoking",
+      "Exploration"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "keep",
+    "cover_file": "",
+    "cover_notes": "The act of examining a monumental space suits a story about reading material traces."
+  },
+  {
+    "slug": "the-ancient-way-back-book-4",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Historical Fiction",
+    "extra_genres": [
+      "Literary Fiction"
+    ],
+    "tags": [
+      "Community",
+      "Multiple Perspectives",
+      "City",
+      "Ancient History",
+      "Social Commentary",
+      "Thought-provoking"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "keep",
+    "cover_file": "",
+    "cover_notes": "The repurposable monumental setting suits a novel interested in how people inhabit public structures."
+  },
+  {
+    "slug": "the-ancient-way-back-book-5",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Historical Fiction",
+    "extra_genres": [
+      "Literary Fiction"
+    ],
+    "tags": [
+      "Ancient History",
+      "Multiple Perspectives",
+      "Thought-provoking",
+      "Exploration",
+      "Identity",
+      "Social Commentary"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "keep",
+    "cover_file": "",
+    "cover_notes": "The architectural threshold keeps series continuity while giving the final volume a different scene."
+  },
+  {
+    "slug": "apocryphon-of-ezekiel",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Historical Fantasy",
+    "extra_genres": [
+      "Faith and Spirituality",
+      "Historical Fiction"
+    ],
+    "tags": [
+      "Biblical World",
+      "Old Testament",
+      "Ancient World",
+      "Faith",
+      "Myth Retelling"
+    ],
+    "new_tags": [],
+    "content_warnings": [
+      "Religious Content"
+    ],
+    "cover_action": "keep",
+    "cover_file": "",
+    "cover_notes": "The figure overlooking Jerusalem and the luminous sky capture the local and visionary scales."
+  },
+  {
+    "slug": "the-unusual-man",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Science Fantasy",
+    "extra_genres": [
+      "Slice of Life",
+      "Mystery"
+    ],
+    "tags": [
+      "Identity",
+      "Second Chances",
+      "Personal Growth",
+      "Thought-provoking",
+      "Exploration",
+      "Male Lead"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "keep",
+    "cover_file": "",
+    "cover_notes": "The unfamiliar domestic space and view beyond it fit the shift in everyday circumstances."
+  },
+  {
+    "slug": "the-tribes-beyond-the-river",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Historical Fiction",
+    "extra_genres": [
+      "Drama"
+    ],
+    "tags": [
+      "Biblical World",
+      "Ancient World",
+      "Community",
+      "Survival",
+      "Old Testament",
+      "Family Drama"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "keep",
+    "cover_file": "",
+    "cover_notes": "The travelling households and fertile landscape make the story’s concern with people and provision visible."
+  },
+  {
+    "slug": "the-unbound-summoner",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Fantasy",
+    "extra_genres": [
+      "Adventure",
+      "Progression Fantasy"
+    ],
+    "tags": [
+      "Summoning",
+      "Magic System",
+      "Quest",
+      "Male Lead",
+      "Exploration",
+      "Personal Growth"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "keep",
+    "cover_file": "",
+    "cover_notes": "The summoned forms communicate both the power and the uneasy scale of using it."
+  },
+  {
+    "slug": "the-architecture-of-progress",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Science Fiction",
+    "extra_genres": [
+      "Drama"
+    ],
+    "tags": [
+      "Near Future",
+      "Artificial Intelligence",
+      "Political Intrigue",
+      "Economics",
+      "Technology",
+      "Social Commentary"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "keep",
+    "cover_file": "",
+    "cover_notes": "The civic quarter and people looking into it place institutions at the centre of the image."
+  },
+  {
+    "slug": "into-the-ether",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Fantasy",
+    "extra_genres": [
+      "Adventure",
+      "Progression Fantasy"
+    ],
+    "tags": [
+      "Magical Engineering",
+      "Crafting",
+      "Technology and Magic",
+      "Engineer",
+      "Magic System",
+      "Exploration"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "keep",
+    "cover_file": "",
+    "cover_notes": "The illuminated apparatus makes magical experimentation visible and genre legible."
+  },
+  {
+    "slug": "saints-book-1",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Non-fiction",
+    "extra_genres": [
+      "History",
+      "Faith and Spirituality"
+    ],
+    "tags": [
+      "Latter-day Saint History",
+      "Religious History",
+      "Faith",
+      "Marriage and Family",
+      "Based on Real Events",
+      "Educational"
+    ],
+    "new_tags": [],
+    "content_warnings": [
+      "Religious Content"
+    ],
+    "cover_action": "keep",
+    "cover_file": "",
+    "cover_notes": "An open book in the restrained blue series design fits a respectful historical adaptation."
+  }
+]

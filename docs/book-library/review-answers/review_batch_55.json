@@ -1,0 +1,281 @@
+[
+  {
+    "slug": "usaid",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Non-fiction",
+    "extra_genres": [
+      "Politics and Society",
+      "History"
+    ],
+    "tags": [
+      "American Politics",
+      "Diplomacy",
+      "Modern Day",
+      "Social Commentary",
+      "Educational",
+      "Community"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Use a restrained visual of humanitarian freight and international logistics. Replacement artwork pending."
+  },
+  {
+    "slug": "gaming-dd",
+    "title_ok": false,
+    "title_problem": "Working label or broad concept description.",
+    "new_title": "From Dating Profile to First Meeting",
+    "title_options": [
+      "A Practical Guide to Online Dating",
+      "Choosing a Match Online",
+      "After the First Message"
+    ],
+    "title_reason": "The collection follows the practical steps from writing a profile to meeting someone.",
+    "genre": "Non-fiction",
+    "extra_genres": [
+      "Self-Help and Personal Growth",
+      "Education and Reference"
+    ],
+    "tags": [
+      "Dating and Relationships",
+      "Modern Day",
+      "Technology",
+      "Psychology",
+      "Personal Growth",
+      "Educational"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Use a contemporary dating conversation with no identifiable interface branding. Replacement artwork pending."
+  },
+  {
+    "slug": "temple-and-the-cosmos",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Non-fiction",
+    "extra_genres": [
+      "Faith and Spirituality",
+      "History"
+    ],
+    "tags": [
+      "Faith",
+      "Religious History",
+      "Gods and Religion",
+      "Ancient World",
+      "Cosmology",
+      "Thought-provoking"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Use architectural forms aligned with a quiet night sky. Replacement artwork pending."
+  },
+  {
+    "slug": "untitled-sci-book-4-rev-a-docx",
+    "title_ok": false,
+    "title_problem": "Working label or broad concept description.",
+    "new_title": "Winter at the Chicago Programme",
+    "title_options": [
+      "The Window in the Chicago Winter",
+      "Counting the Light in Chicago",
+      "A Programme in Winter"
+    ],
+    "title_reason": "The opening places the young man at a programme window measuring winter light and cold.",
+    "genre": "Science Fiction",
+    "extra_genres": [
+      "Drama",
+      "Progression Fantasy"
+    ],
+    "tags": [
+      "City",
+      "Near Future",
+      "Personal Growth",
+      "Identity",
+      "Psychology",
+      "Coming of Age"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Use the youth at the programme window and a quiet Chicago winter street. Replacement artwork pending."
+  },
+  {
+    "slug": "chronarchy",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Science Fantasy",
+    "extra_genres": [
+      "Thriller",
+      "Adventure"
+    ],
+    "tags": [
+      "Time Travel",
+      "City",
+      "Modern Day",
+      "Survival",
+      "Workplace",
+      "Suspenseful"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Show the paramedic against one arrested instant in a moving city. Replacement artwork pending."
+  },
+  {
+    "slug": "combined",
+    "title_ok": false,
+    "title_problem": "Working label or broad concept description.",
+    "new_title": "The Tram Keeps Time",
+    "title_options": [
+      "A City Moving Together",
+      "The Bend in the Morning Rhythm",
+      "The City in Step"
+    ],
+    "title_reason": "Passengers moving in unison on a turning tram give the opening its unusual rhythm.",
+    "genre": "Science Fantasy",
+    "extra_genres": [
+      "Mystery",
+      "Progression Fantasy"
+    ],
+    "tags": [
+      "City",
+      "Modern Day",
+      "Technology and Magic",
+      "Identity",
+      "Exploration",
+      "Thought-provoking"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Show an ordinary tram turning as movement around it becomes improbably synchronised. Replacement artwork pending."
+  },
+  {
+    "slug": "dimensional",
+    "title_ok": false,
+    "title_problem": "Working label or broad concept description.",
+    "new_title": "Across Alta Ridge Blindfolded",
+    "title_options": [
+      "Jax Crosses the Courtyard",
+      "Maya Measures the Crossing",
+      "The Orientation Week Experiment"
+    ],
+    "title_reason": "The opening pairs Jax’s blindfolded crossing with Maya measuring his progress.",
+    "genre": "Science Fantasy",
+    "extra_genres": [
+      "Progression Fantasy",
+      "Adventure"
+    ],
+    "tags": [
+      "School",
+      "Mathematics",
+      "Technology and Magic",
+      "Personal Growth",
+      "Friendship",
+      "Clever Protagonist"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Use blindfolded Jax and Maya’s measuring device in the courtyard. Replacement artwork pending."
+  },
+  {
+    "slug": "space-and-dimensions",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Non-fiction",
+    "extra_genres": [
+      "Science and Technology",
+      "Education and Reference"
+    ],
+    "tags": [
+      "Mathematics",
+      "Relativity",
+      "Popular Science",
+      "Educational",
+      "Thought-provoking"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Use elementary geometry expanding from point to line to space as a decorative motif. Replacement artwork pending."
+  },
+  {
+    "slug": "space",
+    "title_ok": false,
+    "title_problem": "Working label or broad concept description.",
+    "new_title": "Under the Chicago Elevated",
+    "title_options": [
+      "Rain Beneath the Elevated",
+      "Jax at the Railway Awning",
+      "The Crowd Below the Tracks"
+    ],
+    "title_reason": "The opening places Jax beneath the elevated railway, reading the crowd in the rain.",
+    "genre": "Science Fantasy",
+    "extra_genres": [
+      "Progression Fantasy",
+      "Adventure"
+    ],
+    "tags": [
+      "City",
+      "Modern Day",
+      "Technology and Magic",
+      "Clever Protagonist",
+      "Exploration",
+      "Survival"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Frame Jax beneath a rain-lit Chicago railway awning. Replacement artwork pending."
+  },
+  {
+    "slug": "a-moment-in-time",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Non-fiction",
+    "extra_genres": [
+      "Science and Technology",
+      "Philosophy"
+    ],
+    "tags": [
+      "Psychology",
+      "Neuroscience",
+      "Relativity",
+      "Thought-provoking",
+      "Popular Science",
+      "Educational"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Use contrasting rhythms of lived time in one sober composition. Replacement artwork pending."
+  }
+]

@@ -1,0 +1,261 @@
+[
+  {
+    "slug": "elias-rourke",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Fantasy",
+    "extra_genres": [
+      "Faith and Spirituality"
+    ],
+    "tags": [
+      "Second Chances",
+      "Identity",
+      "Exploration",
+      "Hopeful",
+      "Male Lead",
+      "Thought-provoking"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "keep",
+    "cover_file": "",
+    "cover_notes": "The lantern at the threshold reflects a quiet awakening and invitation to discovery."
+  },
+  {
+    "slug": "serah",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Fantasy",
+    "extra_genres": [
+      "Faith and Spirituality"
+    ],
+    "tags": [
+      "Another World",
+      "Exploration",
+      "Family Drama",
+      "Female Lead",
+      "Thought-provoking",
+      "Hopeful"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "keep",
+    "cover_file": "",
+    "cover_notes": "The lone woman before a vast landscape gives Serah’s viewpoint a distinct focal image."
+  },
+  {
+    "slug": "jesus-christ",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Historical Fiction",
+    "extra_genres": [
+      "Faith and Spirituality"
+    ],
+    "tags": [
+      "Biblical World",
+      "Faith",
+      "Ancient World",
+      "Religious History",
+      "Retelling",
+      "Multiple Perspectives"
+    ],
+    "new_tags": [],
+    "content_warnings": [
+      "Religious Content"
+    ],
+    "cover_action": "keep",
+    "cover_file": "",
+    "cover_notes": "The outdoor gathering provides a respectful and relevant biblical narrative scene."
+  },
+  {
+    "slug": "the-probability-of-everything",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Science Fiction",
+    "extra_genres": [
+      "Adventure",
+      "Comedy"
+    ],
+    "tags": [
+      "Space",
+      "Technology",
+      "Exploration",
+      "Humorous",
+      "Clever Protagonist",
+      "Wish Fulfilment"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "keep",
+    "cover_file": "",
+    "cover_notes": "The orbital scene and playful sense of discovery fit Oliver’s speculative premise."
+  },
+  {
+    "slug": "the-infinite-skill-archive",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "LitRPG",
+    "extra_genres": [
+      "Progression Fantasy"
+    ],
+    "tags": [
+      "Skill System",
+      "Level System",
+      "Clever Protagonist",
+      "Magic System",
+      "City",
+      "Personal Growth"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "keep",
+    "cover_file": "",
+    "cover_notes": "The assessment-like gateways signal a system of measured abilities and choices."
+  },
+  {
+    "slug": "the-atlas-of-impossible-things",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Science Fantasy",
+    "extra_genres": [
+      "Mystery",
+      "Progression Fantasy"
+    ],
+    "tags": [
+      "Technology and Magic",
+      "Engineering",
+      "Clever Protagonist",
+      "Skill System",
+      "Exploration",
+      "Identity"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "keep",
+    "cover_file": "",
+    "cover_notes": "The figure confronting impossible geometry gives the mystery an appropriate speculative signal."
+  },
+  {
+    "slug": "the-burden-of-being-invincible",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Comedy",
+    "extra_genres": [
+      "Fantasy",
+      "Slice of Life"
+    ],
+    "tags": [
+      "Overpowered Protagonist",
+      "Community",
+      "Humorous",
+      "Hopeful",
+      "Workplace",
+      "Social Commentary"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "keep",
+    "cover_file": "",
+    "cover_notes": "A communal meeting and bright settlement convey ordinary bureaucracy and an affectionate tone."
+  },
+  {
+    "slug": "experience-is-taxable",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "LitRPG",
+    "extra_genres": [
+      "Urban Fantasy",
+      "Comedy"
+    ],
+    "tags": [
+      "School",
+      "Workplace",
+      "Level System",
+      "Humorous",
+      "Clever Protagonist",
+      "Dating and Relationships"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "keep",
+    "cover_file": "",
+    "cover_notes": "The student and game-like screens express both campus life and system bureaucracy."
+  },
+  {
+    "slug": "the-unreasonable-physics-of-oblivion",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Comedy",
+    "extra_genres": [
+      "Science Fantasy",
+      "Fantasy"
+    ],
+    "tags": [
+      "Dragons",
+      "Cosmology",
+      "Humorous",
+      "Technology and Magic",
+      "Thought-provoking"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "keep",
+    "cover_file": "",
+    "cover_notes": "The dragon and elaborate meal sell the central comic collision at a glance."
+  },
+  {
+    "slug": "lds-old-testament-book-1",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Non-fiction",
+    "extra_genres": [
+      "History",
+      "Faith and Spirituality"
+    ],
+    "tags": [
+      "Old Testament",
+      "Biblical History",
+      "Latter-day Saint Scripture",
+      "Faith",
+      "Ancient World",
+      "Educational"
+    ],
+    "new_tags": [],
+    "content_warnings": [
+      "Religious Content"
+    ],
+    "cover_action": "keep",
+    "cover_file": "",
+    "cover_notes": "The old written volume and controlled light suit the opening scriptural survey."
+  }
+]

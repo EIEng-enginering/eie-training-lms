@@ -1,0 +1,9 @@
+{
+  "_httpStatus": 503,
+  "error": {
+    "code": "maintenance",
+    "message": "Being updated.",
+    "retryAfterSeconds": null,
+    "details": null
+  }
+}

@@ -5,9 +5,11 @@ import { cn } from "@/lib/utils";
 type LogoMarkProps = {
   className?: string;
   compact?: boolean;
+  /** Use "dark" on dark backgrounds so the subtitle keeps a 4.5:1 contrast ratio. */
+  tone?: "light" | "dark";
 };
 
-export function LogoMark({ className, compact = false }: LogoMarkProps) {
+export function LogoMark({ className, compact = false, tone = "light" }: LogoMarkProps) {
   return (
     <Link href="/" className={cn("flex items-center gap-3", className)}>
       <Image
@@ -22,7 +24,7 @@ export function LogoMark({ className, compact = false }: LogoMarkProps) {
           EIE TRAINING
         </p>
         {!compact ? (
-          <p className="text-sm font-medium text-slate-500">
+          <p className={cn("text-sm font-medium", tone === "dark" ? "text-slate-300" : "text-slate-500")}>
             Enhance Integration Engineering Pty Ltd
           </p>
         ) : null}

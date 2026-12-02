@@ -1,0 +1,262 @@
+[
+  {
+    "slug": "the-time-horizon",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Science Fiction",
+    "extra_genres": [
+      "Space Opera",
+      "Drama"
+    ],
+    "tags": [
+      "Far Future",
+      "Technology",
+      "Community",
+      "Identity",
+      "Thought-provoking",
+      "Space"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "251-the-time-horizon.png",
+    "cover_notes": "Show Asya on a performance stage within a civilisation built across a star system, with the architecture kept secondary to her."
+  },
+  {
+    "slug": "the-threshold-ascending",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Science Fiction",
+    "extra_genres": [
+      "Space Opera",
+      "Slice of Life"
+    ],
+    "tags": [
+      "Space",
+      "Engineering",
+      "Technology",
+      "Community",
+      "Climate and Environment",
+      "Thought-provoking"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "252-the-threshold-ascending.png",
+    "cover_notes": "Put Asya under the station's artificial canopy with trees and varied habitats visible behind her."
+  },
+  {
+    "slug": "the-measure-of-ordinary",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Science Fiction",
+    "extra_genres": [
+      "Slice of Life",
+      "Drama"
+    ],
+    "tags": [
+      "Space",
+      "Technology",
+      "Personal Growth",
+      "Identity",
+      "Community",
+      "Thought-provoking"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "253-the-measure-of-ordinary.png",
+    "cover_notes": "Make an ordinary lived-in space the focus, with the extraordinary Threshold visible quietly beyond it."
+  },
+  {
+    "slug": "the-long-watch",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Science Fiction",
+    "extra_genres": [
+      "Slice of Life",
+      "Drama"
+    ],
+    "tags": [
+      "City",
+      "Community",
+      "Personal Growth",
+      "Identity",
+      "Technology",
+      "Thought-provoking"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "254-the-long-watch.png",
+    "cover_notes": "Use spring light in Iridis and a quiet apartment window rather than a spectacular space vista."
+  },
+  {
+    "slug": "high-functioning",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Science Fiction",
+    "extra_genres": [
+      "Drama",
+      "Thriller"
+    ],
+    "tags": [
+      "Near Future",
+      "Technology",
+      "War",
+      "Engineering",
+      "Social Commentary",
+      "Thought-provoking"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "255-high-functioning.png",
+    "cover_notes": "Use Harrington in a rainy Cambridge office with scattered research papers and a restrained mood."
+  },
+  {
+    "slug": "her-most-difficult-acquisition",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Fantasy",
+    "extra_genres": [
+      "Romance",
+      "Drama"
+    ],
+    "tags": [
+      "Female Lead",
+      "Business and Trade",
+      "Magical Engineering",
+      "Workplace",
+      "Political Intrigue",
+      "Suspenseful"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "256-her-most-difficult-acquisition.png",
+    "cover_notes": "Show Veyra overseeing the protected route, with damage and dwindling time suggested through the environment."
+  },
+  {
+    "slug": "stillhold",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Urban Fantasy",
+    "extra_genres": [
+      "Mystery",
+      "Progression Fantasy"
+    ],
+    "tags": [
+      "Engineering",
+      "Workplace",
+      "Technology and Magic",
+      "Clever Protagonist",
+      "Modern Day",
+      "Magic System"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "257-stillhold.png",
+    "cover_notes": "Open on Rowan beside the stuck loading-bay door, with one improbable detail around the control box."
+  },
+  {
+    "slug": "underworld-husband",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Urban Fantasy",
+    "extra_genres": [
+      "Portal Fantasy",
+      "Romance"
+    ],
+    "tags": [
+      "Technology and Magic",
+      "Engineer",
+      "Magical Engineering",
+      "Identity",
+      "Another World",
+      "Suspenseful"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "258-underworld-husband.png",
+    "cover_notes": "Use Riven studying the anomalous portal resonance inside a secured facility."
+  },
+  {
+    "slug": "one-man-one-hundred-lies",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Thriller",
+    "extra_genres": [
+      "Drama",
+      "Mystery"
+    ],
+    "tags": [
+      "Heist",
+      "Anti-Hero",
+      "Clever Protagonist",
+      "Identity",
+      "City",
+      "Suspenseful"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "259-one-man-one-hundred-lies.png",
+    "cover_notes": "Use Cassian in a luxury auction room with a reflected image that subtly hints at his assumed identity."
+  },
+  {
+    "slug": "the-least-protected-man-in-the-city",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Fantasy",
+    "extra_genres": [
+      "Romantic Comedy",
+      "Slice of Life"
+    ],
+    "tags": [
+      "Male Rarity",
+      "Royalty",
+      "Social Commentary",
+      "Humorous",
+      "Dating and Relationships",
+      "Coming of Age"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "260-the-least-protected-man-in-the-city.png",
+    "cover_notes": "Use a richly appointed birthday morning with Evren caught between the clock, schedule and household ceremony."
+  }
+]

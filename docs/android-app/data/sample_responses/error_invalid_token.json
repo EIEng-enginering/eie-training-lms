@@ -1,0 +1,9 @@
+{
+  "_httpStatus": 400,
+  "error": {
+    "code": "invalid_token",
+    "message": "This link has expired.",
+    "retryAfterSeconds": null,
+    "details": null
+  }
+}

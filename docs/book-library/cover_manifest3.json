@@ -1,0 +1,1923 @@
+[
+ {
+  "id": "346",
+  "batch": 1,
+  "slug": "adventure",
+  "file_name": "346-adventure.png",
+  "title": "Adventure",
+  "series": null,
+  "volume": null,
+  "byline": "Yarrow Bellamy",
+  "genre": "Science Fiction",
+  "tags": [
+   "Science Fiction"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "Kai wiped the sweat from his brow as he stepped out into the late afternoon sun, scanning the horizon of the arid plain beyond his village. The sky was a brilliant expanse of blue interrupted only by the silhouettes of distant ruined skyscrapers on the horizon and the slow-turning blades of a homema",
+  "palette": "indigo and coral",
+  "visual_direction": "a striking science-fiction scene: starfield, megastructure or vast habitat, cinematic scale"
+ },
+ {
+  "id": "347",
+  "batch": 1,
+  "slug": "roots-beneath-the-ring",
+  "file_name": "347-roots-beneath-the-ring.png",
+  "title": "Roots Beneath the Ring",
+  "series": null,
+  "volume": null,
+  "byline": "Ian N. Rank",
+  "genre": "LitRPG",
+  "tags": [
+   "LitRPG",
+   "Progression"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "Morning light broke over the megacity with a languid grace, washing its chrome and crystal spires in hues of gold. From a high vantage, one could see the grand design of this urban colossus: layers of sky-bridges latticing between needle-like towers, hover lanes buzzing with automated pods, and far",
+  "palette": "rose gold and deep plum",
+  "visual_direction": "an adventurer before a luminous gate or dungeon entrance, with faint abstract game-interface glow (shapes only, no readable text)"
+ },
+ {
+  "id": "348",
+  "batch": 1,
+  "slug": "bridging-the-void",
+  "file_name": "348-bridging-the-void.png",
+  "title": "Bridging the Void",
+  "series": null,
+  "volume": null,
+  "byline": "K. Orion Vale",
+  "genre": "Fantasy",
+  "tags": [
+   "Fantasy",
+   "Adventure"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "Kaelen Dovren balanced on the top rail of the wooden fence, the worn planks warm under his bare feet in the late afternoon sun. In the pasture beyond, golden grain swayed gently in a mild breeze and a trio of woolly grexton calves trotted after their mother.",
+  "palette": "ice blue and white",
+  "visual_direction": "a distinctive fantasy scene with a clear central image that hints at the story"
+ },
+ {
+  "id": "349",
+  "batch": 1,
+  "slug": "black-holes",
+  "file_name": "349-black-holes.png",
+  "title": "Black Holes",
+  "series": null,
+  "volume": null,
+  "byline": "Kit Whitlock",
+  "genre": "Non-fiction",
+  "tags": [
+   "Non-fiction"
+  ],
+  "mature_18plus": false,
+  "non_fiction": true,
+  "blurb": "Dr. Imani Rao floated in the dim glow of Planck Array L1’s observation deck, tethered to the console by a padded harness.",
+  "palette": "crimson and charcoal",
+  "visual_direction": "a refined, sober non-fiction book-jacket: symbolic imagery (manuscripts, ancient sites, light through windows), restrained palette"
+ },
+ {
+  "id": "350",
+  "batch": 1,
+  "slug": "black-hole-thermodynamics",
+  "file_name": "350-black-hole-thermodynamics.png",
+  "title": "Black Hole Thermodynamics",
+  "series": null,
+  "volume": null,
+  "byline": "Thea Merrick",
+  "genre": "Non-fiction",
+  "tags": [
+   "Non-fiction"
+  ],
+  "mature_18plus": false,
+  "non_fiction": true,
+  "blurb": "Dive into the enigmatic world of black holes with Black Hole Thermodynamics, a comprehensive exploration that takes you on a journey from the very origins of gravitational theory to the forefront of quantum research. This book begins by laying a solid foundation with an accessible introduction to bl",
+  "palette": "mint and graphite",
+  "visual_direction": "a refined, sober non-fiction book-jacket: symbolic imagery (manuscripts, ancient sites, light through windows), restrained palette"
+ },
+ {
+  "id": "351",
+  "batch": 1,
+  "slug": "entropy",
+  "file_name": "351-entropy.png",
+  "title": "Entropy",
+  "series": null,
+  "volume": null,
+  "byline": "Marigold Thornton",
+  "genre": "Non-fiction",
+  "tags": [
+   "Non-fiction"
+  ],
+  "mature_18plus": false,
+  "non_fiction": true,
+  "blurb": "In this opening chapter, we embark on an exploration of entropy—a concept that, despite its reputation for complexity and abstraction, lies at the heart of understanding how energy disperses and transforms in both physical and informational systems. We will trace the evolution of entropy from its ea",
+  "palette": "burnt orange and slate",
+  "visual_direction": "a refined, sober non-fiction book-jacket: symbolic imagery (manuscripts, ancient sites, light through windows), restrained palette"
+ },
+ {
+  "id": "352",
+  "batch": 1,
+  "slug": "plancks-length-and-below",
+  "file_name": "352-plancks-length-and-below.png",
+  "title": "Planck's Length and Below",
+  "series": null,
+  "volume": null,
+  "byline": "Moira Carraway",
+  "genre": "Non-fiction",
+  "tags": [
+   "Non-fiction"
+  ],
+  "mature_18plus": false,
+  "non_fiction": true,
+  "blurb": "At the turn of the 20th century, physics was in a state of excitement and confusion. Classical physics, governed by Newton's laws and Maxwell's equations, had successfully explained many natural phenomena.",
+  "palette": "silver-white and royal purple",
+  "visual_direction": "a refined, sober non-fiction book-jacket: symbolic imagery (manuscripts, ancient sites, light through windows), restrained palette"
+ },
+ {
+  "id": "353",
+  "batch": 1,
+  "slug": "a-puzzle-in-cosmology",
+  "file_name": "353-a-puzzle-in-cosmology.png",
+  "title": "A Puzzle in Cosmology",
+  "series": null,
+  "volume": null,
+  "byline": "Saoirse Selwyn",
+  "genre": "Non-fiction",
+  "tags": [
+   "Non-fiction"
+  ],
+  "mature_18plus": false,
+  "non_fiction": true,
+  "blurb": "In the vast tapestry of the cosmos, few episodes are as transformative as the inflationary epoch—a period of rapid, almost unimaginable expansion that set the stage for the universe we observe today. This chapter delves into the theory of cosmic inflation and its indelible imprint on the cosmic micr",
+  "palette": "peach dawn and teal",
+  "visual_direction": "a refined, sober non-fiction book-jacket: symbolic imagery (manuscripts, ancient sites, light through windows), restrained palette"
+ },
+ {
+  "id": "354",
+  "batch": 1,
+  "slug": "strange-quark-stars",
+  "file_name": "354-strange-quark-stars.png",
+  "title": "Strange Quark Stars",
+  "series": null,
+  "volume": null,
+  "byline": "Keir Grey",
+  "genre": "Non-fiction",
+  "tags": [
+   "Non-fiction"
+  ],
+  "mature_18plus": false,
+  "non_fiction": true,
+  "blurb": "In the grand tapestry of the cosmos, compact objects such as white dwarfs, neutron stars, and black holes have long fascinated astrophysicists with their extreme physical conditions and enigmatic behaviors. Among these, strange stars occupy a particularly intriguing niche.",
+  "palette": "ochre and ink black",
+  "visual_direction": "a refined, sober non-fiction book-jacket: symbolic imagery (manuscripts, ancient sites, light through windows), restrained palette"
+ },
+ {
+  "id": "355",
+  "batch": 1,
+  "slug": "the-structure-of-the-universe",
+  "file_name": "355-the-structure-of-the-universe.png",
+  "title": "The Structure of the Universe",
+  "series": null,
+  "volume": null,
+  "byline": "Wynne Alderidge",
+  "genre": "Non-fiction",
+  "tags": [
+   "Non-fiction"
+  ],
+  "mature_18plus": false,
+  "non_fiction": true,
+  "blurb": "Chapter 3: Inside the Proton: From the Quark to the Proton Scale 24 Chapter 9: From DNA to the Nucleus: The Organization of Genetic Material 61 Chapter 13: The Human Scale: Life’s Scale and Why It Exists This Way 87 Chapter 26: The Extended Space Around the Milky Way and Larger Structures 166 Our ex",
+  "palette": "violet dusk and copper",
+  "visual_direction": "a refined, sober non-fiction book-jacket: symbolic imagery (manuscripts, ancient sites, light through windows), restrained palette"
+ },
+ {
+  "id": "356",
+  "batch": 2,
+  "slug": "arc-anchor",
+  "file_name": "356-arc-anchor.png",
+  "title": "Arc & Anchor",
+  "series": null,
+  "volume": null,
+  "byline": "A. E. Voss",
+  "genre": "Fantasy",
+  "tags": [
+   "Fantasy",
+   "Adventure"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "A thin haze hung above the alley, glowing faintly in the early dawn light. The air was acrid with the scent of burnt ozone and sour garbage, and a distant hum resonated through the metal walls — the aftershocks of spent warding magic dissipating with the night.",
+  "palette": "olive and sunrise yellow",
+  "visual_direction": "a distinctive fantasy scene with a clear central image that hints at the story"
+ },
+ {
+  "id": "357",
+  "batch": 2,
+  "slug": "untitled-com",
+  "file_name": "357-untitled-com.png",
+  "title": "Untitled (Com)",
+  "series": null,
+  "volume": null,
+  "byline": "Rhea Strand",
+  "genre": "LitRPG",
+  "tags": [
+   "LitRPG",
+   "Progression"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "Not Earth birds—their cousins here sounded like crystal wind chimes shaken inside a kettle drum—but the melody was close enough to snap my eyes open. I lay on a warm slate walkway halfway up a terraced farm that floated in mid-air.",
+  "palette": "midnight blue and silver",
+  "visual_direction": "an adventurer before a luminous gate or dungeon entrance, with faint abstract game-interface glow (shapes only, no readable text)"
+ },
+ {
+  "id": "358",
+  "batch": 2,
+  "slug": "dark-scifi",
+  "file_name": "358-dark-scifi.png",
+  "title": "Dark scifi",
+  "series": null,
+  "volume": null,
+  "byline": "Saoirse Kerr",
+  "genre": "Thriller",
+  "tags": [
+   "Thriller",
+   "Mystery"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "Axis Bulletin #785: \"Radiance requires silence; listen closely for the solitude beneath the glory.\" The throne room hummed with a light so bright it cast shadows within shadows, pale ghosts of power on the gold-veined marble floor. Imperator Cael Solis stood at the center of it all in ceremonial sti",
+  "palette": "sandstone and turquoise",
+  "visual_direction": "tense noir lighting, a single silhouette, a sense of being watched"
+ },
+ {
+  "id": "359",
+  "batch": 2,
+  "slug": "untitled-detailed-development-story",
+  "file_name": "359-untitled-detailed-development-story.png",
+  "title": "Untitled (Detailed Development story)",
+  "series": null,
+  "volume": null,
+  "byline": "Perdita Dunn",
+  "genre": "Fantasy",
+  "tags": [
+   "Fantasy",
+   "Adventure"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "Nick’s day began like any other. The sun, low in the sky, cast a golden sheen across the ocean, the rolling waves a constant companion to his thoughts.",
+  "palette": "deep teal and amber gold",
+  "visual_direction": "a distinctive fantasy scene with a clear central image that hints at the story"
+ },
+ {
+  "id": "360",
+  "batch": 2,
+  "slug": "untitled-dic-dl-rev-a-docx",
+  "file_name": "360-untitled-dic-dl-rev-a-docx.png",
+  "title": "Untitled (Dic DL Rev A.docx)",
+  "series": null,
+  "volume": null,
+  "byline": "Kit Kerr",
+  "genre": "Thriller",
+  "tags": [
+   "Thriller",
+   "Mystery"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "In the bustling heart of the city, billionaire Magnus \"Max\" Harpwell strode out of the courthouse into a sea of flashing cameras and murmuring onlookers. The midday sun glinted off the marble columns behind him, but it was another kind of shine that lit his face: triumph.",
+  "palette": "sapphire and gold leaf",
+  "visual_direction": "tense noir lighting, a single silhouette, a sense of being watched"
+ },
+ {
+  "id": "361",
+  "batch": 2,
+  "slug": "dictatorship-to-democracy-side-story",
+  "file_name": "361-dictatorship-to-democracy-side-story.png",
+  "title": "Dictatorship to Democracy: Side Story",
+  "series": null,
+  "volume": null,
+  "byline": "Tamar Holt",
+  "genre": "Romance",
+  "tags": [
+   "Romance"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "The early January dawn in Columbia was cold and grey, as if the sky itself were resigned to what was coming. Colonel Marcus Hall stood at the center of the capital plaza, motionless in the hush of that grim morning.",
+  "palette": "storm grey and lightning gold",
+  "visual_direction": "warm cinematic light, two silhouettes or an evocative place, soft bokeh, emotional and inviting"
+ },
+ {
+  "id": "362",
+  "batch": 2,
+  "slug": "the-rise-of-the-dictator",
+  "file_name": "362-the-rise-of-the-dictator.png",
+  "title": "The Rise of the Dictator",
+  "series": "Dictatorship to Democracy",
+  "volume": 1,
+  "byline": "A. E. Voss",
+  "genre": "LitRPG",
+  "tags": [
+   "LitRPG",
+   "Progression"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "Victor Trumbull paced behind the Resolute Desk in the Oval Office of the White Palace, eyes glued to the array of television screens mounted on the wall. Election Night in Columbia was in full swing.",
+  "palette": "ruby and midnight",
+  "visual_direction": "an adventurer before a luminous gate or dungeon entrance, with faint abstract game-interface glow (shapes only, no readable text)"
+ },
+ {
+  "id": "363",
+  "batch": 2,
+  "slug": "dictatorship-to-democracy-book-2",
+  "file_name": "363-dictatorship-to-democracy-book-2.png",
+  "title": "Dictatorship to Democracy, Book 2",
+  "series": "Dictatorship to Democracy",
+  "volume": 2,
+  "byline": "A. E. Voss",
+  "genre": "LitRPG",
+  "tags": [
+   "LitRPG",
+   "Progression"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "Elaine Buchanan stood behind the inaugural platform on a cold, bright January noon and surveyed what Washington had become. Pennsylvania Avenue was lined with double layers of fencing, and beyond it the roar of protesters echoed off federal facades.",
+  "palette": "ruby and midnight",
+  "visual_direction": "an adventurer before a luminous gate or dungeon entrance, with faint abstract game-interface glow (shapes only, no readable text)"
+ },
+ {
+  "id": "364",
+  "batch": 2,
+  "slug": "dictatorship-to-democracy-book-3",
+  "file_name": "364-dictatorship-to-democracy-book-3.png",
+  "title": "Dictatorship to Democracy, Book 3",
+  "series": "Dictatorship to Democracy",
+  "volume": 3,
+  "byline": "A. E. Voss",
+  "genre": "LitRPG",
+  "tags": [
+   "LitRPG",
+   "Progression"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "A low tremor of voices filled the underground conference room as General Alan Mercer pushed open the heavy door. It was just past midnight in Washington D.C., and the air was stifling despite the hum of the ventilation.",
+  "palette": "ruby and midnight",
+  "visual_direction": "an adventurer before a luminous gate or dungeon entrance, with faint abstract game-interface glow (shapes only, no readable text)"
+ },
+ {
+  "id": "365",
+  "batch": 2,
+  "slug": "downfall",
+  "file_name": "365-downfall.png",
+  "title": "Downfall",
+  "series": null,
+  "volume": null,
+  "byline": "Bronwen Fairweather",
+  "genre": "Fantasy",
+  "tags": [
+   "Fantasy",
+   "Adventure"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "I hadn't set foot in a campaign war room in six years, and the smell still hit me like a nostalgic punch in the gut. Stale coffee, printer toner, a faint whiff of desperation – ah, how I'd missed it.",
+  "palette": "rust and pine",
+  "visual_direction": "a distinctive fantasy scene with a clear central image that hints at the story"
+ },
+ {
+  "id": "366",
+  "batch": 3,
+  "slug": "why-did-trump-win",
+  "file_name": "366-why-did-trump-win.png",
+  "title": "Why Did Trump Win?",
+  "series": null,
+  "volume": null,
+  "byline": "Fiona Ashgrove",
+  "genre": "LitRPG",
+  "tags": [
+   "LitRPG",
+   "Progression"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "In this incisive and meticulously researched book, the authors delve deep into the multifaceted forces that reshaped American politics in 2024. From the turbulent economic landscape to the surge of populist rhetoric, this work unravels the complex interplay between voter discontent and strategic pol",
+  "palette": "sea-glass green and navy",
+  "visual_direction": "an adventurer before a luminous gate or dungeon entrance, with faint abstract game-interface glow (shapes only, no readable text)"
+ },
+ {
+  "id": "367",
+  "batch": 3,
+  "slug": "dyson-space",
+  "file_name": "367-dyson-space.png",
+  "title": "Dyson Space",
+  "series": null,
+  "volume": null,
+  "byline": "Orla Bellamy",
+  "genre": "Fantasy",
+  "tags": [
+   "Fantasy",
+   "Adventure"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "It is said that dawn in the Harmonic Interior is always serene, every day a gentle gift from a benevolent sky. Official archives even describe one particular morning’s events as a “minor atmospheric anomaly swiftly corrected.” As the one who corrected it, I recall it rather more vividly – as the day",
+  "palette": "moss and bone white",
+  "visual_direction": "a distinctive fantasy scene with a clear central image that hints at the story"
+ },
+ {
+  "id": "368",
+  "batch": 3,
+  "slug": "untitled-exp-ep-rev-a-docx",
+  "file_name": "368-untitled-exp-ep-rev-a-docx.png",
+  "title": "Untitled (Exp EP  Rev A.docx)",
+  "series": null,
+  "volume": null,
+  "byline": "Nell Crane",
+  "genre": "Fantasy",
+  "tags": [
+   "Fantasy",
+   "Adventure"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "Berlin, Spring 1916 — The morning light fell pale and tentative through the high windows of the lecture hall at the Prussian Academy of Sciences. Albert Einstein stood at the blackboard, chalk dust clinging to his fingers, his hair an unkempt halo around his intense face.",
+  "palette": "ember red and smoke",
+  "visual_direction": "a distinctive fantasy scene with a clear central image that hints at the story"
+ },
+ {
+  "id": "369",
+  "batch": 3,
+  "slug": "love-without-algorithms",
+  "file_name": "369-love-without-algorithms.png",
+  "title": "Love Without Algorithms",
+  "series": null,
+  "volume": null,
+  "byline": "A. E. Voss",
+  "genre": "Romance",
+  "tags": [
+   "Romance"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "Alex Sterling stood by the floor-to-ceiling windows of his penthouse, gazing out at the hazy Los Angeles skyline. Dawn light filtered through the glass, illuminating a living room that looked like a spread from an interior design magazine – sleek Italian furniture, a grand piano that rarely sang, ab",
+  "palette": "bronze and night sky",
+  "visual_direction": "warm cinematic light, two silhouettes or an evocative place, soft bokeh, emotional and inviting"
+ },
+ {
+  "id": "370",
+  "batch": 3,
+  "slug": "between-the-seconds",
+  "file_name": "370-between-the-seconds.png",
+  "title": "Between the Seconds",
+  "series": null,
+  "volume": null,
+  "byline": "A. E. Voss",
+  "genre": "LitRPG",
+  "tags": [
+   "LitRPG",
+   "Progression"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "The summer sun over Perth could have sautéed an egg on Lucas Vale’s scalp, but heat was background noise compared with the thrumming inside his chest. He stood on the edge of the Kings Tower roof—twenty-six stories up—hands hooked in his pockets, shirt ballooning in the coastal breeze like a sail hu",
+  "palette": "lavender and charcoal",
+  "visual_direction": "an adventurer before a luminous gate or dungeon entrance, with faint abstract game-interface glow (shapes only, no readable text)"
+ },
+ {
+  "id": "371",
+  "batch": 3,
+  "slug": "not-a-fixer-upper-a-love-story",
+  "file_name": "371-not-a-fixer-upper-a-love-story.png",
+  "title": "Not a Fixer-Upper a Love Story",
+  "series": null,
+  "volume": null,
+  "byline": "M. A. Bard",
+  "genre": "Fantasy",
+  "tags": [
+   "Fantasy",
+   "Adventure"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "The bell over the thrift shop door didn’t ring so much as cough. Riley shouldered her way inside anyway, a paper tote already sliding down her arm, the strap caught on the elbow of an oversized jacket she definitely didn’t own yet but was already committed to emotionally.",
+  "palette": "forest green and brass",
+  "visual_direction": "a distinctive fantasy scene with a clear central image that hints at the story"
+ },
+ {
+  "id": "372",
+  "batch": 3,
+  "slug": "untitled-gc-gc-rev-a-book-1-docx",
+  "file_name": "372-untitled-gc-gc-rev-a-book-1-docx.png",
+  "title": "Untitled (GC GC Rev A (Book 1).docx)",
+  "series": null,
+  "volume": null,
+  "byline": "Verity Fairweather",
+  "genre": "LitRPG",
+  "tags": [
+   "LitRPG",
+   "Progression"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "Lio Verene knew Vesper’s Maw by its silence. The observation deck’s viewpane was dominated by the supermassive black hole’s halo—swirling star-dust caught in eternal descent—but no sound escaped that celestial maelstrom.",
+  "palette": "pearl and steel blue",
+  "visual_direction": "an adventurer before a luminous gate or dungeon entrance, with faint abstract game-interface glow (shapes only, no readable text)"
+ },
+ {
+  "id": "373",
+  "batch": 3,
+  "slug": "galactic-embers",
+  "file_name": "373-galactic-embers.png",
+  "title": "Galactic Embers",
+  "series": "Galactic Embers",
+  "volume": 1,
+  "byline": "Delphine Winslow",
+  "genre": "Fantasy",
+  "tags": [
+   "Fantasy",
+   "Adventure"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "The leaves here have their own weather. When the shields breathe, they ripple like green scales.",
+  "palette": "terracotta and deep blue",
+  "visual_direction": "a distinctive fantasy scene with a clear central image that hints at the story"
+ },
+ {
+  "id": "374",
+  "batch": 3,
+  "slug": "galactic-embers-book-2",
+  "file_name": "374-galactic-embers-book-2.png",
+  "title": "Galactic Embers, Book 2",
+  "series": "Galactic Embers",
+  "volume": 2,
+  "byline": "Delphine Winslow",
+  "genre": "LitRPG",
+  "tags": [
+   "LitRPG",
+   "Progression"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "I stepped off the shuttle ramp and into a world of cultivated starlight and living steel. The orbital highport’s atrium spread before me like a garden in a cathedral: vines of emerald green trellised over silvery alloy arches, blossoms trembling gently in the regulated breeze.",
+  "palette": "terracotta and deep blue",
+  "visual_direction": "an adventurer before a luminous gate or dungeon entrance, with faint abstract game-interface glow (shapes only, no readable text)"
+ },
+ {
+  "id": "375",
+  "batch": 3,
+  "slug": "galaxy",
+  "file_name": "375-galaxy.png",
+  "title": "Galaxy",
+  "series": null,
+  "volume": null,
+  "byline": "Emmett Rivers",
+  "genre": "Science Fiction",
+  "tags": [
+   "Science Fiction"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "Aurora awoke quietly, as though gently stirred from the deepest sleep, but this sleep was unlike any she had ever known. There were no nerves tingling, no breath to draw, no body to feel.",
+  "palette": "magenta and deep navy",
+  "visual_direction": "a striking science-fiction scene: starfield, megastructure or vast habitat, cinematic scale"
+ },
+ {
+  "id": "376",
+  "batch": 4,
+  "slug": "coming-of-age",
+  "file_name": "376-coming-of-age.png",
+  "title": "Coming of Age",
+  "series": null,
+  "volume": null,
+  "byline": "Osric Radley",
+  "genre": "Fantasy",
+  "tags": [
+   "Fantasy",
+   "Adventure"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "The sun hung low in the western sky, casting a golden haze over the vast plains that stretched out behind Elandor Thorne like an endless sea of swaying grass. Late afternoon light painted the towering walls of Arcania in warm amber tones, making the massive ziggurat-like gates gleam as if forged fro",
+  "palette": "jade and cream",
+  "visual_direction": "a distinctive fantasy scene with a clear central image that hints at the story"
+ },
+ {
+  "id": "377",
+  "batch": 4,
+  "slug": "rune-of-power",
+  "file_name": "377-rune-of-power.png",
+  "title": "Rune of Power",
+  "series": null,
+  "volume": null,
+  "byline": "Marcus Garrick",
+  "genre": "Fantasy",
+  "tags": [
+   "Fantasy",
+   "Adventure"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "Rain hammered down like a relentless drumbeat, each drop splattering against the slick cobblestones and pooling in grimy puddles that reflected the flickering neon glow of overhead signs—those strange, rune-etched billboards humming with an otherworldly energy, casting the narrow alley in shades of",
+  "palette": "obsidian black and electric cyan",
+  "visual_direction": "a distinctive fantasy scene with a clear central image that hints at the story"
+ },
+ {
+  "id": "378",
+  "batch": 4,
+  "slug": "the-iliad-of-the-helios-swarm",
+  "file_name": "378-the-iliad-of-the-helios-swarm.png",
+  "title": "The Iliad of the Helios Swarm",
+  "series": null,
+  "volume": null,
+  "byline": "M. A. Bard",
+  "genre": "Fantasy",
+  "tags": [
+   "Fantasy",
+   "Adventure"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "Scene 2: The Gift at the Gates and the Sack of Troy 576 The palace-habitat kept perfect night by design: a diamond of engineered darkness hung in the bright economy of the Helios Swarm, all mirrors feathered down like swan wings to hush the energy rain. Gravity settled at one standard, humidity tune",
+  "palette": "emerald green and warm ivory",
+  "visual_direction": "a distinctive fantasy scene with a clear central image that hints at the story"
+ },
+ {
+  "id": "379",
+  "batch": 4,
+  "slug": "the-dyson-prophecy",
+  "file_name": "379-the-dyson-prophecy.png",
+  "title": "The Dyson Prophecy",
+  "series": null,
+  "volume": null,
+  "byline": "Ian N. Rank",
+  "genre": "Fantasy",
+  "tags": [
+   "Fantasy",
+   "Adventure"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "The Fall of the Celestial Babylon, Act V — Dawn of the New Order 70 These are the words that move beneath the mirrors, written in the quiet behind the stars. I am the Source: First and Last, breath of worlds and judge of thrones.",
+  "palette": "indigo and coral",
+  "visual_direction": "a distinctive fantasy scene with a clear central image that hints at the story"
+ },
+ {
+  "id": "380",
+  "batch": 4,
+  "slug": "hercules-science-fiction-retelling",
+  "file_name": "380-hercules-science-fiction-retelling.png",
+  "title": "Hercules (science-fiction retelling)",
+  "series": null,
+  "volume": null,
+  "byline": "Rosalind Pike",
+  "genre": "Fantasy",
+  "tags": [
+   "Fantasy",
+   "Adventure"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "Deianeira sat in silence on the marble balcony of her palace, watching an engineered sunset bleed across the sky. The distant star at the heart of the Dyson Swarm sank low, painting the high cirrus clouds in bands of gold and crimson.",
+  "palette": "rose gold and deep plum",
+  "visual_direction": "a distinctive fantasy scene with a clear central image that hints at the story"
+ },
+ {
+  "id": "381",
+  "batch": 4,
+  "slug": "semele-science-fiction-retelling",
+  "file_name": "381-semele-science-fiction-retelling.png",
+  "title": "Semele (science-fiction retelling)",
+  "series": null,
+  "volume": null,
+  "byline": "Odette Ivers",
+  "genre": "Romance",
+  "tags": [
+   "Romance"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "The Grand Temple of Vega rose like a gleaming white blossom at the heart of Aeolis, its petals of carved composites unfurling beneath an open dome. Aeolis, a massive orbiting plate in the Dyson Swarm of habitats around the sun, had rarely seen a day of such anticipation and joy.",
+  "palette": "ice blue and white",
+  "visual_direction": "warm cinematic light, two silhouettes or an evocative place, soft bokeh, emotional and inviting"
+ },
+ {
+  "id": "382",
+  "batch": 4,
+  "slug": "susanna-science-fiction-retelling",
+  "file_name": "382-susanna-science-fiction-retelling.png",
+  "title": "Susanna (science-fiction retelling)",
+  "series": null,
+  "volume": null,
+  "byline": "Una Calloway",
+  "genre": "Fantasy",
+  "tags": [
+   "Fantasy",
+   "Adventure"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "Beneath the golden aegis of the central star, a hymn of supplication rose from the valley of a lower habitat plate. It was the hour of transition, when engineered daylight waned and the long artificial dusk began.",
+  "palette": "crimson and charcoal",
+  "visual_direction": "a distinctive fantasy scene with a clear central image that hints at the story"
+ },
+ {
+  "id": "383",
+  "batch": 4,
+  "slug": "twice-born-the-fire-and-the-vine",
+  "file_name": "383-twice-born-the-fire-and-the-vine.png",
+  "title": "Twice-Born: The Fire and the Vine",
+  "series": null,
+  "volume": null,
+  "byline": "M. A. Bard",
+  "genre": "Romance",
+  "tags": [
+   "Romance"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "Act I – December in Chicago: A Gritty Beginning for a Logistics Savant 6 Eddies of fragrant smoke curled toward the high dome of the Temple of Juno in Thebes. Braziers of incense burned on the marble altar, sweetening the air with sacred perfume.",
+  "palette": "mint and graphite",
+  "visual_direction": "warm cinematic light, two silhouettes or an evocative place, soft bokeh, emotional and inviting"
+ },
+ {
+  "id": "384",
+  "batch": 4,
+  "slug": "hard-sci-fi",
+  "file_name": "384-hard-sci-fi.png",
+  "title": "Hard Sci-Fi",
+  "series": null,
+  "volume": null,
+  "byline": "Isolde Ivers",
+  "genre": "LitRPG",
+  "tags": [
+   "LitRPG",
+   "Progression"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "The survey satellite Helios-IV skimmed Earth’s shadow line like a grain of silver dust brushing the curve of midnight. Inside its pressurised instrument bay, a bank of ultrastable sapphire oscillators ticked with a serenity that bordered on arrogance: ten-gigahertz whispers, indifferent to the storm",
+  "palette": "burnt orange and slate",
+  "visual_direction": "an adventurer before a luminous gate or dungeon entrance, with faint abstract game-interface glow (shapes only, no readable text)"
+ },
+ {
+  "id": "385",
+  "batch": 4,
+  "slug": "the-lion-runed-empire",
+  "file_name": "385-the-lion-runed-empire.png",
+  "title": "The Lion-Runed Empire",
+  "series": null,
+  "volume": null,
+  "byline": "A. E. Voss",
+  "genre": "Fantasy",
+  "tags": [
+   "Fantasy",
+   "Adventure"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "John’s boots pounded the wet asphalt as he sprinted across the street. The shriek of tires on slick pavement cut through the night.",
+  "palette": "silver-white and royal purple",
+  "visual_direction": "a distinctive fantasy scene with a clear central image that hints at the story"
+ },
+ {
+  "id": "386",
+  "batch": 5,
+  "slug": "broadway-rests-on-migrant-lives",
+  "file_name": "386-broadway-rests-on-migrant-lives.png",
+  "title": "Broadway Rests on Migrant Lives",
+  "series": null,
+  "volume": null,
+  "byline": "A. E. Voss",
+  "genre": "Romance",
+  "tags": [
+   "Romance"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "CHAPTER 10 — “La Migra, La Luna” (Wednesday 11 June 202507 : 45 a.m. – Thursday 12 June 02 : 30 a.m.) 57 CHAPTER 15 — “Lien & Legacy” 2 October – 25 November 2025 92 Wind slices across the flood-strewn dirt road outside Tecún Umán, blowing plastic bags like frightened birds.",
+  "palette": "peach dawn and teal",
+  "visual_direction": "warm cinematic light, two silhouettes or an evocative place, soft bokeh, emotional and inviting"
+ },
+ {
+  "id": "387",
+  "batch": 5,
+  "slug": "endless-worlds",
+  "file_name": "387-endless-worlds.png",
+  "title": "Endless Worlds",
+  "series": null,
+  "volume": null,
+  "byline": "A. E. Voss",
+  "genre": "Romance",
+  "tags": [
+   "Romance"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "Chapter 18: The Motherlode and the Monster — “When the Stone Wakes” 194 Drizzle drummed a restless tattoo on the carbon-fiber pod shell, the sound oddly soothing after a twelve-hour concrete pour; yet the moment the neural jack slid home and the world inverted, I surfaced inside the Dyson Sphere to",
+  "palette": "ochre and ink black",
+  "visual_direction": "warm cinematic light, two silhouettes or an evocative place, soft bokeh, emotional and inviting"
+ },
+ {
+  "id": "388",
+  "batch": 5,
+  "slug": "untitled-litrpg-top",
+  "file_name": "388-untitled-litrpg-top.png",
+  "title": "Untitled (Litrpg (top))",
+  "series": null,
+  "volume": null,
+  "byline": "Oren Frost",
+  "genre": "Fantasy",
+  "tags": [
+   "Fantasy",
+   "Adventure"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "The smell of wet cement tickled my nostrils long before dawn, cool winter air clinging to the half-finished high-rise like damp linen. Steel rebar gleamed under the flood-lamps, skeletal ribs jutting skyward while a generator coughed behind me—chug-chug-chug—louder than my heartbeat but not half as",
+  "palette": "violet dusk and copper",
+  "visual_direction": "a distinctive fantasy scene with a clear central image that hints at the story"
+ },
+ {
+  "id": "389",
+  "batch": 5,
+  "slug": "magic-system",
+  "file_name": "389-magic-system.png",
+  "title": "Magic System",
+  "series": "Magic System",
+  "volume": 1,
+  "byline": "Kit Yardley",
+  "genre": "Romance",
+  "tags": [
+   "Romance"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "I took my first breath with a mind full of memories that didn't belong to a newborn. The world greeted me in a haze of shapes and sounds: a muffled chorus of voices, the warmth of firelight dancing on cabin walls, and the sharp smell of iron and soot.",
+  "palette": "olive and sunrise yellow",
+  "visual_direction": "warm cinematic light, two silhouettes or an evocative place, soft bokeh, emotional and inviting"
+ },
+ {
+  "id": "390",
+  "batch": 5,
+  "slug": "magic-system-volume-2",
+  "file_name": "390-magic-system-volume-2.png",
+  "title": "Magic System, Volume 2",
+  "series": "Magic System",
+  "volume": 2,
+  "byline": "Kit Yardley",
+  "genre": "Fantasy",
+  "tags": [
+   "Fantasy",
+   "Adventure"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "Dawn’s mist clung to the terraced streets of High Lantern Ward, softening the world to a gray hush. The rising sun was muted behind the seasonal Haze veil overhead, bathing the morning in diffuse blue light.",
+  "palette": "olive and sunrise yellow",
+  "visual_direction": "a distinctive fantasy scene with a clear central image that hints at the story"
+ },
+ {
+  "id": "391",
+  "batch": 5,
+  "slug": "beyond-the-neon",
+  "file_name": "391-beyond-the-neon.png",
+  "title": "Beyond the Neon",
+  "series": "Men Aboard",
+  "volume": 1,
+  "byline": "A. E. Voss",
+  "genre": "Fantasy",
+  "tags": [
+   "Fantasy",
+   "Adventure"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "We glide along the elevated highway into the heart of the city, and the first thing we notice are the billboards. Towering screens flash by outside the taxi windows in a kaleidoscope of neon color.",
+  "palette": "midnight blue and silver",
+  "visual_direction": "a distinctive fantasy scene with a clear central image that hints at the story"
+ },
+ {
+  "id": "392",
+  "batch": 5,
+  "slug": "men-aboard-book-2",
+  "file_name": "392-men-aboard-book-2.png",
+  "title": "Men Aboard, Book 2",
+  "series": "Men Aboard",
+  "volume": 2,
+  "byline": "A. E. Voss",
+  "genre": "Romance",
+  "tags": [
+   "Romance"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "Jack Hollis stepped off the plane into the familiar press of humid Bangkok night, already the warm darkness wrapped around him like an old, forgotten blanket. His heart thumped against his ribs—a wild, uneven beat that contained equal parts exhilaration and ache.",
+  "palette": "midnight blue and silver",
+  "visual_direction": "warm cinematic light, two silhouettes or an evocative place, soft bokeh, emotional and inviting"
+ },
+ {
+  "id": "393",
+  "batch": 5,
+  "slug": "men-aboard-book-3",
+  "file_name": "393-men-aboard-book-3.png",
+  "title": "Men Aboard, Book 3",
+  "series": "Men Aboard",
+  "volume": 3,
+  "byline": "A. E. Voss",
+  "genre": "Science Fiction",
+  "tags": [
+   "Science Fiction"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "Silas stepped off the humming flying tuk-tuk and onto the docks of Neon City, and I swear the night air hit me like a welcome slap to the face. A riot of scents flooded my nose: sizzling chili, sweet tamarind, and the unmistakable rich oil of pad thai being tossed in a street wok.",
+  "palette": "midnight blue and silver",
+  "visual_direction": "a striking science-fiction scene: starfield, megastructure or vast habitat, cinematic scale"
+ },
+ {
+  "id": "394",
+  "batch": 5,
+  "slug": "men-aboard-book-4",
+  "file_name": "394-men-aboard-book-4.png",
+  "title": "Men Aboard, Book 4",
+  "series": "Men Aboard",
+  "volume": 4,
+  "byline": "A. E. Voss",
+  "genre": "Fiction",
+  "tags": [
+   "Fiction"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "The fluorescent lights hummed softly above the aisles as I double-checked my receipt, the cool linoleum under my sneakers flecked with evening shadows from the nearly empty supermarket. The cashier’s till displayed $23.70, but I had already summed my items to $23.45 in my head—a tiny discrepancy tha",
+  "palette": "midnight blue and silver",
+  "visual_direction": "a distinctive image that clearly signals the genre and the central idea of the story"
+ },
+ {
+  "id": "395",
+  "batch": 5,
+  "slug": "untitled-3",
+  "file_name": "395-untitled-3.png",
+  "title": "???",
+  "series": null,
+  "volume": null,
+  "byline": "A. E. Voss",
+  "genre": "Romance",
+  "tags": [
+   "Romance"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "Natalie Russo presses two fingers to the neck of her patient, feeling for a pulse beneath cold, sallow skin. Thump-thump...",
+  "palette": "sandstone and turquoise",
+  "visual_direction": "warm cinematic light, two silhouettes or an evocative place, soft bokeh, emotional and inviting"
+ },
+ {
+  "id": "396",
+  "batch": 6,
+  "slug": "the-heartless-algorithm",
+  "file_name": "396-the-heartless-algorithm.png",
+  "title": "The Heartless Algorithm",
+  "series": null,
+  "volume": null,
+  "byline": "A. E. Voss",
+  "genre": "Romance",
+  "tags": [
+   "Romance"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "Ethan’s eyes burned as he stared at the floating holographic display that filled his dark apartment. The neon haze of the city seeped through his window, casting jittery reflections across the clutter of empty takeout containers and obsolete gadgets.",
+  "palette": "deep teal and amber gold",
+  "visual_direction": "warm cinematic light, two silhouettes or an evocative place, soft bokeh, emotional and inviting"
+ },
+ {
+  "id": "397",
+  "batch": 6,
+  "slug": "swm",
+  "file_name": "397-swm.png",
+  "title": "SWM",
+  "series": null,
+  "volume": null,
+  "byline": "Magnus Selwyn",
+  "genre": "Romance",
+  "tags": [
+   "Romance"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "Book 3: The Psychology of Physical Attractiveness: Beyond the 1 to 10 Scale 203 Appendix: Methodology for Evaluating Personal Attractiveness on a 1 to 10 Scale 277 Appendix: Methodology for Evaluating Personal Attractiveness on a Scale from 1 to 10 Using Internet-Popular Criteria 283 Book 6: Navigat",
+  "palette": "sapphire and gold leaf",
+  "visual_direction": "warm cinematic light, two silhouettes or an evocative place, soft bokeh, emotional and inviting"
+ },
+ {
+  "id": "398",
+  "batch": 6,
+  "slug": "mothers",
+  "file_name": "398-mothers.png",
+  "title": "Mothers",
+  "series": null,
+  "volume": null,
+  "byline": "Osric Hale",
+  "genre": "Romance",
+  "tags": [
+   "Romance"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "The first crimson streaks of dawn had only just brushed the tiled roofs of the Palatine when Aurelia stirred, a wave of queasiness rolling through the cradle of her swollen belly. She lay for a moment in the hush that precedes a Roman morning, letting her gaze drift across the coffered ceiling of th",
+  "palette": "storm grey and lightning gold",
+  "visual_direction": "warm cinematic light, two silhouettes or an evocative place, soft bokeh, emotional and inviting"
+ },
+ {
+  "id": "399",
+  "batch": 6,
+  "slug": "murder-mystery",
+  "file_name": "399-murder-mystery.png",
+  "title": "Murder Mystery",
+  "series": null,
+  "volume": null,
+  "byline": "Silas Ivers",
+  "genre": "Thriller",
+  "tags": [
+   "Thriller",
+   "Mystery"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "Do you picture your book as a cozy, hard-boiled, police procedural, historical, or something else? Cozy with an element of humour and eccentricity Should the prevailing mood be witty, dark, suspenseful, or reflective?",
+  "palette": "ruby and midnight",
+  "visual_direction": "tense noir lighting, a single silhouette, a sense of being watched"
+ },
+ {
+  "id": "400",
+  "batch": 6,
+  "slug": "the-all-knowing-being",
+  "file_name": "400-the-all-knowing-being.png",
+  "title": "The All-Knowing Being",
+  "series": null,
+  "volume": null,
+  "byline": "Cormac Vale",
+  "genre": "Fantasy",
+  "tags": [
+   "Fantasy",
+   "Adventure"
+  ],
+  "mature_18plus": true,
+  "non_fiction": false,
+  "blurb": "The ticker in Helen’s office didn’t ring so much as worry the air—metal chatter, a thin paper ribbon spooling out in nervous curls. It had been a machine built for markets, for prices and panics, but today it carried something heavier than any number.",
+  "palette": "rust and pine",
+  "visual_direction": "a distinctive fantasy scene with a clear central image that hints at the story"
+ },
+ {
+  "id": "401",
+  "batch": 6,
+  "slug": "authority-unfinished",
+  "file_name": "401-authority-unfinished.png",
+  "title": "Authority, Unfinished",
+  "series": null,
+  "volume": null,
+  "byline": "Ian N. Rank",
+  "genre": "Fantasy",
+  "tags": [
+   "Fantasy",
+   "Adventure"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "Chapter 1: A perfectly ordinary morning, except for the bits that aren’t. 9 Chapter 8 — Serving a warrant on someone who can decline physics.",
+  "palette": "sea-glass green and navy",
+  "visual_direction": "a distinctive fantasy scene with a clear central image that hints at the story"
+ },
+ {
+  "id": "402",
+  "batch": 6,
+  "slug": "drumpf-sons-capitol-gains",
+  "file_name": "402-drumpf-sons-capitol-gains.png",
+  "title": "Drumpf & Sons: Capitol Gains",
+  "series": null,
+  "volume": null,
+  "byline": "A. E. Voss",
+  "genre": "Romance",
+  "tags": [
+   "Romance"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "The second inauguration of President Donald Drumpf took place under a raw January sky, just four years after his first oath of office. An icy wind whipped across the National Plaza of the United Republic of Columbia, sending red-white-and-blue bunting flapping wildly.",
+  "palette": "moss and bone white",
+  "visual_direction": "warm cinematic light, two silhouettes or an evocative place, soft bokeh, emotional and inviting"
+ },
+ {
+  "id": "403",
+  "batch": 6,
+  "slug": "nanites-is-nanites",
+  "file_name": "403-nanites-is-nanites.png",
+  "title": "Nanites Is Nanites",
+  "series": null,
+  "volume": null,
+  "byline": "A. E. Voss",
+  "genre": "Thriller",
+  "tags": [
+   "Thriller",
+   "Mystery"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "Flannery hummed an old Irish folk tune under his breath as he scribbled on a digital ledger, the pen’s tip gliding across the screen in neat but hurried loops. It was another morning at Westcote Construction Depot, and if you asked Flannery, it was grand to be busy.",
+  "palette": "ember red and smoke",
+  "visual_direction": "tense noir lighting, a single silhouette, a sense of being watched"
+ },
+ {
+  "id": "404",
+  "batch": 7,
+  "slug": "children-of-the-dawn",
+  "file_name": "404-children-of-the-dawn.png",
+  "title": "Children of the Dawn",
+  "series": "Children of the Dawn",
+  "volume": 1,
+  "byline": "C. O. Bale",
+  "genre": "LitRPG",
+  "tags": [
+   "LitRPG",
+   "Progression"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "Auriel felt it before she heard it: a soft resonance rippling through the pearly air of Sereneum’s morning. It was as if trumpets were sounding far in the distance, yet no audible note reached her ears.",
+  "palette": "bronze and night sky",
+  "visual_direction": "an adventurer before a luminous gate or dungeon entrance, with faint abstract game-interface glow (shapes only, no readable text)"
+ },
+ {
+  "id": "405",
+  "batch": 7,
+  "slug": "children-of-the-dawn-book-2",
+  "file_name": "405-children-of-the-dawn-book-2.png",
+  "title": "Children of the Dawn, Book 2",
+  "series": "Children of the Dawn",
+  "volume": 2,
+  "byline": "C. O. Bale",
+  "genre": "Romance",
+  "tags": [
+   "Romance"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "Cassian drifted above the shell-shattered village in the dim hush before dawn. The predawn sky was ashen, tinted by distant fires on the horizon.",
+  "palette": "bronze and night sky",
+  "visual_direction": "warm cinematic light, two silhouettes or an evocative place, soft bokeh, emotional and inviting"
+ },
+ {
+  "id": "406",
+  "batch": 7,
+  "slug": "children-of-the-dawn-book-3",
+  "file_name": "406-children-of-the-dawn-book-3.png",
+  "title": "Children of the Dawn, Book 3",
+  "series": "Children of the Dawn",
+  "volume": 3,
+  "byline": "C. O. Bale",
+  "genre": "Fantasy",
+  "tags": [
+   "Fantasy",
+   "Adventure"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "Dawn arrived gently in Paradise. The sky above the eternal city blushed in hues of rose and gold as sunlight crested the horizon.",
+  "palette": "bronze and night sky",
+  "visual_direction": "a distinctive fantasy scene with a clear central image that hints at the story"
+ },
+ {
+  "id": "407",
+  "batch": 7,
+  "slug": "alma",
+  "file_name": "407-alma.png",
+  "title": "Alma",
+  "series": null,
+  "volume": null,
+  "byline": "Raina Cross",
+  "genre": "Non-fiction",
+  "tags": [
+   "Non-fiction"
+  ],
+  "mature_18plus": false,
+  "non_fiction": true,
+  "blurb": "Dusk settles over Zarahemla in a haze of gold and purple. The bustling marketplace quiets as cotton-loom stalls close, vendors folding bright woven fabrics under the last glow of daylight.",
+  "palette": "lavender and charcoal",
+  "visual_direction": "a refined, sober non-fiction book-jacket: symbolic imagery (manuscripts, ancient sites, light through windows), restrained palette"
+ },
+ {
+  "id": "408",
+  "batch": 7,
+  "slug": "the-book-of-abraham",
+  "file_name": "408-the-book-of-abraham.png",
+  "title": "The Book of Abraham",
+  "series": null,
+  "volume": null,
+  "byline": "Caspian Kingsley",
+  "genre": "Non-fiction",
+  "tags": [
+   "Non-fiction"
+  ],
+  "mature_18plus": false,
+  "non_fiction": true,
+  "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+  "palette": "forest green and brass",
+  "visual_direction": "a refined, sober non-fiction book-jacket: symbolic imagery (manuscripts, ancient sites, light through windows), restrained palette"
+ },
+ {
+  "id": "409",
+  "batch": 7,
+  "slug": "revelations",
+  "file_name": "409-revelations.png",
+  "title": "Revelations",
+  "series": null,
+  "volume": null,
+  "byline": "Kendra Lockhart",
+  "genre": "Non-fiction",
+  "tags": [
+   "Non-fiction"
+  ],
+  "mature_18plus": false,
+  "non_fiction": true,
+  "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+  "palette": "pearl and steel blue",
+  "visual_direction": "a refined, sober non-fiction book-jacket: symbolic imagery (manuscripts, ancient sites, light through windows), restrained palette"
+ },
+ {
+  "id": "410",
+  "batch": 7,
+  "slug": "untitled-swb",
+  "file_name": "410-untitled-swb.png",
+  "title": "Untitled (SWB)",
+  "series": null,
+  "volume": null,
+  "byline": "Esme Crowe",
+  "genre": "Fiction",
+  "tags": [
+   "Fiction"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "Javier Ruiz squinted under the harsh fluorescent lights buzzing overhead like angry hornets in glass. The prison yard was cramped and claustrophobic, every inch of concrete scarred from countless brawls.",
+  "palette": "terracotta and deep blue",
+  "visual_direction": "a distinctive image that clearly signals the genre and the central idea of the story"
+ },
+ {
+  "id": "411",
+  "batch": 7,
+  "slug": "political-sci-fi",
+  "file_name": "411-political-sci-fi.png",
+  "title": "Political Sci-Fi",
+  "series": "Political Sci-Fi",
+  "volume": 1,
+  "byline": "Ian N. Rank",
+  "genre": "Science Fiction",
+  "tags": [
+   "Science Fiction"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "“Where five pillars bear the Empire’s vault, each leans upon the others’ shadows; remove one stone, and the whole dome sings to rupture.” Amber sunlight poured over the fields of selka-grain on a remote agrarian moon at the empire’s fringe. Late afternoon heat clung to the soil, the air alive with t",
+  "palette": "magenta and deep navy",
+  "visual_direction": "a striking science-fiction scene: starfield, megastructure or vast habitat, cinematic scale"
+ },
+ {
+  "id": "412",
+  "batch": 7,
+  "slug": "the-chrysalis-prophecy",
+  "file_name": "412-the-chrysalis-prophecy.png",
+  "title": "The Chrysalis Prophecy",
+  "series": "Political Sci-Fi",
+  "volume": 2,
+  "byline": "Ian N. Rank",
+  "genre": "Fantasy",
+  "tags": [
+   "Fantasy",
+   "Adventure"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "Sunlight poured through the high transept windows of the Aurum Imperial Palace, tinting the marble colonnades with a warm golden hue. Princess-Consort Cassia walked slowly beneath the gilded arches of the court hall, one hand resting on the curve of her late-stage pregnancy.",
+  "palette": "magenta and deep navy",
+  "visual_direction": "a distinctive fantasy scene with a clear central image that hints at the story"
+ },
+ {
+  "id": "413",
+  "batch": 7,
+  "slug": "pretty-privilege",
+  "file_name": "413-pretty-privilege.png",
+  "title": "Pretty Privilege",
+  "series": null,
+  "volume": null,
+  "byline": "A. E. Voss",
+  "genre": "Fantasy",
+  "tags": [
+   "Fantasy",
+   "Adventure"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "Clara Evans wakes to soft sunlight spilling into her bedroom, the sky a gentle watercolor of dawn behind the floor-to-ceiling windows of her penthouse suite. The sheet-tangled linens and silks cocooning her are still warm from sleep—a luxury she’s come to take for granted.",
+  "palette": "jade and cream",
+  "visual_direction": "a distinctive fantasy scene with a clear central image that hints at the story"
+ },
+ {
+  "id": "414",
+  "batch": 8,
+  "slug": "the-situationship-carol",
+  "file_name": "414-the-situationship-carol.png",
+  "title": "The Situationship Carol",
+  "series": null,
+  "volume": null,
+  "byline": "M. A. Bard",
+  "genre": "Fantasy",
+  "tags": [
+   "Fantasy",
+   "Adventure"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "Chapter 9 — Silence you only got when you paid for it 151 Nate Hartwell had negotiated billion-dollar acquisitions with men who said “partnership” the way other people said “tooth extraction,” and he had never once thought to bring a bottle of Burgundy to the conference room. It breathed in the deca",
+  "palette": "obsidian black and electric cyan",
+  "visual_direction": "a distinctive fantasy scene with a clear central image that hints at the story"
+ },
+ {
+  "id": "415",
+  "batch": 8,
+  "slug": "untitled-rom-rc-rev-a-docx",
+  "file_name": "415-untitled-rom-rc-rev-a-docx.png",
+  "title": "Untitled (Rom RC Rev A.docx)",
+  "series": null,
+  "volume": null,
+  "byline": "Cassius Fenwick",
+  "genre": "Comedy",
+  "tags": [
+   "Comedy"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "Marcus drove the iron tip of his dolabra pickaxe into the stony soil with a grunt. The early spring air near the Rhone river was sharp and cold, each breath a mist in front of his face.",
+  "palette": "emerald green and warm ivory",
+  "visual_direction": "bright, playful and witty: an exaggerated visual gag that hints at the premise, bold saturated colour"
+ },
+ {
+  "id": "416",
+  "batch": 8,
+  "slug": "voice-of-the-law",
+  "file_name": "416-voice-of-the-law.png",
+  "title": "Voice of the Law",
+  "series": null,
+  "volume": null,
+  "byline": "Imogen Blackwell",
+  "genre": "Fantasy",
+  "tags": [
+   "Fantasy",
+   "Adventure"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "They told me he was dead with the kind of care men use when carrying a cup filled to the brim—slowly, eyes down, expecting to spill. The villa at Misenum did not change.",
+  "palette": "indigo and coral",
+  "visual_direction": "a distinctive fantasy scene with a clear central image that hints at the story"
+ },
+ {
+  "id": "417",
+  "batch": 8,
+  "slug": "untitled-sat-ssh-rev-a-docx",
+  "file_name": "417-untitled-sat-ssh-rev-a-docx.png",
+  "title": "Untitled (Sat SSH Rev A.docx)",
+  "series": null,
+  "volume": null,
+  "byline": "Esme Cole",
+  "genre": "Fantasy",
+  "tags": [
+   "Fantasy",
+   "Adventure"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "Verity Vale stepped off the maglev tram and into the heart of Neon City, a neon-drenched metropolis that pulsed with electric life. Skyscrapers climbed into a sky painted in flickering holograms and glowing billboards.",
+  "palette": "rose gold and deep plum",
+  "visual_direction": "a distinctive fantasy scene with a clear central image that hints at the story"
+ },
+ {
+  "id": "418",
+  "batch": 8,
+  "slug": "system-streetwalker",
+  "file_name": "418-system-streetwalker.png",
+  "title": "System Streetwalker",
+  "series": null,
+  "volume": null,
+  "byline": "A. Morrow",
+  "genre": "LitRPG",
+  "tags": [
+   "LitRPG",
+   "Progression"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "I wake to the rumble of a mag-lev train overhead and the distant hiss of neon signs powering down for dawn. My little sister Lexi is still curled against my side, her head resting on my threadbare hoodie.",
+  "palette": "ice blue and white",
+  "visual_direction": "an adventurer before a luminous gate or dungeon entrance, with faint abstract game-interface glow (shapes only, no readable text)"
+ },
+ {
+  "id": "419",
+  "batch": 8,
+  "slug": "soft-fantasy",
+  "file_name": "419-soft-fantasy.png",
+  "title": "Soft Fantasy",
+  "series": "Soft Fantasy",
+  "volume": 1,
+  "byline": "Ivy Shaw",
+  "genre": "Fantasy",
+  "tags": [
+   "Fantasy",
+   "Adventure"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "Kelan awoke to the gentle hush of waves lapping against the shore and the distant cry of gulls. Pale dawn light filtered through the woven palm shutters of his family's cottage, painting stripes across the packed earthen floor.",
+  "palette": "crimson and charcoal",
+  "visual_direction": "a distinctive fantasy scene with a clear central image that hints at the story"
+ },
+ {
+  "id": "420",
+  "batch": 8,
+  "slug": "soft-fantasy-book-2",
+  "file_name": "420-soft-fantasy-book-2.png",
+  "title": "Soft Fantasy, Book 2",
+  "series": "Soft Fantasy",
+  "volume": 2,
+  "byline": "Ivy Shaw",
+  "genre": "Romance",
+  "tags": [
+   "Romance"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "The road unfurled southward under a sky of rippling grey, the morning after Northhaven’s battle. Kelan rode in silence, the reins loose in his hands as his mare picked a steady pace over the rutted track.",
+  "palette": "crimson and charcoal",
+  "visual_direction": "warm cinematic light, two silhouettes or an evocative place, soft bokeh, emotional and inviting"
+ },
+ {
+  "id": "421",
+  "batch": 8,
+  "slug": "space-opera",
+  "file_name": "421-space-opera.png",
+  "title": "Space Opera",
+  "series": null,
+  "volume": null,
+  "byline": "Bram Knox",
+  "genre": "Fantasy",
+  "tags": [
+   "Fantasy",
+   "Adventure"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "Lyra awoke long before the dim glow of Baragon’s single solar lamp had faded. The air was cold and hard, like the stone walls of her modest room, and the only sound was the soft hiss of the colony’s water recycler cycling through its nightly purge.",
+  "palette": "mint and graphite",
+  "visual_direction": "a distinctive fantasy scene with a clear central image that hints at the story"
+ },
+ {
+  "id": "422",
+  "batch": 8,
+  "slug": "story-world",
+  "file_name": "422-story-world.png",
+  "title": "Story World",
+  "series": null,
+  "volume": null,
+  "byline": "Elliot Lyle",
+  "genre": "Fantasy",
+  "tags": [
+   "Fantasy",
+   "Adventure"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "Aria Sullivan’s eyes snapped open to utter darkness. A pounding headache greeted her as she tried to recall where she was or how she got here.",
+  "palette": "burnt orange and slate",
+  "visual_direction": "a distinctive fantasy scene with a clear central image that hints at the story"
+ },
+ {
+  "id": "423",
+  "batch": 8,
+  "slug": "super",
+  "file_name": "423-super.png",
+  "title": "Super",
+  "series": null,
+  "volume": null,
+  "byline": "Blythe Tarrant",
+  "genre": "LitRPG",
+  "tags": [
+   "LitRPG",
+   "Progression"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "I woke to the sound of my smart alarm gently coaxing me from sleep, its volume rising gradually as the bedroom lights simulated a dawn. I had set the alarm tone to a soft chime, but this morning it felt more like a drill in my ear.",
+  "palette": "silver-white and royal purple",
+  "visual_direction": "an adventurer before a luminous gate or dungeon entrance, with faint abstract game-interface glow (shapes only, no readable text)"
+ },
+ {
+  "id": "424",
+  "batch": 9,
+  "slug": "untitled-6",
+  "file_name": "424-untitled-6.png",
+  "title": "??????",
+  "series": null,
+  "volume": null,
+  "byline": "M. A. Bard",
+  "genre": "Fiction",
+  "tags": [
+   "Fiction"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "I woke up feeling like I'd been trampled by a herd of oxen. Bright fluorescent light stabbed at my eyes the second they cracked open, and I groaned, snapping them shut again.",
+  "palette": "peach dawn and teal",
+  "visual_direction": "a distinctive image that clearly signals the genre and the central idea of the story"
+ },
+ {
+  "id": "425",
+  "batch": 9,
+  "slug": "writing-test-1",
+  "file_name": "425-writing-test-1.png",
+  "title": "Writing Test 1",
+  "series": null,
+  "volume": null,
+  "byline": "Rafe Drake",
+  "genre": "LitRPG",
+  "tags": [
+   "LitRPG",
+   "Progression"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "Dante awakens face-down in damp earth, the taste of blood and iron on his tongue as morning light filters through swaying trees. A heartbeat passes—too loud, too frantic—before breath remembers the rhythm of living.",
+  "palette": "ochre and ink black",
+  "visual_direction": "an adventurer before a luminous gate or dungeon entrance, with faint abstract game-interface glow (shapes only, no readable text)"
+ },
+ {
+  "id": "426",
+  "batch": 9,
+  "slug": "writing-test-2",
+  "file_name": "426-writing-test-2.png",
+  "title": "Writing Test 2",
+  "series": null,
+  "volume": null,
+  "byline": "Bram Kerr",
+  "genre": "Science Fiction",
+  "tags": [
+   "Science Fiction"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "Cas Torren steps off a tiny shuttle and onto Spindle Ark for the first time, heart pounding with excitement. The shuttle bay—an immaculate cavern of burnished alloy ribs and translucent pressure windows—seems to breathe around him, exhaling curls of vented propellant that glitter like stardust in th",
+  "palette": "violet dusk and copper",
+  "visual_direction": "a striking science-fiction scene: starfield, megastructure or vast habitat, cinematic scale"
+ },
+ {
+  "id": "427",
+  "batch": 9,
+  "slug": "writing-test-3",
+  "file_name": "427-writing-test-3.png",
+  "title": "Writing Test 3",
+  "series": null,
+  "volume": null,
+  "byline": "Nell Harrow",
+  "genre": "LitRPG",
+  "tags": [
+   "LitRPG",
+   "Progression"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "Act 1: Level Up: The Dating System – Act I: Tutorial Level – Lonely in the City 7 Act 1: Level Up: The Dating System – Act I: Tutorial Level – Lonely in the City I wake up to the blaring alarm on my phone, groaning as I slap it off. Morning in New York City greets me with faint sirens and the dull r",
+  "palette": "olive and sunrise yellow",
+  "visual_direction": "an adventurer before a luminous gate or dungeon entrance, with faint abstract game-interface glow (shapes only, no readable text)"
+ },
+ {
+  "id": "428",
+  "batch": 9,
+  "slug": "writing-test-4",
+  "file_name": "428-writing-test-4.png",
+  "title": "Writing Test 4",
+  "series": null,
+  "volume": null,
+  "byline": "Anselm Holt",
+  "genre": "Science Fiction",
+  "tags": [
+   "Science Fiction"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "Alex sat in the front row of the community hall’s auditorium, fingers drumming lightly on his knees. Around him, rows of fellow students murmured with excitement as they waited for the Colony Academic Showcase to begin.",
+  "palette": "midnight blue and silver",
+  "visual_direction": "a striking science-fiction scene: starfield, megastructure or vast habitat, cinematic scale"
+ },
+ {
+  "id": "429",
+  "batch": 9,
+  "slug": "writing-test-5",
+  "file_name": "429-writing-test-5.png",
+  "title": "Writing Test 5",
+  "series": null,
+  "volume": null,
+  "byline": "Cormac Teague",
+  "genre": "Fantasy",
+  "tags": [
+   "Fantasy",
+   "Adventure"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "Heat needles my temples, boring deeper with every pulse of blood, until it feels as if some unseen medic is trying to trepan my skull with a blow-torch. Grit—powder-fine and unexpectedly cold—clings to my lips each time I gasp, and the air itself tastes scorched, metallic, faintly sweet, the way iro",
+  "palette": "sandstone and turquoise",
+  "visual_direction": "a distinctive fantasy scene with a clear central image that hints at the story"
+ },
+ {
+  "id": "430",
+  "batch": 9,
+  "slug": "the-quiet-heroism-of-ordinary-days-3",
+  "file_name": "430-the-quiet-heroism-of-ordinary-days-3.png",
+  "title": "The Quiet Heroism of Ordinary Days",
+  "series": null,
+  "volume": null,
+  "byline": "A. E. Voss",
+  "genre": "Fantasy",
+  "tags": [
+   "Fantasy",
+   "Adventure"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "The Tuesday I almost waved at Mara, the elevator doors sighed shut on my hesitation and took her down without me. It was a perfect little metaphor in brushed steel: polished, reflective, and not interested in waiting while I debated the courage-to-hand ratio of raising one arm for three seconds.",
+  "palette": "deep teal and amber gold",
+  "visual_direction": "a distinctive fantasy scene with a clear central image that hints at the story"
+ },
+ {
+  "id": "431",
+  "batch": 9,
+  "slug": "the-vast-void",
+  "file_name": "431-the-vast-void.png",
+  "title": "The Vast Void",
+  "series": null,
+  "volume": null,
+  "byline": "Dilys Langley",
+  "genre": "Science Fiction",
+  "tags": [
+   "Science Fiction"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "In the silent heart of the cosmos, beyond bustling clusters and galaxies radiant with swirling stars and vibrant nebulae, sprawls an enigmatic expanse— the Local Void. From an intangible vantage drifting serenely through the cosmic emptiness, the observer perceives not what fills this expanse but in",
+  "palette": "sapphire and gold leaf",
+  "visual_direction": "a striking science-fiction scene: starfield, megastructure or vast habitat, cinematic scale"
+ },
+ {
+  "id": "432",
+  "batch": 9,
+  "slug": "untitled-8",
+  "file_name": "432-untitled-8.png",
+  "title": "?????",
+  "series": null,
+  "volume": null,
+  "byline": "A. E. Voss",
+  "genre": "Fantasy",
+  "tags": [
+   "Fantasy",
+   "Adventure"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "It crashes through eyelids that feel too thin, floods retinas with a white ache so total that it eclipses any memory of darkness. For a moment the radiance is everything, a god without contours, and then pain arrives on its heels: diffused, glacial, threaded through every nerve like barbed wire drag",
+  "palette": "storm grey and lightning gold",
+  "visual_direction": "a distinctive fantasy scene with a clear central image that hints at the story"
+ },
+ {
+  "id": "433",
+  "batch": 9,
+  "slug": "the-wide-present",
+  "file_name": "433-the-wide-present.png",
+  "title": "The Wide Present",
+  "series": null,
+  "volume": null,
+  "byline": "Ian N. Rank",
+  "genre": "LitRPG",
+  "tags": [
+   "LitRPG",
+   "Progression"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "Callum Wright exhaled slowly as he surveyed the silent optics lab in the midnight hour. The wide expanse of the honeycomb steel optical table stretched before him, a matte black grid perforated with threaded holes in perfect rows.",
+  "palette": "ruby and midnight",
+  "visual_direction": "an adventurer before a luminous gate or dungeon entrance, with faint abstract game-interface glow (shapes only, no readable text)"
+ },
+ {
+  "id": "434",
+  "batch": 10,
+  "slug": "a-time-to-mend",
+  "file_name": "434-a-time-to-mend.png",
+  "title": "A Time to Mend",
+  "series": null,
+  "volume": null,
+  "byline": "Gavin Wynn",
+  "genre": "Romance",
+  "tags": [
+   "Romance"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "A late autumn sun hung low over the village of Charbury St. Mary, casting golden light across Margaret Havers’ tidy garden.",
+  "palette": "rust and pine",
+  "visual_direction": "warm cinematic light, two silhouettes or an evocative place, soft bokeh, emotional and inviting"
+ },
+ {
+  "id": "435",
+  "batch": 10,
+  "slug": "message-in-a-bottle-at-0-2c",
+  "file_name": "435-message-in-a-bottle-at-0-2c.png",
+  "title": "Message in a Bottle at 0.2c",
+  "series": null,
+  "volume": null,
+  "byline": "Ian N. Rank",
+  "genre": "Science Fiction",
+  "tags": [
+   "Science Fiction"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "The cursor on Leo’s laptop blinked accusingly at the end of the phrase His brain refused to supply the next sentence. It had, at some point over the Indian Ocean, quietly powered down in protest.",
+  "palette": "sea-glass green and navy",
+  "visual_direction": "a striking science-fiction scene: starfield, megastructure or vast habitat, cinematic scale"
+ },
+ {
+  "id": "436",
+  "batch": 10,
+  "slug": "the-salt-road",
+  "file_name": "436-the-salt-road.png",
+  "title": "The Salt Road",
+  "series": null,
+  "volume": null,
+  "byline": "Kendra Vale",
+  "genre": "Fantasy",
+  "tags": [
+   "Fantasy",
+   "Adventure"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "A steel-blue Toyota Prado 4WD crested the endless red dirt road at midday, heat rippling off the white salt flats in mirage ribbons. Claire Harding squinted through the windshield from the passenger seat, one hand holding down her fly-net hat against the wavering air that seeped through the window c",
+  "palette": "moss and bone white",
+  "visual_direction": "a distinctive fantasy scene with a clear central image that hints at the story"
+ },
+ {
+  "id": "437",
+  "batch": 10,
+  "slug": "vampire-in-santorini",
+  "file_name": "437-vampire-in-santorini.png",
+  "title": "Vampire in Santorini",
+  "series": null,
+  "volume": null,
+  "byline": "Calla Ashdown",
+  "genre": "Fiction",
+  "tags": [
+   "Fiction"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "Letter from Lucy Newcastle to her sister Margaret – June 6, 1877 15 Letter from Lucy Newcastle to her sister Margaret – June 12, 1877 28 Letter from Lucy Newcastle to her sister Margaret – June 25, 1877 Megalochori, Santorini June 25, 1877 44 Letter from Lucy Newcastle to her sister Margaret – June",
+  "palette": "ember red and smoke",
+  "visual_direction": "a distinctive image that clearly signals the genre and the central idea of the story"
+ },
+ {
+  "id": "438",
+  "batch": 10,
+  "slug": "untitled-web-wtn-rev-a-2nd-book-docx",
+  "file_name": "438-untitled-web-wtn-rev-a-2nd-book-docx.png",
+  "title": "Untitled (Web WTN Rev A (2nd book).docx)",
+  "series": null,
+  "volume": null,
+  "byline": "Kestrel Winslow",
+  "genre": "LitRPG",
+  "tags": [
+   "LitRPG",
+   "Progression"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "Eli pressed his back against the slimy cavern wall, chest heaving as he tried to steady his breath. The air in the goblins’ lair was damp and foul, reeking of moss and the coppery tang of blood.",
+  "palette": "bronze and night sky",
+  "visual_direction": "an adventurer before a luminous gate or dungeon entrance, with faint abstract game-interface glow (shapes only, no readable text)"
+ },
+ {
+  "id": "439",
+  "batch": 10,
+  "slug": "untitled-web-wtn-rev-a-docx",
+  "file_name": "439-untitled-web-wtn-rev-a-docx.png",
+  "title": "Untitled (Web WTN Rev A.docx)",
+  "series": null,
+  "volume": null,
+  "byline": "Keir Rowe",
+  "genre": "Fantasy",
+  "tags": [
+   "Fantasy",
+   "Adventure"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "I wake to the sound of distant traffic and the drip of water off the steel beams above. It's still dark, but neon glow from the city beyond filters through the gaps in the concrete, painting ribbons of electric blue across the puddles near my feet.",
+  "palette": "lavender and charcoal",
+  "visual_direction": "a distinctive fantasy scene with a clear central image that hints at the story"
+ },
+ {
+  "id": "440",
+  "batch": 10,
+  "slug": "runes-of-treason-the-skytop-gambit-2",
+  "file_name": "440-runes-of-treason-the-skytop-gambit-2.png",
+  "title": "Runes of Treason: The Skytop Gambit",
+  "series": null,
+  "volume": null,
+  "byline": "A. E. Voss",
+  "genre": "Fantasy",
+  "tags": [
+   "Fantasy",
+   "Adventure"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "It was a storm of white and black stacked together—snow in sheets, sky in slabs—until the world shrank to a narrow tunnel of light around the wreck. Everything beyond that tunnel might as well have been a myth.",
+  "palette": "forest green and brass",
+  "visual_direction": "a distinctive fantasy scene with a clear central image that hints at the story"
+ },
+ {
+  "id": "441",
+  "batch": 10,
+  "slug": "wish",
+  "file_name": "441-wish.png",
+  "title": "Wish",
+  "series": null,
+  "volume": null,
+  "byline": "A. E. Voss",
+  "genre": "Fantasy",
+  "tags": [
+   "Fantasy",
+   "Adventure"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "Elliot Marks believed in the little rituals of a morning. In the gentle hush after sunrise, he shuffled into his modest kitchen with the same easygoing gait most people reserved for weekends.",
+  "palette": "pearl and steel blue",
+  "visual_direction": "a distinctive fantasy scene with a clear central image that hints at the story"
+ },
+ {
+  "id": "442",
+  "batch": 10,
+  "slug": "untitled-writing-check",
+  "file_name": "442-untitled-writing-check.png",
+  "title": "Untitled (Writing check)",
+  "series": null,
+  "volume": null,
+  "byline": "Hugo Ellery",
+  "genre": "LitRPG",
+  "tags": [
+   "LitRPG",
+   "Progression"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "Scorching heat pressed in waves, carrying the bitter tang of smoke and charred eucalyptus. An infernal roar drowned out every thought – flames devouring dry scrub with a crackling fury that shook the ground.",
+  "palette": "terracotta and deep blue",
+  "visual_direction": "an adventurer before a luminous gate or dungeon entrance, with faint abstract game-interface glow (shapes only, no readable text)"
+ },
+ {
+  "id": "443",
+  "batch": 10,
+  "slug": "web-romance",
+  "file_name": "443-web-romance.png",
+  "title": "Web Romance",
+  "series": null,
+  "volume": null,
+  "byline": "Clement Lovell",
+  "genre": "Fantasy",
+  "tags": [
+   "Fantasy",
+   "Adventure"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "While the gate’s ozone still stung Aurora Skywarden’s nose, she stepped off the glowing transit platform and into the heart of Arcadia Prime’s Aetherion Assembly Hall. The air hummed with residual static from her arrival—tiny blue sparks dancing along the ends of her dark hair.",
+  "palette": "magenta and deep navy",
+  "visual_direction": "a distinctive fantasy scene with a clear central image that hints at the story"
+ }
+]

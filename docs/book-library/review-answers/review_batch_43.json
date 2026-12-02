@@ -1,0 +1,298 @@
+[
+  {
+    "slug": "space-opera",
+    "title_ok": false,
+    "title_problem": "Working label or broad concept description.",
+    "new_title": "The Artificial Dawn of Baragon",
+    "title_options": [
+      "The Baragon Shift",
+      "Lyra Under Colony Light",
+      "A Light That Cannot Fail"
+    ],
+    "title_reason": "Baragon’s artificial light and dependence on machinery define Lyra’s first scene.",
+    "genre": "Space Opera",
+    "extra_genres": [
+      "Science Fiction",
+      "Adventure"
+    ],
+    "tags": [
+      "Space",
+      "Survival",
+      "Technology",
+      "Female Lead",
+      "Workplace",
+      "Superpowers"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Use Lyra beneath an artificial light with the Baragon colony machinery in view. Replacement artwork pending."
+  },
+  {
+    "slug": "story-world",
+    "title_ok": false,
+    "title_problem": "Working label or broad concept description.",
+    "new_title": "The Locked Room Beyond the Page",
+    "title_options": [
+      "Aria on the Metal Floor",
+      "From the Page to the Locked Door",
+      "There Was No Door in the Book"
+    ],
+    "title_reason": "Aria goes from reading at home to waking behind a locked door, and the title carries that contrast.",
+    "genre": "Science Fiction",
+    "extra_genres": [
+      "Thriller",
+      "Mystery"
+    ],
+    "tags": [
+      "Identity",
+      "Female Lead",
+      "Survival",
+      "Suspenseful",
+      "Technology",
+      "Dark"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Use Aria's flashlight picking out the locked metal door and keep the surroundings sparse. Replacement artwork pending."
+  },
+  {
+    "slug": "super",
+    "title_ok": false,
+    "title_problem": "Working label or broad concept description.",
+    "new_title": "An Unoptimised Monday",
+    "title_options": [
+      "Better Than the Robot Dog",
+      "The Ordinary Commute",
+      "Alex in the Optimised City"
+    ],
+    "title_reason": "Alex’s Monday feels ordinary despite the technology that optimises the city around him.",
+    "genre": "Science Fiction",
+    "extra_genres": [
+      "Comedy",
+      "Slice of Life"
+    ],
+    "tags": [
+      "Technology",
+      "Modern Day",
+      "City",
+      "Humorous",
+      "Workplace",
+      "Personal Growth"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Place an ordinary commuter beneath over-optimised city conveniences, with a robotic dog as a secondary detail. Replacement artwork pending."
+  },
+  {
+    "slug": "untitled-6",
+    "title_ok": false,
+    "title_problem": "Working label or broad concept description.",
+    "new_title": "Elias and the Message After Death",
+    "title_options": [
+      "An Unscheduled Recovery",
+      "The Notification in the Ward",
+      "The Bed He Shouldn’t Wake In"
+    ],
+    "title_reason": "Elias expects to be dead when he wakes in hospital and sees the floating message.",
+    "genre": "LitRPG",
+    "extra_genres": [
+      "Progression Fantasy",
+      "Mystery"
+    ],
+    "tags": [
+      "Skill System",
+      "Level System",
+      "Identity",
+      "Second Chances",
+      "Workplace",
+      "Suspenseful"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Show Elias in the hospital catching sight of the first abstract notification. Replacement artwork pending."
+  },
+  {
+    "slug": "writing-test-1",
+    "title_ok": false,
+    "title_problem": "Working label or broad concept description.",
+    "new_title": "Dante Wakes Among the Trees",
+    "title_options": [
+      "The Forest Dante Doesn’t Know",
+      "Before the Way Out",
+      "The Ground Beneath Dante"
+    ],
+    "title_reason": "The first task Dante faces is surviving alone in unfamiliar woodland.",
+    "genre": "Portal Fantasy",
+    "extra_genres": [
+      "Adventure",
+      "Progression Fantasy"
+    ],
+    "tags": [
+      "Another World",
+      "Wilderness",
+      "Survival",
+      "Male Lead",
+      "Exploration",
+      "Identity"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Show Dante waking alone among unfamiliar trees without depicting graphic injury. Replacement artwork pending."
+  },
+  {
+    "slug": "writing-test-2",
+    "title_ok": false,
+    "title_problem": "Working label or broad concept description.",
+    "new_title": "Orchards of the Spindle Ark",
+    "title_options": [
+      "Cas Torren Comes Aboard",
+      "A Sky Curved Like an Orchard",
+      "The Spindle Above the Giant"
+    ],
+    "title_reason": "The artificial sky and curving orchards are Cas’s first striking impressions of Spindle Ark.",
+    "genre": "Science Fiction",
+    "extra_genres": [
+      "Space Opera",
+      "Adventure"
+    ],
+    "tags": [
+      "Space",
+      "Spaceships",
+      "Engineering",
+      "Technology",
+      "Climate and Environment",
+      "Exploration"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Use the curving orchards of Spindle Ark with the gas giant visible through an observation opening. Replacement artwork pending."
+  },
+  {
+    "slug": "writing-test-3",
+    "title_ok": false,
+    "title_problem": "Working label or broad concept description.",
+    "new_title": "No Tutorial for Dating",
+    "title_options": [
+      "The Feedback Was Ambiguous",
+      "A New York First Move",
+      "The Dating Game Without Scores"
+    ],
+    "title_reason": "The opening contrasts the feedback of games with the ambiguity of New York dating.",
+    "genre": "Romantic Comedy",
+    "extra_genres": [
+      "Contemporary Fiction",
+      "Comedy"
+    ],
+    "tags": [
+      "Dating and Relationships",
+      "Gamer",
+      "Modern Day",
+      "City",
+      "Humorous",
+      "Personal Growth"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Set an anxious New York dater against the contrast between tidy game feedback and ordinary ambiguity. Replacement artwork pending."
+  },
+  {
+    "slug": "writing-test-4",
+    "title_ok": false,
+    "title_problem": "Working label or broad concept description.",
+    "new_title": "The Novar Demonstration",
+    "title_options": [
+      "Before the Academic Showcase",
+      "A Mind Built to Remember",
+      "What Alex Could Recall"
+    ],
+    "title_reason": "Alex prepares for an academic showcase that offers a way to test his exceptional memory and other abilities.",
+    "genre": "Science Fiction",
+    "extra_genres": [
+      "Progression Fantasy",
+      "Adventure"
+    ],
+    "tags": [
+      "School",
+      "Superpowers",
+      "Coming of Age",
+      "Personal Growth",
+      "Technology",
+      "Male Lead"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Use Alex at a colony academic showcase with one precise demonstration at the centre. Replacement artwork pending."
+  },
+  {
+    "slug": "writing-test-5",
+    "title_ok": false,
+    "title_problem": "Working label or broad concept description.",
+    "new_title": "Bramble Under Another Sky",
+    "title_options": [
+      "The Dog Who Found Him",
+      "A Familiar Bark in Strange Country",
+      "Bramble Finds the Trail"
+    ],
+    "title_reason": "Bramble is the first familiar presence to greet the injured traveller in unfamiliar surroundings.",
+    "genre": "Portal Fantasy",
+    "extra_genres": [
+      "Adventure",
+      "Progression Fantasy"
+    ],
+    "tags": [
+      "Animal Companion",
+      "Another World",
+      "Wilderness",
+      "Survival",
+      "Exploration",
+      "Male Lead"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Place Bramble beside the injured traveller beneath the unfamiliar sky. Replacement artwork pending."
+  },
+  {
+    "slug": "the-quiet-heroism-of-ordinary-days-3",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Science Fiction",
+    "extra_genres": [
+      "Slice of Life",
+      "Romance"
+    ],
+    "tags": [
+      "Near Future",
+      "City",
+      "Technology",
+      "Dating and Relationships",
+      "Personal Growth",
+      "Hopeful"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Use the quiet moment before an everyday greeting amid the bustle of Neon Harbor. Replacement artwork pending."
+  }
+]

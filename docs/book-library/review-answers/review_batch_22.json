@@ -1,0 +1,269 @@
+[
+  {
+    "slug": "time-fantasy-book-2",
+    "title_ok": false,
+    "title_problem": "Working label or broad concept description.",
+    "new_title": "Bronze Before the Bell",
+    "title_options": [
+      "The Bronze Badge",
+      "Seconds Before the Bell",
+      "The Guild at First Light"
+    ],
+    "title_reason": "Tim checks his equipment before the guild bell sounds. The bronze badge and the quiet before the bell suggest his growing responsibilities and his guarded use of time.",
+    "genre": "Progression Fantasy",
+    "extra_genres": [
+      "Adventure",
+      "Comedy"
+    ],
+    "tags": [
+      "Time Travel",
+      "Magic System",
+      "Quest",
+      "Clever Protagonist",
+      "Training and Mentorship",
+      "Survival"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "211-time-fantasy-book-2.png",
+    "cover_notes": "Replacement artwork typeset with the proposed title. Apply the cover with the corresponding title approval."
+  },
+  {
+    "slug": "time-fantasy-book-3",
+    "title_ok": false,
+    "title_problem": "Working label or broad concept description.",
+    "new_title": "The Hour-Knot",
+    "title_options": [
+      "Time Beneath the Roots",
+      "No Second to Spare",
+      "The Knot in the Hours"
+    ],
+    "title_reason": "Kara guards a bundle known as the Hour-Knot while Tim is too exhausted to manipulate another second. The name comes from an early object of interest and leaves its nature open.",
+    "genre": "Progression Fantasy",
+    "extra_genres": [
+      "Adventure"
+    ],
+    "tags": [
+      "Time Travel",
+      "Magic System",
+      "Survival",
+      "Quest",
+      "Friendship",
+      "Artifacts"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "212-time-fantasy-book-3.png",
+    "cover_notes": "Replacement artwork typeset with the proposed title. Apply the cover with the corresponding title approval."
+  },
+  {
+    "slug": "gold-from-rot",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Dark Fantasy",
+    "extra_genres": [
+      "Mystery",
+      "Thriller"
+    ],
+    "tags": [
+      "Underground",
+      "Gods and Religion",
+      "Female Lead",
+      "Dark",
+      "Survival",
+      "Suspenseful"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "213-gold-from-rot.png",
+    "cover_notes": "Use the ruined underground cathedral and ritual instruments without showing graphic harm."
+  },
+  {
+    "slug": "privateer-of-the-distant-zone",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Space Opera",
+    "extra_genres": [
+      "Military Science Fiction",
+      "Adventure"
+    ],
+    "tags": [
+      "Spaceships",
+      "Space",
+      "Training and Mentorship",
+      "Political Intrigue",
+      "Identity",
+      "Male Lead"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "214-privateer-of-the-distant-zone.png",
+    "cover_notes": "Use Renn's private training room inside the marshal's compound, with a window onto the fleet environment."
+  },
+  {
+    "slug": "house-of-the-fleet",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Space Opera",
+    "extra_genres": [
+      "Military Science Fiction",
+      "Drama"
+    ],
+    "tags": [
+      "Spaceships",
+      "Space",
+      "Political Intrigue",
+      "Workplace",
+      "Survival",
+      "Identity"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "215-house-of-the-fleet.png",
+    "cover_notes": "Show Sable Narrows through the intake bay, with its ships and fortress communicating the institutional scale."
+  },
+  {
+    "slug": "house-of-the-fleet-book-2",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Space Opera",
+    "extra_genres": [
+      "Military Science Fiction",
+      "Drama"
+    ],
+    "tags": [
+      "Space",
+      "Spaceships",
+      "Political Intrigue",
+      "Technology",
+      "Identity",
+      "Suspenseful"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "216-house-of-the-fleet-book-2.png",
+    "cover_notes": "Use Renn at a controlled threshold with the token and the first lights coming on."
+  },
+  {
+    "slug": "the-gateheld-imperium",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Space Opera",
+    "extra_genres": [
+      "Science Fiction",
+      "Drama"
+    ],
+    "tags": [
+      "Empire",
+      "Political Intrigue",
+      "Technology",
+      "Social Commentary",
+      "Thought-provoking",
+      "Identity"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "217-the-gateheld-imperium.png",
+    "cover_notes": "Use Soren at the Audit Table and emphasise its scrutiny through restrained architectural symmetry."
+  },
+  {
+    "slug": "the-gateheld-imperium-book-2",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Space Opera",
+    "extra_genres": [
+      "Science Fiction",
+      "Progression Fantasy"
+    ],
+    "tags": [
+      "Empire",
+      "Training and Mentorship",
+      "Technology",
+      "Political Intrigue",
+      "Engineering",
+      "Identity"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "218-the-gateheld-imperium-book-2.png",
+    "cover_notes": "Use an Aperture Guild work station or gate component as the focus of the apprenticeship scene."
+  },
+  {
+    "slug": "the-gateheld-imperium-book-3",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Space Opera",
+    "extra_genres": [
+      "Science Fiction",
+      "Thriller"
+    ],
+    "tags": [
+      "Empire",
+      "Technology",
+      "Business and Trade",
+      "Political Intrigue",
+      "Engineering",
+      "Space"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "219-the-gateheld-imperium-book-3.png",
+    "cover_notes": "Use a failing gate on a commercial route, keeping the series architecture and lettering consistent."
+  },
+  {
+    "slug": "math-space",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Science Fantasy",
+    "extra_genres": [
+      "Progression Fantasy",
+      "Mystery"
+    ],
+    "tags": [
+      "Mathematics",
+      "Engineering",
+      "Mathematical Magic",
+      "Workplace",
+      "Clever Protagonist",
+      "Technology and Magic"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "220-math-space.png",
+    "cover_notes": "Focus on Corin listening to a vibrating alloy plate amid the foundry benches."
+  }
+]

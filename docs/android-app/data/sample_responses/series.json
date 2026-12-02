@@ -1,0 +1,85 @@
+{
+  "name": "The Lantern Road",
+  "authorPenName": "Maren Finch",
+  "totalWords": 345719,
+  "totalChapters": 82,
+  "genres": [
+    "Epic Fantasy",
+    "Portal Fantasy"
+  ],
+  "books": [
+    {
+      "slug": "the-lantern-road",
+      "title": "The Lantern Road",
+      "byline": "Maren Finch",
+      "coverUrl": "https://example.org/api/mobile/v1/books/the-lantern-road/cover?v=a1b2c3&w=300",
+      "genre": "Epic Fantasy",
+      "genres": [
+        "Portal Fantasy"
+      ],
+      "tags": [
+        "Found Family",
+        "Quest",
+        "Magic System"
+      ],
+      "status": "ONGOING",
+      "format": {
+        "serial": true,
+        "ebook": false
+      },
+      "series": {
+        "name": "The Lantern Road",
+        "order": 1,
+        "authorId": "cmauthor0001",
+        "slug": "the-lantern-road"
+      },
+      "authorId": "cmauthor0001",
+      "words": 162318,
+      "chapterCount": 38,
+      "rating": {
+        "average": 4.3,
+        "count": 28
+      },
+      "lastChapterAt": "2026-11-28T00:00:00Z",
+      "mature": false,
+      "blurbSnippet": "A lamplighter's apprentice finds a door in a road that does not exist."
+    },
+    {
+      "slug": "the-lantern-road-book-2",
+      "title": "The Lantern Road, Book 2",
+      "byline": "Maren Finch",
+      "coverUrl": "https://example.org/api/mobile/v1/books/the-lantern-road-book-2/cover?v=a1b2c3&w=300",
+      "genre": "Epic Fantasy",
+      "genres": [],
+      "tags": [
+        "Found Family",
+        "Court Politics",
+        "War"
+      ],
+      "status": "ONGOING",
+      "format": {
+        "serial": true,
+        "ebook": false
+      },
+      "series": {
+        "name": "The Lantern Road",
+        "order": 2,
+        "authorId": "cmauthor0001",
+        "slug": "the-lantern-road"
+      },
+      "authorId": "cmauthor0001",
+      "words": 183401,
+      "chapterCount": 44,
+      "rating": {
+        "average": 4.1,
+        "count": 17
+      },
+      "lastChapterAt": "2026-11-28T00:00:00Z",
+      "mature": false,
+      "blurbSnippet": "The road leads north to a court that wants the lamplighter's secret."
+    }
+  ],
+  "missingNumbers": [
+    3
+  ]
+}

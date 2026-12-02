@@ -1,0 +1,256 @@
+[
+  {
+    "slug": "bronze-age-book-2",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Historical Fiction",
+    "extra_genres": [
+      "Drama"
+    ],
+    "tags": [
+      "Ancient World",
+      "Ancient History",
+      "Community",
+      "Business and Trade",
+      "Survival",
+      "Economics"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "keep",
+    "cover_file": "",
+    "cover_notes": "The busy settlement makes subsistence and exchange visible while retaining the series treatment."
+  },
+  {
+    "slug": "bronze-age-book-3",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Historical Fiction",
+    "extra_genres": [
+      "Drama"
+    ],
+    "tags": [
+      "Ancient World",
+      "Ancient History",
+      "Political Intrigue",
+      "Diplomacy",
+      "Community",
+      "Business and Trade"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "keep",
+    "cover_file": "",
+    "cover_notes": "Shipping and communal labour connect Hatti’s concerns to the wider exchange network."
+  },
+  {
+    "slug": "bronze-age-book-4",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Historical Fiction",
+    "extra_genres": [
+      "Drama"
+    ],
+    "tags": [
+      "Ancient World",
+      "Ancient History",
+      "Community",
+      "Economics",
+      "Business and Trade",
+      "Survival"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "keep",
+    "cover_file": "",
+    "cover_notes": "The interior and water vessels suit the story’s attention to scarce supplies and household life."
+  },
+  {
+    "slug": "bronze-age-book-5",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Historical Fiction",
+    "extra_genres": [
+      "Drama",
+      "Adventure"
+    ],
+    "tags": [
+      "Ancient World",
+      "Ancient History",
+      "Ocean",
+      "Survival",
+      "Community",
+      "Family Drama"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "keep",
+    "cover_file": "",
+    "cover_notes": "Travellers against a coast suit the displaced maritime communities."
+  },
+  {
+    "slug": "the-relationship-gap",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Non-fiction",
+    "extra_genres": [
+      "Politics and Society"
+    ],
+    "tags": [
+      "Dating and Relationships",
+      "Marriage and Family",
+      "Social Commentary",
+      "Economics",
+      "Modern Day",
+      "Thought-provoking"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "keep",
+    "cover_file": "",
+    "cover_notes": "The empty chairs make a restrained, relevant visual metaphor for the relationship gap."
+  },
+  {
+    "slug": "twelve-lives",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Contemporary Fiction",
+    "extra_genres": [
+      "Drama",
+      "Science Fiction"
+    ],
+    "tags": [
+      "Near Future",
+      "Marriage and Family",
+      "Multiple Perspectives",
+      "Social Commentary",
+      "Community",
+      "Thought-provoking"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "keep",
+    "cover_file": "",
+    "cover_notes": "Separate paths converging on a distant settlement convey personal choices with communal effects."
+  },
+  {
+    "slug": "the-quiet-gods-book-1",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Hard Science Fiction",
+    "extra_genres": [
+      "Mystery",
+      "Thriller"
+    ],
+    "tags": [
+      "Astronomy",
+      "Space",
+      "First Contact",
+      "Technology",
+      "Space Exploration",
+      "Suspenseful"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "keep",
+    "cover_file": "",
+    "cover_notes": "A small spacecraft against dark space supports the observational scale and quiet signal premise."
+  },
+  {
+    "slug": "the-quiet-gods-book-2",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Hard Science Fiction",
+    "extra_genres": [
+      "Mystery"
+    ],
+    "tags": [
+      "Astronomy",
+      "Space",
+      "First Contact",
+      "Technology",
+      "Thought-provoking",
+      "Space Exploration"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "keep",
+    "cover_file": "",
+    "cover_notes": "The observer and immense dark structures fit the shift in how the series treats observation."
+  },
+  {
+    "slug": "the-quiet-gods-book-3",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Hard Science Fiction",
+    "extra_genres": [
+      "Mystery"
+    ],
+    "tags": [
+      "Astronomy",
+      "Space",
+      "First Contact",
+      "Technology",
+      "Thought-provoking",
+      "Cosmology"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "keep",
+    "cover_file": "",
+    "cover_notes": "The sparse red horizon gives the final volume a distinct image within the series."
+  },
+  {
+    "slug": "the-ships-of-carthage",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Historical Fiction",
+    "extra_genres": [
+      "Adventure",
+      "Drama"
+    ],
+    "tags": [
+      "Ancient World",
+      "Classical History",
+      "Ocean",
+      "Business and Trade",
+      "Family Drama",
+      "Political Intrigue"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "keep",
+    "cover_file": "",
+    "cover_notes": "The ships and harbour establish Carthage as a commercial and maritime setting."
+  }
+]

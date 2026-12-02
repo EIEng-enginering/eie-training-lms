@@ -1,0 +1,285 @@
+[
+  {
+    "slug": "untitled-web-novel-b36-book-4",
+    "title_ok": false,
+    "title_problem": "Working label or broad concept description.",
+    "new_title": "Comfort Was the First Clue",
+    "title_options": [
+      "The Room He Woke In",
+      "After the Warehouse",
+      "The Bed Beyond the Warehouse"
+    ],
+    "title_reason": "Alex wakes in unexpected comfort and remembers the warehouse accident. The contrast makes the room the first clue to his changed circumstances.",
+    "genre": "Portal Fantasy",
+    "extra_genres": [
+      "Comedy",
+      "Slice of Life"
+    ],
+    "tags": [
+      "Isekai",
+      "Male Rarity",
+      "Identity",
+      "Wish Fulfilment",
+      "Humorous",
+      "Another World"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "231-untitled-web-novel-b36-book-4.png",
+    "cover_notes": "Use the unfamiliar bedroom seen from Alex's eye level, with restrained details of the care arranged on his behalf."
+  },
+  {
+    "slug": "untitled-web-novel-b36-book-5",
+    "title_ok": false,
+    "title_problem": "Working label or broad concept description.",
+    "new_title": "Breakfast Above the City",
+    "title_options": [
+      "The Forklift and the Penthouse",
+      "A Suite With No Explanation",
+      "Breakfast After the Forklift"
+    ],
+    "title_reason": "A prepared breakfast and an elevated view are the first things Alex has to make sense of after remembering the forklift.",
+    "genre": "Portal Fantasy",
+    "extra_genres": [
+      "Comedy",
+      "Slice of Life"
+    ],
+    "tags": [
+      "Isekai",
+      "Male Rarity",
+      "Another World",
+      "Wish Fulfilment",
+      "Humorous",
+      "Social Commentary"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "232-untitled-web-novel-b36-book-5.png",
+    "cover_notes": "Use the prepared breakfast above the city skyline, contrasting convenience with Alex's bewilderment."
+  },
+  {
+    "slug": "untitled-web-novel-b36-book-6",
+    "title_ok": false,
+    "title_problem": "Working label or broad concept description.",
+    "new_title": "Advice for a Goddess",
+    "title_options": [
+      "A Hero’s Better Ideas",
+      "The Goddess Took Him Seriously",
+      "An Unasked-for Adventure"
+    ],
+    "title_reason": "Alex thinks he could improve on the choices of fantasy heroes until a goddess puts those opinions to the test.",
+    "genre": "Portal Fantasy",
+    "extra_genres": [
+      "Comedy",
+      "Adventure"
+    ],
+    "tags": [
+      "Isekai",
+      "Another World",
+      "Gods and Religion",
+      "Male Rarity",
+      "Humorous",
+      "Wish Fulfilment"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "233-untitled-web-novel-b36-book-6.png",
+    "cover_notes": "Use the meeting with the goddess as the visual hook and leave the later luxury out of the composition."
+  },
+  {
+    "slug": "untitled-b37-influencer",
+    "title_ok": false,
+    "title_problem": "Working label or broad concept description.",
+    "new_title": "Behind Honest Men",
+    "title_options": [
+      "Before the Chat Goes Live",
+      "The Strip Looks Better on Camera",
+      "The Studio Side of Honest Men"
+    ],
+    "title_reason": "Selene watches the production of Honest Men from behind the scenes. The title builds on the contrast between the show’s public pitch and its carefully arranged set.",
+    "genre": "Contemporary Fiction",
+    "extra_genres": [
+      "Satire",
+      "Drama"
+    ],
+    "tags": [
+      "Social Media",
+      "Modern Day",
+      "Workplace",
+      "Female Lead",
+      "Social Commentary",
+      "City"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "234-untitled-b37-influencer.png",
+    "cover_notes": "Frame Selene behind the Las Vegas studio glass with a bright set and the audience implied beyond it."
+  },
+  {
+    "slug": "the-mistress-dispeller",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Contemporary Fiction",
+    "extra_genres": [
+      "Drama",
+      "Romance"
+    ],
+    "tags": [
+      "Family Drama",
+      "Modern Day",
+      "City",
+      "Dating and Relationships",
+      "Female Lead",
+      "Social Commentary"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "235-the-mistress-dispeller.png",
+    "cover_notes": "Use Xu Lian in white silk at a glittering hotel gathering, with the distance between guests suggesting tension."
+  },
+  {
+    "slug": "untitled-b39",
+    "title_ok": false,
+    "title_problem": "Working label or broad concept description.",
+    "new_title": "A Summons in the Thorn March",
+    "title_options": [
+      "Dawn of the Ashen Brand",
+      "Blade Before Sunrise",
+      "The Riders at Thorn March"
+    ],
+    "title_reason": "Aren is practising in the cold of the Thorn March when riders bring a summons, giving the title a concrete setting and an immediate disruption.",
+    "genre": "Epic Fantasy",
+    "extra_genres": [
+      "Adventure",
+      "Progression Fantasy"
+    ],
+    "tags": [
+      "Warrior",
+      "Wilderness",
+      "Magic System",
+      "Identity",
+      "Quest",
+      "Political Intrigue"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "236-untitled-b39.png",
+    "cover_notes": "Use a dawn training ground in the Thorn March and riders bearing the summons."
+  },
+  {
+    "slug": "untitled-b40-vaelor-alchemist",
+    "title_ok": false,
+    "title_problem": "Working label or broad concept description.",
+    "new_title": "A Licence for Alchemy",
+    "title_options": [
+      "The Alchemist of Fogbound Vaelor",
+      "Vaelor’s Unlicensed Apprentice",
+      "The Right to Make Gold"
+    ],
+    "title_reason": "Elarion’s ability at the bench does not settle his right to practise independently. The title puts that constraint beside his craft.",
+    "genre": "Fantasy",
+    "extra_genres": [
+      "Progression Fantasy",
+      "Slice of Life"
+    ],
+    "tags": [
+      "Alchemy",
+      "Crafting",
+      "Training and Mentorship",
+      "City",
+      "Magic System",
+      "Workplace"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "237-untitled-b40-vaelor-alchemist.png",
+    "cover_notes": "Put a controlled alchemical reaction in the foreground and the foggy Vaelor workshop around it."
+  },
+  {
+    "slug": "the-cordon",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Science Fiction",
+    "extra_genres": [
+      "Mystery",
+      "Thriller"
+    ],
+    "tags": [
+      "Space",
+      "Technology",
+      "Identity",
+      "Survival",
+      "Suspenseful"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "238-the-cordon.png",
+    "cover_notes": "Use a lit but empty station interior, with a lone analyst visible at the far end."
+  },
+  {
+    "slug": "exceptional-conditions",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Science Fiction",
+    "extra_genres": [
+      "Thriller",
+      "Mystery"
+    ],
+    "tags": [
+      "Espionage",
+      "Technology",
+      "Identity",
+      "Political Intrigue",
+      "Workplace",
+      "Suspenseful"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "239-exceptional-conditions.png",
+    "cover_notes": "Use Meridian Sev passing an institutional checkpoint with a subtle visual suggestion of the record mismatch."
+  },
+  {
+    "slug": "the-long-reach",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Science Fiction",
+    "extra_genres": [
+      "Mystery",
+      "Thriller"
+    ],
+    "tags": [
+      "Technology",
+      "Espionage",
+      "Political Intrigue",
+      "Mathematics",
+      "Thought-provoking",
+      "Workplace"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "240-the-long-reach.png",
+    "cover_notes": "Show Meridian studying a striking work of art with a translucent analytic pattern behind it."
+  }
+]

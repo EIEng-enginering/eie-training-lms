@@ -1,0 +1,264 @@
+[
+  {
+    "slug": "dictatorship-to-democracy-side-story",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Contemporary Fiction",
+    "extra_genres": [
+      "Drama"
+    ],
+    "tags": [
+      "Political Intrigue",
+      "Resistance",
+      "Social Commentary",
+      "Thought-provoking",
+      "Modern Day",
+      "Community"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Use an ordinary public institution under a shadow of political pressure, with no real political branding. Replacement artwork pending."
+  },
+  {
+    "slug": "the-rise-of-the-dictator",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Thriller",
+    "extra_genres": [
+      "Contemporary Fiction",
+      "Drama"
+    ],
+    "tags": [
+      "American Politics",
+      "Political Intrigue",
+      "Modern Day",
+      "Social Commentary",
+      "Resistance",
+      "Suspenseful"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Use a fictional election counting room surrounded by anxious officials and public scrutiny. Replacement artwork pending."
+  },
+  {
+    "slug": "dictatorship-to-democracy-book-2",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Thriller",
+    "extra_genres": [
+      "Contemporary Fiction",
+      "Drama"
+    ],
+    "tags": [
+      "American Politics",
+      "Political Intrigue",
+      "Modern Day",
+      "Social Commentary",
+      "Resistance",
+      "Suspenseful"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Use the machinery of government as an imposing interior, with a narrow spotlight on the new centre of authority. Replacement artwork pending."
+  },
+  {
+    "slug": "dictatorship-to-democracy-book-3",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Thriller",
+    "extra_genres": [
+      "Contemporary Fiction",
+      "Drama"
+    ],
+    "tags": [
+      "Political Intrigue",
+      "Modern Day",
+      "Suspenseful",
+      "Resistance",
+      "American Politics",
+      "Social Commentary"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Make the empty chair in the underground conference room the point of visual tension. Replacement artwork pending."
+  },
+  {
+    "slug": "downfall",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Thriller",
+    "extra_genres": [
+      "Drama",
+      "Contemporary Fiction"
+    ],
+    "tags": [
+      "American Politics",
+      "Political Intrigue",
+      "Second Chances",
+      "Modern Day",
+      "Suspenseful",
+      "Male Lead"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Use Frank seen at a remove from a Washington political gathering, emphasising his fall from favour. Replacement artwork pending."
+  },
+  {
+    "slug": "why-did-trump-win",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Non-fiction",
+    "extra_genres": [
+      "Politics and Society",
+      "History"
+    ],
+    "tags": [
+      "American Politics",
+      "Economics",
+      "Modern Day",
+      "Social Media",
+      "Social Commentary",
+      "Thought-provoking"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Use a restrained electoral motif with no campaign logos or portraits. Replacement artwork pending."
+  },
+  {
+    "slug": "dyson-space",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Science Fiction",
+    "extra_genres": [
+      "Space Opera",
+      "Dystopian"
+    ],
+    "tags": [
+      "Space",
+      "Engineering",
+      "Technology",
+      "Community",
+      "Social Commentary",
+      "Thought-provoking"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Show the interior sweep of the Sphere and the meticulously planned city beneath it. Replacement artwork pending."
+  },
+  {
+    "slug": "untitled-exp-ep-rev-a-docx",
+    "title_ok": false,
+    "title_problem": "Working label or broad concept description.",
+    "new_title": "The Eclipse That Tested Gravity",
+    "title_options": [
+      "Light Bent at the Edge",
+      "The Eclipse Expedition",
+      "Mercury and the Shadow of the Sun"
+    ],
+    "title_reason": "The story follows the people preparing to test general relativity with an eclipse. The proposed title uses the pack’s earlier recommendation and names that historical test directly.",
+    "genre": "Historical Fiction",
+    "extra_genres": [
+      "Drama"
+    ],
+    "tags": [
+      "Astronomy",
+      "Relativity",
+      "Based on Real Events",
+      "Philosophy of Science",
+      "Technology",
+      "Thought-provoking"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Use a period eclipse instrument and a darkened sun, keeping real historical figures off the cover. Replacement artwork pending."
+  },
+  {
+    "slug": "love-without-algorithms",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Romance",
+    "extra_genres": [
+      "Contemporary Fiction",
+      "Drama"
+    ],
+    "tags": [
+      "Dating and Relationships",
+      "Modern Day",
+      "Technology",
+      "Personal Growth",
+      "Entrepreneurship",
+      "Thought-provoking"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Show an affluent technology founder in a quiet private setting that leaves room for emotional vulnerability. Replacement artwork pending."
+  },
+  {
+    "slug": "between-the-seconds",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Urban Fantasy",
+    "extra_genres": [
+      "Progression Fantasy",
+      "Adventure"
+    ],
+    "tags": [
+      "Time Travel",
+      "Superpowers",
+      "Modern Day",
+      "Clever Protagonist",
+      "Exploration",
+      "Wish Fulfilment"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Use Lucas at the centre of one brief arrested instant, with suspended everyday movement around him. Replacement artwork pending."
+  }
+]

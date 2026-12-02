@@ -355,3 +355,104 @@ This sync now does two things:
 - Bank transfer orders stay pending until an admin approves the payment.
 - Exam scores are recorded automatically, explanations are shown after submission, and certificates are only issued after an admin approves an attempt.
 - Published training pages are currently open to any signed-in account so attempts stay attributable to a learner record during rollout.
+
+## Books & Web Novels
+
+Open `/books` for the fiction catalogue. Readers use the existing EIE account
+for their library, downloads and community activity. Independent authors apply
+at `/dashboard/author`; admins review applications and new titles at
+`/admin/books`. To launch free, deploy the new Prisma migrations and leave
+`ENABLE_FICTION_COMMERCE=false` with every commerce switch off in Fiction
+moderation (paid chapter locks, credit packs, paid e-books and payout records
+are separate switches).
+
+For a disposable loopback-only PostgreSQL database with a name ending in
+`_fiction`, apply migrations then run the optional catalogue fixture:
+
+```bash
+FICTION_FIXTURE_PASSWORD='<local-only password>' node --env-file=.env --import tsx scripts/seed-fiction-preview.ts
+```
+
+The fixture creates four sample titles and test-only logins that use the
+password you supply. Use a fresh
+`_fiction` database for `scripts/check-fiction-ledger.ts`. That check also
+requires `ENABLE_FICTION_COMMERCE=true` locally and exercises the existing
+order, transfer and enrolment functions before restoring the free configuration.
+
+Author uploads are stored beneath the existing private upload directory.
+Manuscript imports show a preview of the proposed chapters and parts, which the
+author confirms or discards. DOCX, Markdown and EPUB imports preserve
+paragraphs, italics, bold, bold italics and scene breaks; long chapters are
+split at paragraph breaks. Set chapters and editions before submitting a
+finished e-book. Run `npx vitest run src/lib/fiction` for the fiction tests;
+set `FICTION_TEST_DATABASE_URL` to an empty migrated `_fiction` database to
+include the database authorisation tests.
+
+**Book monitoring and invitation-only books (super admin).** Open
+`/admin/books/monitor` (SUPER_ADMIN only). It lists every title with chapter
+reads (7 / 30 days and total), distinct readers, library adds, followers and
+rating, with search, sort, bulk actions and a CSV download. Ticked books can be
+hidden (`visibility = INVITE_ONLY`: invisible to everyone except invited
+readers and administrators, and removed from lists, search, series pages,
+sitemap and cover downloads) and readers can be invited or removed by email;
+an invited reader must sign in with a verified account on that address. Every
+change is written to the audit log. Reads are recorded per reader, chapter and
+day in `FictionRead` (signed-in readers by account, anonymous readers by a
+salted daily hash; no IP address is stored). This needs migration
+`20261204000000_fiction_visibility_monitoring`.
+
+**Genres, tags and browse.** Authors choose one main genre and up to two more
+from a fixed list, and 3 to 10 tags (suggested from a list; a new tag is tidied
+to one spelling and waits for approval, and shows as a browse filter once three
+books use it) plus content warnings from a fixed checklist. The lists live in
+the `FictionTerm` table and are seeded from `src/lib/fiction/taxonomy.ts` the
+first time they are used, so no manual seed step is needed. A SUPER_ADMIN manages
+them at `/admin/books/taxonomy`: add, rename, merge (rewrites every book and keeps
+the old spelling as an alias), approve, hide or remove; every change is audited.
+`/books/browse` has a filter panel (genres, tags to include and to leave out,
+status, format, series position, words, rating), eight sorts (default popular this
+week; best rated needs 3 ratings), removable filter chips and result rows;
+`/books/series/<author>/<series>` lists one series in order. This needs migration
+`20261205000000_fiction_taxonomy`. To move an existing library onto the standard
+lists, build the ChatGPT pack with `scripts/export-taxonomy-pack.mts <out.zip>`,
+then run `node --import tsx scripts/retag-books.mts --answers <returned.zip>` (a
+dry run that writes `retag_review.html`, `.csv` and `.md`; without `--answers` it
+uses keyword rules only) and add `--apply` after review.
+`scripts/export-complete-review-pack.mts <cover_manifest_all.json> <out.zip>
+[--blurbs <blurb answers zip>]` builds the larger pack that also reviews every
+title (working labels get a proposed title, never applied without
+`--apply-titles`) and covers (existing covers are checked from thumbnails; books
+without one get a new cover named `<id>-<slug>.png`, which
+`scripts/import-book-covers.mts` imports). `retag-books.mts --answers` reads its
+`review_batch_NN.json` files and reports titles and cover decisions too.
+
+**Bulk library tools (local `_fiction` databases only, all refuse any other
+database).** `scripts/bulk-load-books.mts` loads the curated book list
+(`docs/book-library/final_books.json`; `ONLY=slug1,slug2` reloads single
+books), `scripts/fix-chapter-order.mts` removes duplicated chapters and labels
+companion notes, `scripts/import-book-covers.mts` imports covers from a zip,
+`scripts/export-blurb-briefs.mts` builds the pack that ChatGPT uses to write
+blurbs and `scripts/import-book-blurbs.mts` loads its answers. Each import
+script is a dry run unless `--apply` is given.
+`scripts/export-book-review-pack.mts` builds the complete pack for every book
+(detailed briefs, a whole-book text scan for repeated books, and the prompt that
+asks ChatGPT for blurbs, taglines, tags, title suggestions and a
+`duplicates_report.json`). `import-book-blurbs.mts` reads the returned zip
+(`blurbs_*.json` and `duplicates_*.json`), writes a review page, and with
+`--apply` saves blurbs (`--apply-tags` also replaces tags). Repeated-book
+findings and title suggestions are reported only and never applied automatically.
+
+The chapter reader (`/books/<slug>/read/<n>`) offers nine themes (Match
+device, Paper, Sepia, Sage, Slate, Forest dark, Night, Black and High
+contrast), four system typefaces, text size, line spacing, margins, justify,
+paragraph indents and bolder text. Settings live in the first-party
+`eie-fiction-reader` cookie (path `/books`), so the server renders the chosen
+theme with no flash; guests follow the device light or dark setting. On phones
+the reader shows an auto-hiding top bar and a bottom bar (previous, contents,
+progress and next). Tap zones and swipes are off until the reader switches
+them on. Left and Right arrow keys change chapter on a keyboard.
+
+Future paid sales require both the environment switch and the matching admin
+capability switch. Configure prices per title. Enable author earnings and payouts
+separately. Keep live payments disabled until sandbox and deployment checks
+are complete. The fiction policies at `/books/policy` are drafts.

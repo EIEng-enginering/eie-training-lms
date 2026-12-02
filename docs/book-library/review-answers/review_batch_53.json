@@ -1,0 +1,257 @@
+[
+  {
+    "slug": "the-large-book-volume-6",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Non-fiction",
+    "extra_genres": [
+      "History",
+      "Education and Reference"
+    ],
+    "tags": [
+      "Ancient World",
+      "Ancient History",
+      "City",
+      "Community",
+      "Business and Trade",
+      "Educational"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Use a Mesopotamian city between two rivers. Replacement artwork pending."
+  },
+  {
+    "slug": "the-large-book-volume-8",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Non-fiction",
+    "extra_genres": [
+      "Education and Reference",
+      "Science and Technology"
+    ],
+    "tags": [
+      "Mathematics",
+      "Educational",
+      "Thought-provoking",
+      "Technology",
+      "Popular Science"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Use a single visual motif connecting number patterns and geometry. Replacement artwork pending."
+  },
+  {
+    "slug": "the-large-book-volume-9",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Non-fiction",
+    "extra_genres": [
+      "Science and Technology",
+      "Education and Reference"
+    ],
+    "tags": [
+      "Technology",
+      "Engineering",
+      "Educational",
+      "Mathematics",
+      "Workplace"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Use a restrained coding-workflow motif with no fake code. Replacement artwork pending."
+  },
+  {
+    "slug": "the-large-book-volume-10",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Non-fiction",
+    "extra_genres": [
+      "Science and Technology",
+      "Education and Reference"
+    ],
+    "tags": [
+      "Mathematics",
+      "Philosophy of Science",
+      "Popular Science",
+      "Educational",
+      "Thought-provoking"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Use abstract diverging trajectories to evoke sensitivity to starting conditions. Replacement artwork pending."
+  },
+  {
+    "slug": "the-large-book-volume-11",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Non-fiction",
+    "extra_genres": [
+      "Politics and Society"
+    ],
+    "tags": [
+      "Dating and Relationships",
+      "Technology",
+      "Modern Day",
+      "Psychology",
+      "Social Commentary",
+      "Thought-provoking"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Use a sober image of a person contemplating a dating interface. Replacement artwork pending."
+  },
+  {
+    "slug": "mathematical-cosmos",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Non-fiction",
+    "extra_genres": [
+      "Philosophy",
+      "Science and Technology"
+    ],
+    "tags": [
+      "Mathematics",
+      "Cosmology",
+      "Philosophy of Science",
+      "Popular Science",
+      "Thought-provoking"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Use a sparse cosmic field ordered by subtle geometry. Replacement artwork pending."
+  },
+  {
+    "slug": "planks-length-and-below",
+    "title_ok": false,
+    "title_problem": "Working label or broad concept description.",
+    "new_title": "At the Edge of Planck’s Scale",
+    "title_options": [
+      "Physics Below the Planck Scale",
+      "When Geometry Reaches Its Limit",
+      "The Limits of Familiar Spacetime"
+    ],
+    "title_reason": "The book asks what happens when the familiar descriptions of spacetime reach the Planck scale.",
+    "genre": "Non-fiction",
+    "extra_genres": [
+      "Science and Technology",
+      "Education and Reference"
+    ],
+    "tags": [
+      "Relativity",
+      "Quantum Physics",
+      "Mathematics",
+      "Popular Science",
+      "Educational"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Use a restrained transition from smooth geometry to fine texture. Replacement artwork pending."
+  },
+  {
+    "slug": "reimagining-space-and-time",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Non-fiction",
+    "extra_genres": [
+      "Science and Technology",
+      "Philosophy"
+    ],
+    "tags": [
+      "Relativity",
+      "Cosmology",
+      "Quantum Physics",
+      "Popular Science",
+      "Thought-provoking"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Use changing spatial grids as an abstract illustration of the theme. Replacement artwork pending."
+  },
+  {
+    "slug": "the-holographic-principle",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Non-fiction",
+    "extra_genres": [
+      "Science and Technology",
+      "Education and Reference"
+    ],
+    "tags": [
+      "Quantum Physics",
+      "Mathematics",
+      "Cosmology",
+      "Popular Science",
+      "Thought-provoking"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Use an abstract volume and luminous boundary without implying a measured result. Replacement artwork pending."
+  },
+  {
+    "slug": "the-standard-model",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Non-fiction",
+    "extra_genres": [
+      "Science and Technology",
+      "Education and Reference"
+    ],
+    "tags": [
+      "Quantum Physics",
+      "Mathematics",
+      "Popular Science",
+      "Educational",
+      "Philosophy of Science"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Use a clean particle-physics motif without false labels. Replacement artwork pending."
+  }
+]

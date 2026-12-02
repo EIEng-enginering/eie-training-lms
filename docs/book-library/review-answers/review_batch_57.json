@@ -1,0 +1,252 @@
+[
+  {
+    "slug": "the-necessitas-series-book-1",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Hard Science Fiction",
+    "extra_genres": [
+      "Thriller",
+      "Drama"
+    ],
+    "tags": [
+      "Engineering",
+      "Technology",
+      "Space Exploration",
+      "Workplace",
+      "Clever Protagonist",
+      "Thought-provoking"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Show Kasper at the threshold of a research demonstration. Replacement artwork pending."
+  },
+  {
+    "slug": "the-necessitas-series-book-2",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Science Fiction",
+    "extra_genres": [
+      "Thriller",
+      "Adventure"
+    ],
+    "tags": [
+      "Technology",
+      "Survival",
+      "Suspenseful",
+      "Engineering",
+      "Identity",
+      "Male Lead"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Use the perspective from the helicopter floor in the opening scene. Replacement artwork pending."
+  },
+  {
+    "slug": "the-prince-modern-retelling",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Science Fiction",
+    "extra_genres": [
+      "Thriller",
+      "Drama"
+    ],
+    "tags": [
+      "Political Intrigue",
+      "City",
+      "Rise to Power",
+      "Immortality",
+      "Retelling",
+      "Social Commentary"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Show Marcus in the neglected city setting, with his potential left implicit. Replacement artwork pending."
+  },
+  {
+    "slug": "the-west-wing-working-title",
+    "title_ok": false,
+    "title_problem": "Working label or broad concept description.",
+    "new_title": "Efficiency Day at the White House",
+    "title_options": [
+      "The Efficiency Day Broadcast",
+      "The President’s Gold Banner",
+      "Trumpet’s Day of Efficiency"
+    ],
+    "title_reason": "The opening centres on a staged presidential spectacle for Efficiency Day.",
+    "genre": "Satire",
+    "extra_genres": [
+      "Comedy",
+      "Contemporary Fiction"
+    ],
+    "tags": [
+      "American Politics",
+      "Workplace",
+      "Social Commentary",
+      "Satirical",
+      "Modern Day",
+      "Humorous"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Use a meticulously staged Efficiency Day broadcast and an overlarge ceremonial banner. Replacement artwork pending."
+  },
+  {
+    "slug": "tpe-editting-draft-2",
+    "title_ok": false,
+    "title_problem": "Working label or broad concept description.",
+    "new_title": "The Greeks Without Their Generals",
+    "title_options": [
+      "A March After the Commanders Fell",
+      "The Army Beyond the Rivers",
+      "Surrounded in Persian Country"
+    ],
+    "title_reason": "The soldiers must find a way forward after losing their commanders in hostile territory.",
+    "genre": "Historical Fiction",
+    "extra_genres": [
+      "Adventure",
+      "Drama"
+    ],
+    "tags": [
+      "Ancient Greece",
+      "Ancient World",
+      "Military History",
+      "Survival",
+      "War",
+      "Retelling"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Show the soldiers looking across hostile terrain after the loss of their commanders. Replacement artwork pending."
+  },
+  {
+    "slug": "the-education-of-cyrus-retelling",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Historical Fiction",
+    "extra_genres": [
+      "Adventure",
+      "Drama"
+    ],
+    "tags": [
+      "Ancient Greece",
+      "Ancient World",
+      "Military History",
+      "Survival",
+      "War",
+      "Retelling"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Show a Greek expedition travelling through the Persian interior. Replacement artwork pending."
+  },
+  {
+    "slug": "the-twilight-of-glamour",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Contemporary Fiction",
+    "extra_genres": [
+      "Drama",
+      "Literary Fiction"
+    ],
+    "tags": [
+      "Modern Day",
+      "City",
+      "Identity",
+      "Female Lead",
+      "Social Commentary",
+      "Thought-provoking"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Use Donna and her friends at a sophisticated evening gathering with subdued light. Replacement artwork pending."
+  },
+  {
+    "slug": "the-day-of-the-viper-earlier-version",
+    "title_ok": false,
+    "title_problem": "Working label or broad concept description.",
+    "new_title": "When the Newsroom Went Dark",
+    "title_options": [
+      "The Last Light in the Studio",
+      "The Viper Before the Broadcast",
+      "A Quiet Studio Before the Crisis"
+    ],
+    "title_reason": "The dark news studio gives this version a distinct opening image.",
+    "genre": "Thriller",
+    "extra_genres": [
+      "Science Fiction",
+      "Drama"
+    ],
+    "tags": [
+      "Near Future",
+      "Political Intrigue",
+      "Technology",
+      "City",
+      "Suspenseful",
+      "Workplace"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Use a darkening news studio as the central image. Replacement artwork pending."
+  },
+  {
+    "slug": "the-day-of-the-viper-rewrite",
+    "title_ok": false,
+    "title_problem": "Working label or broad concept description.",
+    "new_title": "The Star-Lanes of the Viper",
+    "title_options": [
+      "The Viper of the Celestine Dominion",
+      "Influence Along the Star-Lanes",
+      "The Dominion’s Quiet Routes"
+    ],
+    "title_reason": "This version locates political influence in the star-lane network of the Celestine Dominion.",
+    "genre": "Space Opera",
+    "extra_genres": [
+      "Thriller",
+      "Science Fiction"
+    ],
+    "tags": [
+      "Spaceships",
+      "Space",
+      "Empire",
+      "Political Intrigue",
+      "Espionage",
+      "Technology"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Use the star-lanes as a structured network with one vessel in the foreground. Replacement artwork pending."
+  }
+]

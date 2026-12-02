@@ -1,0 +1,74 @@
+{
+  "note": "Exact colours used by the website reader. 'auto' uses 'light' (Paper) when the device is in light mode and 'dark' (Forest dark) when it is in dark mode.",
+  "themes": [
+    {
+      "id": "auto",
+      "label": "Match device",
+      "description": "Light or Dark, following your device setting",
+      "light": {
+        "background": "#f8f5ee",
+        "text": "#192722"
+      },
+      "dark": {
+        "background": "#182321",
+        "text": "#f1efe4"
+      }
+    },
+    {
+      "id": "light",
+      "label": "Paper",
+      "description": "Warm paper with dark ink",
+      "background": "#f8f5ee",
+      "text": "#192722"
+    },
+    {
+      "id": "sepia",
+      "label": "Sepia",
+      "description": "Soft sepia with brown ink",
+      "background": "#f0e4c9",
+      "text": "#362b1c"
+    },
+    {
+      "id": "sage",
+      "label": "Sage",
+      "description": "Pale green, gentle on the eyes",
+      "background": "#e3ebdd",
+      "text": "#1d2a21"
+    },
+    {
+      "id": "slate",
+      "label": "Slate",
+      "description": "Charcoal with silver text",
+      "background": "#2a2f33",
+      "text": "#dde1e4"
+    },
+    {
+      "id": "dark",
+      "label": "Forest dark",
+      "description": "Deep forest green with light text",
+      "background": "#182321",
+      "text": "#f1efe4"
+    },
+    {
+      "id": "night",
+      "label": "Night",
+      "description": "Warm amber on near black, very low blue light",
+      "background": "#120e09",
+      "text": "#d6b582"
+    },
+    {
+      "id": "black",
+      "label": "Black",
+      "description": "True black for OLED screens",
+      "background": "#000000",
+      "text": "#d4d4d4"
+    },
+    {
+      "id": "contrast",
+      "label": "High contrast",
+      "description": "Black on white, maximum contrast",
+      "background": "#ffffff",
+      "text": "#000000"
+    }
+  ]
+}

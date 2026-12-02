@@ -1,0 +1,270 @@
+[
+  {
+    "slug": "untitled-comedy-b51-book-7",
+    "title_ok": false,
+    "title_problem": "Working label or broad concept description.",
+    "new_title": "The Ferry to Haerim-do",
+    "title_options": [
+      "Wrong Shoes for Haerim-do",
+      "The Island Has Questions",
+      "Ha-rin Comes Ashore"
+    ],
+    "title_reason": "The ferry arrival brings together Ha-rin’s hope for a quieter life, her unsuitable shoes and the island’s immediate interest in her.",
+    "genre": "Romantic Comedy",
+    "extra_genres": [
+      "Contemporary Fiction",
+      "Slice of Life"
+    ],
+    "tags": [
+      "Island",
+      "Small Town",
+      "Humorous",
+      "Dating and Relationships",
+      "Female Lead",
+      "Community"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Show Ha-rin negotiating the ferry ramp in unsuitable shoes as the islanders take notice. Replacement artwork pending."
+  },
+  {
+    "slug": "the-reputation-market",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Thriller",
+    "extra_genres": [
+      "Contemporary Fiction",
+      "Satire"
+    ],
+    "tags": [
+      "City",
+      "Economics",
+      "Political Intrigue",
+      "Social Commentary",
+      "Modern Day",
+      "Suspenseful"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Use a Bellwick charity gala reflected in the polished glass of its financial district. Replacement artwork pending."
+  },
+  {
+    "slug": "aurevias-most-wanted",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Portal Fantasy",
+    "extra_genres": [
+      "Comedy",
+      "Slice of Life"
+    ],
+    "tags": [
+      "Isekai",
+      "Male Rarity",
+      "Wish Fulfilment",
+      "Humorous",
+      "City",
+      "Another World"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Show Julian waking on the absurdly comfortable couch with an unfamiliar city beyond it. Replacement artwork pending."
+  },
+  {
+    "slug": "we-told-you-not-to-wait",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Science Fiction",
+    "extra_genres": [
+      "Horror",
+      "Thriller"
+    ],
+    "tags": [
+      "City",
+      "Technology",
+      "Survival",
+      "Suspenseful",
+      "Dark",
+      "Female Lead"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Show a street receding into impossible structure as the city's public lights remain calm. Replacement artwork pending."
+  },
+  {
+    "slug": "the-causality-prison",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Science Fiction",
+    "extra_genres": [
+      "Thriller",
+      "Mystery"
+    ],
+    "tags": [
+      "Western Australia",
+      "Modern Day",
+      "Animal Companion",
+      "Suspenseful",
+      "Identity",
+      "Survival"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Use Thomas and Banjo on a humid Perth night, looking towards a sky the dog does not trust. Replacement artwork pending."
+  },
+  {
+    "slug": "the-man-who-asked",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Science Fantasy",
+    "extra_genres": [
+      "Adventure",
+      "Mystery"
+    ],
+    "tags": [
+      "Modern Day",
+      "City",
+      "First Contact",
+      "Male Lead",
+      "Exploration",
+      "Thought-provoking"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Show Noah with his skateboard facing the impossible stranger in an ordinary civic square. Replacement artwork pending."
+  },
+  {
+    "slug": "the-amothica-exit-plan",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Thriller",
+    "extra_genres": [
+      "Satire",
+      "Contemporary Fiction"
+    ],
+    "tags": [
+      "Female Lead",
+      "Social Commentary",
+      "Modern Day",
+      "Suspenseful",
+      "Identity",
+      "Social Media"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Use the unwanted ribbon on the suitcase at an immaculate resort entrance as the visual hook. Replacement artwork pending."
+  },
+  {
+    "slug": "naturally-i-had-no-competitive-motive",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Comedy",
+    "extra_genres": [
+      "Satire",
+      "Contemporary Fiction"
+    ],
+    "tags": [
+      "Small Town",
+      "Humorous",
+      "Satirical",
+      "Community",
+      "Female Lead",
+      "Social Commentary"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Show Eleanor maintaining studied composure at an intensely competitive society meeting. Replacement artwork pending."
+  },
+  {
+    "slug": "untitled-comic-novel-b60",
+    "title_ok": false,
+    "title_problem": "Working label or broad concept description.",
+    "new_title": "An Unreasonable Amount of Universe",
+    "title_options": [
+      "The Stars Have Raised a Question",
+      "Too Much Sky for One Evening",
+      "Looking Up After Dinner"
+    ],
+    "title_reason": "An ordinary evening becomes a comic confrontation with cosmic scale and questions of faith. The title captures the narrator’s dry reaction to looking up.",
+    "genre": "Comedy",
+    "extra_genres": [
+      "Faith and Spirituality",
+      "Science Fiction"
+    ],
+    "tags": [
+      "Faith",
+      "Cosmology",
+      "Astronomy",
+      "Humorous",
+      "Thought-provoking",
+      "Gods and Religion"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Use an ordinary person just outside a lit house beneath an extravagantly vast night sky. Replacement artwork pending."
+  },
+  {
+    "slug": "the-comfort-cage",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Science Fiction",
+    "extra_genres": [
+      "Drama",
+      "Thriller"
+    ],
+    "tags": [
+      "Technology",
+      "Psychology",
+      "Workplace",
+      "Social Commentary",
+      "Dating and Relationships",
+      "Thought-provoking"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Use the reassuring clinical interior with one detail suggesting emotional confinement. Replacement artwork pending."
+  }
+]

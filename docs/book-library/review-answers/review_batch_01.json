@@ -1,0 +1,253 @@
+[
+  {
+    "slug": "the-fifth-rune",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Progression Fantasy",
+    "extra_genres": [
+      "LitRPG",
+      "Mystery"
+    ],
+    "tags": [
+      "Rune Magic",
+      "Skill System",
+      "Underground",
+      "Clever Protagonist",
+      "Survival",
+      "Political Intrigue"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "keep",
+    "cover_file": "",
+    "cover_notes": "Glowing rune gate and lone prisoner establish the magical exploration premise; title matches."
+  },
+  {
+    "slug": "the-ember-crown",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Epic Fantasy",
+    "extra_genres": [
+      "Adventure"
+    ],
+    "tags": [
+      "Artifacts",
+      "Coming of Age",
+      "Magic System",
+      "Friendship",
+      "Quest",
+      "Kingdom"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "keep",
+    "cover_file": "",
+    "cover_notes": "Ember-lit crown communicates the central relic and matches the series design."
+  },
+  {
+    "slug": "the-measure-stone",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Epic Fantasy",
+    "extra_genres": [
+      "Adventure"
+    ],
+    "tags": [
+      "Artifacts",
+      "Political Intrigue",
+      "Magic System",
+      "Kingdom",
+      "Quest",
+      "Diplomacy"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "keep",
+    "cover_file": "",
+    "cover_notes": "Etched stone and valley make the titular relic distinct; Book 2 label matches."
+  },
+  {
+    "slug": "the-mirror-of-iramet",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Epic Fantasy",
+    "extra_genres": [
+      "Mystery"
+    ],
+    "tags": [
+      "Artifacts",
+      "Identity",
+      "Magic System",
+      "Political Intrigue",
+      "Kingdom",
+      "Quest"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "keep",
+    "cover_file": "",
+    "cover_notes": "Ornate mirror framing a distant city suits the relic mystery; title and number match."
+  },
+  {
+    "slug": "the-drowned-bell",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Epic Fantasy",
+    "extra_genres": [
+      "Adventure"
+    ],
+    "tags": [
+      "Artifacts",
+      "Ocean",
+      "Diplomacy",
+      "Political Intrigue",
+      "Magic System",
+      "Quest"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "keep",
+    "cover_file": "",
+    "cover_notes": "Submerged bell and masonry tie the fantasy atmosphere to the title; numbering matches."
+  },
+  {
+    "slug": "the-living-covenant",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Epic Fantasy",
+    "extra_genres": [
+      "Adventure"
+    ],
+    "tags": [
+      "Magic System",
+      "Artifacts",
+      "Friendship",
+      "Community",
+      "Kingdom",
+      "Quest"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "keep",
+    "cover_file": "",
+    "cover_notes": "Glowing tree and standing stones suit the covenant imagery and match the series."
+  },
+  {
+    "slug": "the-first-crossing",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Epic Fantasy",
+    "extra_genres": [
+      "Portal Fantasy"
+    ],
+    "tags": [
+      "Another World",
+      "Exploration",
+      "Magic System",
+      "Training and Mentorship",
+      "Friendship",
+      "Quest"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "keep",
+    "cover_file": "",
+    "cover_notes": "Portal and lone figure establish the crossing; title and Book 1 label match."
+  },
+  {
+    "slug": "the-other-side",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Epic Fantasy",
+    "extra_genres": [
+      "Portal Fantasy"
+    ],
+    "tags": [
+      "Another World",
+      "Exploration",
+      "Magic System",
+      "Survival",
+      "Friendship",
+      "Quest"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "keep",
+    "cover_file": "",
+    "cover_notes": "Twin moons and unfamiliar city mark the far side of the crossing; lettering matches."
+  },
+  {
+    "slug": "the-two-worlds",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Epic Fantasy",
+    "extra_genres": [
+      "Portal Fantasy"
+    ],
+    "tags": [
+      "Another World",
+      "Diplomacy",
+      "Friendship",
+      "Exploration",
+      "Magic System",
+      "Multiple Perspectives"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "keep",
+    "cover_file": "",
+    "cover_notes": "Two landscapes linked by a blue arc illustrate the interworld premise; lettering matches."
+  },
+  {
+    "slug": "the-wider-world",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Epic Fantasy",
+    "extra_genres": [
+      "Portal Fantasy"
+    ],
+    "tags": [
+      "Another World",
+      "Exploration",
+      "Magic System",
+      "Artifacts",
+      "Technology and Magic",
+      "Quest"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "keep",
+    "cover_file": "",
+    "cover_notes": "Open terrain and portal carry the widened exploration brief; Book 4 label matches."
+  }
+]

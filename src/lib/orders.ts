@@ -23,6 +23,7 @@ import {
 } from "./email";
 import { applyCurrentPricingReduction } from "./pricing";
 import { decimalToNumber } from "./utils";
+import { appendCredits, bookEntitlement, creditPacks, fictionProductPurchasable, fictionSettings, recordEarning } from "./fiction/commerce";
 
 type OrderDb = Prisma.TransactionClient;
 type OrderWithDetails = Prisma.OrderGetPayload<{
@@ -49,6 +50,8 @@ type SupportedCheckoutProduct = {
   moduleId: string | null;
   bundleId: string | null;
   subscriptionPlanId: string | null;
+  fictionBookId?: string | null;
+  fictionCredits?: number | null;
   course?: { status: string } | null;
   module?: { status: string; courseId: string; course?: { status: string } | null } | null;
 };
@@ -124,6 +127,12 @@ function getPurchaseKey(userId: string, product: SupportedCheckoutProduct) {
     return `${userId}:module:${product.moduleId}`;
   }
 
+  if (product.type === ProductType.FICTION_BOOK && product.fictionBookId) {
+    return `${userId}:fiction-book:${product.fictionBookId}`;
+  }
+  if (product.type === ProductType.FICTION_CREDITS && product.fictionCredits) {
+    return `${userId}:fiction-credits:${product.id}`;
+  }
   throw new Error("Product does not have a supported entitlement target.");
 }
 
@@ -309,6 +318,8 @@ export async function createOrderForProduct(input: {
   userId: string;
   productId: string;
   paymentMethod: PaymentMethod;
+  allowMatureFiction?: boolean;
+  fictionCouponCode?: string;
 }) {
   const result = await prisma.$transaction(async (tx) => {
     const product = await tx.product.findUnique({
@@ -329,8 +340,31 @@ export async function createOrderForProduct(input: {
       throw new Error("Product not found.");
     }
 
-    assertProductCanBePurchased(product);
-    await assertUserCanPurchaseProduct(tx, input.userId, product);
+    const fiction = product.type === ProductType.FICTION_BOOK || product.type === ProductType.FICTION_CREDITS;
+    if (fiction) {
+      await tx.$queryRaw`SELECT id FROM "User" WHERE id = ${input.userId} FOR UPDATE`;
+      if (!fictionProductPurchasable(await fictionSettings(tx), product.type) || product.status !== ProductStatus.ACTIVE) {
+        throw new Error("Fiction checkout is unavailable.");
+      }
+      if (product.type === ProductType.FICTION_BOOK) {
+        const book = product.fictionBookId ? await tx.fictionBook.findFirst({
+          where: {
+            id: product.fictionBookId, ebook: true, approval: "APPROVED",
+            ...(input.allowMatureFiction ? {} : { mature: false }),
+            author: { approval: "APPROVED", user: { accountStatus: "ACTIVE" } },
+            editions: { some: {} },
+            chapters: { some: { hidden: false, releaseAt: { lte: new Date() } } },
+          },
+          select: { id: true },
+        }) : null;
+        if (!book || await bookEntitlement(tx, input.userId, book.id)) throw new Error("This book cannot be purchased.");
+      } else if (!creditPacks.some((pack) => pack.id === product.id && pack.credits === product.fictionCredits && pack.price === Number(product.priceAud))) {
+        throw new Error("Credit pack is unavailable.");
+      }
+    } else {
+      assertProductCanBePurchased(product);
+      await assertUserCanPurchaseProduct(tx, input.userId, product);
+    }
 
     const activePurchaseKey = getPurchaseKey(input.userId, product);
     const now = new Date();
@@ -346,7 +380,31 @@ export async function createOrderForProduct(input: {
     }
 
     const basePriceAud = decimalToNumber(product.priceAud);
-    const priceAud = applyCurrentPricingReduction(basePriceAud);
+    let priceAud = fiction ? basePriceAud : applyCurrentPricingReduction(basePriceAud);
+    let couponId: string | undefined;
+    if (product.type === ProductType.FICTION_BOOK && input.fictionCouponCode) {
+      const code = input.fictionCouponCode.trim().toUpperCase();
+      if (code.length > 50) throw new Error("Invalid fiction coupon.");
+      await tx.$queryRaw`SELECT id FROM "Coupon" WHERE code = ${code} FOR UPDATE`;
+      const coupon = await tx.coupon.findFirst({
+        where: { code, productId: product.id, active: true, courseId: null, moduleId: null, bundleId: null,
+          OR: [{ expiresAt: null }, { expiresAt: { gt: now } }] },
+      });
+      if (!coupon) throw new Error("Invalid fiction coupon.");
+      if (coupon.usageLimit !== null) {
+        const reserved = await tx.order.count({
+          where: { couponId: coupon.id, OR: [
+            { status: { in: [OrderStatus.PAID, OrderStatus.REFUNDED] } },
+            { status: { in: [OrderStatus.PENDING_PAYMENT, OrderStatus.PENDING_BANK_TRANSFER] }, expiresAt: { gt: now } },
+          ] },
+        });
+        if (reserved >= coupon.usageLimit) throw new Error("Fiction coupon is fully redeemed.");
+      }
+      const discount = coupon.type === "PERCENTAGE" ? product.priceAud.times(coupon.value).dividedBy(100) : coupon.value;
+      priceAud = Number(product.priceAud.minus(discount).toDecimalPlaces(2));
+      if (priceAud < 1) throw new Error("Discounted book price must be at least A$1.00.");
+      couponId = coupon.id;
+    }
     const totals = calculateProductTotals(priceAud, product.gstMode);
     const { orderStatus, provider } = getInitialOrderState(input.paymentMethod);
     const orderReference = getOrderReference();
@@ -362,6 +420,7 @@ export async function createOrderForProduct(input: {
           gstAud: new Prisma.Decimal(totals.gst),
           totalAud: new Prisma.Decimal(totals.total),
           currency: "AUD",
+          couponId,
           activePurchaseKey,
           expiresAt: getOrderExpiry(input.paymentMethod),
           items: {
@@ -380,6 +439,8 @@ export async function createOrderForProduct(input: {
               subscriptionPlanIdSnapshot: product.subscriptionPlanId,
               accessDurationDaysSnapshot: product.accessDurationDays,
               seatCountSnapshot: product.seatCount,
+              fictionBookIdSnapshot: product.fictionBookId,
+              fictionCreditsSnapshot: product.fictionCredits,
             },
           },
           payment: {
@@ -628,6 +689,19 @@ export async function grantAccessForOrder(orderId: string, db: OrderDb = prisma)
           ...accessWindow,
         });
         break;
+      case ProductType.FICTION_BOOK: {
+        if (order.status !== OrderStatus.PAID || !item.fictionBookIdSnapshot) throw new Error("Missing paid book snapshot.");
+        const book = await db.fictionBook.findUniqueOrThrow({ where: { id: item.fictionBookIdSnapshot }, select: { id: true, authorId: true } });
+        const granted = await db.fictionBookAccess.createMany({
+          data: { sourceItemId: item.id, userId: order.userId, bookId: book.id }, skipDuplicates: true,
+        });
+        if (granted.count) await recordEarning(db, `book:${item.id}`, book.authorId, Number(item.totalAud.minus(item.gstAud).times(100)));
+        break;
+      }
+      case ProductType.FICTION_CREDITS:
+        if (order.status !== OrderStatus.PAID || !item.fictionCreditsSnapshot || item.fictionCreditsSnapshot < 1) throw new Error("Missing paid credit-pack snapshot.");
+        await appendCredits(db, order.userId, `purchase:${item.id}`, item.fictionCreditsSnapshot);
+        break;
       case ProductType.BUNDLE:
         if (item.bundleIdSnapshot) {
           await grantBundleEnrolments(db, order.userId, item.bundleIdSnapshot, order.id);
@@ -820,6 +894,14 @@ export async function approveBankTransfer(input: {
 
     if (existing.status === OrderStatus.PAID && existing.payment.status === PaymentStatus.PAID) {
       return { order: existing, transitioned: false };
+    }
+
+    const fictionOrder = await tx.orderItem.findFirst({
+      where: { orderId: existing.id, productTypeSnapshot: { in: [ProductType.FICTION_BOOK, ProductType.FICTION_CREDITS] } },
+      select: { id: true },
+    });
+    if (fictionOrder && (input.amountReceivedAud == null || !existing.totalAud.equals(input.amountReceivedAud))) {
+      throw new Error("Fiction transfer amount must match the order total.");
     }
 
     const transitioned = await tx.order.updateMany({

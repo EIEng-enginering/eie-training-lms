@@ -1,0 +1,9 @@
+{
+  "_httpStatus": 429,
+  "error": {
+    "code": "rate_limited",
+    "message": "Too many requests.",
+    "retryAfterSeconds": 30,
+    "details": null
+  }
+}

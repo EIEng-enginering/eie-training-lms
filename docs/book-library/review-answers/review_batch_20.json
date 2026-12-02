@@ -1,0 +1,265 @@
+[
+  {
+    "slug": "a-random-cruise-of-the-mediterranean",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Comedy",
+    "extra_genres": [
+      "Contemporary Fiction",
+      "Slice of Life"
+    ],
+    "tags": [
+      "Exploration",
+      "Ocean",
+      "Friendship",
+      "Humorous",
+      "Cross-cultural Relationships",
+      "Modern Day"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "191-a-random-cruise-of-the-mediterranean.png",
+    "cover_notes": "Use the friends on a Mediterranean cruise deck, with comic tension between their idea of sophistication and holiday reality."
+  },
+  {
+    "slug": "the-quiet-code",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Science Fiction",
+    "extra_genres": [
+      "Drama"
+    ],
+    "tags": [
+      "Climate and Environment",
+      "Technology",
+      "Artificial Intelligence",
+      "Community",
+      "Thought-provoking",
+      "Engineering"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "192-the-quiet-code.png",
+    "cover_notes": "Put the boundary between damaged ground and the restored gardens of Arcadia at the centre."
+  },
+  {
+    "slug": "portal-coa",
+    "title_ok": false,
+    "title_problem": "Working label or broad concept description.",
+    "new_title": "A Tear in the Evening",
+    "title_options": [
+      "The Walk Beyond Campus",
+      "The Disturbance in the Air",
+      "Past the Campus Lights"
+    ],
+    "title_reason": "Ethan’s ordinary evening near university is interrupted by a distortion in the air. The title uses that opening contrast to suggest the passage.",
+    "genre": "Portal Fantasy",
+    "extra_genres": [
+      "Adventure",
+      "Progression Fantasy"
+    ],
+    "tags": [
+      "School",
+      "Modern Day",
+      "Isekai",
+      "Another World",
+      "Exploration",
+      "Male Lead"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "193-portal-coa.png",
+    "cover_notes": "Replacement artwork typeset with the proposed title. Apply the cover with the corresponding title approval."
+  },
+  {
+    "slug": "lazarus-seed",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Science Fiction",
+    "extra_genres": [
+      "Thriller",
+      "Progression Fantasy"
+    ],
+    "tags": [
+      "Biology",
+      "Technology",
+      "Identity",
+      "Female Lead",
+      "Survival",
+      "Suspenseful"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "194-lazarus-seed.png",
+    "cover_notes": "An isolated figure waking in an unacknowledged facility captures the opening without revealing her history."
+  },
+  {
+    "slug": "expert-on-women",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Romantic Comedy",
+    "extra_genres": [
+      "Urban Fantasy",
+      "Comedy"
+    ],
+    "tags": [
+      "Modern Day",
+      "Dating and Relationships",
+      "Humorous",
+      "Male Lead",
+      "Social Commentary",
+      "Personal Growth"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "195-expert-on-women.png",
+    "cover_notes": "Use David’s overconfident approach to an ordinary blind date as the central comic beat."
+  },
+  {
+    "slug": "expert-on-women-book-2",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Portal Fantasy",
+    "extra_genres": [
+      "Progression Fantasy",
+      "Romance"
+    ],
+    "tags": [
+      "Another World",
+      "Empire",
+      "Rune Magic",
+      "Training and Mentorship",
+      "Political Intrigue",
+      "Magic System"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "196-expert-on-women-book-2.png",
+    "cover_notes": "Show David studying martial or magical practice within Eldoria’s imperial setting."
+  },
+  {
+    "slug": "expert-on-women-book-3",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Progression Fantasy",
+    "extra_genres": [
+      "Portal Fantasy",
+      "Adventure"
+    ],
+    "tags": [
+      "Another World",
+      "Rune Magic",
+      "Magic System",
+      "Training and Mentorship",
+      "Exploration",
+      "Personal Growth"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "197-expert-on-women-book-3.png",
+    "cover_notes": "Depict rune weaving in Eldoria with a new viewpoint and the same series typography."
+  },
+  {
+    "slug": "strange-new-world-alpha-onset",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Progression Fantasy",
+    "extra_genres": [
+      "Portal Fantasy",
+      "Romance"
+    ],
+    "tags": [
+      "Reincarnation",
+      "Male Rarity",
+      "Warrior",
+      "Dating and Relationships",
+      "Identity",
+      "Another World"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "198-strange-new-world-alpha-onset.png",
+    "cover_notes": "Show a battle-tested lead facing his unfamiliar new surroundings, with the contrast carrying the hook."
+  },
+  {
+    "slug": "strange-new-world-book-2",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Progression Fantasy",
+    "extra_genres": [
+      "Adventure",
+      "Portal Fantasy"
+    ],
+    "tags": [
+      "Wilderness",
+      "Exploration",
+      "Survival",
+      "Overpowered Protagonist",
+      "Male Rarity",
+      "Another World"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "199-strange-new-world-book-2.png",
+    "cover_notes": "Give Evander and his companions a striking wilderness obstacle rather than repeating the opener’s setting."
+  },
+  {
+    "slug": "strange-new-world-book-3",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Progression Fantasy",
+    "extra_genres": [
+      "Fantasy",
+      "Adventure"
+    ],
+    "tags": [
+      "Political Intrigue",
+      "Male Rarity",
+      "Community",
+      "Overpowered Protagonist",
+      "Another World",
+      "Personal Growth"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "200-strange-new-world-book-3.png",
+    "cover_notes": "Use Evander at a guild meeting to emphasise the shift from individual strength to leadership."
+  }
+]

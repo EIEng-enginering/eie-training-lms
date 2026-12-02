@@ -1,0 +1,261 @@
+[
+  {
+    "slug": "the-signal-sent",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Science Fiction",
+    "extra_genres": [
+      "Space Opera",
+      "Mystery"
+    ],
+    "tags": [
+      "First Contact",
+      "Artificial Intelligence",
+      "Space",
+      "Technology",
+      "Identity",
+      "Thought-provoking"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "241-the-signal-sent.png",
+    "cover_notes": "Place Olan's archive view against the quiet of a sleeping ship and suggest the message as a single recurring light."
+  },
+  {
+    "slug": "the-winners-burden",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Science Fiction",
+    "extra_genres": [
+      "Space Opera",
+      "Thriller"
+    ],
+    "tags": [
+      "Clever Protagonist",
+      "Political Intrigue",
+      "Psychology",
+      "Workplace",
+      "Technology",
+      "Thought-provoking"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "242-the-winners-burden.png",
+    "cover_notes": "Use Davan at the briefing table, with the seating and expressions suggesting he is already reading the room."
+  },
+  {
+    "slug": "genesis-reach",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Science Fiction",
+    "extra_genres": [
+      "Space Opera",
+      "Slice of Life"
+    ],
+    "tags": [
+      "Crafting",
+      "Engineering",
+      "Technology",
+      "Personal Growth",
+      "Clever Protagonist",
+      "Thought-provoking"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "243-genesis-reach.png",
+    "cover_notes": "Make the hand-built clock the dominant object, with automated fabricators secondary in the background."
+  },
+  {
+    "slug": "the-reinstatement-war",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Space Opera",
+    "extra_genres": [
+      "Military Science Fiction",
+      "Thriller"
+    ],
+    "tags": [
+      "War",
+      "Political Intrigue",
+      "Diplomacy",
+      "Spaceships",
+      "Community",
+      "Survival"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "244-the-reinstatement-war.png",
+    "cover_notes": "Frame the arrival of the ultimatum against evacuees moving through the intake deck."
+  },
+  {
+    "slug": "every-light-still-burning",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Space Opera",
+    "extra_genres": [
+      "Science Fiction"
+    ],
+    "tags": [
+      "First Contact",
+      "Diplomacy",
+      "Space",
+      "Spaceships",
+      "Technology",
+      "Epic Scale"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "245-every-light-still-burning.png",
+    "cover_notes": "Show an Accord ship coming into view above Tera, with illuminated communities on the surface."
+  },
+  {
+    "slug": "the-convergence-proof",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Science Fiction",
+    "extra_genres": [
+      "Space Opera",
+      "Mystery"
+    ],
+    "tags": [
+      "Mathematics",
+      "Artificial Intelligence",
+      "Technology",
+      "Thought-provoking",
+      "Clever Protagonist",
+      "Workplace"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "246-the-convergence-proof.png",
+    "cover_notes": "Use Kael at work with a single abstract proof-like geometry and an unexpected incoming message."
+  },
+  {
+    "slug": "unconditional",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Space Opera",
+    "extra_genres": [
+      "Science Fiction",
+      "Drama"
+    ],
+    "tags": [
+      "Astronomy",
+      "Survival",
+      "Technology",
+      "Community",
+      "Thought-provoking",
+      "Space"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "247-unconditional.png",
+    "cover_notes": "Use an ordinary town under an apparently calm sky, with the star and a faint protective arc above."
+  },
+  {
+    "slug": "everything-defensible",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Space Opera",
+    "extra_genres": [
+      "Science Fiction",
+      "Thriller"
+    ],
+    "tags": [
+      "Political Intrigue",
+      "Diplomacy",
+      "Technology",
+      "Community",
+      "Social Commentary",
+      "Thought-provoking"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "248-everything-defensible.png",
+    "cover_notes": "Show the vessel approaching the inhabited planet, with a restrained network pattern below."
+  },
+  {
+    "slug": "one-way",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Science Fiction",
+    "extra_genres": [
+      "Space Opera",
+      "Mystery"
+    ],
+    "tags": [
+      "Artificial Intelligence",
+      "Spaceships",
+      "Technology",
+      "Identity",
+      "Thought-provoking",
+      "Workplace"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "249-one-way.png",
+    "cover_notes": "Place Dara alone in the galley as an unexpected signal changes the atmosphere."
+  },
+  {
+    "slug": "everything-she-wants",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Science Fiction",
+    "extra_genres": [
+      "Space Opera",
+      "Slice of Life"
+    ],
+    "tags": [
+      "Artificial Intelligence",
+      "Spaceships",
+      "Community",
+      "Technology",
+      "Hopeful",
+      "Thought-provoking"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "250-everything-she-wants.png",
+    "cover_notes": "Use the concert and the inhabited vessel's interior city as the focus, with the engineered ocean visible in depth."
+  }
+]
