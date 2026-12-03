@@ -1,0 +1,290 @@
+[
+  {
+    "slug": "sil-determination-workshop-methodology-draft",
+    "title_ok": false,
+    "title_problem": "Working label or broad concept description.",
+    "new_title": "Safety Integrity Level Determination",
+    "title_options": [
+      "The SIL Determination Workshop",
+      "Determining Safety Integrity Levels",
+      "Specifying Instrumented Risk Reduction"
+    ],
+    "title_reason": "The material explains how to establish and justify a safety function’s required risk reduction.",
+    "genre": "Non-fiction",
+    "extra_genres": [
+      "Science and Technology",
+      "Education and Reference"
+    ],
+    "tags": [
+      "Engineering",
+      "Technology",
+      "Workplace",
+      "Educational",
+      "Thought-provoking"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Use an industrial instrumentation motif with understated technical styling. Replacement artwork pending."
+  },
+  {
+    "slug": "untitled-rar-is-rev-a-docx",
+    "title_ok": false,
+    "title_problem": "Working label or broad concept description.",
+    "new_title": "No Familiar Sky Above the Trees",
+    "title_options": [
+      "Where the Traveller Wakes",
+      "The Forest Beyond the Familiar",
+      "What the Traveller Brought Along"
+    ],
+    "title_reason": "The opening puts the traveller beneath unfamiliar trees with only remembered knowledge to draw on.",
+    "genre": "Portal Fantasy",
+    "extra_genres": [
+      "Adventure",
+      "Progression Fantasy"
+    ],
+    "tags": [
+      "Another World",
+      "Isekai",
+      "Wilderness",
+      "Survival",
+      "Exploration",
+      "Identity"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Show the unfamiliar canopy from the traveller’s opening viewpoint. Replacement artwork pending."
+  },
+  {
+    "slug": "redem",
+    "title_ok": false,
+    "title_problem": "Working label or broad concept description.",
+    "new_title": "Seo-yeon Beneath the Neon",
+    "title_options": [
+      "The Promises on the Billboards",
+      "A Life Beyond the Advertisements",
+      "When Seoul Stops Promising"
+    ],
+    "title_reason": "Seoul’s advertisements contrast with Seo-yeon’s life coming apart.",
+    "genre": "Contemporary Fiction",
+    "extra_genres": [
+      "Drama"
+    ],
+    "tags": [
+      "City",
+      "Female Lead",
+      "Modern Day",
+      "Identity",
+      "Redemption",
+      "Second Chances"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Use Seoul’s glittering advertising as a contrast to Seo-yeon’s predicament. Replacement artwork pending."
+  },
+  {
+    "slug": "redem-book-2",
+    "title_ok": false,
+    "title_problem": "Working label or broad concept description.",
+    "new_title": "Steam on the River at Dawn",
+    "title_options": [
+      "The Riverside Enterprise",
+      "Seo-yeon Opens at Dawn",
+      "A Morning’s Work by the River"
+    ],
+    "title_reason": "Steam and equipment give the riverside enterprise its opening image.",
+    "genre": "Contemporary Fiction",
+    "extra_genres": [
+      "Drama",
+      "Slice of Life"
+    ],
+    "tags": [
+      "Female Lead",
+      "Workplace",
+      "Community",
+      "Business and Trade",
+      "Second Chances",
+      "Personal Growth"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Show morning steam rising from the riverside enterprise. Replacement artwork pending."
+  },
+  {
+    "slug": "redem-book-3",
+    "title_ok": false,
+    "title_problem": "Working label or broad concept description.",
+    "new_title": "Seo-yeon on the Courthouse Steps",
+    "title_options": [
+      "The Steps to the Hearing",
+      "The Past at the Court Door",
+      "From the River to the Courthouse"
+    ],
+    "title_reason": "Seo-yeon reaches the courthouse as her past threatens the life she has built.",
+    "genre": "Contemporary Fiction",
+    "extra_genres": [
+      "Drama"
+    ],
+    "tags": [
+      "Female Lead",
+      "Community",
+      "Redemption",
+      "Identity",
+      "Second Chances",
+      "Modern Day"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Show Seo-yeon climbing the courthouse steps. Replacement artwork pending."
+  },
+  {
+    "slug": "return-of-the-god",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Urban Fantasy",
+    "extra_genres": [
+      "Adventure"
+    ],
+    "tags": [
+      "Gods and Religion",
+      "Mythology",
+      "City",
+      "Modern Day",
+      "Identity",
+      "Exploration"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Show Marduk encountering the changed skyline. Replacement artwork pending."
+  },
+  {
+    "slug": "reverse-world-2nd-try",
+    "title_ok": false,
+    "title_problem": "Working label or broad concept description.",
+    "new_title": "Kei Beckett and the Workshop World",
+    "title_options": [
+      "The Inventor in the Reverse World",
+      "Kei’s New Workshop",
+      "An Inventor Worth Noticing"
+    ],
+    "title_reason": "Kei wakes in a society that values magical invention and takes unusual notice of men.",
+    "genre": "Portal Fantasy",
+    "extra_genres": [
+      "Progression Fantasy",
+      "Comedy"
+    ],
+    "tags": [
+      "Isekai",
+      "Male Rarity",
+      "Magical Engineering",
+      "Crafting",
+      "Another World",
+      "Clever Protagonist"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Use Kei at a workshop bench in a society powered by magical invention. Replacement artwork pending."
+  },
+  {
+    "slug": "world",
+    "title_ok": false,
+    "title_problem": "Working label or broad concept description.",
+    "new_title": "Harold and the Steamer Trunk",
+    "title_options": [
+      "A Stranger in the Luggage Cage",
+      "Harold Forsythe Arrives as Luggage",
+      "No Ticket for the Trunk"
+    ],
+    "title_reason": "Harold comes to in a luggage cage beside a steamer trunk.",
+    "genre": "Portal Fantasy",
+    "extra_genres": [
+      "Comedy",
+      "Adventure"
+    ],
+    "tags": [
+      "Isekai",
+      "Another World",
+      "City",
+      "Survival",
+      "Male Lead",
+      "Humorous"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Use the luggage cage and steamer trunk as the opening gag. Replacement artwork pending."
+  },
+  {
+    "slug": "untitled",
+    "title_ok": false,
+    "title_problem": "Working label or broad concept description.",
+    "new_title": "The Leytram to Aureline Ward",
+    "title_options": [
+      "A Small Box for Aureline Ward",
+      "Arrival Under the Welcome Sigils",
+      "The Aether on the Line"
+    ],
+    "title_reason": "The leytram, the small box and the city’s maintained sigils establish the opening journey.",
+    "genre": "Portal Fantasy",
+    "extra_genres": [
+      "Fantasy",
+      "Adventure"
+    ],
+    "tags": [
+      "Another World",
+      "Rune Magic",
+      "City",
+      "Technology and Magic",
+      "Exploration",
+      "Artifacts"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Use the leytram approaching Aureline Ward, with the box visible. Replacement artwork pending."
+  },
+  {
+    "slug": "ordinary-rare-2",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Portal Fantasy",
+    "extra_genres": [
+      "Slice of Life",
+      "Drama"
+    ],
+    "tags": [
+      "Isekai",
+      "Male Rarity",
+      "Identity",
+      "City",
+      "Social Commentary",
+      "Another World"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Show Evan studying the name on his wrist under a canopy above Veridia. Replacement artwork pending."
+  }
+]

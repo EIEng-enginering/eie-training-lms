@@ -1,0 +1,270 @@
+[
+  {
+    "slug": "natural-birth",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Science Fiction",
+    "extra_genres": [
+      "Space Opera"
+    ],
+    "tags": [
+      "Space",
+      "Engineering",
+      "Technology",
+      "Community",
+      "Identity",
+      "Thought-provoking"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Place Altair on the observation platform beneath the growing structure. Replacement artwork pending."
+  },
+  {
+    "slug": "nine-circles",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Science Fantasy",
+    "extra_genres": [
+      "Dark Fantasy",
+      "Adventure"
+    ],
+    "tags": [
+      "Myth Retelling",
+      "Faith",
+      "Social Media",
+      "Dark",
+      "Quest",
+      "Thought-provoking"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Show Durante in the field at dawn with a subtle underworld threshold. Replacement artwork pending."
+  },
+  {
+    "slug": "nine-circles-book-2",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Science Fantasy",
+    "extra_genres": [
+      "Adventure",
+      "Drama"
+    ],
+    "tags": [
+      "Myth Retelling",
+      "Faith",
+      "Quest",
+      "Hopeful",
+      "Identity",
+      "Exploration"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Use sunlight on Durante as a contrast to the underworld imagery. Replacement artwork pending."
+  },
+  {
+    "slug": "the-aeneid-retelling",
+    "title_ok": false,
+    "title_problem": "Working label or broad concept description.",
+    "new_title": "Aeneas and the Ships of Troy",
+    "title_options": [
+      "The Burden of the Trojan Fleet",
+      "The Voyage After Troy",
+      "The Ships That Carried Troy"
+    ],
+    "title_reason": "Aeneas leads Trojan survivors over dangerous waters.",
+    "genre": "Historical Fantasy",
+    "extra_genres": [
+      "Adventure",
+      "Drama"
+    ],
+    "tags": [
+      "Myth Retelling",
+      "Ancient World",
+      "Ocean",
+      "War",
+      "Survival",
+      "Gods and Religion"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Show the Trojan survivors travelling across difficult water. Replacement artwork pending."
+  },
+  {
+    "slug": "aeneid",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Historical Fantasy",
+    "extra_genres": [
+      "Adventure",
+      "Drama"
+    ],
+    "tags": [
+      "Myth Retelling",
+      "Ancient World",
+      "Ocean",
+      "War",
+      "Survival",
+      "Gods and Religion"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Show Aeneas on a departing ship with ruined Troy receding. Replacement artwork pending."
+  },
+  {
+    "slug": "book-of-the-dead",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Non-fiction",
+    "extra_genres": [
+      "History",
+      "Faith and Spirituality"
+    ],
+    "tags": [
+      "Ancient Egypt",
+      "Ancient History",
+      "Faith",
+      "Gods and Religion",
+      "Religious History",
+      "Educational"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Use a respectful papyrus still life and subdued tomb imagery. Replacement artwork pending."
+  },
+  {
+    "slug": "old-book",
+    "title_ok": false,
+    "title_problem": "Working label or broad concept description.",
+    "new_title": "Bill Finally Gets an Office",
+    "title_options": [
+      "An Office After Twenty Years",
+      "Bill and the Office Door",
+      "Twenty Years for a Small Office"
+    ],
+    "title_reason": "Bill’s long struggle to get a small office makes the bureaucracy tangible.",
+    "genre": "Contemporary Fiction",
+    "extra_genres": [
+      "Satire",
+      "Drama"
+    ],
+    "tags": [
+      "Engineering",
+      "Workplace",
+      "Modern Day",
+      "Social Commentary",
+      "Humorous",
+      "Male Lead"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Give Bill’s hard-won small engineering office the visual focus. Replacement artwork pending."
+  },
+  {
+    "slug": "foundational-concepts-process-safety",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Non-fiction",
+    "extra_genres": [
+      "Science and Technology",
+      "Education and Reference"
+    ],
+    "tags": [
+      "Engineering",
+      "Technology",
+      "Workplace",
+      "Educational",
+      "Thought-provoking"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Use a sober industrial plant silhouette and an understated layered motif. Replacement artwork pending."
+  },
+  {
+    "slug": "fsa-analsyis",
+    "title_ok": false,
+    "title_problem": "Working label or broad concept description.",
+    "new_title": "Formal Safety Assessment in Practice",
+    "title_options": [
+      "A Guide to Formal Safety Assessment",
+      "Formal Safety Assessment for Industrial Operations",
+      "Methods for Formal Safety Assessment"
+    ],
+    "title_reason": "The reference combines hazard analysis methods in a formal safety assessment.",
+    "genre": "Non-fiction",
+    "extra_genres": [
+      "Science and Technology",
+      "Education and Reference"
+    ],
+    "tags": [
+      "Engineering",
+      "Technology",
+      "Workplace",
+      "Educational",
+      "Thought-provoking"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Use a technical jacket with restrained assessment imagery and no invented data. Replacement artwork pending."
+  },
+  {
+    "slug": "hazop",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Non-fiction",
+    "extra_genres": [
+      "Science and Technology",
+      "Education and Reference"
+    ],
+    "tags": [
+      "Engineering",
+      "Technology",
+      "Workplace",
+      "Educational",
+      "Thought-provoking"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Show a process diagram as indistinct background texture behind a workshop table. Replacement artwork pending."
+  }
+]

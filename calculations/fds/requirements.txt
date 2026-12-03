@@ -1,0 +1,10 @@
+# EIE FDS worker runtime. Deliberately separate from calculations/requirements.txt:
+# this is a different execution class (long-running, DB-connected worker) from the
+# synchronous per-request calculation modules, and should not share a dependency set
+# or deployment lifecycle with them (see docs/ARCHITECTURE.md).
+#
+# Locked against the local dev interpreter used for this module's own test/dev work
+# (Python 3.12.14, C:\Code\Website(cal)\.test-venv). Regenerate with pip-compile
+# against the real target interpreter before production deployment, matching the
+# convention used by calculations/requirements.in / calculations/requirements.txt.
+psycopg[binary]==3.2.13

@@ -1,0 +1,261 @@
+[
+  {
+    "slug": "strange-new-world-book-4",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Progression Fantasy",
+    "extra_genres": [
+      "Urban Fantasy",
+      "Adventure"
+    ],
+    "tags": [
+      "Magic System",
+      "City",
+      "Political Intrigue",
+      "Community",
+      "Overpowered Protagonist",
+      "Humorous"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "201-strange-new-world-book-4.png",
+    "cover_notes": "Show Evander overlooking the isolated magical city, with its guild district distinctive within the series."
+  },
+  {
+    "slug": "alpha-fugitive",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Progression Fantasy",
+    "extra_genres": [
+      "Adventure",
+      "Romance"
+    ],
+    "tags": [
+      "Survival",
+      "City",
+      "Political Intrigue",
+      "Another World",
+      "Male Rarity",
+      "Suspenseful"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "202-alpha-fugitive.png",
+    "cover_notes": "Use Evander and Seraphina hiding among freight while airships cross Babylon's docking ring."
+  },
+  {
+    "slug": "the-quark-sea-in-the-proton",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Non-fiction",
+    "extra_genres": [
+      "Science and Technology",
+      "Education and Reference"
+    ],
+    "tags": [
+      "Popular Science",
+      "Quantum Physics",
+      "Mathematics",
+      "Philosophy of Science",
+      "Educational"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "203-the-quark-sea-in-the-proton.png",
+    "cover_notes": "Use restrained abstract particle-field imagery rather than a literal diagram of three fixed quarks."
+  },
+  {
+    "slug": "entropic-gravity-beyond-the-atom",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Non-fiction",
+    "extra_genres": [
+      "Science and Technology",
+      "Philosophy"
+    ],
+    "tags": [
+      "Popular Science",
+      "Thermodynamics",
+      "Relativity",
+      "Philosophy of Science",
+      "Mathematics",
+      "Thought-provoking"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "204-entropic-gravity-beyond-the-atom.png",
+    "cover_notes": "Use a sober abstract spacetime gradient that suggests the emergence question without presenting a hypothesis as established fact."
+  },
+  {
+    "slug": "black-holes-from-theory-to-reality",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Non-fiction",
+    "extra_genres": [
+      "Science and Technology",
+      "Education and Reference"
+    ],
+    "tags": [
+      "Black Holes",
+      "Relativity",
+      "Astronomy",
+      "Popular Science",
+      "Educational",
+      "Space"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "205-black-holes-from-theory-to-reality.png",
+    "cover_notes": "Use an accretion silhouette with restrained wave imagery to connect theory with observation."
+  },
+  {
+    "slug": "how-empty-is-space",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Non-fiction",
+    "extra_genres": [
+      "Science and Technology",
+      "Education and Reference"
+    ],
+    "tags": [
+      "Space",
+      "Cosmology",
+      "Astronomy",
+      "Quantum Physics",
+      "Popular Science",
+      "Thought-provoking"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "206-how-empty-is-space.png",
+    "cover_notes": "Use a sparse deep field in which apparently empty space is the main subject."
+  },
+  {
+    "slug": "the-gaze-protocol",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Science Fiction",
+    "extra_genres": [
+      "Thriller",
+      "Mystery"
+    ],
+    "tags": [
+      "Social Media",
+      "Technology",
+      "Modern Day",
+      "Suspenseful",
+      "Social Commentary",
+      "Identity"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "207-the-gaze-protocol.png",
+    "cover_notes": "Frame a crowd watching an unusual auroral scar through their phones, with an unsettling sense of reciprocal attention."
+  },
+  {
+    "slug": "the-book-of-the-dead-adventure",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Historical Fantasy",
+    "extra_genres": [
+      "Adventure",
+      "Portal Fantasy"
+    ],
+    "tags": [
+      "Ancient Egypt",
+      "Mythology",
+      "Survival",
+      "Female Lead",
+      "Another World",
+      "Exploration"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "208-the-book-of-the-dead-adventure.png",
+    "cover_notes": "Connect Leila's dark railway emergency to an Egyptian threshold through a single strong focal passage."
+  },
+  {
+    "slug": "the-book-of-the-dead-political-labyrinth",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Science Fantasy",
+    "extra_genres": [
+      "Thriller",
+      "Historical Fantasy"
+    ],
+    "tags": [
+      "Technology and Magic",
+      "Political Intrigue",
+      "Female Lead",
+      "Identity",
+      "Suspenseful",
+      "Mythology"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "209-the-book-of-the-dead-political-labyrinth.png",
+    "cover_notes": "Use Drew in the secure corridor as the lights distort the geometry around her."
+  },
+  {
+    "slug": "iron-badges-and-bad-mornings",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Progression Fantasy",
+    "extra_genres": [
+      "Comedy",
+      "Adventure"
+    ],
+    "tags": [
+      "Time Travel",
+      "Magic System",
+      "Humorous",
+      "Quest",
+      "Clever Protagonist",
+      "Training and Mentorship"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "210-iron-badges-and-bad-mornings.png",
+    "cover_notes": "Put a guild badge and a subtle repetition of motion in a comic early-morning adventurer scene."
+  }
+]

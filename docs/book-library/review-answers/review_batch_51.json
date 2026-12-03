@@ -1,0 +1,265 @@
+[
+  {
+    "slug": "babylon",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Non-fiction",
+    "extra_genres": [
+      "History"
+    ],
+    "tags": [
+      "Ancient World",
+      "Ancient History",
+      "Empire",
+      "City",
+      "Religious History",
+      "Educational"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Use a sober reconstruction of an ancient Babylonian streetscape. Replacement artwork pending."
+  },
+  {
+    "slug": "human-anatomy",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Non-fiction",
+    "extra_genres": [
+      "Science and Technology",
+      "Education and Reference"
+    ],
+    "tags": [
+      "Biology",
+      "Popular Science",
+      "Educational",
+      "Technology",
+      "Thought-provoking"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Use an anatomical silhouette as a decorative motif without fabricated labels. Replacement artwork pending."
+  },
+  {
+    "slug": "isaiah",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Faith and Spirituality",
+    "extra_genres": [
+      "Non-fiction",
+      "History"
+    ],
+    "tags": [
+      "Old Testament",
+      "Biblical World",
+      "Faith",
+      "Religious History",
+      "Biblical History",
+      "Educational"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Use an understated scroll and historical Jerusalem setting. Replacement artwork pending."
+  },
+  {
+    "slug": "abraham-lorentz-force",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Non-fiction",
+    "extra_genres": [
+      "Science and Technology",
+      "Education and Reference"
+    ],
+    "tags": [
+      "Relativity",
+      "Mathematics",
+      "Popular Science",
+      "Educational",
+      "Philosophy of Science"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Use abstract light leaving an accelerated particle, with no equation labels. Replacement artwork pending."
+  },
+  {
+    "slug": "untitled-sci-books",
+    "title_ok": false,
+    "title_problem": "Working label or broad concept description.",
+    "new_title": "Why Election Forecasts Disagree",
+    "title_options": [
+      "How Polls Become Forecasts",
+      "The Assumptions Behind a Poll",
+      "From Opinion to Election Outcome"
+    ],
+    "title_reason": "The collection asks why polls differ and how electoral institutions translate opinion into outcomes.",
+    "genre": "Non-fiction",
+    "extra_genres": [
+      "Politics and Society",
+      "Education and Reference"
+    ],
+    "tags": [
+      "American Politics",
+      "Mathematics",
+      "Social Commentary",
+      "Modern Day",
+      "Educational",
+      "Thought-provoking"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Use a restrained polling or ballot motif, without partisan marks or numbers. Replacement artwork pending."
+  },
+  {
+    "slug": "untitled-sci-books-2",
+    "title_ok": false,
+    "title_problem": "Working label or broad concept description.",
+    "new_title": "What Holds a Romance Together",
+    "title_options": [
+      "From Attraction to Attachment",
+      "Why Attraction Is Only the Start",
+      "The Psychology of Staying Together"
+    ],
+    "title_reason": "The collection moves from initial attraction to the reasons relationships endure or falter.",
+    "genre": "Non-fiction",
+    "extra_genres": [
+      "Politics and Society"
+    ],
+    "tags": [
+      "Dating and Relationships",
+      "Psychology",
+      "Marriage and Family",
+      "Modern Day",
+      "Social Commentary",
+      "Thought-provoking"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Use a restrained visual study of two people meeting. Replacement artwork pending."
+  },
+  {
+    "slug": "untitled-sci-books-3",
+    "title_ok": false,
+    "title_problem": "Working label or broad concept description.",
+    "new_title": "Gender, Identity and Social Expectations",
+    "title_options": [
+      "The Changing Terms of Gender",
+      "Gender Roles Across Time",
+      "How Social Roles Change"
+    ],
+    "title_reason": "The collection traces changes in the expectations surrounding gender and identity.",
+    "genre": "Non-fiction",
+    "extra_genres": [
+      "Politics and Society"
+    ],
+    "tags": [
+      "Identity",
+      "Social Commentary",
+      "Modern Day",
+      "Psychology",
+      "Thought-provoking",
+      "Educational"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Use a thoughtful editorial composition around identity and social expectation. Replacement artwork pending."
+  },
+  {
+    "slug": "changing-consciousness",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Non-fiction",
+    "extra_genres": [
+      "Science and Technology",
+      "Philosophy"
+    ],
+    "tags": [
+      "Psychology",
+      "Neuroscience",
+      "Thought-provoking",
+      "Popular Science",
+      "Educational"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Use light and shadow around an ordinary waking subject. Replacement artwork pending."
+  },
+  {
+    "slug": "cosmic-extremes",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Non-fiction",
+    "extra_genres": [
+      "Science and Technology"
+    ],
+    "tags": [
+      "Black Holes",
+      "Astronomy",
+      "Cosmology",
+      "Space",
+      "Popular Science",
+      "Educational"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Use a distant supermassive black hole as the central image. Replacement artwork pending."
+  },
+  {
+    "slug": "cosmological-defects",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Non-fiction",
+    "extra_genres": [
+      "Science and Technology"
+    ],
+    "tags": [
+      "Cosmology",
+      "Quantum Physics",
+      "Mathematics",
+      "Popular Science",
+      "Educational"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Use abstract early-universe texture without implying defects have been observed. Replacement artwork pending."
+  }
+]

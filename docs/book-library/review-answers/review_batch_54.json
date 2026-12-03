@@ -1,0 +1,285 @@
+[
+  {
+    "slug": "the-stong-nuclear-force",
+    "title_ok": false,
+    "title_problem": "Working label or broad concept description.",
+    "new_title": "The Strong Nuclear Interaction",
+    "title_options": [
+      "The Force That Shapes Nuclear Matter",
+      "Understanding the Strong Force",
+      "Quarks and Nuclear Binding"
+    ],
+    "title_reason": "The text explores the strong interaction and quantum chromodynamics.",
+    "genre": "Non-fiction",
+    "extra_genres": [
+      "Science and Technology",
+      "Education and Reference"
+    ],
+    "tags": [
+      "Quantum Physics",
+      "Mathematics",
+      "Popular Science",
+      "Educational",
+      "Philosophy of Science"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Use abstract colour and structure to suggest the strong interaction. Replacement artwork pending."
+  },
+  {
+    "slug": "the-vision-of-cosmic-visualization",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Non-fiction",
+    "extra_genres": [
+      "Science and Technology",
+      "Education and Reference"
+    ],
+    "tags": [
+      "Cosmology",
+      "Astronomy",
+      "Space",
+      "Technology",
+      "Educational",
+      "Popular Science"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Show a restrained transition from observing the sky to mapping cosmic structure. Replacement artwork pending."
+  },
+  {
+    "slug": "time-and-massless-particle",
+    "title_ok": false,
+    "title_problem": "Working label or broad concept description.",
+    "new_title": "Light, Time and Massless Particles",
+    "title_options": [
+      "Time in a Universe With Light",
+      "Light Between Distant Events",
+      "The Physics of Massless Travel"
+    ],
+    "title_reason": "The opening uses light travelling between events to ask questions about time and massless particles.",
+    "genre": "Non-fiction",
+    "extra_genres": [
+      "Science and Technology",
+      "Education and Reference"
+    ],
+    "tags": [
+      "Relativity",
+      "Space",
+      "Quantum Physics",
+      "Popular Science",
+      "Educational"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Make a simple beam of light the central visual motif. Replacement artwork pending."
+  },
+  {
+    "slug": "vaccum-energy",
+    "title_ok": false,
+    "title_problem": "Working label or broad concept description.",
+    "new_title": "Vacuum Energy and the Quantum Void",
+    "title_options": [
+      "What the Vacuum Can Hold",
+      "The Energy of Empty Space",
+      "The Quantum Vacuum Explained"
+    ],
+    "title_reason": "The text examines why a quantum vacuum has properties that differ from ordinary emptiness.",
+    "genre": "Non-fiction",
+    "extra_genres": [
+      "Science and Technology",
+      "Education and Reference"
+    ],
+    "tags": [
+      "Quantum Physics",
+      "Cosmology",
+      "Mathematics",
+      "Popular Science",
+      "Thought-provoking"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Use a subtle field texture over otherwise empty space. Replacement artwork pending."
+  },
+  {
+    "slug": "what-is-consciousness",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Non-fiction",
+    "extra_genres": [
+      "Philosophy",
+      "Science and Technology"
+    ],
+    "tags": [
+      "Neuroscience",
+      "Psychology",
+      "Thought-provoking",
+      "Popular Science",
+      "Educational"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Use a restrained human perspective with light suggesting awareness. Replacement artwork pending."
+  },
+  {
+    "slug": "fantasty-fiction-book-2nd-try-mr",
+    "title_ok": false,
+    "title_problem": "Working label or broad concept description.",
+    "new_title": "Smoke Over Arinthall",
+    "title_options": [
+      "The Streets of Arinthall",
+      "Arinthall Beneath the Smoke",
+      "Where Arinthall Begins to Crumble"
+    ],
+    "title_reason": "The decaying city and smoke-darkened sky give the opening a specific place and mood.",
+    "genre": "Dark Fantasy",
+    "extra_genres": [
+      "Adventure",
+      "Drama"
+    ],
+    "tags": [
+      "City",
+      "Survival",
+      "Dark",
+      "Community",
+      "Quest",
+      "Suspenseful"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Show Arinthall’s narrow streets under its smoke-dark sky. Replacement artwork pending."
+  },
+  {
+    "slug": "fantasty-fiction-book-mr",
+    "title_ok": false,
+    "title_problem": "Working label or broad concept description.",
+    "new_title": "Kofi and the Dry Fields of Zarim",
+    "title_options": [
+      "The Withered Edge of Zarim",
+      "Zarim’s Empty Harvest",
+      "The Plain That Would Not Feed Them"
+    ],
+    "title_reason": "Kofi examines the withered crops and considers what the drought means for his family.",
+    "genre": "Fantasy",
+    "extra_genres": [
+      "Adventure",
+      "Drama"
+    ],
+    "tags": [
+      "Wilderness",
+      "Survival",
+      "Climate and Environment",
+      "Community",
+      "Family Drama",
+      "Male Lead"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Show Kofi beside parched fields on the outskirts of Zarim. Replacement artwork pending."
+  },
+  {
+    "slug": "life-in-the-millennial-fiction-boo",
+    "title_ok": false,
+    "title_problem": "Working label or broad concept description.",
+    "new_title": "The Season the Sorghum Failed",
+    "title_options": [
+      "Sorghum Dust in Kofi’s Hands",
+      "Another Dry Season for Kofi",
+      "The Family Plot in Drought"
+    ],
+    "title_reason": "Kofi’s crumbling sorghum gives the failed season a concrete image.",
+    "genre": "Fantasy",
+    "extra_genres": [
+      "Drama",
+      "Adventure"
+    ],
+    "tags": [
+      "Climate and Environment",
+      "Survival",
+      "Community",
+      "Family Drama",
+      "Small Town",
+      "Male Lead"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Focus on sorghum crumbling between Kofi’s fingers. Replacement artwork pending."
+  },
+  {
+    "slug": "marriage-and-family-c",
+    "title_ok": false,
+    "title_problem": "Working label or broad concept description.",
+    "new_title": "Marriage, Kinship and Obligation",
+    "title_options": [
+      "The Many Purposes of Marriage",
+      "What Marriage Has Meant",
+      "Marriage Beyond Private Affection"
+    ],
+    "title_reason": "The book explores the obligations and social purposes of marriage across history.",
+    "genre": "Non-fiction",
+    "extra_genres": [
+      "History",
+      "Politics and Society"
+    ],
+    "tags": [
+      "Marriage and Family",
+      "Religious History",
+      "Economics",
+      "Social Commentary",
+      "Thought-provoking",
+      "Educational"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Use an editorial image of intergenerational family life. Replacement artwork pending."
+  },
+  {
+    "slug": "musk",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Non-fiction",
+    "extra_genres": [
+      "Politics and Society"
+    ],
+    "tags": [
+      "American Politics",
+      "Entrepreneurship",
+      "Technology",
+      "Social Commentary",
+      "Modern Day",
+      "Thought-provoking"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Use government architecture and a generic technology motif without a portrait. Replacement artwork pending."
+  }
+]

@@ -1,0 +1,254 @@
+[
+  {
+    "slug": "einstein-field-equations",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Non-fiction",
+    "extra_genres": [
+      "Science and Technology",
+      "Education and Reference"
+    ],
+    "tags": [
+      "Relativity",
+      "Mathematics",
+      "Cosmology",
+      "Popular Science",
+      "Educational"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Use a measured curvature motif as a visual introduction to the equations. Replacement artwork pending."
+  },
+  {
+    "slug": "entropic-gravity",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Non-fiction",
+    "extra_genres": [
+      "Science and Technology",
+      "Philosophy"
+    ],
+    "tags": [
+      "Thermodynamics",
+      "Relativity",
+      "Mathematics",
+      "Popular Science",
+      "Philosophy of Science",
+      "Thought-provoking"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Use a sober abstract motif for the hypothesis of emergent gravity. Replacement artwork pending."
+  },
+  {
+    "slug": "entropy-and-the-arrow-of-time",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Non-fiction",
+    "extra_genres": [
+      "Science and Technology",
+      "Education and Reference"
+    ],
+    "tags": [
+      "Thermodynamics",
+      "Mathematics",
+      "Popular Science",
+      "Educational",
+      "Thought-provoking"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Use the transition from ordered playing cards to a scattered deck. Replacement artwork pending."
+  },
+  {
+    "slug": "fermi-paradox",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Non-fiction",
+    "extra_genres": [
+      "Science and Technology",
+      "Philosophy"
+    ],
+    "tags": [
+      "First Contact",
+      "Astronomy",
+      "Space Exploration",
+      "Cosmology",
+      "Popular Science",
+      "Thought-provoking"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Use a distant planetary light in a sparse field of stars. Replacement artwork pending."
+  },
+  {
+    "slug": "interstellar-travel",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Non-fiction",
+    "extra_genres": [
+      "Science and Technology"
+    ],
+    "tags": [
+      "Space Exploration",
+      "Space",
+      "Engineering",
+      "Relativity",
+      "Popular Science",
+      "Educational"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Use a small spacecraft against the vast separation between stars. Replacement artwork pending."
+  },
+  {
+    "slug": "the-large-book-volume-1",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Non-fiction",
+    "extra_genres": [
+      "Science and Technology",
+      "Education and Reference"
+    ],
+    "tags": [
+      "Quantum Physics",
+      "Mathematics",
+      "Popular Science",
+      "Educational",
+      "Philosophy of Science"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Use a restrained abstract motif for fundamental interactions. Replacement artwork pending."
+  },
+  {
+    "slug": "the-large-book-volume-2",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Non-fiction",
+    "extra_genres": [
+      "Science and Technology",
+      "Philosophy"
+    ],
+    "tags": [
+      "Mathematics",
+      "Cosmology",
+      "Philosophy of Science",
+      "Popular Science",
+      "Thought-provoking"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Use mathematical symmetry against a sparse astronomical field. Replacement artwork pending."
+  },
+  {
+    "slug": "the-large-book-volume-3",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Non-fiction",
+    "extra_genres": [
+      "Science and Technology",
+      "Education and Reference"
+    ],
+    "tags": [
+      "Biology",
+      "Climate and Environment",
+      "Popular Science",
+      "Educational",
+      "Thought-provoking"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Use an early landscape as the setting for the question of habitability. Replacement artwork pending."
+  },
+  {
+    "slug": "the-large-book-volume-4",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Non-fiction",
+    "extra_genres": [
+      "Science and Technology",
+      "Education and Reference"
+    ],
+    "tags": [
+      "Biology",
+      "Popular Science",
+      "Educational",
+      "Technology",
+      "Thought-provoking"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Use a sober anatomical motif for the organisation of the body. Replacement artwork pending."
+  },
+  {
+    "slug": "the-large-book-volume-5",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Non-fiction",
+    "extra_genres": [
+      "Politics and Society"
+    ],
+    "tags": [
+      "Social Commentary",
+      "Identity",
+      "Modern Day",
+      "Thought-provoking",
+      "Educational",
+      "Community"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Use a minimalist editorial composition around people and institutions. Replacement artwork pending."
+  }
+]

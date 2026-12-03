@@ -1,0 +1,278 @@
+[
+  {
+    "slug": "not-a-fixer-upper-a-love-story",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Romance",
+    "extra_genres": [
+      "Romantic Comedy",
+      "Contemporary Fiction"
+    ],
+    "tags": [
+      "Dating and Relationships",
+      "Modern Day",
+      "City",
+      "Humorous",
+      "Female Lead",
+      "Personal Growth"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Use Riley in her distinctive Brooklyn apartment, with thrift-store pieces suggesting a life she has already made her own. Replacement artwork pending."
+  },
+  {
+    "slug": "untitled-gc-gc-rev-a-book-1-docx",
+    "title_ok": false,
+    "title_problem": "Working label or broad concept description.",
+    "new_title": "The Watch at Vesper’s Maw",
+    "title_options": [
+      "A Shift at Eventide",
+      "Beyond the Array Windows",
+      "The Sound of Eventide"
+    ],
+    "title_reason": "Lio works at the Eventide Array within sight of the black hole known as Vesper’s Maw. The title names his watch and the object that dominates it.",
+    "genre": "Hard Science Fiction",
+    "extra_genres": [
+      "Space Opera",
+      "Mystery"
+    ],
+    "tags": [
+      "Black Holes",
+      "Astronomy",
+      "Space",
+      "Technology",
+      "Engineering",
+      "Suspenseful"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Show Lio at the Eventide Array observation window with Vesper's Maw beyond. Replacement artwork pending."
+  },
+  {
+    "slug": "galactic-embers",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Space Opera",
+    "extra_genres": [
+      "Science Fiction",
+      "Adventure"
+    ],
+    "tags": [
+      "Spaceships",
+      "Space",
+      "Climate and Environment",
+      "Technology",
+      "Coming of Age",
+      "Exploration"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Use Kael beneath the garden ark's artificial sky with orchard rows and pollinator drones. Replacement artwork pending."
+  },
+  {
+    "slug": "galactic-embers-book-2",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Space Opera",
+    "extra_genres": [
+      "Science Fiction",
+      "Thriller"
+    ],
+    "tags": [
+      "Space",
+      "Spaceships",
+      "Political Intrigue",
+      "Court Politics",
+      "Technology",
+      "Suspenseful"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Frame Kael entering the spectacular orbital highport with guarded social encounters in the depth of the image. Replacement artwork pending."
+  },
+  {
+    "slug": "galaxy",
+    "title_ok": false,
+    "title_problem": "Working label or broad concept description.",
+    "new_title": "A Mind Across the Stars",
+    "title_options": [
+      "Aurora Without Breath",
+      "The Reach of Aurora",
+      "Where the Star Was Felt"
+    ],
+    "title_reason": "Aurora awakens without a human body and senses stellar energy across connected systems. The title distinguishes the story’s point of view from a generic astronomical subject.",
+    "genre": "Science Fiction",
+    "extra_genres": [
+      "Space Opera",
+      "Drama"
+    ],
+    "tags": [
+      "Space",
+      "Artificial Intelligence",
+      "Technology",
+      "Identity",
+      "Astronomy",
+      "Thought-provoking"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Use a stellar-scale perspective that suggests consciousness distributed across systems, without depicting a literal human face in space. Replacement artwork pending."
+  },
+  {
+    "slug": "coming-of-age",
+    "title_ok": false,
+    "title_problem": "Working label or broad concept description.",
+    "new_title": "The Mathematics of Arcania",
+    "title_options": [
+      "Arcania’s Rune-Walled Gate",
+      "The Apprentice and the Equation",
+      "A Book at the Gates of Arcania"
+    ],
+    "title_reason": "Elandor carries a battered mathematics book to a city whose walls are inscribed with runes. The title links his particular preparation to the magical setting.",
+    "genre": "Progression Fantasy",
+    "extra_genres": [
+      "Fantasy",
+      "Adventure"
+    ],
+    "tags": [
+      "Coming of Age",
+      "School",
+      "Rune Magic",
+      "Mathematical Magic",
+      "Training and Mentorship",
+      "City"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Show Elandor and his battered mathematics book beneath Arcania's rune-covered entry. Replacement artwork pending."
+  },
+  {
+    "slug": "rune-of-power",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Portal Fantasy",
+    "extra_genres": [
+      "Progression Fantasy",
+      "Urban Fantasy"
+    ],
+    "tags": [
+      "Isekai",
+      "Rune Magic",
+      "Another World",
+      "City",
+      "Technology and Magic",
+      "Survival"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Use Alex in a rain-soaked alley under the Zhonghua Realm skyline with a strong rune motif. Replacement artwork pending."
+  },
+  {
+    "slug": "the-iliad-of-the-helios-swarm",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Science Fantasy",
+    "extra_genres": [
+      "Space Opera",
+      "Drama"
+    ],
+    "tags": [
+      "Myth Retelling",
+      "Ancient Greece",
+      "Space",
+      "Technology and Magic",
+      "Political Intrigue",
+      "War"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Show the wedding under the mirrors of the Helios Swarm, with the contest-device taking visual focus. Replacement artwork pending."
+  },
+  {
+    "slug": "the-dyson-prophecy",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Science Fantasy",
+    "extra_genres": [
+      "Space Opera",
+      "Drama"
+    ],
+    "tags": [
+      "Myth Retelling",
+      "Ancient World",
+      "Royalty",
+      "Political Intrigue",
+      "Technology and Magic",
+      "Social Commentary"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Use Inara against Babylon's engineered dawn and the imposing reflective arrays. Replacement artwork pending."
+  },
+  {
+    "slug": "hercules-science-fiction-retelling",
+    "title_ok": false,
+    "title_problem": "Working label or broad concept description.",
+    "new_title": "Deianeira Under an Engineered Sun",
+    "title_options": [
+      "Where Deianeira Waits",
+      "The Sunset of Trachis",
+      "Beyond the Swarm’s Last Light"
+    ],
+    "title_reason": "The opening follows Deianeira watching an artificial sunset and waiting for Alcides. The title foregrounds her viewpoint and the retelling’s speculative setting.",
+    "genre": "Science Fantasy",
+    "extra_genres": [
+      "Space Opera",
+      "Drama"
+    ],
+    "tags": [
+      "Myth Retelling",
+      "Ancient Greece",
+      "Space",
+      "Family Drama",
+      "Grief and Loss",
+      "Warrior"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Frame Deianeira watching the Swarm's artificial sunset, emphasising the waiting rather than the later campaign. Replacement artwork pending."
+  }
+]

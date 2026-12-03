@@ -1,0 +1,266 @@
+[
+  {
+    "slug": "billionaire-cashback-system",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "LitRPG",
+    "extra_genres": [
+      "Urban Fantasy",
+      "Comedy"
+    ],
+    "tags": [
+      "Level System",
+      "Entrepreneurship",
+      "Rags to Riches",
+      "Modern Day",
+      "Workplace",
+      "Wish Fulfilment"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Use Evan at the redundancy meeting, with the excessive pastry spread and discreet reward imagery. Replacement artwork pending."
+  },
+  {
+    "slug": "aetherlink-online",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Cyberpunk",
+    "extra_genres": [
+      "GameLit",
+      "Progression Fantasy"
+    ],
+    "tags": [
+      "Virtual World",
+      "Technology",
+      "City",
+      "Survival",
+      "Gamer",
+      "Underdog"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Show Kai recovering on a neon-rain maintenance bridge above the Lower Ward machinery. Replacement artwork pending."
+  },
+  {
+    "slug": "sovereign-of-the-worldspire",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "LitRPG",
+    "extra_genres": [
+      "Progression Fantasy",
+      "Adventure"
+    ],
+    "tags": [
+      "Dungeon",
+      "Monsters",
+      "Survival",
+      "Exploration",
+      "Level System",
+      "Quest"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Use climbing gravel and fleeing creatures as clear signs of a Tower expedition gone wrong. Replacement artwork pending."
+  },
+  {
+    "slug": "the-prosperity-engine",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "LitRPG",
+    "extra_genres": [
+      "Urban Fantasy",
+      "Progression Fantasy"
+    ],
+    "tags": [
+      "Skill System",
+      "Rags to Riches",
+      "Entrepreneurship",
+      "Identity",
+      "Clever Protagonist",
+      "Wish Fulfilment"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Focus on the strange phone in an otherwise bleak room as Julian wakes with little money. Replacement artwork pending."
+  },
+  {
+    "slug": "keep-the-light-on",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Contemporary Fiction",
+    "extra_genres": [
+      "Drama",
+      "Satire"
+    ],
+    "tags": [
+      "Dating and Relationships",
+      "Social Media",
+      "Technology",
+      "Workplace",
+      "Modern Day",
+      "Thought-provoking"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Show Alexander watching an unplanned moment on a studio monitor against his orderly office. Replacement artwork pending."
+  },
+  {
+    "slug": "adventure",
+    "title_ok": false,
+    "title_problem": "Working label or broad concept description.",
+    "new_title": "Where the Old Machines Listen",
+    "title_options": [
+      "Kai Among the Ruins",
+      "The Machines Remember",
+      "The Ruins That Answer"
+    ],
+    "title_reason": "Kai discovers a connection with technology left by an earlier civilisation. The title ties his unusual capacity to the place he grows up.",
+    "genre": "Science Fantasy",
+    "extra_genres": [
+      "Progression Fantasy",
+      "Adventure"
+    ],
+    "tags": [
+      "Technology and Magic",
+      "Artifacts",
+      "Exploration",
+      "Personal Growth",
+      "Survival",
+      "Ancient History"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Show Kai discovering an old device that reacts to his presence. Replacement artwork pending."
+  },
+  {
+    "slug": "roots-beneath-the-ring",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Dystopian",
+    "extra_genres": [
+      "Science Fiction",
+      "Drama"
+    ],
+    "tags": [
+      "Biology",
+      "Social Commentary",
+      "City",
+      "Identity",
+      "Resistance",
+      "Technology"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Show an ordinary inhabited district in the shadow of an elevated city. Replacement artwork pending."
+  },
+  {
+    "slug": "bridging-the-void",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Science Fiction",
+    "extra_genres": [
+      "Space Opera",
+      "Progression Fantasy"
+    ],
+    "tags": [
+      "Space",
+      "Superpowers",
+      "Coming of Age",
+      "Training and Mentorship",
+      "Personal Growth",
+      "Male Lead"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Place Kaelen at an evaluation station with the agrarian colony behind him. Replacement artwork pending."
+  },
+  {
+    "slug": "black-holes",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Hard Science Fiction",
+    "extra_genres": [
+      "Mystery",
+      "Adventure"
+    ],
+    "tags": [
+      "Black Holes",
+      "Astronomy",
+      "Relativity",
+      "Space",
+      "Space Exploration",
+      "Technology"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Show Imani at the observation window with Khepri A dominating a scientifically plausible view. Replacement artwork pending."
+  },
+  {
+    "slug": "black-hole-thermodynamics",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Non-fiction",
+    "extra_genres": [
+      "Science and Technology",
+      "Education and Reference"
+    ],
+    "tags": [
+      "Black Holes",
+      "Thermodynamics",
+      "Relativity",
+      "Quantum Physics",
+      "Mathematics",
+      "Educational"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Use a restrained event-horizon motif, with no invented scientific labels. Replacement artwork pending."
+  }
+]

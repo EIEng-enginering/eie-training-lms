@@ -1,0 +1,274 @@
+[
+  {
+    "slug": "the-formula-of-home",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Portal Fantasy",
+    "extra_genres": [
+      "Science Fantasy",
+      "Progression Fantasy"
+    ],
+    "tags": [
+      "Isekai",
+      "Another World",
+      "Alchemy",
+      "Identity",
+      "Personal Growth",
+      "Clever Protagonist"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Use the two moons reflected in the canal and a solitary worker at the water's edge. Replacement artwork pending."
+  },
+  {
+    "slug": "clearflow-ascendant",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Progression Fantasy",
+    "extra_genres": [
+      "Science Fantasy",
+      "Portal Fantasy"
+    ],
+    "tags": [
+      "City",
+      "Another World",
+      "Survival",
+      "Climate and Environment",
+      "Technology and Magic",
+      "Engineering"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Show the injured newcomer rising beside polluted water and flickering neon lotuses. Replacement artwork pending."
+  },
+  {
+    "slug": "untitled-fantasy-litrpg-b65",
+    "title_ok": false,
+    "title_problem": "Working label or broad concept description.",
+    "new_title": "Where the Floodwall Ends",
+    "title_options": [
+      "Beyond the Cofferdam",
+      "A Different Kind of Flood",
+      "The Engineer in the Green"
+    ],
+    "title_reason": "Marcus remembers an emergency cofferdam repair and wakes amid unfamiliar vegetation. The title ties his last known task to the abrupt crossing.",
+    "genre": "LitRPG",
+    "extra_genres": [
+      "Portal Fantasy",
+      "Adventure"
+    ],
+    "tags": [
+      "Isekai",
+      "Another World",
+      "Engineering",
+      "Survival",
+      "Wilderness",
+      "Level System"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Set Marcus and his useless phone against vegetation on an unfamiliar scale. Replacement artwork pending."
+  },
+  {
+    "slug": "worth-a-look-charms-wards-repairs",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Urban Fantasy",
+    "extra_genres": [
+      "Slice of Life",
+      "Progression Fantasy"
+    ],
+    "tags": [
+      "Crafting",
+      "Workplace",
+      "Business and Trade",
+      "Magical Engineering",
+      "Clever Protagonist",
+      "Merchant"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Stage Dane inspecting one promising find in a salvage warehouse full of dubious charms. Replacement artwork pending."
+  },
+  {
+    "slug": "untitled-b67-cr2",
+    "title_ok": false,
+    "title_problem": "Working label or broad concept description.",
+    "new_title": "The Phone Stayed Silent",
+    "title_options": [
+      "An Empty Notifications Screen",
+      "After the Mixer",
+      "Among All These People"
+    ],
+    "title_reason": "The silent phone after the university mixer captures the student’s sense of being overlooked.",
+    "genre": "Contemporary Fiction",
+    "extra_genres": [
+      "Drama",
+      "Slice of Life"
+    ],
+    "tags": [
+      "School",
+      "Modern Day",
+      "Identity",
+      "Personal Growth",
+      "Male Lead",
+      "Dating and Relationships"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Use the silent phone and an isolated student at the edge of a crowded university mixer. Replacement artwork pending."
+  },
+  {
+    "slug": "untitled-b67-sh",
+    "title_ok": false,
+    "title_problem": "Working label or broad concept description.",
+    "new_title": "The Cracked Gauntlet",
+    "title_options": [
+      "Blackwell Off the Clock",
+      "The Gauntlet Fault",
+      "No One Else’s Problem"
+    ],
+    "title_reason": "The cracked shock gauntlet is the specific equipment fault that puts Blackwell at odds with his employer.",
+    "genre": "Urban Fantasy",
+    "extra_genres": [
+      "Progression Fantasy",
+      "Drama"
+    ],
+    "tags": [
+      "Superpowers",
+      "Engineering",
+      "Workplace",
+      "Social Commentary",
+      "Clever Protagonist",
+      "Technology"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Focus on Blackwell inspecting the cracked shock gauntlet against a more polished commercial backdrop. Replacement artwork pending."
+  },
+  {
+    "slug": "the-man-who-could-not-be-surprised",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Science Fiction",
+    "extra_genres": [
+      "Mystery",
+      "Thriller"
+    ],
+    "tags": [
+      "Psychology",
+      "Engineering",
+      "Technology",
+      "Clever Protagonist",
+      "Workplace",
+      "Suspenseful"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Use Julian at a workbench where the climate-control anomaly distracts him from a case file. Replacement artwork pending."
+  },
+  {
+    "slug": "hive-telepath",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Science Fiction",
+    "extra_genres": [
+      "Progression Fantasy",
+      "Thriller"
+    ],
+    "tags": [
+      "Superpowers",
+      "Technology",
+      "City",
+      "Workplace",
+      "Clever Protagonist",
+      "Identity"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Put Kael before Albion's transit display just before an alert, using unreadable graphics. Replacement artwork pending."
+  },
+  {
+    "slug": "the-men-who-stopped-waiting",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Contemporary Fiction",
+    "extra_genres": [
+      "Drama",
+      "Slice of Life"
+    ],
+    "tags": [
+      "Modern Day",
+      "Dating and Relationships",
+      "Social Commentary",
+      "Personal Growth",
+      "Male Lead",
+      "Thought-provoking"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Contrast a satisfying dinner for one with an unopened dating notification. Replacement artwork pending."
+  },
+  {
+    "slug": "the-men-who-stopped-waiting-book-2",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Contemporary Fiction",
+    "extra_genres": [
+      "Drama",
+      "Slice of Life"
+    ],
+    "tags": [
+      "Modern Day",
+      "Friendship",
+      "Dating and Relationships",
+      "Social Commentary",
+      "Personal Growth",
+      "Community"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Show Marcus telling a story across a breakfast table with an easy, unposed atmosphere. Replacement artwork pending."
+  }
+]

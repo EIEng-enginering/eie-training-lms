@@ -1,0 +1,271 @@
+[
+  {
+    "slug": "dirt-rotten-magic-book-13",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Progression Fantasy",
+    "extra_genres": [
+      "Portal Fantasy",
+      "Adventure"
+    ],
+    "tags": [
+      "Dragons",
+      "Magic System",
+      "Another World",
+      "Survival",
+      "Marriage and Family",
+      "Exploration"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Show a dragon carrying two riders into enveloping darkness. Replacement artwork pending."
+  },
+  {
+    "slug": "dirt-rotten-magic-book-14",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Progression Fantasy",
+    "extra_genres": [
+      "Urban Fantasy",
+      "Mystery"
+    ],
+    "tags": [
+      "Monsters",
+      "Magic System",
+      "Modern Day",
+      "Technology and Magic",
+      "Suspenseful",
+      "Multiple Perspectives"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Show the detective speaking to extraordinary visitors in a familiar interview setting. Replacement artwork pending."
+  },
+  {
+    "slug": "dirt-rotten-magic-book-15",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Progression Fantasy",
+    "extra_genres": [
+      "Science Fantasy",
+      "Adventure"
+    ],
+    "tags": [
+      "Dungeon",
+      "Technology and Magic",
+      "Engineering",
+      "Exploration",
+      "Magic System",
+      "Survival"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Show an adventurer emerging into daylight with the station skyline beyond. Replacement artwork pending."
+  },
+  {
+    "slug": "eternal-love",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Science Fiction",
+    "extra_genres": [
+      "Romance",
+      "Drama"
+    ],
+    "tags": [
+      "Virtual World",
+      "Technology",
+      "Dating and Relationships",
+      "Identity",
+      "Personal Growth",
+      "Thought-provoking"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Use a work of art drawn from a simulation as a subtle meeting point for the two themes. Replacement artwork pending."
+  },
+  {
+    "slug": "herodotus-book-1",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Historical Fiction",
+    "extra_genres": [
+      "Adventure",
+      "Drama"
+    ],
+    "tags": [
+      "Retelling",
+      "Ancient History",
+      "Ancient World",
+      "Classical History",
+      "Empire",
+      "Political Intrigue"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Use an ancient kingdom at a moment of expansion, with restrained period details. Replacement artwork pending."
+  },
+  {
+    "slug": "herodotus-book-2",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Historical Fiction",
+    "extra_genres": [
+      "Drama",
+      "Adventure"
+    ],
+    "tags": [
+      "Retelling",
+      "Ancient History",
+      "Ancient World",
+      "Empire",
+      "Royalty",
+      "Political Intrigue"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Use a Persian royal or administrative setting, distinct from the first volume. Replacement artwork pending."
+  },
+  {
+    "slug": "herodotus-the-persian-wars",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Non-fiction",
+    "extra_genres": [
+      "History"
+    ],
+    "tags": [
+      "Ancient Greece",
+      "Ancient History",
+      "Classical History",
+      "Military History",
+      "War",
+      "Educational"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Use a sober Greek and Persian historical motif without invented symbols or labels. Replacement artwork pending."
+  },
+  {
+    "slug": "herodotus-editting",
+    "title_ok": false,
+    "title_problem": "Working label or broad concept description.",
+    "new_title": "Herodotus on the River of Egypt",
+    "title_options": [
+      "Herodotus and the Nile",
+      "Egypt Through Herodotus",
+      "The Land the River Sustains"
+    ],
+    "title_reason": "The volume uses Herodotus to ask how the Nile shaped the landscape and its inhabitants’ lives.",
+    "genre": "Non-fiction",
+    "extra_genres": [
+      "History"
+    ],
+    "tags": [
+      "Ancient Egypt",
+      "Ancient History",
+      "Classical History",
+      "Ancient World",
+      "Religious History",
+      "Educational"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Use the Nile and the settlements it supports rather than a generic battle scene. Replacement artwork pending."
+  },
+  {
+    "slug": "herodotus-editting-2",
+    "title_ok": false,
+    "title_problem": "Working label or broad concept description.",
+    "new_title": "Herodotus and the Conquest of Egypt",
+    "title_options": [
+      "Cambyses in Egypt",
+      "The Persian Campaign on the Nile",
+      "The Egyptian Campaign of Cambyses"
+    ],
+    "title_reason": "The retelling centres on Cambyses’ conquest and the royal and military events surrounding it.",
+    "genre": "Historical Fiction",
+    "extra_genres": [
+      "Drama",
+      "Adventure"
+    ],
+    "tags": [
+      "Ancient Egypt",
+      "Ancient History",
+      "Retelling",
+      "War",
+      "Empire",
+      "Political Intrigue"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Use the approach to Egypt as the setting for Cambyses' campaign and court tensions. Replacement artwork pending."
+  },
+  {
+    "slug": "herodotus-editting-3",
+    "title_ok": false,
+    "title_problem": "Working label or broad concept description.",
+    "new_title": "Herodotus Among the Scythians",
+    "title_options": [
+      "The Scythian World of Herodotus",
+      "The Lands Beyond the Settled World",
+      "Scythia Through Greek Eyes"
+    ],
+    "title_reason": "The volume focuses on ancient Greek accounts of Scythian traditions, origins and ways of life.",
+    "genre": "Non-fiction",
+    "extra_genres": [
+      "History"
+    ],
+    "tags": [
+      "Ancient World",
+      "Ancient History",
+      "Classical History",
+      "Retelling",
+      "Wilderness",
+      "Educational"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Use a broad Scythian steppe scene with a mounted figure and material details. Replacement artwork pending."
+  }
+]

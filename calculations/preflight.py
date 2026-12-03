@@ -25,6 +25,7 @@ EXPECTED_MODULE_KEYS = [
     "qra",
     "release-flow-rates",
     "escape-evacuation-rescue",
+    "consequence-scenario",
 ]
 REQUIRED_IMPORTS = {
     "CoolProp": "coolprop",

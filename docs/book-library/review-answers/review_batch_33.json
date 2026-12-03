@@ -1,0 +1,270 @@
+[
+  {
+    "slug": "the-tomorrow-ledger",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Science Fantasy",
+    "extra_genres": [
+      "Thriller",
+      "Progression Fantasy"
+    ],
+    "tags": [
+      "City",
+      "Technology and Magic",
+      "Economics",
+      "Workplace",
+      "Clever Protagonist",
+      "Magical Engineering"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Show a crowded mana-powered train below a failed transit terminal in Crown City. Replacement artwork pending."
+  },
+  {
+    "slug": "the-field-engineer",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Portal Fantasy",
+    "extra_genres": [
+      "Progression Fantasy",
+      "Adventure"
+    ],
+    "tags": [
+      "Isekai",
+      "Another World",
+      "Engineering",
+      "Survival",
+      "Wilderness",
+      "Clever Protagonist"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Show Daniel recovering in unfamiliar terrain after an industrial past, without depicting graphic injuries. Replacement artwork pending."
+  },
+  {
+    "slug": "the-threshold-gamer",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "LitRPG",
+    "extra_genres": [
+      "Progression Fantasy",
+      "Adventure"
+    ],
+    "tags": [
+      "School",
+      "Gamer",
+      "Coming of Age",
+      "Friendship",
+      "Skill System",
+      "Personal Growth"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Centre the broken second-hand suitcase against the university courtyard. Replacement artwork pending."
+  },
+  {
+    "slug": "untitled-b76-internet-truth",
+    "title_ok": false,
+    "title_problem": "Working label or broad concept description.",
+    "new_title": "What the Numbers Want",
+    "title_options": [
+      "Vivian Watches the Metrics",
+      "The Carefully Measured Audience",
+      "The Truth Behind Engagement"
+    ],
+    "title_reason": "Vivian treats audience engagement as something to measure and shape. The title asks whose interests those figures really serve.",
+    "genre": "Contemporary Fiction",
+    "extra_genres": [
+      "Satire",
+      "Drama"
+    ],
+    "tags": [
+      "Social Media",
+      "Technology",
+      "Workplace",
+      "Female Lead",
+      "Social Commentary",
+      "Modern Day"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Use Vivian watching the screen metrics while two performances play out in the studio beyond. Replacement artwork pending."
+  },
+  {
+    "slug": "untitled-b77-book-1-2",
+    "title_ok": false,
+    "title_problem": "Working label or broad concept description.",
+    "new_title": "The Dinner Went Cold",
+    "title_options": [
+      "Adrian Mercer at the Waterline",
+      "A Cold Dinner by the Sea",
+      "The Reassuring Words"
+    ],
+    "title_reason": "The opening puts a cooling coastal dinner beside the frustration of a business trip and Adrian’s suspicion of reassuring institutional language.",
+    "genre": "Thriller",
+    "extra_genres": [
+      "Science Fiction",
+      "Drama"
+    ],
+    "tags": [
+      "Engineering",
+      "Workplace",
+      "Modern Day",
+      "Clever Protagonist",
+      "Technology",
+      "Suspenseful"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Use the coastal dinner table and an industrial skyline to combine the opening setting and professional tension. Replacement artwork pending."
+  },
+  {
+    "slug": "the-portal-physician",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Portal Fantasy",
+    "extra_genres": [
+      "Science Fantasy",
+      "Adventure"
+    ],
+    "tags": [
+      "Isekai",
+      "Another World",
+      "Workplace",
+      "Technology and Magic",
+      "Survival",
+      "Clever Protagonist"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Stage the physician at the edge of an impossible change in a hospital emergency room. Replacement artwork pending."
+  },
+  {
+    "slug": "hollowvale-sanctuary",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Portal Fantasy",
+    "extra_genres": [
+      "Progression Fantasy",
+      "Adventure"
+    ],
+    "tags": [
+      "Climate and Environment",
+      "Engineering",
+      "Western Australia",
+      "Community",
+      "Base Building",
+      "Wilderness"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Use an engineer in the dry watercourse with a storm over the neglected catchment. Replacement artwork pending."
+  },
+  {
+    "slug": "the-second-sun-runecrafter",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Portal Fantasy",
+    "extra_genres": [
+      "Progression Fantasy",
+      "Adventure"
+    ],
+    "tags": [
+      "Isekai",
+      "Another World",
+      "Rune Magic",
+      "Engineering",
+      "Magical Engineering",
+      "Crafting"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Put the changed landscape and second sun beyond the familiar riverbank. Replacement artwork pending."
+  },
+  {
+    "slug": "reverse-world-wound-transfer",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Science Fantasy",
+    "extra_genres": [
+      "Portal Fantasy",
+      "Drama"
+    ],
+    "tags": [
+      "Another World",
+      "Superpowers",
+      "Survival",
+      "City",
+      "Male Lead",
+      "Technology and Magic"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Show Elias reaching towards a trapped passenger after the interchange falls silent, with no graphic injury. Replacement artwork pending."
+  },
+  {
+    "slug": "the-imago-artist",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Science Fantasy",
+    "extra_genres": [
+      "Portal Fantasy",
+      "Progression Fantasy"
+    ],
+    "tags": [
+      "Engineering",
+      "Crafting",
+      "Technology and Magic",
+      "Another World",
+      "Exploration",
+      "Clever Protagonist"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Put an engineer-artist at his easel with the tiny tower carrying the impossible detail. Replacement artwork pending."
+  }
+]

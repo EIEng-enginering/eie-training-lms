@@ -1,0 +1,281 @@
+[
+  {
+    "slug": "speed",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Progression Fantasy",
+    "extra_genres": [
+      "Portal Fantasy",
+      "Adventure"
+    ],
+    "tags": [
+      "Superpowers",
+      "Personal Growth",
+      "Survival",
+      "Another World",
+      "Clever Protagonist",
+      "Modern Day"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "221-speed.png",
+    "cover_notes": "Set Dev against the early-morning Delray routine, with a restrained visual cue for speed."
+  },
+  {
+    "slug": "image",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Progression Fantasy",
+    "extra_genres": [
+      "Fantasy"
+    ],
+    "tags": [
+      "School",
+      "Training and Mentorship",
+      "Magic System",
+      "City",
+      "Social Commentary",
+      "Clever Protagonist"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "222-image.png",
+    "cover_notes": "Centre Coren in the municipal testing hall, with the Tide suggested through subtle distortion."
+  },
+  {
+    "slug": "image-book-2",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Progression Fantasy",
+    "extra_genres": [
+      "Fantasy",
+      "Adventure"
+    ],
+    "tags": [
+      "Diplomacy",
+      "Court Politics",
+      "Magic System",
+      "Kingdom",
+      "Exploration",
+      "Political Intrigue"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "223-image-book-2.png",
+    "cover_notes": "Show Coren at the customs threshold with his case and the delegation beyond."
+  },
+  {
+    "slug": "image-book-3",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Fantasy",
+    "extra_genres": [
+      "Progression Fantasy",
+      "Drama"
+    ],
+    "tags": [
+      "Court Politics",
+      "Diplomacy",
+      "Political Intrigue",
+      "Magic System",
+      "Kingdom",
+      "Social Commentary"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "224-image-book-3.png",
+    "cover_notes": "Stage Coren at the edge of a council debate, with the opposing representatives visible."
+  },
+  {
+    "slug": "untitled-web-novel-b35-book-4",
+    "title_ok": false,
+    "title_problem": "Working label or broad concept description.",
+    "new_title": "Appraiser of Broken Things",
+    "title_options": [
+      "The Broken Summoning Circle",
+      "An Appraiser Abroad",
+      "A Bargain in Glyphs"
+    ],
+    "title_reason": "Kai wakes in a damaged summoning circle and finds a route towards independence through appraisal and repair.",
+    "genre": "Portal Fantasy",
+    "extra_genres": [
+      "Progression Fantasy",
+      "Adventure"
+    ],
+    "tags": [
+      "Isekai",
+      "Another World",
+      "Magical Engineering",
+      "Business and Trade",
+      "Survival",
+      "Clever Protagonist"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "225-untitled-web-novel-b35-book-4.png",
+    "cover_notes": "Use Kai waking inside a damaged glyph circle, with the machinery and failing runes as focal cues."
+  },
+  {
+    "slug": "untitled-web-novel-b35-book-5-chat-output",
+    "title_ok": false,
+    "title_problem": "Working label or broad concept description.",
+    "new_title": "The Weight Keina Carries",
+    "title_options": [
+      "A Different Pull",
+      "Gravity After the Trial",
+      "When the Ground Changed"
+    ],
+    "title_reason": "Keina must contend with changed gravity and the loss of a familiar life. The title gives the physical and emotional burdens a shared image.",
+    "genre": "LitRPG",
+    "extra_genres": [
+      "Urban Fantasy",
+      "Progression Fantasy"
+    ],
+    "tags": [
+      "Dungeon",
+      "Superpowers",
+      "Identity",
+      "Survival",
+      "Skill System",
+      "Grief and Loss"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "226-untitled-web-novel-b35-book-5-chat-output.png",
+    "cover_notes": "Show Keina and a contained distortion of gravity; avoid illustrating later identity revelations."
+  },
+  {
+    "slug": "untitled-dungeon-crawl-b35-book-5",
+    "title_ok": false,
+    "title_problem": "Working label or broad concept description.",
+    "new_title": "The Countdown Keeps Falling",
+    "title_options": [
+      "The Weight of a Second",
+      "A Trial Without a Signal",
+      "After the Dead Phone"
+    ],
+    "title_reason": "The opening pairs a dead phone with a mysterious countdown. The title suggests the pressure of time and the later gravity theme without describing the outcome.",
+    "genre": "LitRPG",
+    "extra_genres": [
+      "Urban Fantasy",
+      "Progression Fantasy"
+    ],
+    "tags": [
+      "Dungeon",
+      "Superpowers",
+      "Identity",
+      "Survival",
+      "Skill System",
+      "Dark"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "227-untitled-dungeon-crawl-b35-book-5.png",
+    "cover_notes": "Focus on the dead phone at the edge of a dark trial entrance, with gravity suggested visually."
+  },
+  {
+    "slug": "untitled-dungeon-crawl-b36-book-2",
+    "title_ok": false,
+    "title_problem": "Working label or broad concept description.",
+    "new_title": "The Last Mage-Light",
+    "title_options": [
+      "Rations and Borrowed Names",
+      "A Door That Locks",
+      "After Closing in the Refinery City"
+    ],
+    "title_reason": "Elena closes a shop under cheap mage-lights while living under a borrowed name. The title evokes her precarious evening routine and its setting.",
+    "genre": "Portal Fantasy",
+    "extra_genres": [
+      "Drama",
+      "Slice of Life"
+    ],
+    "tags": [
+      "Another World",
+      "City",
+      "Workplace",
+      "Identity",
+      "Survival",
+      "Business and Trade"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "228-untitled-dungeon-crawl-b36-book-2.png",
+    "cover_notes": "Place Elena behind a shop counter at closing time under cheap mage-lights."
+  },
+  {
+    "slug": "nuclear-disarmament",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Thriller",
+    "extra_genres": [
+      "Drama",
+      "Science Fiction"
+    ],
+    "tags": [
+      "Political Intrigue",
+      "Diplomacy",
+      "Technology",
+      "Suspenseful",
+      "Thought-provoking",
+      "Social Commentary"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "229-nuclear-disarmament.png",
+    "cover_notes": "Use Ren Wei and an ambiguous screen contact in a sparse operations room without readable interface details."
+  },
+  {
+    "slug": "untitled-web-novel-b36-book-3",
+    "title_ok": false,
+    "title_problem": "Working label or broad concept description.",
+    "new_title": "The Penthouse Appointment",
+    "title_options": [
+      "A Civic Treasure",
+      "The View From Someone Else’s Life",
+      "Alex Kane on the Civic Schedule"
+    ],
+    "title_reason": "Alex wakes in a penthouse and finds that life as a rare and publicly valued man comes with scheduled appearances.",
+    "genre": "Portal Fantasy",
+    "extra_genres": [
+      "Comedy",
+      "Slice of Life"
+    ],
+    "tags": [
+      "Isekai",
+      "Male Rarity",
+      "Humorous",
+      "City",
+      "Social Commentary",
+      "Wish Fulfilment"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "230-untitled-web-novel-b36-book-3.png",
+    "cover_notes": "Use Alex looking out from an improbable penthouse over the city he has just entered."
+  }
+]

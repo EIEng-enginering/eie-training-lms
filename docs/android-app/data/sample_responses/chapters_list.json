@@ -1,0 +1,110 @@
+{
+  "items": [
+    {
+      "position": 1,
+      "title": "Chapter 1 – Greywood at Dusk",
+      "part": null,
+      "wordCount": 3120,
+      "releaseAt": "2026-10-01T00:00:00Z",
+      "locked": false
+    },
+    {
+      "position": 2,
+      "title": "Chapter 2 – Sample Title 2",
+      "part": "Part One",
+      "wordCount": 2880,
+      "releaseAt": "2026-10-02T00:00:00Z",
+      "locked": false
+    },
+    {
+      "position": 3,
+      "title": "Chapter 3 – Sample Title 3",
+      "part": "Part One",
+      "wordCount": 2920,
+      "releaseAt": "2026-10-03T00:00:00Z",
+      "locked": false
+    },
+    {
+      "position": 4,
+      "title": "Chapter 4 – Sample Title 4",
+      "part": "Part One",
+      "wordCount": 2960,
+      "releaseAt": "2026-10-04T00:00:00Z",
+      "locked": false
+    },
+    {
+      "position": 5,
+      "title": "Chapter 5 – Sample Title 5",
+      "part": "Part One",
+      "wordCount": 3000,
+      "releaseAt": "2026-10-05T00:00:00Z",
+      "locked": false
+    },
+    {
+      "position": 6,
+      "title": "Chapter 6 – Sample Title 6",
+      "part": "Part One",
+      "wordCount": 3040,
+      "releaseAt": "2026-10-06T00:00:00Z",
+      "locked": false
+    },
+    {
+      "position": 7,
+      "title": "Chapter 7 – Sample Title 7",
+      "part": "Part Two",
+      "wordCount": 3080,
+      "releaseAt": "2026-10-07T00:00:00Z",
+      "locked": false
+    },
+    {
+      "position": 9,
+      "title": "Chapter 8 – Sample Title 8",
+      "part": "Part Two",
+      "wordCount": 3120,
+      "releaseAt": "2026-10-08T00:00:00Z",
+      "locked": false
+    },
+    {
+      "position": 10,
+      "title": "Chapter 9 – Sample Title 9",
+      "part": "Part Two",
+      "wordCount": 3160,
+      "releaseAt": "2026-10-09T00:00:00Z",
+      "locked": false
+    },
+    {
+      "position": 11,
+      "title": "Chapter 10 – Sample Title 10",
+      "part": "Part Two",
+      "wordCount": 3200,
+      "releaseAt": "2026-10-10T00:00:00Z",
+      "locked": false
+    },
+    {
+      "position": 12,
+      "title": "Chapter 11 – Sample Title 11",
+      "part": null,
+      "wordCount": 3240,
+      "releaseAt": "2026-10-11T00:00:00Z",
+      "locked": false
+    },
+    {
+      "position": 13,
+      "title": "Chapter 12 – Sample Title 12",
+      "part": null,
+      "wordCount": 3280,
+      "releaseAt": "2026-10-12T00:00:00Z",
+      "locked": false
+    },
+    {
+      "position": 14,
+      "title": "Chapter 13 – Sample Title 13",
+      "part": null,
+      "wordCount": 3320,
+      "releaseAt": "2026-10-13T00:00:00Z",
+      "locked": true
+    }
+  ],
+  "nextCursor": null,
+  "total": 13
+}

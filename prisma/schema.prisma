@@ -40,6 +40,8 @@ enum ProductType {
   BUNDLE
   SUBSCRIPTION
   TEAM_LICENCE
+  FICTION_BOOK
+  FICTION_CREDITS
 }
 
 enum ProductStatus {
@@ -256,6 +258,9 @@ model User {
   accountStatus             AccountStatus              @default(ACTIVE)
   authVersion               Int                        @default(0)
   emailVerifiedAt           DateTime?
+  adultConfirmedAt          DateTime?
+  mobileDevices             MobileDevice[]
+  mobileAlertReads          MobileAlertRead[]
   lastLoginAt               DateTime?
   createdAt                 DateTime                   @default(now())
   updatedAt                 DateTime                   @updatedAt
@@ -289,6 +294,20 @@ model User {
   calculationUploads        CalculationUpload[]        @relation("CalculationUploader")
   calculationExports        CalculationExport[]        @relation("CalculationExporter")
   calculationAuditEvents    CalculationAuditEvent[]    @relation("CalculationAuditActor")
+  fdsJobsCreated            FdsJob[]                   @relation("FdsJobCreator")
+  fdsJobsApproved           FdsJob[]                   @relation("FdsJobApprover")
+  fdsJobsCancelled          FdsJob[]                   @relation("FdsJobCanceller")
+  fdsJobEvents              FdsJobEvent[]               @relation("FdsJobEventActor")
+  fictionAuthor FictionAuthor?
+  fictionCommunitySuspended Boolean @default(false)
+  fictionShelf FictionShelf[]
+  fictionComments FictionComment[]
+  fictionReviews FictionReview[]
+  fictionReports FictionReport[]
+  fictionWallet FictionWallet?
+  fictionBookAccess FictionBookAccess[]
+  fictionUnlocks FictionUnlock[]
+  fictionRefunds FictionRefundRequest[]
 }
 
 model Profile {
@@ -676,6 +695,9 @@ model Product {
   bundle             Bundle?           @relation(fields: [bundleId], references: [id], onDelete: SetNull)
   subscriptionPlan   SubscriptionPlan? @relation(fields: [subscriptionPlanId], references: [id], onDelete: SetNull)
   orderItems         OrderItem[]
+  fictionBookId      String? @unique
+  fictionBook        FictionBook? @relation(fields: [fictionBookId], references: [id], onDelete: SetNull)
+  fictionCredits     Int?
 }
 
 model Bundle {
@@ -782,6 +804,8 @@ model OrderItem {
   subscriptionPlanIdSnapshot String?
   accessDurationDaysSnapshot Int?
   seatCountSnapshot          Int?
+  fictionBookIdSnapshot      String?
+  fictionCreditsSnapshot     Int?
   createdAt                  DateTime    @default(now())
   order                      Order       @relation(fields: [orderId], references: [id], onDelete: Cascade)
   product                    Product     @relation(fields: [productId], references: [id], onDelete: Restrict)
@@ -1067,6 +1091,7 @@ model CalculationCase {
   uploads            CalculationUpload[]
   exports            CalculationExport[]
   auditEvents        CalculationAuditEvent[]
+  fdsJobs            FdsJob[]
 
   @@index([projectId, updatedAt])
   @@index([moduleSlug, updatedAt])
@@ -1194,4 +1219,540 @@ model CalculationAuditEvent {
 
   @@index([caseId, createdAt])
   @@index([objectType, objectId])
+}
+
+enum FdsJobStatus {
+  DRAFT
+  AWAITING_APPROVAL
+  QUEUED
+  VALIDATING
+  RUNNING
+  POSTPROCESSING
+  COMPLETE
+  FAILED_VALIDATION
+  FAILED_EXECUTION
+  FAILED_POSTPROCESSING
+  CANCELLED
+  TIMED_OUT
+}
+
+enum FdsJobEventType {
+  CREATED
+  AI_DRAFT_CREATED
+  SCENARIO_UPDATED
+  APPROVED
+  QUEUED
+  CLAIMED
+  VALIDATION_STARTED
+  VALIDATION_FAILED
+  EXECUTION_STARTED
+  PROGRESS
+  CANCELLATION_REQUESTED
+  CANCELLED
+  TIMED_OUT
+  EXECUTION_FAILED
+  POSTPROCESSING_STARTED
+  POSTPROCESSING_FAILED
+  COMPLETED
+  ARTIFACT_DOWNLOADED
+  AI_INTERPRETATION_CREATED
+}
+
+// AI-Assisted FDS Fire CFD module. FdsJob is the asynchronous-simulation
+// counterpart to CalculationRun; it deliberately does not reuse
+// CalculationRun/CalculationResult because FDS jobs are long-running,
+// queued, cancellable, and worker-claimed rather than synchronous.
+model FdsJob {
+  id     String           @id @default(cuid())
+  caseId Int
+  case   CalculationCase  @relation(fields: [caseId], references: [id], onDelete: Cascade)
+
+  status        FdsJobStatus @default(DRAFT)
+  title         String
+  schemaVersion String
+
+  // Exact stable JSON text hashed by the web tier and re-hashed byte-for-byte
+  // by the Python worker before FDS ever runs. See docs/DATABASE_STATE_MACHINE.md.
+  scenarioJson          Json
+  scenarioCanonicalJson String  @db.Text
+  scenarioHash          String
+  approvedScenarioHash  String?
+  approvedAt            DateTime?
+
+  createdByUserId              String
+  createdBy                    User    @relation("FdsJobCreator", fields: [createdByUserId], references: [id], onDelete: Restrict)
+  approvedByUserId              String?
+  approvedBy                    User?   @relation("FdsJobApprover", fields: [approvedByUserId], references: [id], onDelete: SetNull)
+  cancellationRequestedByUserId String?
+  cancellationRequestedBy       User?   @relation("FdsJobCanceller", fields: [cancellationRequestedByUserId], references: [id], onDelete: SetNull)
+
+  idempotencyKey String?
+
+  requestedCellSizeM Float?
+  meshI              Int
+  meshJ              Int
+  meshK              Int
+  totalCells         BigInt
+  actualDxM          Float
+  actualDyM          Float
+  actualDzM          Float
+  simulationTimeS    Float
+
+  progressSimulationS Float?
+  progressFraction    Float?
+
+  // Worker lease/heartbeat (crash recovery). A worker may only claim a job
+  // that is QUEUED, or one whose lease has expired while RUNNING/VALIDATING/
+  // POSTPROCESSING (abandoned by a crashed worker). See docs/DATABASE_STATE_MACHINE.md.
+  workerId        String?
+  leaseAcquiredAt DateTime?
+  leaseExpiresAt  DateTime?
+  lastHeartbeatAt DateTime?
+  attemptCount    Int       @default(0)
+
+  cancellationRequestedAt DateTime?
+
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  queuedAt    DateTime?
+  startedAt   DateTime?
+  completedAt DateTime?
+
+  generatorVersion     String?
+  postprocessorVersion String?
+  fdsVersion           String?
+  fdsExecutableSha256  String?
+  fdsInputSha256       String?
+
+  exitCode           Int?
+  elapsedWallSeconds Float?
+
+  resultSummary    Json?
+  artifactManifest Json?
+
+  errorCode    String?
+  errorMessage String?
+
+  events FdsJobEvent[]
+
+  @@unique([createdByUserId, idempotencyKey])
+  @@index([status, queuedAt])
+  @@index([status, leaseExpiresAt])
+  @@index([caseId, createdAt])
+  @@index([createdByUserId, createdAt])
+}
+
+model FdsJobEvent {
+  id          String          @id @default(cuid())
+  jobId       String
+  job         FdsJob          @relation(fields: [jobId], references: [id], onDelete: Cascade)
+  type        FdsJobEventType
+  actorUserId String?
+  actor       User?           @relation("FdsJobEventActor", fields: [actorUserId], references: [id], onDelete: SetNull)
+  message     String?
+  data        Json?
+  createdAt   DateTime        @default(now())
+
+  @@index([jobId, createdAt])
+}
+
+enum FictionApproval {
+  DRAFT
+  PENDING
+  APPROVED
+  REJECTED
+  SUSPENDED
+}
+
+enum FictionVisibility {
+  PUBLIC
+  INVITE_ONLY
+}
+
+enum FictionTermKind {
+  GENRE
+  TAG
+}
+
+enum FictionTermStatus {
+  ACTIVE
+  PENDING
+  HIDDEN
+}
+
+// The genre and tag lists. A row with aliasOf set is a spelling that maps to the standard term of that name.
+model FictionTerm {
+  id String @id @default(cuid())
+  kind FictionTermKind
+  name String
+  key String
+  group String?
+  status FictionTermStatus @default(ACTIVE)
+  aliasOf String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@unique([kind, key])
+  @@index([kind, status])
+}
+
+enum FictionStatus {
+  ONGOING
+  COMPLETE
+  HIATUS
+}
+
+model FictionAuthor {
+  userId String @id
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  penName String
+  bio String
+  approval FictionApproval @default(PENDING)
+  reviewNote String?
+  createdAt DateTime @default(now())
+  books FictionBook[]
+  earnings FictionEarning[]
+  payouts FictionPayout[]
+  @@index([approval, createdAt])
+}
+
+model FictionBook {
+  id String @id @default(cuid())
+  slug String @unique
+  authorId String
+  author FictionAuthor @relation(fields: [authorId], references: [userId], onDelete: Cascade)
+  title String
+  blurb String
+  genre String
+  genres String[] @default([])
+  tags String[] @default([])
+  warnings String[] @default([])
+  mature Boolean @default(false)
+  ebook Boolean @default(false)
+  serial Boolean @default(true)
+  featured Boolean @default(false)
+  approval FictionApproval @default(DRAFT)
+  status FictionStatus @default(ONGOING)
+  coverKey String?
+  art String?
+  firstPaidChapter Int?
+  chapterCredits Int?
+  seriesName String?
+  seriesOrder Int?
+  byline String?
+  visibility FictionVisibility @default(PUBLIC)
+  reviewNote String?
+  product Product?
+  access FictionBookAccess[]
+  invites FictionBookInvite[]
+  reads FictionRead[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  chapters FictionChapter[]
+  editions FictionEdition[]
+  shelves FictionShelf[]
+  reviews FictionReview[]
+  reports FictionReport[]
+  imports FictionImport[]
+  @@index([approval, createdAt])
+  @@index([approval, genre, status])
+  @@index([authorId, seriesName])
+  @@index([visibility, approval])
+  @@index([genres], type: Gin)
+  @@index([tags], type: Gin)
+}
+
+model FictionChapter {
+  id String @id @default(cuid())
+  bookId String
+  book FictionBook @relation(fields: [bookId], references: [id], onDelete: Cascade)
+  position Int
+  title String
+  part String?
+  body String
+  releaseAt DateTime?
+  hidden Boolean @default(false)
+  wordCount Int @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  revisions FictionChapterRevision[]
+  unlocks FictionUnlock[]
+  comments FictionComment[]
+  @@unique([bookId, position])
+  @@index([bookId, hidden, releaseAt])
+}
+
+model FictionChapterRevision {
+  id String @id @default(cuid())
+  chapterId String
+  chapter FictionChapter @relation(fields: [chapterId], references: [id], onDelete: Cascade)
+  title String
+  body String
+  createdAt DateTime @default(now())
+  @@index([chapterId, createdAt])
+}
+
+model FictionEdition {
+  id String @id @default(cuid())
+  bookId String
+  book FictionBook @relation(fields: [bookId], references: [id], onDelete: Cascade)
+  format String
+  storageKey String
+  @@unique([bookId, format])
+}
+
+model FictionShelf {
+  userId String
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  bookId String
+  book FictionBook @relation(fields: [bookId], references: [id], onDelete: Cascade)
+  following Boolean @default(false)
+  followedAt DateTime?
+  saved Boolean @default(false)
+  lastPosition Int?
+  lastOffset Int?
+  alertsReadAt DateTime?
+  seenAt DateTime @default(now())
+  shelfAt DateTime?
+  removedAt DateTime?
+  @@id([userId, bookId])
+  @@index([userId, seenAt])
+  @@index([bookId, following])
+}
+
+model FictionComment {
+  id String @id @default(cuid())
+  chapterId String
+  chapter FictionChapter @relation(fields: [chapterId], references: [id], onDelete: Cascade)
+  userId String
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  body String
+  hidden Boolean @default(false)
+  createdAt DateTime @default(now())
+  @@index([chapterId, hidden, createdAt])
+}
+
+model FictionReview {
+  userId String
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  bookId String
+  book FictionBook @relation(fields: [bookId], references: [id], onDelete: Cascade)
+  overall Int
+  story Int
+  style Int
+  grammar Int
+  characters Int
+  body String
+  hidden Boolean @default(false)
+  createdAt DateTime @default(now())
+  @@id([userId, bookId])
+  @@index([bookId, hidden, createdAt])
+}
+
+model FictionReport {
+  id String @id @default(cuid())
+  userId String
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  bookId String
+  book FictionBook @relation(fields: [bookId], references: [id], onDelete: Cascade)
+  commentId String?
+  chapterId String?
+  reviewUserId String?
+  reason String
+  resolvedAt DateTime?
+  createdAt DateTime @default(now())
+  @@index([resolvedAt, createdAt])
+}
+
+model FictionCommerce {
+  id String @id
+  salesEnabled Boolean @default(false)
+  chapterLocksEnabled Boolean @default(false)
+  creditSalesEnabled Boolean @default(false)
+  bookSalesEnabled Boolean @default(false)
+  payoutsEnabled Boolean @default(false)
+}
+model FictionImport {
+  id String @id @default(cuid())
+  bookId String
+  book FictionBook @relation(fields: [bookId], references: [id], onDelete: Cascade)
+  userId String
+  filename String
+  drafts Json
+  notices Json
+  createdAt DateTime @default(now())
+  @@index([bookId, userId, createdAt])
+}
+
+model FictionWallet {
+  userId String @id
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  balance Int @default(0)
+  entries FictionCreditEntry[]
+}
+
+model FictionCreditEntry {
+  id String @id
+  userId String
+  wallet FictionWallet @relation(fields: [userId], references: [userId], onDelete: Cascade)
+  delta Int
+  createdAt DateTime @default(now())
+  @@index([userId, createdAt])
+}
+
+model FictionBookAccess {
+  sourceItemId String @id
+  userId String
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  bookId String
+  book FictionBook @relation(fields: [bookId], references: [id], onDelete: Cascade)
+  revokedAt DateTime?
+  @@index([userId, bookId, revokedAt])
+}
+
+model FictionUnlock {
+  userId String
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  chapterId String
+  chapter FictionChapter @relation(fields: [chapterId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+  @@id([userId, chapterId])
+}
+
+model FictionEarning {
+  id String @id
+  authorId String
+  author FictionAuthor @relation(fields: [authorId], references: [userId], onDelete: Restrict)
+  cents Int
+  createdAt DateTime @default(now())
+  @@index([authorId, createdAt])
+}
+
+model FictionPayout {
+  id String @id @default(cuid())
+  authorId String
+  author FictionAuthor @relation(fields: [authorId], references: [userId], onDelete: Restrict)
+  cents Int
+  month String
+  reference String
+  createdAt DateTime @default(now())
+  @@unique([authorId, month])
+}
+
+model FictionRefundRequest {
+  orderId String @id
+  userId String
+  user User @relation(fields: [userId], references: [id], onDelete: Restrict)
+  reason String
+  decision String?
+  createdAt DateTime @default(now())
+  resolvedAt DateTime?
+  @@index([resolvedAt, createdAt])
+}
+
+// A reader invited (by verified email address) to a book whose visibility is INVITE_ONLY.
+model FictionBookInvite {
+  id String @id @default(cuid())
+  bookId String
+  book FictionBook @relation(fields: [bookId], references: [id], onDelete: Cascade)
+  email String
+  invitedById String
+  createdAt DateTime @default(now())
+  revokedAt DateTime?
+  @@unique([bookId, email])
+  @@index([email, revokedAt])
+}
+
+// One row per reader, chapter and day (no raw IP addresses are stored; anonymous readers are a salted daily hash).
+model FictionRead {
+  bookId String
+  book FictionBook @relation(fields: [bookId], references: [id], onDelete: Cascade)
+  position Int
+  visitor String
+  userId String?
+  day DateTime @db.Date
+  createdAt DateTime @default(now())
+  @@id([bookId, position, visitor, day])
+  @@index([bookId, day])
+  @@index([day])
+}
+
+// ---- Mobile API v1 (Android app) ----
+model MobileDevice {
+  id            String               @id @default(cuid())
+  userId        String
+  user          User                 @relation(fields: [userId], references: [id], onDelete: Cascade)
+  deviceId      String
+  name          String?
+  platform      String               @default("android")
+  appVersion    String?
+  fcmToken      String?
+  pushEnabled   Boolean              @default(true)
+  locale        String?
+  timezone      String?
+  lastSeenAt    DateTime             @default(now())
+  createdAt     DateTime             @default(now())
+  revokedAt     DateTime?
+  refreshTokens MobileRefreshToken[]
+
+  @@unique([userId, deviceId])
+  @@index([fcmToken])
+}
+
+model MobileRefreshToken {
+  id          String       @id @default(cuid())
+  deviceRowId String
+  device      MobileDevice @relation(fields: [deviceRowId], references: [id], onDelete: Cascade)
+  familyId    String
+  tokenHash   String       @unique
+  expiresAt   DateTime
+  usedAt      DateTime?
+  revokedAt   DateTime?
+  createdAt   DateTime     @default(now())
+
+  @@index([familyId])
+  @@index([deviceRowId])
+}
+
+model MobileIdempotency {
+  id          String   @id @default(cuid())
+  scope       String
+  key         String
+  requestHash String
+  status      Int
+  response    Json?
+  createdAt   DateTime @default(now())
+  expiresAt   DateTime
+
+  @@unique([scope, key])
+  @@index([expiresAt])
+}
+
+model MobileAlertRead {
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  chapterId String
+  readAt    DateTime @default(now())
+
+  @@id([userId, chapterId])
+}
+
+model FictionPushLog {
+  userId    String
+  chapterId String
+  sentAt    DateTime @default(now())
+
+  @@id([userId, chapterId])
+}
+
+// Proof that a device actually downloaded a chapter (needed before /downloads/status will say anything about it).
+model MobileDownload {
+  deviceId  String
+  chapterId String
+  bookId    String
+  position  Int
+  userId    String?
+  at        DateTime @default(now())
+
+  @@id([deviceId, chapterId])
+  @@index([bookId])
 }

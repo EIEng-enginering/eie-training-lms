@@ -12,14 +12,23 @@ import numpy as np
 from pydantic import BaseModel, Field, ValidationError, model_validator
 
 from .base import CalculationModule
-from .gas_dispersion_screening import GasDispersionScreeningModule
-from .jet_fire_radiation import JetFireRadiationModule
+from .consequence.frequency_ledger import check_branch_group_probabilities, qra_scenario_row_to_frequency_ledger
+from .consequence.ai_report_detail import build_ai_consequence_detail, build_source_term_report_detail
+from .consequence.risk_point_breakdown import compute_risk_point_breakdown
+from .consequence.spatial import LOCAL_XY
+from .consequence.vulnerability import legacy_radius_screening_vulnerability
+from .consequence.scenario_service import (
+    evaluate_dispersion_outcome,
+    evaluate_explosion_outcome,
+    evaluate_jet_fire_outcome,
+    evaluate_pool_fire_outcome,
+)
+from .consequence.screening_kernels import estimate_source_term
 from .leak_frequency_parts_count import (
     DEFAULT_BASIS_KEY,
     LeakFrequencyPartsCountModule,
     default_payload_dict as default_leak_payload_dict,
 )
-from .release_flow_rates import FlowCalculator, ScreeningThermo
 
 MODULE_VERSION = "v1.0.3"
 DATA_DIR = Path(__file__).resolve().parent / "qra_data"
@@ -50,9 +59,13 @@ LIMITATIONS = [
     "The draft custom-code runner currently uses a controlled local worker pathway. It should not be described as a hardened container sandbox until such an execution mode is actually implemented.",
 ]
 APPROVED_REFERENCE_CODE = "REF-IOGP-434-01"
-GRID_CONTOUR_LEVELS = [1e-6, 1e-5, 1e-4, 1e-3]
+# Integrated QRA programme, Phase 5 (docs/consequence/INTEGRATED_QRA_PROGRAMME.md):
+# extended to match GEOSPATIAL_RISK_MAPPING_SPEC.md section 6's standard
+# 1E-3..1E-7 default contour-level set (was missing 1e-7).
+GRID_CONTOUR_LEVELS = [1e-7, 1e-6, 1e-5, 1e-4, 1e-3]
 JET_FIRE_THRESHOLD_DEFAULT = 12.5
 EXPLOSION_THRESHOLD_DEFAULT = 7.0
+POOL_FIRE_THRESHOLD_DEFAULT = 12.5
 
 
 def now_iso() -> str:
@@ -79,14 +92,6 @@ def as_bool(value: Any, default: bool = False) -> bool:
         if lowered in {"false", "no", "0", "n"}:
             return False
     return default
-
-
-def _schema_defaults(module: CalculationModule) -> dict[str, Any]:
-    defaults: dict[str, Any] = {}
-    for field in module.input_schema():
-        if "default" in field:
-            defaults[field["name"]] = json.loads(json.dumps(field["default"]))
-    return defaults
 
 
 def _reference_codes_default() -> list[str]:
@@ -280,10 +285,16 @@ def default_payload_dict() -> dict[str, Any]:
             "enable_jet_fire": True,
             "enable_explosion_screening": True,
             "enable_toxic_screening": False,
+            "enable_pool_fire_screening": False,
             "target_flammable_concentration_ppm": 25000.0,
             "jet_fire_threshold_kw_m2": 12.5,
             "explosion_overpressure_threshold_kpa": 7.0,
             "explosion_damage_radius_factor": 0.45,
+            "pool_fire_threshold_kw_m2": 12.5,
+            "pool_fire_confinement_mode": "",
+            "pool_fire_bund_area_m2": None,
+            "pool_fire_bund_wall_height_m": None,
+            "pool_fire_unconfined_depth_m": None,
             "toxic_endpoint_ppm_override": None,
             "occupancy_factor_default": 0.35,
         },
@@ -519,10 +530,25 @@ class QRAConsequenceSettings(BaseModel):
     enable_jet_fire: bool = True
     enable_explosion_screening: bool = True
     enable_toxic_screening: bool = False
+    # Off by default, unlike the other three modes -- pool fire needs a
+    # confinement basis (pool_fire_confinement_mode) with no sensible
+    # default (docs/consequence/POOL_FORMATION_MODEL_SCOPE.md, Decision 2),
+    # so enabling it silently with nothing configured would just produce a
+    # warning every run rather than a useful result.
+    enable_pool_fire_screening: bool = False
     target_flammable_concentration_ppm: float = 25000.0
     jet_fire_threshold_kw_m2: float = JET_FIRE_THRESHOLD_DEFAULT
     explosion_overpressure_threshold_kpa: float = EXPLOSION_THRESHOLD_DEFAULT
     explosion_damage_radius_factor: float = 0.45
+    pool_fire_threshold_kw_m2: float = POOL_FIRE_THRESHOLD_DEFAULT
+    # "" means not configured -- must be "bunded" or "unconfined"
+    # (consequence.screening_kernels.CONFINEMENT_MODES) before pool-fire
+    # screening can run for any scenario, even with enable_pool_fire_screening
+    # = True.
+    pool_fire_confinement_mode: str = ""
+    pool_fire_bund_area_m2: float | None = None
+    pool_fire_bund_wall_height_m: float | None = None
+    pool_fire_unconfined_depth_m: float | None = None
     toxic_endpoint_ppm_override: float | None = None
     occupancy_factor_default: float = 0.35
 
@@ -640,28 +666,6 @@ class QRAPayload(BaseModel):
         return self
 
 
-def _material_composition_lines(material: QRAMaterial) -> list[str]:
-    return list(material.composition_lines) if material.composition_lines else ["Methane,16.043,1.0"]
-
-
-def _material_composition_rows(material: QRAMaterial) -> list[dict[str, Any]]:
-    rows: list[dict[str, Any]] = []
-    for index, line in enumerate(_material_composition_lines(material), start=1):
-        parts = [segment.strip() for segment in line.split(",")]
-        if len(parts) < 3:
-            continue
-        rows.append(
-            {
-                "component": parts[0] or f"Component {index}",
-                "mw_g_mol": parts[1],
-                "mole_fraction": parts[2],
-            }
-        )
-    if rows:
-        return rows
-    return [{"component": "Methane", "mw_g_mol": 16.043, "mole_fraction": 1.0}]
-
-
 def _leak_payload_from_qra(payload: QRAPayload) -> dict[str, Any]:
     return {
         "project_setup": {
@@ -709,53 +713,8 @@ def _leak_payload_from_qra(payload: QRAPayload) -> dict[str, Any]:
     }
 
 
-def _build_composition_json(material: QRAMaterial) -> dict[str, float]:
-    composition: dict[str, float] = {}
-    total = 0.0
-    for line in _material_composition_lines(material):
-        parts = [segment.strip() for segment in line.split(",")]
-        if len(parts) < 3:
-            continue
-        try:
-            fraction = float(parts[2])
-        except ValueError:
-            continue
-        composition[parts[0]] = fraction
-        total += fraction
-    if not composition:
-        composition = {"Methane": 1.0}
-        total = 1.0
-    if total <= 0:
-        return {"Methane": 1.0}
-    return {name: fraction / total for name, fraction in composition.items()}
-
-
 def _distance(x1: float, y1: float, x2: float, y2: float) -> float:
     return math.hypot(x2 - x1, y2 - y1)
-
-
-def _find_threshold_radius(threshold_rows: list[dict[str, Any]], target_kw_m2: float) -> float | None:
-    best_distance = None
-    best_gap = float("inf")
-    for row in threshold_rows:
-        threshold_value = safe_float(row.get("threshold_kw_m2"))
-        distance = safe_float(row.get("release_centreline_distance_m"))
-        if threshold_value is None or distance is None:
-            continue
-        gap = abs(threshold_value - target_kw_m2)
-        if gap < best_gap:
-            best_gap = gap
-            best_distance = distance
-    return best_distance
-
-
-def _vulnerability(distance_m: float, radius_m: float, *, peak: float = 1.0) -> float:
-    if radius_m <= 0:
-        return 0.0
-    if distance_m >= radius_m:
-        return 0.0
-    ratio = max(0.0, 1.0 - distance_m / radius_m)
-    return min(peak, peak * ratio**0.7)
 
 
 def _weather_case_lookup(payload: QRAPayload) -> dict[str, QRAWeatherCase]:
@@ -830,158 +789,27 @@ def _estimate_source_term(
     inventory: QRAInventory | None,
     material: QRAMaterial,
 ) -> dict[str, Any]:
-    thermo = ScreeningThermo()
-    flow = FlowCalculator(thermo)
+    """Thin QRA-specific adapter: resolves the inventory-overrides-system
+    fallback rule (QRA business logic, stays here) then delegates the
+    actual physics to the shared kernel
+    (consequence/screening_kernels.py::estimate_source_term) -- the same
+    function fire_explosion_study_module.py now calls too, instead of
+    importing this function directly."""
     pressure_barg = inventory.operating_pressure_barg if inventory and inventory.operating_pressure_barg is not None else system.operating_pressure_barg or 5.0
     temperature_c = inventory.operating_temperature_c if inventory and inventory.operating_temperature_c is not None else system.operating_temperature_c or 20.0
     release_height_m = inventory.release_height_m if inventory and inventory.release_height_m is not None else system.release_height_m
-    hole_mm = safe_float(row_result.get("representative_hole_mm")) or 10.0
-    hole_m = max(hole_mm / 1000.0, 0.001)
-    pressure_pa = (pressure_barg + 1.01325) * 1e5
-    temperature_k = temperature_c + 273.15
-    p2 = 101325.0
-    cd = 0.62
-    phase = (material.phase or system.phase or "gas").lower()
-
-    if "liquid" in phase:
-        rho = material.liquid_density_kg_m3 or 650.0
-        result = flow.liquid_discharge(pressure_pa, p2, hole_m, cd, rho)
-        regime = "liquid"
-    else:
-        composition = _build_composition_json(material)
-        flash = thermo.phase_flash(pressure_pa, temperature_k, composition)
-        result = flow.auto_path_discharge_fast(flash, p2, hole_m, cd)
-        regime = str(result.get("regime") or flash.phase)
-
-    mass_rate = safe_float(result.get("mass_flow_kg_s")) or 0.0
     inventory_kg = inventory.inventory_kg if inventory and inventory.inventory_kg is not None else system.inventory_kg or 0.0
     release_duration_s = inventory.release_duration_s if inventory and inventory.release_duration_s is not None else 300.0
-    released_mass_kg = min(inventory_kg if inventory_kg > 0 else mass_rate * release_duration_s, mass_rate * release_duration_s if mass_rate > 0 else inventory_kg)
-    return {
-        "hole_mm": hole_mm,
-        "hole_m": hole_m,
-        "release_height_m": release_height_m,
-        "operating_pressure_barg": pressure_barg,
-        "operating_temperature_c": temperature_c,
-        "mass_rate_kg_s": mass_rate,
-        "released_mass_kg": released_mass_kg,
-        "inventory_kg": inventory_kg,
-        "release_duration_s": release_duration_s,
-        "regime": regime,
-    }
-
-
-def _run_dispersion_screening(
-    material: QRAMaterial,
-    source_term: dict[str, Any],
-    weather_case: QRAWeatherCase | None,
-    target_concentration_ppm: float,
-) -> dict[str, Any]:
-    defaults = _schema_defaults(GasDispersionScreeningModule())
-    payload = dict(defaults)
-    payload.update(
-        {
-            "case_name": f"QRA dispersion - {material.name}",
-            "use_default_weather_cases": False,
-            "weather_cases_json": json.dumps(
-                [
-                    {
-                        "name": weather_case.name if weather_case else "Selected weather",
-                        "stability_class": weather_case.stability_class if weather_case else "D",
-                        "wind_speed_m_s": weather_case.wind_speed_m_s if weather_case else 3.5,
-                        "notes": weather_case.notes if weather_case else "QRA-selected weather case",
-                    }
-                ]
-            ),
-            "weather_case_name": weather_case.name if weather_case else "Selected weather",
-            "wind_speed_m_s": weather_case.wind_speed_m_s if weather_case else 3.5,
-            "stability_class": weather_case.stability_class if weather_case else "D",
-            "mass_rate_kg_s": max(source_term["mass_rate_kg_s"], 0.01),
-            "release_height_m": source_term["release_height_m"],
-            "target_concentration_ppm": target_concentration_ppm,
-            "composition_rows": _material_composition_rows(material),
-            "poi_rows": [],
-        }
+    hole_mm = safe_float(row_result.get("representative_hole_mm")) or 10.0
+    return estimate_source_term(
+        hole_mm=hole_mm,
+        material=material,
+        pressure_barg=pressure_barg,
+        temperature_c=temperature_c,
+        release_height_m=release_height_m,
+        inventory_kg=inventory_kg,
+        release_duration_s=release_duration_s,
     )
-    result = GasDispersionScreeningModule().execute(payload, actor_name="QRA deterministic engine")
-    module_result = result.get("module_result", {})
-    outputs = module_result.get("outputs", {}) if isinstance(module_result, dict) else {}
-    return {
-        "distance_m": safe_float(outputs.get("selected_endpoint_distance_m")) or 0.0,
-        "max_centerline_concentration_ppm": safe_float(outputs.get("max_centerline_concentration_ppm")) or 0.0,
-        "cloud_width_m": safe_float(outputs.get("cloud_width_m_at_selected_endpoint")) or 0.0,
-        "cloud_height_m": safe_float(outputs.get("cloud_height_m_at_selected_endpoint")) or 0.0,
-        "raw_result": result,
-    }
-
-
-def _run_jet_fire_screening(material: QRAMaterial, source_term: dict[str, Any], threshold_kw_m2: float) -> dict[str, Any]:
-    defaults = _schema_defaults(JetFireRadiationModule())
-    payload = dict(defaults)
-    fuel_phase = "gas" if "gas" in (material.phase or "").lower() else "liquid"
-    payload.update(
-        {
-            "case_name": f"QRA jet fire - {material.name}",
-            "fuel_phase": fuel_phase,
-            "fuel_preset": "custom_gas" if fuel_phase == "gas" else "custom_liquid",
-            "mass_flow_kg_s": max(source_term["mass_rate_kg_s"], 0.01),
-            "flow_basis": "burning_mass_flow",
-            "release_height_m": source_term["release_height_m"],
-            "gas_components": [
-                {
-                    "component": parts[0].strip(),
-                    "molecular_weight_kg_kmol": float(parts[1]),
-                    "mole_fraction": float(parts[2]),
-                    "lhv_mj_kg": material.lower_heating_value_mj_kg or 48.0,
-                }
-                for line in _material_composition_lines(material)
-                if len((parts := [segment.strip() for segment in line.split(",")])) >= 3
-            ],
-            "liquid_components": [
-                {
-                    "component": material.representative_substance or material.name,
-                    "mass_fraction": 1.0,
-                    "lhv_mj_kg": material.lower_heating_value_mj_kg or 42.8,
-                    "molecular_weight_kg_kmol": material.molecular_weight_g_mol * 0.001 if material.molecular_weight_g_mol else None,
-                }
-            ],
-            "thresholds": [
-                {"description": "Screening threshold", "threshold_kw_m2": threshold_kw_m2},
-                {"description": "Pain within 60 seconds", "threshold_kw_m2": 2.0},
-                {"description": "Second-degree burns", "threshold_kw_m2": 5.0},
-                {"description": "Potentially lethal exposure", "threshold_kw_m2": 10.0},
-            ],
-        }
-    )
-    result = JetFireRadiationModule().execute(payload, actor_name="QRA deterministic engine")
-    module_result = result.get("module_result", {})
-    threshold_rows = module_result.get("threshold_results", []) if isinstance(module_result, dict) else []
-    radius = _find_threshold_radius(threshold_rows, threshold_kw_m2) or 0.0
-    radiation_results = module_result.get("radiation_results", {}) if isinstance(module_result, dict) else {}
-    return {
-        "radius_m": radius,
-        "max_selected_radiation_kw_m2": safe_float(radiation_results.get("max_selected_radiation_kw_m2")) or 0.0,
-        "raw_result": result,
-    }
-
-
-def _run_explosion_screening(
-    material: QRAMaterial,
-    source_term: dict[str, Any],
-    dispersion_result: dict[str, Any],
-    threshold_kpa: float,
-    radius_factor: float,
-) -> dict[str, Any]:
-    dispersion_distance_m = safe_float(dispersion_result.get("distance_m")) or 0.0
-    released_mass_kg = source_term["released_mass_kg"]
-    lhv = material.lower_heating_value_mj_kg or 48.0
-    overpressure_radius_m = dispersion_distance_m * max(radius_factor, 0.15)
-    peak_overpressure_kpa = threshold_kpa * max(1.0, min(6.0, 1.0 + math.log10(max(released_mass_kg * lhv, 1.0)) * 0.45))
-    return {
-        "radius_m": overpressure_radius_m,
-        "peak_overpressure_kpa": peak_overpressure_kpa,
-        "screening_basis": "integrated_qra_explosion_kernel",
-    }
 
 
 def _evaluate_scenario_modes(
@@ -997,30 +825,72 @@ def _evaluate_scenario_modes(
 
     if "dispersion" in scenario.consequence_modes and settings.enable_gas_dispersion:
         target_ppm = settings.toxic_endpoint_ppm_override if "toxic" in scenario.tree_name.lower() and settings.toxic_endpoint_ppm_override else (material.toxic_endpoint_ppm if "toxic" in material.hazard_class else material.flammable_endpoint_ppm or settings.target_flammable_concentration_ppm)
-        dispersion = _run_dispersion_screening(material, source_term, weather, target_ppm or settings.target_flammable_concentration_ppm)
-        mode_results["dispersion"] = {
-            "radius_m": dispersion["distance_m"],
-            "endpoint_ppm": target_ppm,
-            "cloud_width_m": dispersion["cloud_width_m"],
-            "cloud_height_m": dispersion["cloud_height_m"],
-        }
+        outcome = evaluate_dispersion_outcome(material, source_term, weather, target_ppm or settings.target_flammable_concentration_ppm)
+        if outcome.status == "FAILED":
+            warnings.append(f"Gas dispersion screening failed for scenario '{scenario.scenario_name}': {outcome.reason}")
+        else:
+            dispersion = outcome.result
+            mode_results["dispersion"] = {
+                "radius_m": dispersion["distance_m"],
+                "endpoint_ppm": target_ppm,
+                "cloud_width_m": dispersion["cloud_width_m"],
+                "cloud_height_m": dispersion["cloud_height_m"],
+                "ai_report_detail": build_ai_consequence_detail("dispersion", dispersion),
+            }
     if "jet_fire" in scenario.consequence_modes and settings.enable_jet_fire:
-        jet_fire = _run_jet_fire_screening(material, source_term, settings.jet_fire_threshold_kw_m2)
-        mode_results["jet_fire"] = {
-            "radius_m": jet_fire["radius_m"],
-            "threshold_kw_m2": settings.jet_fire_threshold_kw_m2,
-            "max_selected_radiation_kw_m2": jet_fire["max_selected_radiation_kw_m2"],
-        }
+        outcome = evaluate_jet_fire_outcome(material, source_term, settings.jet_fire_threshold_kw_m2)
+        if outcome.status == "FAILED":
+            warnings.append(f"Jet fire screening failed for scenario '{scenario.scenario_name}': {outcome.reason}")
+        else:
+            jet_fire = outcome.result
+            mode_results["jet_fire"] = {
+                "radius_m": jet_fire["radius_m"],
+                "threshold_kw_m2": settings.jet_fire_threshold_kw_m2,
+                "max_selected_radiation_kw_m2": jet_fire["max_selected_radiation_kw_m2"],
+                "ai_report_detail": build_ai_consequence_detail("jet_fire", jet_fire),
+            }
     if "explosion" in scenario.consequence_modes and settings.enable_explosion_screening:
         dispersion_seed = mode_results.get("dispersion", {"radius_m": 0.0})
-        explosion = _run_explosion_screening(material, source_term, {"distance_m": dispersion_seed.get("radius_m", 0.0)}, settings.explosion_overpressure_threshold_kpa, settings.explosion_damage_radius_factor)
-        warnings.append("Explosion screening uses an integrated engineering overpressure kernel in QRA v1 and does not replace a dedicated explosion study.")
-        mode_results["explosion"] = {
-            "radius_m": explosion["radius_m"],
-            "threshold_kpa": settings.explosion_overpressure_threshold_kpa,
-            "peak_overpressure_kpa": explosion["peak_overpressure_kpa"],
-            "screening_basis": explosion["screening_basis"],
-        }
+        outcome = evaluate_explosion_outcome(material, source_term, {"distance_m": dispersion_seed.get("radius_m", 0.0)}, settings.explosion_overpressure_threshold_kpa, settings.explosion_damage_radius_factor)
+        if outcome.status == "FAILED":
+            warnings.append(f"Explosion screening failed for scenario '{scenario.scenario_name}': {outcome.reason}")
+        else:
+            explosion = outcome.result
+            warnings.append("Explosion screening uses an integrated engineering overpressure kernel in QRA v1 and does not replace a dedicated explosion study.")
+            mode_results["explosion"] = {
+                "radius_m": explosion["radius_m"],
+                "threshold_kpa": settings.explosion_overpressure_threshold_kpa,
+                "peak_overpressure_kpa": explosion["peak_overpressure_kpa"],
+                "screening_basis": explosion["screening_basis"],
+                "ai_report_detail": build_ai_consequence_detail("explosion", explosion),
+            }
+    if "pool_fire" in scenario.consequence_modes and settings.enable_pool_fire_screening:
+        outcome = evaluate_pool_fire_outcome(
+            material, source_term, settings.pool_fire_threshold_kw_m2,
+            confinement_mode=settings.pool_fire_confinement_mode,
+            bund_area_m2=settings.pool_fire_bund_area_m2,
+            bund_wall_height_m=settings.pool_fire_bund_wall_height_m,
+            unconfined_depth_m=settings.pool_fire_unconfined_depth_m,
+        )
+        if outcome.status == "NOT_APPLICABLE":
+            warnings.append(f"Pool fire screening requested for scenario '{scenario.scenario_name}' but {outcome.reason}")
+        elif outcome.status == "FAILED":
+            warnings.append(f"Pool fire screening failed for scenario '{scenario.scenario_name}': {outcome.reason}")
+        else:
+            pool_fire = outcome.result
+            if pool_fire["bund_overflow"]:
+                warnings.append(f"Pool fire screening for scenario '{scenario.scenario_name}': the bunded release exceeds the stated bund wall height (possible overflow).")
+            mode_results["pool_fire"] = {
+                "radius_m": pool_fire["radius_m"],
+                "threshold_kw_m2": settings.pool_fire_threshold_kw_m2,
+                "pool_area_m2": pool_fire["pool_area_m2"],
+                "pool_depth_m": pool_fire.get("pool_depth_m"),
+                "diameter_used_m": pool_fire.get("diameter_used_m"),
+                "bund_overflow": pool_fire.get("bund_overflow"),
+                "confinement_mode": pool_fire["confinement_mode"],
+                "max_selected_radiation_kw_m2": pool_fire["max_selected_radiation_kw_m2"],
+                "ai_report_detail": build_ai_consequence_detail("pool_fire", pool_fire),
+            }
     return {"mode_results": mode_results, "warnings": warnings}
 
 
@@ -1036,24 +906,13 @@ def _dominant_radius(mode_results: dict[str, Any]) -> float:
 
 
 def _individual_vulnerability_by_mode(distance_m: float, mode_results: dict[str, Any]) -> tuple[float, str | None]:
-    best_vulnerability = 0.0
-    best_mode = None
-    for mode_name, result in mode_results.items():
-        if not isinstance(result, dict):
-            continue
-        radius = safe_float(result.get("radius_m")) or 0.0
-        if mode_name == "jet_fire":
-            vulnerability = _vulnerability(distance_m, radius, peak=0.95)
-        elif mode_name == "explosion":
-            vulnerability = _vulnerability(distance_m, radius, peak=0.85)
-        elif mode_name == "dispersion":
-            vulnerability = _vulnerability(distance_m, radius, peak=0.75)
-        else:
-            vulnerability = _vulnerability(distance_m, radius, peak=0.60)
-        if vulnerability > best_vulnerability:
-            best_vulnerability = vulnerability
-            best_mode = mode_name
-    return best_vulnerability, best_mode
+    # Integrated QRA programme, Phase 4 (docs/consequence/INTEGRATED_QRA_PROGRAMME.md):
+    # delegates to the shared, explicitly-labelled SCREENING_LEGACY vulnerability
+    # method. Same formula, same per-mode peak values as before -- no arithmetic
+    # changed, only extracted so it can be shared with future receptor/vulnerability
+    # wiring rather than staying a QRA-private inline function.
+    outcome = legacy_radius_screening_vulnerability(distance_m, mode_results)
+    return outcome.probability or 0.0, outcome.dominant_mode
 
 
 def _scenario_frequency_rows(
@@ -1068,7 +927,11 @@ def _scenario_frequency_rows(
     scenario_rows: list[dict[str, Any]] = []
     scenario_summaries: list[dict[str, Any]] = []
     fn_input_rows: list[dict[str, Any]] = []
-    warnings: list[str] = []
+    # Reporting-only reconciliation check (Integrated QRA programme, Phase 3
+    # -- docs/consequence/INTEGRATED_QRA_PROGRAMME.md). Never blocks the run:
+    # a deliberately non-exhaustive branch group is valid QRA usage; this
+    # only surfaces groups that don't sum to ~1.0 for human review.
+    warnings: list[str] = list(check_branch_group_probabilities(payload.event_tree_branches))
     population_points = _population_points(payload)
     source_records_used: list[dict[str, Any]] = []
 
@@ -1169,6 +1032,7 @@ def _scenario_frequency_rows(
                 "mass_rate_kg_s": source_term["mass_rate_kg_s"],
                 "released_mass_kg": source_term["released_mass_kg"],
                 "release_height_m": source_term["release_height_m"],
+                "source_term": build_source_term_report_detail(source_term),
                 "source_document_ref": row.get("source_document_ref"),
                 "source_title": row.get("source_title"),
                 "source_version_label": row.get("source_version_label"),
@@ -1209,6 +1073,17 @@ def _scenario_frequency_rows(
                     "calculation_formula": row.get("calculation_formula"),
                 },
             }
+            # Integrated QRA programme Phase 3: a standardized frequency
+            # ledger built from fields already computed above -- no new
+            # arithmetic (docs/consequence/INTEGRATED_QRA_PROGRAMME.md).
+            # Only genuine reconciliation mismatches are promoted to the
+            # run's own warnings list -- the ledger's routine "occupancy
+            # excluded" note is expected on every row (by design, not a
+            # data-quality problem) and stays inside the ledger itself,
+            # not repeated N times as a run-level alarm.
+            ledger = qra_scenario_row_to_frequency_ledger(scenario_row)
+            scenario_row["frequency_ledger"] = ledger.to_dict()
+            warnings.extend(w for w in ledger.warnings if "does not reconcile" in w)
             scenario_rows.append(scenario_row)
             fn_input_rows.append(
                 {
@@ -1318,6 +1193,20 @@ def _fn_curve_rows(event_rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
         exceedance = sum(frequency for frequency, fatalities_n in pairs if fatalities_n >= n_value)
         rows.append({"fatalities_n": n_value, "exceedance_frequency_per_year": exceedance})
     return rows
+
+
+def _grid_location_of_max_value(grid: list[list[float]], x_grid: list[float], y_grid: list[float]) -> tuple[float, float] | None:
+    # Integrated QRA programme, Phase 5: locates the peak individual-risk
+    # cell so a real risk_point_breakdown can be computed there. Read-only
+    # over the already-computed risk grid; does not change it.
+    best_value: float | None = None
+    best_location: tuple[float, float] | None = None
+    for y_index, row in enumerate(grid):
+        for x_index, value in enumerate(row):
+            if best_value is None or value > best_value:
+                best_value = value
+                best_location = (x_grid[x_index], y_grid[y_index])
+    return best_location
 
 
 def _risk_contour_segments(risk_grid: list[list[float]], x_grid: list[float], y_grid: list[float], level: float) -> list[dict[str, float]]:
@@ -1641,6 +1530,21 @@ class QRAModule(CalculationModule):
                     level,
                 )
             )
+        # Integrated QRA programme, Phase 5 (docs/consequence/INTEGRATED_QRA_PROGRAMME.md):
+        # a real, traceable risk_point_breakdown at the grid's own peak
+        # individual-risk location -- GEOSPATIAL_RISK_MAPPING_SPEC.md section 11
+        # ("map-point interrogation") and the master prompt's "risk-map point
+        # attribution mandatory" requirement. Computed from the same stored
+        # scenario_rows the grid itself was built from, not inferred from the
+        # rendered grid/contours.
+        max_risk_location = _grid_location_of_max_value(
+            scenario_payload["risk_grid_per_year"], scenario_payload["x_grid_m"], scenario_payload["y_grid_m"]
+        )
+        risk_point_breakdown_at_max_individual_risk = (
+            compute_risk_point_breakdown(scenario_payload["scenario_rows"], max_risk_location[0], max_risk_location[1]).to_dict()
+            if max_risk_location is not None
+            else None
+        )
         warnings = list(
             dict.fromkeys(
                 [
@@ -1735,6 +1639,8 @@ class QRAModule(CalculationModule):
                 "contour_levels_per_year": GRID_CONTOUR_LEVELS,
                 "contour_segments": contour_segments,
                 "max_individual_risk_per_year": scenario_payload["max_individual_risk_per_year"],
+                "coordinate_space": LOCAL_XY.to_dict(),
+                "risk_point_breakdown_at_max_individual_risk": risk_point_breakdown_at_max_individual_risk,
             },
             "fn_curve_rows": fn_curve_rows,
             "sensitivity_rows": sensitivity_rows,

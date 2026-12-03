@@ -22,8 +22,8 @@ export default async function PayPalSuccessPage({
       payPalOrderId: token,
       userId: user.id,
     });
-    redirect("/dashboard/purchases?paypal=success");
   } catch {
     redirect("/dashboard/purchases?paypal=failed");
   }
+  redirect("/dashboard/purchases?paypal=success");
 }

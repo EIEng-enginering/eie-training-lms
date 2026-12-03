@@ -1,0 +1,266 @@
+[
+  {
+    "slug": "reversed-virtue",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Portal Fantasy",
+    "extra_genres": [
+      "Satire",
+      "Comedy"
+    ],
+    "tags": [
+      "Isekai",
+      "Male Rarity",
+      "School",
+      "Modern Day",
+      "Social Commentary",
+      "Humorous"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "271-reversed-virtue.png",
+    "cover_notes": "Contrast Leo's ordinary dorm room with the elaborate modesty rules suggested by his wardrobe."
+  },
+  {
+    "slug": "the-scarcity-principle",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Portal Fantasy",
+    "extra_genres": [
+      "Slice of Life",
+      "Comedy"
+    ],
+    "tags": [
+      "Male Rarity",
+      "Isekai",
+      "City",
+      "Wish Fulfilment",
+      "Social Commentary",
+      "Humorous"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "272-the-scarcity-principle.png",
+    "cover_notes": "Use the penthouse calendar as the quiet point of tension against a luxurious city view."
+  },
+  {
+    "slug": "the-unclaimed-vow",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Portal Fantasy",
+    "extra_genres": [
+      "Drama",
+      "Romance"
+    ],
+    "tags": [
+      "Isekai",
+      "Engineering",
+      "Male Rarity",
+      "Identity",
+      "Faith",
+      "Personal Growth"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "273-the-unclaimed-vow.png",
+    "cover_notes": "Put Daniel's new engineering workstation between him and the unfamiliar skyline."
+  },
+  {
+    "slug": "three-men-adrift-in-venusville",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Comedy",
+    "extra_genres": [
+      "Portal Fantasy",
+      "Adventure"
+    ],
+    "tags": [
+      "Isekai",
+      "Male Rarity",
+      "Friendship",
+      "City",
+      "Humorous",
+      "Clever Protagonist"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "274-three-men-adrift-in-venusville.png",
+    "cover_notes": "Stage the three friends in the apartment with George still comfortable on the sofa."
+  },
+  {
+    "slug": "three-men-in-a-dungeon-to-say-nothing-of-the-bakery",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "LitRPG",
+    "extra_genres": [
+      "Comedy",
+      "Portal Fantasy"
+    ],
+    "tags": [
+      "Isekai",
+      "Dungeon",
+      "Friendship",
+      "Humorous",
+      "Wilderness",
+      "Level System"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Use the stranded boat and bedraggled trio as the main gag, with a faint System cue. Replacement artwork pending."
+  },
+  {
+    "slug": "jack-and-the-difficult-woman-who-came-in-a-box",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Romantic Comedy",
+    "extra_genres": [
+      "Science Fiction",
+      "Comedy"
+    ],
+    "tags": [
+      "Modern Day",
+      "Dating and Relationships",
+      "Humorous",
+      "Technology",
+      "Identity",
+      "Social Commentary"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Show Jack facing an unexpectedly consequential delivery box in his otherwise orderly apartment. Replacement artwork pending."
+  },
+  {
+    "slug": "unreal-women",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Science Fiction",
+    "extra_genres": [
+      "Drama",
+      "Contemporary Fiction"
+    ],
+    "tags": [
+      "Artificial Intelligence",
+      "Technology",
+      "Workplace",
+      "Social Commentary",
+      "Female Lead",
+      "City"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Show a Seoul creative director inspecting the small flaw in a large digital portrait. Replacement artwork pending."
+  },
+  {
+    "slug": "by-design",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Dystopian",
+    "extra_genres": [
+      "Science Fiction",
+      "Drama"
+    ],
+    "tags": [
+      "City",
+      "Social Commentary",
+      "Identity",
+      "Female Lead",
+      "Technology",
+      "Thought-provoking"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Place Vera in an immaculate city interior whose symmetry communicates scrutiny and control. Replacement artwork pending."
+  },
+  {
+    "slug": "the-labyrinth",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Dystopian",
+    "extra_genres": [
+      "Thriller",
+      "Science Fiction"
+    ],
+    "tags": [
+      "Identity",
+      "Survival",
+      "Technology",
+      "Suspenseful",
+      "Social Commentary",
+      "Male Lead"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Focus on Kael's wristband and the immaculate intake architecture of the Labyrinth. Replacement artwork pending."
+  },
+  {
+    "slug": "working-title",
+    "title_ok": false,
+    "title_problem": "Working label or broad concept description.",
+    "new_title": "Harrowmere Is Watching",
+    "title_options": [
+      "Cameras in the Rain",
+      "The Set at Harrowmere House",
+      "Beyond the Iron Gate"
+    ],
+    "title_reason": "Mara notices surveillance hardware concealed in the historic-looking estate. The title uses that unsettling contradiction without identifying who is watching.",
+    "genre": "Thriller",
+    "extra_genres": [
+      "Mystery",
+      "Contemporary Fiction"
+    ],
+    "tags": [
+      "Female Lead",
+      "Technology",
+      "Workplace",
+      "Suspenseful",
+      "Modern Day",
+      "Identity"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Show Mara arriving at rain-soaked Harrowmere House, with a discreet surveillance camera visible. Replacement artwork pending."
+  }
+]

@@ -19,7 +19,9 @@ REGISTERED_MODULE_SPECS: tuple[tuple[str, str], ...] = (
     ("app.calculations.process_safety_monte_carlo_lab", "ProcessSafetyMonteCarloLabModule"),
     ("app.calculations.qra_module", "QRAModule"),
     ("app.calculations.release_flow_rates", "ReleaseFlowRatesModule"),
+    ("app.calculations.process_thermodynamics", "ProcessThermodynamicsModule"),
     ("app.calculations.eera_tr_module", "EERATRModule"),
+    ("app.calculations.consequence_scenario_module", "ConsequenceScenarioModule"),
 )
 
 

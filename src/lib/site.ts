@@ -12,6 +12,7 @@ export const siteConfig = {
   nav: [
     { href: "/", label: "Home" },
     { href: "/courses", label: "Courses" },
+    { href: "/books", label: "Books & Web Novels" },
     { href: "/short-courses", label: "Short Courses" },
     { href: "/pricing", label: "Pricing" },
     { href: "/preview", label: "Preview" },
@@ -40,10 +41,12 @@ export const dashboardNav = {
     { href: "/dashboard/certificates", label: "Certificates" },
     { href: "/dashboard/purchases", label: "Purchases" },
     { href: "/dashboard/profile", label: "Profile" },
+    { href: "/dashboard/author", label: "Author Studio" },
   ],
   admin: [
     { href: "/admin", label: "Overview" },
     { href: "/admin/courses", label: "Courses" },
+    { href: "/admin/books", label: "Fiction" },
     { href: "/admin/products", label: "Products" },
     { href: "/admin/payments", label: "Payments" },
     { href: "/admin/bank-transfers", label: "Bank Transfers" },

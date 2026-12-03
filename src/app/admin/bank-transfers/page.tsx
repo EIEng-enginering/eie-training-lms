@@ -28,7 +28,9 @@ export default async function AdminBankTransfersPage({
         ? "Enter a rejection reason before rejecting a transfer."
         : query.error === "invalid_amount"
           ? "Enter a valid non-negative AUD amount before approving the transfer."
-          : query.error === "invalid_date"
+          : query.error === "fiction_amount"
+        ? "The received amount must match the fiction order total."
+        : query.error === "invalid_date"
             ? "Enter a valid payment date before approving the transfer."
             : null;
 

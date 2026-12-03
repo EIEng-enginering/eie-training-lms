@@ -1,0 +1,266 @@
+[
+  {
+    "slug": "christian-mysticism",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Non-fiction",
+    "extra_genres": [
+      "History",
+      "Faith and Spirituality"
+    ],
+    "tags": [
+      "Religious History",
+      "Faith",
+      "Thought-provoking",
+      "Educational",
+      "Biblical History",
+      "Gods and Religion"
+    ],
+    "new_tags": [],
+    "content_warnings": [
+      "Religious Content"
+    ],
+    "cover_action": "keep",
+    "cover_file": "",
+    "cover_notes": "The chapel and open volume communicate inward religious practice and historical seriousness."
+  },
+  {
+    "slug": "the-bible-and-the-historian",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Non-fiction",
+    "extra_genres": [
+      "History",
+      "Faith and Spirituality"
+    ],
+    "tags": [
+      "Biblical History",
+      "Religious History",
+      "Faith",
+      "Social Commentary",
+      "Thought-provoking",
+      "Educational"
+    ],
+    "new_tags": [],
+    "content_warnings": [
+      "Religious Content"
+    ],
+    "cover_action": "keep",
+    "cover_file": "",
+    "cover_notes": "The archival work surface and magnifier signal historical enquiry."
+  },
+  {
+    "slug": "faith-hope-and-free-accommodation",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Comedy",
+    "extra_genres": [
+      "Satire",
+      "Contemporary Fiction"
+    ],
+    "tags": [
+      "Faith",
+      "Humorous",
+      "Satirical",
+      "Community",
+      "Modern Day",
+      "Social Commentary"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "keep",
+    "cover_file": "",
+    "cover_notes": "The robed gathering and improvised accommodation communicate the comic premise."
+  },
+  {
+    "slug": "everywhere-i-go-i-win",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Urban Fantasy",
+    "extra_genres": [
+      "Comedy",
+      "LitRPG"
+    ],
+    "tags": [
+      "Modern Day",
+      "City",
+      "Exploration",
+      "Wish Fulfilment",
+      "Humorous",
+      "Dating and Relationships"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "keep",
+    "cover_file": "",
+    "cover_notes": "The modern city and luminous route match the location-driven fantasy."
+  },
+  {
+    "slug": "a-perfectly-sensible-dungeon-crawler",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "LitRPG",
+    "extra_genres": [
+      "Comedy",
+      "Adventure"
+    ],
+    "tags": [
+      "Dungeon",
+      "Quest",
+      "Humorous",
+      "Magic System",
+      "Exploration",
+      "Clever Protagonist"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "keep",
+    "cover_file": "",
+    "cover_notes": "The over-equipped adventurer makes the dungeon comedy legible immediately."
+  },
+  {
+    "slug": "the-unbounded-hunter",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "LitRPG",
+    "extra_genres": [
+      "Progression Fantasy",
+      "Adventure"
+    ],
+    "tags": [
+      "Dungeon",
+      "Level System",
+      "Exploration",
+      "Survival",
+      "Magic System",
+      "Male Lead"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "keep",
+    "cover_file": "",
+    "cover_notes": "An adventurer facing a vast underground opening captures the first expedition’s scale."
+  },
+  {
+    "slug": "a-mechanic-in-two-worlds",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "LitRPG",
+    "extra_genres": [
+      "Portal Fantasy",
+      "Comedy"
+    ],
+    "tags": [
+      "Magical Engineering",
+      "Engineering",
+      "Isekai",
+      "Another World",
+      "Humorous",
+      "Clever Protagonist"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "keep",
+    "cover_file": "",
+    "cover_notes": "The mechanic and portal capture the junction of repair work and another world."
+  },
+  {
+    "slug": "the-other-side-of-ordinary",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "LitRPG",
+    "extra_genres": [
+      "Portal Fantasy",
+      "Progression Fantasy"
+    ],
+    "tags": [
+      "Isekai",
+      "Another World",
+      "Engineering",
+      "Personal Growth",
+      "Magic System",
+      "Exploration"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "168-the-other-side-of-ordinary.png",
+    "cover_notes": "Use the impossible street visible through the gearbox as the focal image."
+  },
+  {
+    "slug": "im-only-here-for-the-rewards",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "LitRPG",
+    "extra_genres": [
+      "Comedy",
+      "Urban Fantasy"
+    ],
+    "tags": [
+      "School",
+      "Modern Day",
+      "Humorous",
+      "Clever Protagonist",
+      "Level System",
+      "Rags to Riches"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "169-im-only-here-for-the-rewards.png",
+    "cover_notes": "Use a campus at night and an abstract reward motif to signal the comic premise."
+  },
+  {
+    "slug": "being-shameless-is-surprisingly-profitable",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "LitRPG",
+    "extra_genres": [
+      "Comedy",
+      "Portal Fantasy"
+    ],
+    "tags": [
+      "Isekai",
+      "Male Rarity",
+      "Humorous",
+      "Clever Protagonist",
+      "Wish Fulfilment",
+      "Dating and Relationships"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "170-being-shameless-is-surprisingly-profitable.png",
+    "cover_notes": "Use an audacious student and visible rewards for an opening gag."
+  }
+]

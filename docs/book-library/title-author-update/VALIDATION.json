@@ -1,0 +1,39 @@
+{
+  "result": "PASS - source and package structural checks only",
+  "summary": {
+    "books": 569,
+    "title_changes": 166,
+    "author_changes": 435,
+    "both_changes": 149,
+    "changed_books": 452,
+    "unchanged_books": 117,
+    "distinct_target_authors": 21,
+    "manual_title_overrides": 0,
+    "manual_author_overrides": 0,
+    "review_flagged_books": 210,
+    "review_flagged_changed_books": 201,
+    "author_priority_review_books": 163,
+    "source_title_snapshot_differences": 37,
+    "title_changes_vs_earlier_catalogue": 179
+  },
+  "checks": {
+    "all_569_ids_unique_and_match_original_index": true,
+    "all_569_slugs_unique_and_match_original_index": true,
+    "source_authors_match_original_catalogue": true,
+    "later_source_titles_and_authors_match_author_consolidation": true,
+    "source_title_snapshot_differences_documented": true,
+    "target_authors_match_consolidation_revision_b": true,
+    "nonempty_target_titles_and_authors": true,
+    "normalized_title_author_pairs_unique_within_catalogue": true,
+    "author_register_counts_match": true,
+    "source_master_workbook_copied_byte_for_byte": true,
+    "manual_override_columns_verified_blank": true
+  },
+  "not_tested": [
+    "live website database or importer",
+    "legal authorship or rights",
+    "covers and full manuscripts",
+    "worldwide title or name collisions",
+    "KDP publication history"
+  ]
+}

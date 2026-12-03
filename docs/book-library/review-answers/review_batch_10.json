@@ -1,0 +1,262 @@
+[
+  {
+    "slug": "the-broken-sea",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Historical Fiction",
+    "extra_genres": [
+      "Adventure",
+      "Drama"
+    ],
+    "tags": [
+      "Ancient World",
+      "Classical History",
+      "Ocean",
+      "Business and Trade",
+      "Political Intrigue",
+      "Survival"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "keep",
+    "cover_file": "",
+    "cover_notes": "A vessel in rough water makes the threatened trading network immediately legible."
+  },
+  {
+    "slug": "the-sea-of-nations",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Historical Fiction",
+    "extra_genres": [
+      "Drama",
+      "Adventure"
+    ],
+    "tags": [
+      "Ancient World",
+      "Classical History",
+      "Ocean",
+      "Political Intrigue",
+      "Business and Trade",
+      "War"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "keep",
+    "cover_file": "",
+    "cover_notes": "The maritime city and watching figures suit the opening’s uncertain news from elsewhere."
+  },
+  {
+    "slug": "integration-book-1",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Science Fiction",
+    "extra_genres": [
+      "Space Opera",
+      "Thriller"
+    ],
+    "tags": [
+      "First Contact",
+      "Far Future",
+      "Diplomacy",
+      "Political Intrigue",
+      "Social Commentary",
+      "Thought-provoking"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "keep",
+    "cover_file": "",
+    "cover_notes": "The unfamiliar planetary horizon gives the first-contact setup an appropriate scale."
+  },
+  {
+    "slug": "integration-book-2",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Science Fiction",
+    "extra_genres": [
+      "Space Opera",
+      "Drama"
+    ],
+    "tags": [
+      "First Contact",
+      "Far Future",
+      "Diplomacy",
+      "Political Intrigue",
+      "City",
+      "Social Commentary"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "keep",
+    "cover_file": "",
+    "cover_notes": "The view of a capital fits Kethavara’s return and retains the series’ violet palette."
+  },
+  {
+    "slug": "integration-book-3",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Science Fiction",
+    "extra_genres": [
+      "Space Opera",
+      "Drama"
+    ],
+    "tags": [
+      "Far Future",
+      "Resistance",
+      "Diplomacy",
+      "Political Intrigue",
+      "Community",
+      "Social Commentary"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "keep",
+    "cover_file": "",
+    "cover_notes": "A group looking into a built city suits the turn towards Avenor’s civic choices."
+  },
+  {
+    "slug": "integration-book-4",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Science Fiction",
+    "extra_genres": [
+      "Space Opera",
+      "Drama"
+    ],
+    "tags": [
+      "Far Future",
+      "Technology",
+      "Diplomacy",
+      "Training and Mentorship",
+      "First Contact",
+      "Thought-provoking"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "keep",
+    "cover_file": "",
+    "cover_notes": "A solitary observer and advanced craft express the asymmetry behind the exchange of knowledge."
+  },
+  {
+    "slug": "integration-book-5",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Science Fiction",
+    "extra_genres": [
+      "Space Opera",
+      "Drama"
+    ],
+    "tags": [
+      "Far Future",
+      "Diplomacy",
+      "Political Intrigue",
+      "Resistance",
+      "Social Commentary",
+      "Community"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "keep",
+    "cover_file": "",
+    "cover_notes": "The planetary panorama retains series continuity, though the pose resembles Book 4."
+  },
+  {
+    "slug": "four-billion-women-one-man",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Comedy",
+    "extra_genres": [
+      "Science Fiction",
+      "Satire"
+    ],
+    "tags": [
+      "Male Rarity",
+      "Modern Day",
+      "Social Commentary",
+      "Humorous",
+      "Community",
+      "Wish Fulfilment"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "keep",
+    "cover_file": "",
+    "cover_notes": "The conspicuous sole man and crowded composition establish the comic premise quickly."
+  },
+  {
+    "slug": "white-house-after-the-storm",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Satire",
+    "extra_genres": [
+      "Comedy",
+      "Contemporary Fiction"
+    ],
+    "tags": [
+      "American Politics",
+      "Political Intrigue",
+      "Social Commentary",
+      "Modern Day",
+      "Workplace",
+      "Satirical"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "keep",
+    "cover_file": "",
+    "cover_notes": "The White House setting and ordinary conversation support the governing-versus-performance premise."
+  },
+  {
+    "slug": "princes-book-1",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Thriller",
+    "extra_genres": [
+      "Science Fiction",
+      "Drama"
+    ],
+    "tags": [
+      "Immortality",
+      "Political Intrigue",
+      "Rise to Power",
+      "City",
+      "Social Commentary",
+      "Suspenseful"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "keep",
+    "cover_file": "",
+    "cover_notes": "The shadowed observer and capital city make ambition and political decay visible."
+  }
+]

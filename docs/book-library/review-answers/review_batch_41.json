@@ -1,0 +1,266 @@
+[
+  {
+    "slug": "authority-unfinished",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Urban Fantasy",
+    "extra_genres": [
+      "Mystery",
+      "Drama"
+    ],
+    "tags": [
+      "Small Town",
+      "Modern Day",
+      "Social Commentary",
+      "Identity",
+      "Suspenseful",
+      "Male Lead"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Use Sam beside Oxbow’s faded roadside stop sign, with an anomalous detail disrupting the ordinary scene. Replacement artwork pending."
+  },
+  {
+    "slug": "drumpf-sons-capitol-gains",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Satire",
+    "extra_genres": [
+      "Comedy",
+      "Contemporary Fiction"
+    ],
+    "tags": [
+      "American Politics",
+      "Political Intrigue",
+      "Economics",
+      "Social Commentary",
+      "Satirical",
+      "Modern Day"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Use an inauguration scene that visually overlaps with a family business presentation. Replacement artwork pending."
+  },
+  {
+    "slug": "nanites-is-nanites",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Science Fiction",
+    "extra_genres": [
+      "Comedy",
+      "Slice of Life"
+    ],
+    "tags": [
+      "Technology",
+      "Workplace",
+      "Engineering",
+      "Business and Trade",
+      "Humorous",
+      "Clever Protagonist"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Make the disputed construction shipment the focus at a practical freight depot. Replacement artwork pending."
+  },
+  {
+    "slug": "children-of-the-dawn",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Science Fantasy",
+    "extra_genres": [
+      "Faith and Spirituality",
+      "Adventure"
+    ],
+    "tags": [
+      "Faith",
+      "Community",
+      "Hopeful",
+      "Exploration",
+      "Gods and Religion",
+      "Thought-provoking"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Show Auriel encountering the resonance amid Sereneum’s quiet morning activity. Replacement artwork pending."
+  },
+  {
+    "slug": "children-of-the-dawn-book-2",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Science Fantasy",
+    "extra_genres": [
+      "Faith and Spirituality",
+      "Drama"
+    ],
+    "tags": [
+      "Faith",
+      "War",
+      "Community",
+      "Hopeful",
+      "Survival",
+      "Thought-provoking"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Show Cassian looking across a damaged village as dawn reaches the people still there. Replacement artwork pending."
+  },
+  {
+    "slug": "children-of-the-dawn-book-3",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Science Fantasy",
+    "extra_genres": [
+      "Faith and Spirituality",
+      "Drama"
+    ],
+    "tags": [
+      "Faith",
+      "Latter-day Saint Scripture",
+      "Community",
+      "Hopeful",
+      "Gods and Religion",
+      "Thought-provoking"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Use the Grand Archive and crystal chimes as the distinct image for this volume. Replacement artwork pending."
+  },
+  {
+    "slug": "alma",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Historical Fiction",
+    "extra_genres": [
+      "Faith and Spirituality",
+      "Drama"
+    ],
+    "tags": [
+      "Latter-day Saint Scripture",
+      "Faith",
+      "Ancient World",
+      "Redemption",
+      "Family Drama",
+      "Male Lead"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Show Alma in bustling Zarahemla with the setting carrying the historical and scriptural register. Replacement artwork pending."
+  },
+  {
+    "slug": "the-book-of-abraham",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Faith and Spirituality",
+    "extra_genres": [
+      "Drama",
+      "Slice of Life"
+    ],
+    "tags": [
+      "Latter-day Saint Scripture",
+      "Faith",
+      "Friendship",
+      "Thought-provoking",
+      "Religious History",
+      "Educational"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Show three friends and an open text in the garden, leaving the page lettering indistinct. Replacement artwork pending."
+  },
+  {
+    "slug": "revelations",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Faith and Spirituality",
+    "extra_genres": [
+      "Drama",
+      "Slice of Life"
+    ],
+    "tags": [
+      "Biblical World",
+      "Faith",
+      "Friendship",
+      "Thought-provoking",
+      "Religious History",
+      "Educational"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Use the garden reading group and a subtle suggestion of cosmic scale beyond the setting. Replacement artwork pending."
+  },
+  {
+    "slug": "untitled-swb",
+    "title_ok": false,
+    "title_problem": "Working label or broad concept description.",
+    "new_title": "The Other Side of the Prison Yard",
+    "title_options": [
+      "Javier Beyond the Yard",
+      "A Yard Without a Way Back",
+      "Where Javier Woke"
+    ],
+    "title_reason": "Javier’s last familiar place is a prison yard, and the title suggests the displacement that sets the story in motion.",
+    "genre": "Portal Fantasy",
+    "extra_genres": [
+      "Progression Fantasy",
+      "Adventure"
+    ],
+    "tags": [
+      "Isekai",
+      "Another World",
+      "Survival",
+      "Identity",
+      "Second Chances",
+      "Dark"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Suggest the prison yard and unfamiliar destination through one coherent threshold scene. Replacement artwork pending."
+  }
+]

@@ -1,0 +1,277 @@
+[
+  {
+    "slug": "entropy",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Non-fiction",
+    "extra_genres": [
+      "Science and Technology",
+      "Education and Reference"
+    ],
+    "tags": [
+      "Thermodynamics",
+      "Mathematics",
+      "Popular Science",
+      "Educational",
+      "Philosophy of Science"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Use an understated visual transition from ordered particles to dispersed ones as a decorative motif. Replacement artwork pending."
+  },
+  {
+    "slug": "plancks-length-and-below",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Non-fiction",
+    "extra_genres": [
+      "Science and Technology",
+      "Education and Reference"
+    ],
+    "tags": [
+      "Quantum Physics",
+      "Relativity",
+      "Mathematics",
+      "Popular Science",
+      "Philosophy of Science",
+      "Educational"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Use abstract geometry dissolving into texture, carrying no claim about physical structure. Replacement artwork pending."
+  },
+  {
+    "slug": "a-puzzle-in-cosmology",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Non-fiction",
+    "extra_genres": [
+      "Science and Technology",
+      "Education and Reference"
+    ],
+    "tags": [
+      "Cosmology",
+      "Astronomy",
+      "Space",
+      "Mathematics",
+      "Popular Science",
+      "Educational"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Use a restrained background-radiation-inspired texture with a deep sky field. Replacement artwork pending."
+  },
+  {
+    "slug": "strange-quark-stars",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Non-fiction",
+    "extra_genres": [
+      "Science and Technology",
+      "Education and Reference"
+    ],
+    "tags": [
+      "Astronomy",
+      "Quantum Physics",
+      "Space",
+      "Popular Science",
+      "Philosophy of Science",
+      "Educational"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Use a compact star as a hypothetical subject, with sober scientific-jacket styling. Replacement artwork pending."
+  },
+  {
+    "slug": "the-structure-of-the-universe",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Non-fiction",
+    "extra_genres": [
+      "Science and Technology",
+      "Education and Reference"
+    ],
+    "tags": [
+      "Cosmology",
+      "Astronomy",
+      "Space",
+      "Quantum Physics",
+      "Popular Science",
+      "Educational"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Suggest changes in scale with a single transition from fine structure to the large-scale cosmos. Replacement artwork pending."
+  },
+  {
+    "slug": "arc-anchor",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Portal Fantasy",
+    "extra_genres": [
+      "Progression Fantasy",
+      "Adventure"
+    ],
+    "tags": [
+      "Isekai",
+      "City",
+      "Magic System",
+      "Magical Engineering",
+      "Survival",
+      "Quest"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Show Cal and a rift over Ninefold City's roofline, with binding suggested through geometric light. Replacement artwork pending."
+  },
+  {
+    "slug": "untitled-com",
+    "title_ok": false,
+    "title_problem": "Working label or broad concept description.",
+    "new_title": "The Farm Above Nowhere",
+    "title_options": [
+      "Gravity for Gardeners",
+      "An Artificial Morning",
+      "The Terraces in the Sky"
+    ],
+    "title_reason": "Adrian wakes on a farm suspended over an apparently bottomless sky. The title keeps the comic contrast between ordinary farming and an extraordinary location.",
+    "genre": "Portal Fantasy",
+    "extra_genres": [
+      "Comedy",
+      "Science Fantasy"
+    ],
+    "tags": [
+      "Isekai",
+      "Another World",
+      "Rune Magic",
+      "Technology and Magic",
+      "Humorous",
+      "Exploration"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Use Adrian on a floating terrace, with the artificial sun and empty sky establishing the comic strangeness. Replacement artwork pending."
+  },
+  {
+    "slug": "dark-scifi",
+    "title_ok": false,
+    "title_problem": "Working label or broad concept description.",
+    "new_title": "A Storm for the Imperator",
+    "title_options": [
+      "The Storm of Astra Magna",
+      "The Imperator’s Ceremony",
+      "The Glittering Will"
+    ],
+    "title_reason": "Cael Solis presides over a public ceremony beneath nanotechnology he can shape. The title anchors the spectacle in the ruler and his authority.",
+    "genre": "Science Fiction",
+    "extra_genres": [
+      "Space Opera",
+      "Dystopian"
+    ],
+    "tags": [
+      "Empire",
+      "Technology",
+      "Royalty",
+      "Rise to Power",
+      "Dark",
+      "Political Intrigue"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Place Cael Solis beneath a controlled storm of nanotechnology during the ceremony. Replacement artwork pending."
+  },
+  {
+    "slug": "untitled-detailed-development-story",
+    "title_ok": false,
+    "title_problem": "Working label or broad concept description.",
+    "new_title": "The Water Off Nick’s Beach",
+    "title_options": [
+      "The Mathematician at the Shore",
+      "A Change in the Surf",
+      "The Quiet Coast Beyond the Shack"
+    ],
+    "title_reason": "A swimmer in distress interrupts Nick’s quiet life of surfing and mathematics. The title points to the setting and the opening interruption.",
+    "genre": "Contemporary Fiction",
+    "extra_genres": [
+      "Drama",
+      "Romance"
+    ],
+    "tags": [
+      "Mathematics",
+      "Ocean",
+      "Modern Day",
+      "Small Town",
+      "Clever Protagonist",
+      "Survival"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Use the quiet Australian coast as Nick notices a swimmer in distress, without graphic danger. Replacement artwork pending."
+  },
+  {
+    "slug": "untitled-dic-dl-rev-a-docx",
+    "title_ok": false,
+    "title_problem": "Working label or broad concept description.",
+    "new_title": "Efficiency Wins in Court",
+    "title_options": [
+      "The Helios Victory",
+      "Harpwell’s Excellent Day",
+      "The Efficiency Defence"
+    ],
+    "title_reason": "Magnus Harpwell celebrates a legal win for Helios Corporation’s efficiency measures. The title echoes his self-satisfaction and leaves room for the satire.",
+    "genre": "Satire",
+    "extra_genres": [
+      "Contemporary Fiction",
+      "Drama"
+    ],
+    "tags": [
+      "Business and Trade",
+      "Workplace",
+      "Social Commentary",
+      "Modern Day",
+      "Economics",
+      "Satirical"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Show Harpwell leaving the courthouse in triumph, with the company's polished image reflected in the glass. Replacement artwork pending."
+  }
+]

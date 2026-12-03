@@ -1,0 +1,263 @@
+[
+  {
+    "slug": "exitbound",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "LitRPG",
+    "extra_genres": [
+      "Portal Fantasy",
+      "Adventure"
+    ],
+    "tags": [
+      "Dungeon",
+      "Isekai",
+      "Survival",
+      "Exploration",
+      "Level System",
+      "Slow Burn Romance"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "keep",
+    "cover_file": "",
+    "cover_notes": "A commuter facing a violet breach connects the everyday opening to the dungeon premise; title matches."
+  },
+  {
+    "slug": "the-stavewrights-claim",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Science Fantasy",
+    "extra_genres": [
+      "Mystery"
+    ],
+    "tags": [
+      "Engineer",
+      "Engineering",
+      "Magical Engineering",
+      "Technology and Magic",
+      "Clever Protagonist",
+      "Workplace"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "keep",
+    "cover_file": "",
+    "cover_notes": "An engineer investigating luminous machinery captures the impossible-resonance hook; title matches."
+  },
+  {
+    "slug": "one-more-second",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Science Fiction",
+    "extra_genres": [
+      "Adventure",
+      "Thriller"
+    ],
+    "tags": [
+      "Space",
+      "Spaceships",
+      "Political Intrigue",
+      "Superpowers",
+      "Suspenseful",
+      "Clever Protagonist"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "keep",
+    "cover_file": "",
+    "cover_notes": "The orbital vista and timepiece connect space adventure with the time premise; title matches."
+  },
+  {
+    "slug": "pattaya",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Contemporary Fiction",
+    "extra_genres": [
+      "Slice of Life",
+      "Drama"
+    ],
+    "tags": [
+      "Modern Day",
+      "City",
+      "Female Lead",
+      "Workplace",
+      "Dating and Relationships",
+      "Personal Growth"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "keep",
+    "cover_file": "",
+    "cover_notes": "The street-level evening scene conveys the city-based everyday story; Pattaya works as a place-centred title."
+  },
+  {
+    "slug": "untitled-biological-science-fantasy",
+    "title_ok": false,
+    "title_problem": "Working label or broad concept description.",
+    "new_title": "A Life Reclaimed",
+    "title_options": [
+      "The Years That Opened",
+      "The Body Beyond Morning",
+      "The Work of Standing"
+    ],
+    "title_reason": "The opening treats standing up at sixty-seven as a practical engineering problem. The title points to renewed possibility without saying how it comes about.",
+    "genre": "Science Fantasy",
+    "extra_genres": [
+      "Science Fiction",
+      "Slice of Life"
+    ],
+    "tags": [
+      "Biology",
+      "Engineer",
+      "Personal Growth",
+      "Second Chances",
+      "Male Lead",
+      "Hopeful"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "recreate",
+    "cover_file": "025-untitled-biological-science-fantasy.png",
+    "cover_notes": "The old cover prints a working label. Use the new title with an older protagonist in a grounded setting."
+  },
+  {
+    "slug": "human-zero",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Thriller",
+    "extra_genres": [
+      "Science Fiction",
+      "Mystery"
+    ],
+    "tags": [
+      "Island",
+      "Ocean",
+      "Suspenseful",
+      "Near Future",
+      "Technology",
+      "Survival"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "keep",
+    "cover_file": "",
+    "cover_notes": "An observer looking towards a deserted industrial shore matches the opening hook; title matches."
+  },
+  {
+    "slug": "the-unreasonable-adventurer",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "LitRPG",
+    "extra_genres": [
+      "Portal Fantasy",
+      "Comedy"
+    ],
+    "tags": [
+      "Isekai",
+      "Another World",
+      "Humorous",
+      "Dating and Relationships",
+      "Level System",
+      "Clever Protagonist"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "keep",
+    "cover_file": "",
+    "cover_notes": "A confident adventurer in a bright portal scene signals the comic progression tone; lettering matches."
+  },
+  {
+    "slug": "breakpoint-ascendant",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Science Fiction",
+    "extra_genres": [
+      "Progression Fantasy"
+    ],
+    "tags": [
+      "Space",
+      "Engineering",
+      "Technology",
+      "Workplace",
+      "Skill System",
+      "Clever Protagonist"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "keep",
+    "cover_file": "",
+    "cover_notes": "Industrial habitat and maintenance worker communicate the book’s unusual starting point; title matches."
+  },
+  {
+    "slug": "the-continuity-protocol",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Thriller",
+    "extra_genres": [
+      "Mystery"
+    ],
+    "tags": [
+      "Suspenseful",
+      "Identity",
+      "Technology",
+      "Modern Day",
+      "Clever Protagonist",
+      "Workplace"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "keep",
+    "cover_file": "",
+    "cover_notes": "The shadowed figure and box evoke a secret project without exposing it; lettering matches."
+  },
+  {
+    "slug": "a-dollar-a-jump",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Urban Fantasy",
+    "extra_genres": [
+      "Romantic Comedy",
+      "Adventure"
+    ],
+    "tags": [
+      "Modern Day",
+      "Wish Fulfilment",
+      "Humorous",
+      "Dating and Relationships",
+      "Exploration",
+      "Business and Trade"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "keep",
+    "cover_file": "",
+    "cover_notes": "A modern Southeast Asian night market and trails of magic match the travel-and-wealth fantasy; title matches."
+  }
+]

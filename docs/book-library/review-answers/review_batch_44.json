@@ -1,0 +1,274 @@
+[
+  {
+    "slug": "the-vast-void",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Non-fiction",
+    "extra_genres": [
+      "Science and Technology",
+      "Education and Reference"
+    ],
+    "tags": [
+      "Cosmology",
+      "Space",
+      "Astronomy",
+      "Popular Science",
+      "Educational",
+      "Thought-provoking"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Use an exceptionally sparse deep field interrupted only by a distant line of galaxies. Replacement artwork pending."
+  },
+  {
+    "slug": "untitled-8",
+    "title_ok": false,
+    "title_problem": "Working label or broad concept description.",
+    "new_title": "No Name in the White Chamber",
+    "title_options": [
+      "The First Thing Was Light",
+      "The Chamber Without a Past",
+      "No Memory Before the Light"
+    ],
+    "title_reason": "The narrator wakes in an unfamiliar chamber without a name or a remembered home.",
+    "genre": "Science Fiction",
+    "extra_genres": [
+      "Mystery",
+      "Thriller"
+    ],
+    "tags": [
+      "Identity",
+      "Survival",
+      "Technology",
+      "Suspenseful",
+      "Exploration",
+      "Dark"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Use a barely visible figure in a chamber divided by a single bright light source. Replacement artwork pending."
+  },
+  {
+    "slug": "the-wide-present",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Hard Science Fiction",
+    "extra_genres": [
+      "Mystery",
+      "Drama"
+    ],
+    "tags": [
+      "Quantum Physics",
+      "Technology",
+      "Workplace",
+      "Thought-provoking",
+      "Mathematics",
+      "Engineering"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Give the optical apparatus and a divided light path visual priority. Replacement artwork pending."
+  },
+  {
+    "slug": "a-time-to-mend",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Contemporary Fiction",
+    "extra_genres": [
+      "Slice of Life",
+      "Drama"
+    ],
+    "tags": [
+      "Small Town",
+      "Community",
+      "Personal Growth",
+      "Cozy",
+      "Hopeful",
+      "Female Lead"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Show Margaret trimming the last roses, with the village path visible beyond the garden. Replacement artwork pending."
+  },
+  {
+    "slug": "message-in-a-bottle-at-0-2c",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Hard Science Fiction",
+    "extra_genres": [
+      "Adventure",
+      "Thriller"
+    ],
+    "tags": [
+      "Engineering",
+      "Space Exploration",
+      "Technology",
+      "Space",
+      "Clever Protagonist",
+      "Relativity"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Use a small fast probe as the focus and the Bali conference setting as subtle visual context. Replacement artwork pending."
+  },
+  {
+    "slug": "the-salt-road",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Contemporary Fiction",
+    "extra_genres": [
+      "Mystery",
+      "Drama"
+    ],
+    "tags": [
+      "Western Australia",
+      "Climate and Environment",
+      "Engineering",
+      "Desert",
+      "Small Town",
+      "Exploration"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Use a vehicle on the pale salt flats beneath the red Pilbara landscape. Replacement artwork pending."
+  },
+  {
+    "slug": "vampire-in-santorini",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Horror",
+    "extra_genres": [
+      "Historical Fiction",
+      "Mystery"
+    ],
+    "tags": [
+      "Island",
+      "Ocean",
+      "Dark",
+      "Suspenseful",
+      "Cross-cultural Relationships",
+      "Multiple Perspectives"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Show a lamplit diary on a Santorini terrace with the sea beyond. Replacement artwork pending."
+  },
+  {
+    "slug": "untitled-web-wtn-rev-a-2nd-book-docx",
+    "title_ok": false,
+    "title_problem": "Working label or broad concept description.",
+    "new_title": "Small Quests at Brookhaven",
+    "title_options": [
+      "Eli’s Least Glorious Week",
+      "Herbs and Lesser Quests",
+      "The Rewards Beneath Brookhaven"
+    ],
+    "title_reason": "Eli starts with modest quests near Brookhaven, giving the story a practical progression hook.",
+    "genre": "LitRPG",
+    "extra_genres": [
+      "Progression Fantasy",
+      "Adventure"
+    ],
+    "tags": [
+      "Quest",
+      "Level System",
+      "Skill System",
+      "Underdog",
+      "Personal Growth",
+      "Small Town"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Use Eli sorting humble quest spoils beside the road to Brookhaven. Replacement artwork pending."
+  },
+  {
+    "slug": "untitled-web-wtn-rev-a-docx",
+    "title_ok": false,
+    "title_problem": "Working label or broad concept description.",
+    "new_title": "Startup Capital Under Neon",
+    "title_options": [
+      "The Overpass Investment",
+      "Capital for a Penniless Engineer",
+      "The First Offer Under the Bridge"
+    ],
+    "title_reason": "The engineer receives a peculiar startup offer after waking penniless under an overpass.",
+    "genre": "LitRPG",
+    "extra_genres": [
+      "Cyberpunk",
+      "Progression Fantasy"
+    ],
+    "tags": [
+      "Entrepreneurship",
+      "Engineering",
+      "City",
+      "Rags to Riches",
+      "Skill System",
+      "Technology"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Show the penniless engineer waking beneath a neon overpass with a discreet offer of startup capital. Replacement artwork pending."
+  },
+  {
+    "slug": "runes-of-treason-the-skytop-gambit-2",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Epic Fantasy",
+    "extra_genres": [
+      "Adventure",
+      "Thriller"
+    ],
+    "tags": [
+      "Rune Magic",
+      "War",
+      "Survival",
+      "Political Intrigue",
+      "Quest",
+      "Wilderness"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Show the downed Allied airship in a jagged Greyfang pass. Replacement artwork pending."
+  }
+]

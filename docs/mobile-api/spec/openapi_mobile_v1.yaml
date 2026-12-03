@@ -1,0 +1,757 @@
+openapi: 3.0.3
+info:
+  title: EIE Books mobile API
+  version: "1.0.0"
+  description: >
+    Mobile API for the EIE Books Android reader. Status: to be built on the EIE website
+    (see 10_WEBSITE_BACKEND_WORK.md). No payment, price, credit or purchase data is ever
+    returned. See 07_API_CONTRACT.md for the full rules.
+servers:
+  - url: https://example.org/api/mobile/v1
+    description: Replace with the website address (staging or production)
+security:
+  - {}
+  - bearerAuth: []
+tags:
+  - name: config
+  - name: auth
+  - name: catalogue
+  - name: library
+  - name: community
+  - name: devices
+paths:
+  /config:
+    get:
+      tags: [config]
+      operationId: getConfig
+      security: [{}]
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { $ref: "#/components/schemas/Config" } } } }
+  /taxonomy:
+    get:
+      tags: [config]
+      operationId: getTaxonomy
+      security: [{}]
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { $ref: "#/components/schemas/Taxonomy" } } } }
+        "304": { description: Not modified }
+  /books/facets:
+    get:
+      tags: [catalogue]
+      operationId: getFacets
+      parameters:
+        - { name: mature, in: query, schema: { type: integer, enum: [0, 1] } }
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { $ref: "#/components/schemas/Facets" } } } }
+  /books:
+    get:
+      tags: [catalogue]
+      operationId: listBooks
+      parameters:
+        - { name: q, in: query, schema: { type: string, maxLength: 100 } }
+        - { name: genre, in: query, explode: true, schema: { type: array, items: { type: string }, maxItems: 12 }, description: "Any of (main or extra genre)" }
+        - { name: tag, in: query, explode: true, schema: { type: array, items: { type: string }, maxItems: 12 }, description: "All of" }
+        - { name: xtag, in: query, explode: true, schema: { type: array, items: { type: string }, maxItems: 20 }, description: "None of" }
+        - { name: status, in: query, schema: { type: string, enum: [ONGOING, COMPLETE, HIATUS] } }
+        - { name: format, in: query, schema: { type: string, enum: [serial, ebook] } }
+        - { name: series, in: query, schema: { type: string, enum: [first, standalone, series] } }
+        - { name: minWords, in: query, schema: { type: integer, minimum: 0, maximum: 10000000 } }
+        - { name: minRating, in: query, schema: { type: integer, minimum: 1, maximum: 5 } }
+        - { name: sort, in: query, schema: { type: string, enum: [popular, latest, new, top, followed, reads, words, title], default: popular } }
+        - { $ref: "#/components/parameters/Limit" }
+        - { $ref: "#/components/parameters/Cursor" }
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { $ref: "#/components/schemas/BookPage" } } } }
+        "429": { $ref: "#/components/responses/Error" }
+  /books/home:
+    get:
+      tags: [catalogue]
+      operationId: getHome
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { $ref: "#/components/schemas/Home" } } } }
+  /books/{slug}:
+    get:
+      tags: [catalogue]
+      operationId: getBook
+      parameters: [{ $ref: "#/components/parameters/Slug" }]
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { $ref: "#/components/schemas/BookDetail" } } } }
+        "404": { $ref: "#/components/responses/Error" }
+  /books/{slug}/cover:
+    get:
+      tags: [catalogue]
+      operationId: getCover
+      parameters:
+        - { $ref: "#/components/parameters/Slug" }
+        - { name: w, in: query, schema: { type: integer, enum: [160, 300, 600, 1000] } }
+        - { name: v, in: query, schema: { type: string }, description: Version hash for caching }
+      responses:
+        "200": { description: Image, content: { image/jpeg: { schema: { type: string, format: binary } }, image/png: { schema: { type: string, format: binary } } } }
+        "404": { description: No cover }
+  /books/{slug}/chapters:
+    get:
+      tags: [catalogue]
+      operationId: listChapters
+      parameters:
+        - { $ref: "#/components/parameters/Slug" }
+        - { name: order, in: query, schema: { type: string, enum: [asc, desc], default: asc } }
+        - { name: limit, in: query, schema: { type: integer, minimum: 1, maximum: 200, default: 100 } }
+        - { $ref: "#/components/parameters/Cursor" }
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { $ref: "#/components/schemas/ChapterMetaPage" } } } }
+  /books/{slug}/chapters/bulk:
+    get:
+      tags: [catalogue]
+      operationId: bulkChapters
+      security: [{ bearerAuth: [] }, {}]
+      parameters:
+        - { $ref: "#/components/parameters/Slug" }
+        - { name: from, in: query, required: true, schema: { type: integer, minimum: 1 } }
+        - { name: to, in: query, required: true, schema: { type: integer, minimum: 1 } }
+        - { $ref: "#/components/parameters/Prefetch" }
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { $ref: "#/components/schemas/BulkChapters" } } } }
+        "403": { $ref: "#/components/responses/Error" }
+  /books/{slug}/chapters/{position}:
+    get:
+      tags: [catalogue]
+      operationId: getChapter
+      parameters:
+        - { $ref: "#/components/parameters/Slug" }
+        - { $ref: "#/components/parameters/Position" }
+        - { $ref: "#/components/parameters/Prefetch" }
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { $ref: "#/components/schemas/Chapter" } } } }
+        "403": { $ref: "#/components/responses/Error" }
+        "404": { $ref: "#/components/responses/Error" }
+  /books/{slug}/chapters/{position}/read:
+    post:
+      tags: [library]
+      operationId: recordRead
+      security: [{ bearerAuth: [] }, {}]
+      parameters: [{ $ref: "#/components/parameters/Slug" }, { $ref: "#/components/parameters/Position" }]
+      responses:
+        "204": { description: Recorded }
+  /series/{authorId}/{seriesSlug}:
+    get:
+      tags: [catalogue]
+      operationId: getSeries
+      parameters:
+        - { name: authorId, in: path, required: true, schema: { type: string } }
+        - { name: seriesSlug, in: path, required: true, schema: { type: string } }
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { $ref: "#/components/schemas/Series" } } } }
+  /authors/{authorId}:
+    get:
+      tags: [catalogue]
+      operationId: getAuthor
+      parameters: [{ name: authorId, in: path, required: true, schema: { type: string } }]
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { $ref: "#/components/schemas/Author" } } } }
+  /auth/login:
+    post:
+      tags: [auth]
+      operationId: login
+      security: [{}]
+      requestBody: { required: true, content: { application/json: { schema: { $ref: "#/components/schemas/LoginRequest" } } } }
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { $ref: "#/components/schemas/Session" } } } }
+        "401": { $ref: "#/components/responses/Error" }
+        "403": { $ref: "#/components/responses/Error" }
+        "429": { $ref: "#/components/responses/Error" }
+  /auth/refresh:
+    post:
+      tags: [auth]
+      operationId: refresh
+      security: [{}]
+      requestBody: { required: true, content: { application/json: { schema: { $ref: "#/components/schemas/RefreshRequest" } } } }
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { $ref: "#/components/schemas/Session" } } } }
+        "401": { $ref: "#/components/responses/Error" }
+  /auth/logout:
+    post:
+      tags: [auth]
+      operationId: logout
+      security: [{}]
+      requestBody: { required: true, content: { application/json: { schema: { $ref: "#/components/schemas/LogoutRequest" } } } }
+      responses: { "204": { description: Signed out } }
+  /auth/logout-all:
+    post:
+      tags: [auth]
+      operationId: logoutAll
+      security: [{ bearerAuth: [] }]
+      responses: { "204": { description: All devices signed out } }
+  /auth/register:
+    post:
+      tags: [auth]
+      operationId: register
+      security: [{}]
+      requestBody: { required: true, content: { application/json: { schema: { $ref: "#/components/schemas/RegisterRequest" } } } }
+      responses:
+        "201": { description: Account created and active, content: { application/json: { schema: { type: object, properties: { status: { type: string, enum: [active] }, session: { $ref: "#/components/schemas/Session" } } } } } }
+        "202": { description: Verification email sent, content: { application/json: { schema: { type: object, properties: { status: { type: string, enum: [verification_required] }, emailHint: { type: string } } } } } }
+        "409": { $ref: "#/components/responses/Error" }
+        "422": { $ref: "#/components/responses/Error" }
+        "429": { $ref: "#/components/responses/Error" }
+  /auth/verify-email:
+    post:
+      tags: [auth]
+      operationId: verifyEmail
+      security: [{}]
+      requestBody: { required: true, content: { application/json: { schema: { type: object, required: [token], properties: { token: { type: string } } } } } }
+      responses:
+        "204": { description: Verified }
+        "400": { $ref: "#/components/responses/Error" }
+  /auth/resend-verification:
+    post:
+      tags: [auth]
+      operationId: resendVerification
+      security: [{}]
+      requestBody: { required: true, content: { application/json: { schema: { $ref: "#/components/schemas/EmailRequest" } } } }
+      responses:
+        "204": { description: Always returned, whether or not the email has an account }
+        "429": { $ref: "#/components/responses/Error" }
+  /auth/forgot-password:
+    post:
+      tags: [auth]
+      operationId: forgotPassword
+      security: [{}]
+      requestBody: { required: true, content: { application/json: { schema: { $ref: "#/components/schemas/EmailRequest" } } } }
+      responses:
+        "204": { description: Always returned, whether or not the email has an account }
+        "429": { $ref: "#/components/responses/Error" }
+  /auth/reset-password:
+    post:
+      tags: [auth]
+      operationId: resetPassword
+      security: [{}]
+      requestBody: { required: true, content: { application/json: { schema: { $ref: "#/components/schemas/ResetPasswordRequest" } } } }
+      responses:
+        "204": { description: Password changed; all devices signed out }
+        "400": { $ref: "#/components/responses/Error" }
+        "422": { $ref: "#/components/responses/Error" }
+        "429": { $ref: "#/components/responses/Error" }
+  /me/adult-confirmation:
+    put:
+      tags: [auth]
+      operationId: confirmAdult
+      security: [{ bearerAuth: [] }]
+      requestBody: { required: true, content: { application/json: { schema: { type: object, required: [confirmed], properties: { confirmed: { type: boolean, enum: [true] } } } } } }
+      responses: { "204": { description: Recorded on the account } }
+  /me:
+    get:
+      tags: [auth]
+      operationId: getMe
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { $ref: "#/components/schemas/Me" } } } }
+  /me/devices/{deviceId}:
+    delete:
+      tags: [auth]
+      operationId: signOutDevice
+      security: [{ bearerAuth: [] }]
+      parameters: [{ name: deviceId, in: path, required: true, schema: { type: string } }]
+      responses: { "204": { description: Signed out } }
+  /library:
+    get:
+      tags: [library]
+      operationId: getLibrary
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - { name: tab, in: query, required: true, schema: { type: string, enum: [reading, following, saved] } }
+        - { $ref: "#/components/parameters/Cursor" }
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { $ref: "#/components/schemas/LibraryPage" } } } }
+  /library/{slug}:
+    put:
+      tags: [library]
+      operationId: setShelf
+      security: [{ bearerAuth: [] }]
+      parameters: [{ $ref: "#/components/parameters/Slug" }]
+      requestBody: { required: true, content: { application/json: { schema: { $ref: "#/components/schemas/ShelfUpdate" } } } }
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { $ref: "#/components/schemas/ShelfState" } } } }
+    delete:
+      tags: [library]
+      operationId: removeFromLibrary
+      security: [{ bearerAuth: [] }]
+      parameters: [{ $ref: "#/components/parameters/Slug" }]
+      responses: { "204": { description: Removed } }
+  /progress/{slug}:
+    put:
+      tags: [library]
+      operationId: putProgress
+      security: [{ bearerAuth: [] }]
+      parameters: [{ $ref: "#/components/parameters/Slug" }]
+      requestBody: { required: true, content: { application/json: { schema: { $ref: "#/components/schemas/ProgressUpdate" } } } }
+      responses:
+        "200": { description: Stored value, content: { application/json: { schema: { $ref: "#/components/schemas/Progress" } } } }
+  /progress/batch:
+    post:
+      tags: [library]
+      operationId: batchProgress
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [items]
+              properties:
+                items: { type: array, maxItems: 50, items: { allOf: [{ $ref: "#/components/schemas/ProgressUpdate" }, { type: object, required: [slug], properties: { slug: { type: string } } }] } }
+      responses:
+        "200":
+          description: Stored values
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items: { type: array, items: { allOf: [{ $ref: "#/components/schemas/Progress" }, { type: object, properties: { slug: { type: string } } }] } }
+  /updates:
+    get:
+      tags: [library]
+      operationId: getUpdates
+      security: [{ bearerAuth: [] }]
+      parameters: [{ $ref: "#/components/parameters/Cursor" }]
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { $ref: "#/components/schemas/UpdatesPage" } } } }
+  /updates/read:
+    post:
+      tags: [library]
+      operationId: markUpdatesRead
+      security: [{ bearerAuth: [] }]
+      responses: { "204": { description: Marked } }
+  /updates/read-one:
+    post:
+      tags: [library]
+      operationId: markUpdateReadOne
+      description: "Client extension (M7). Marks one alert read. 404 when the chapter is not one of the reader's alerts."
+      security: [{ bearerAuth: [] }]
+      requestBody: { required: true, content: { application/json: { schema: { type: object, required: [chapterId], properties: { chapterId: { type: string } } } } } }
+      responses: { "204": { description: Marked }, "404": { $ref: "#/components/responses/Error" } }
+  /downloads/status:
+    post:
+      tags: [library]
+      operationId: downloadsStatus
+      description: "Client extension (M7). Of the downloaded chapters listed, returns those the server has explicitly withdrawn. Only a device that really downloaded a chapter can learn about it."
+      security: [{ bearerAuth: [] }, {}]
+      requestBody: { required: true, content: { application/json: { schema: { type: object, required: [items], properties: { items: { type: array, minItems: 1, maxItems: 50, items: { type: object, required: [slug, position], properties: { slug: { type: string }, position: { type: integer, minimum: 1 } } } } } } } } }
+      responses: { "200": { description: OK, content: { application/json: { schema: { $ref: "#/components/schemas/DownloadStatus" } } } }, "400": { $ref: "#/components/responses/Error" } }
+  /books/{slug}/reviews:
+    get:
+      tags: [community]
+      operationId: listReviews
+      security: [{ bearerAuth: [] }, {}]
+      parameters: [{ $ref: "#/components/parameters/Slug" }, { $ref: "#/components/parameters/Cursor" }]
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { $ref: "#/components/schemas/ReviewPage" } } } }
+    post:
+      tags: [community]
+      operationId: postReview
+      security: [{ bearerAuth: [] }]
+      parameters: [{ $ref: "#/components/parameters/Slug" }, { $ref: "#/components/parameters/IdempotencyKey" }]
+      requestBody: { required: true, content: { application/json: { schema: { $ref: "#/components/schemas/ReviewInput" } } } }
+      responses:
+        "200": { description: Stored review, content: { application/json: { schema: { $ref: "#/components/schemas/Review" } } } }
+        "403": { $ref: "#/components/responses/Error" }
+        "422": { $ref: "#/components/responses/Error" }
+  /books/{slug}/chapters/{position}/comments:
+    get:
+      tags: [community]
+      operationId: listComments
+      security: [{ bearerAuth: [] }, {}]
+      parameters: [{ $ref: "#/components/parameters/Slug" }, { $ref: "#/components/parameters/Position" }, { $ref: "#/components/parameters/Cursor" }]
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { $ref: "#/components/schemas/CommentPage" } } } }
+    post:
+      tags: [community]
+      operationId: postComment
+      security: [{ bearerAuth: [] }]
+      parameters: [{ $ref: "#/components/parameters/Slug" }, { $ref: "#/components/parameters/Position" }, { $ref: "#/components/parameters/IdempotencyKey" }]
+      requestBody: { required: true, content: { application/json: { schema: { type: object, required: [body], properties: { body: { type: string, minLength: 1, maxLength: 2000 } } } } } }
+      responses:
+        "200": { description: Created, content: { application/json: { schema: { $ref: "#/components/schemas/Comment" } } } }
+        "403": { $ref: "#/components/responses/Error" }
+  /reports:
+    post:
+      tags: [community]
+      operationId: report
+      security: [{ bearerAuth: [] }]
+      parameters: [{ $ref: "#/components/parameters/IdempotencyKey" }]
+      requestBody: { required: true, content: { application/json: { schema: { $ref: "#/components/schemas/ReportInput" } } } }
+      responses: { "204": { description: Received } }
+  /devices/current:
+    put:
+      tags: [devices]
+      operationId: registerDevice
+      security: [{ bearerAuth: [] }]
+      requestBody: { required: true, content: { application/json: { schema: { $ref: "#/components/schemas/DeviceInput" } } } }
+      responses: { "204": { description: Registered } }
+    delete:
+      tags: [devices]
+      operationId: unregisterDevice
+      security: [{ bearerAuth: [] }]
+      responses: { "204": { description: Removed } }
+components:
+  securitySchemes:
+    bearerAuth: { type: http, scheme: bearer, bearerFormat: JWT }
+  parameters:
+    Slug: { name: slug, in: path, required: true, schema: { type: string } }
+    Position: { name: position, in: path, required: true, schema: { type: integer, minimum: 1 } }
+    Limit: { name: limit, in: query, schema: { type: integer, minimum: 1, maximum: 50, default: 20 } }
+    Cursor: { name: cursor, in: query, schema: { type: string } }
+    Prefetch: { name: X-Prefetch, in: header, schema: { type: string, enum: ["1"] }, description: Background download or prefetch; not counted as a read }
+    IdempotencyKey: { name: Idempotency-Key, in: header, schema: { type: string, format: uuid } }
+  responses:
+    Error:
+      description: Error
+      content: { application/json: { schema: { $ref: "#/components/schemas/ErrorBody" } } }
+  schemas:
+    DownloadStatus:
+      type: object
+      required: [withdrawn]
+      properties:
+        withdrawn: { type: array, items: { type: object, properties: { slug: { type: string }, position: { type: integer } } } }
+    ErrorBody:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message]
+          properties:
+            code: { type: string, enum: [bad_request, unauthorized, invalid_credentials, email_not_verified, account_inactive, email_taken, username_taken, invalid_token, community_suspended, chapter_locked, downloads_not_permitted, not_found, conflict, upgrade_required, validation_failed, rate_limited, maintenance, server_error, progress_removed, idempotency_conflict, book_withdrawn, chapter_withdrawn] }
+            message: { type: string }
+            retryAfterSeconds: { type: integer, nullable: true }
+            details: { type: object, nullable: true, additionalProperties: true }
+    Config:
+      type: object
+      properties:
+        apiVersion: { type: integer }
+        minAppVersion: { type: string }
+        latestAppVersion: { type: string }
+        maintenance: { type: object, properties: { active: { type: boolean }, message: { type: string, nullable: true } } }
+        siteUrl: { type: string }
+        features: { type: object, additionalProperties: { type: boolean } }
+        limits: { type: object, additionalProperties: { type: integer } }
+        taxonomyVersion: { type: string }
+        legal: { type: object, properties: { privacyUrl: { type: string }, termsUrl: { type: string }, deleteAccountUrl: { type: string }, supportEmail: { type: string } } }
+    Taxonomy:
+      type: object
+      properties:
+        version: { type: string }
+        genres: { type: array, items: { $ref: "#/components/schemas/TermGroup" } }
+        tags: { type: array, items: { $ref: "#/components/schemas/TermGroup" } }
+        contentWarnings: { type: array, items: { type: string } }
+        sorts: { type: array, items: { type: object, properties: { value: { type: string }, label: { type: string } } } }
+    TermGroup:
+      type: object
+      properties: { group: { type: string }, items: { type: array, items: { type: string } } }
+    Facets:
+      type: object
+      properties:
+        genres: { type: array, items: { type: object, properties: { name: { type: string }, count: { type: integer } } } }
+        tags: { type: array, items: { type: object, properties: { name: { type: string }, count: { type: integer }, group: { type: string } } } }
+    SeriesRef:
+      type: object
+      nullable: true
+      properties: { name: { type: string }, order: { type: integer, nullable: true }, authorId: { type: string }, slug: { type: string } }
+    Rating:
+      type: object
+      properties: { average: { type: number, nullable: true }, count: { type: integer } }
+    BookSummary:
+      type: object
+      required: [slug, title, byline, genre, status]
+      properties:
+        slug: { type: string }
+        title: { type: string }
+        byline: { type: string }
+        coverUrl: { type: string, nullable: true }
+        genre: { type: string }
+        genres: { type: array, items: { type: string } }
+        tags: { type: array, items: { type: string } }
+        status: { type: string, enum: [ONGOING, COMPLETE, HIATUS] }
+        format: { type: object, properties: { serial: { type: boolean }, ebook: { type: boolean } } }
+        series: { $ref: "#/components/schemas/SeriesRef" }
+        authorId: { type: string }
+        words: { type: integer }
+        chapterCount: { type: integer }
+        rating: { $ref: "#/components/schemas/Rating" }
+        lastChapterAt: { type: string, format: date-time, nullable: true }
+        mature: { type: boolean }
+        blurbSnippet: { type: string }
+    BookPage:
+      type: object
+      properties:
+        items: { type: array, items: { $ref: "#/components/schemas/BookSummary" } }
+        nextCursor: { type: string, nullable: true }
+        total: { type: integer }
+    Home:
+      type: object
+      properties:
+        continueReading: { type: array, items: { $ref: "#/components/schemas/LibraryItem" } }
+        newUpdates: { type: array, items: { $ref: "#/components/schemas/BookSummary" } }
+        popular: { type: array, items: { $ref: "#/components/schemas/BookSummary" } }
+        newReleases: { type: array, items: { $ref: "#/components/schemas/BookSummary" } }
+        topRated: { type: array, items: { $ref: "#/components/schemas/BookSummary" } }
+        genres: { type: array, items: { type: object, properties: { name: { type: string }, count: { type: integer } } } }
+    BookAccess:
+      type: object
+      properties:
+        entitled: { type: boolean }
+        hasLockedChapters: { type: boolean }
+        firstLockedPosition: { type: integer, nullable: true }
+        invitationOnly: { type: boolean }
+        webAccess:
+          type: object
+          nullable: true
+          description: "Website link for locked chapters. Null unless the server has it switched on for this reader's region. Never contains a price."
+          properties: { url: { type: string }, label: { type: string } }
+    ShelfState:
+      type: object
+      nullable: true
+      properties: { following: { type: boolean }, saved: { type: boolean } }
+    Progress:
+      type: object
+      nullable: true
+      properties:
+        position: { type: integer, minimum: 1 }
+        offset: { type: integer, minimum: 0, maximum: 1000 }
+        updatedAt: { type: string, format: date-time }
+    BookDetail:
+      allOf:
+        - { $ref: "#/components/schemas/BookSummary" }
+        - type: object
+          properties:
+            blurb: { type: string }
+            warnings: { type: array, items: { type: string } }
+            access: { $ref: "#/components/schemas/BookAccess" }
+            myShelf: { allOf: [{ $ref: "#/components/schemas/ShelfState" }], nullable: true }
+            myProgress: { allOf: [{ $ref: "#/components/schemas/Progress" }], nullable: true }
+            series:
+              nullable: true
+              type: object
+              properties:
+                name: { type: string }
+                order: { type: integer, nullable: true }
+                authorId: { type: string }
+                slug: { type: string }
+                books: { type: array, items: { type: object, properties: { slug: { type: string }, title: { type: string }, order: { type: integer, nullable: true } } } }
+            updatedAt: { type: string, format: date-time }
+    ChapterMeta:
+      type: object
+      properties:
+        position: { type: integer }
+        title: { type: string }
+        part: { type: string, nullable: true }
+        wordCount: { type: integer }
+        releaseAt: { type: string, format: date-time }
+        locked: { type: boolean }
+    ChapterMetaPage:
+      type: object
+      properties:
+        items: { type: array, items: { $ref: "#/components/schemas/ChapterMeta" } }
+        nextCursor: { type: string, nullable: true }
+        total: { type: integer }
+    ChapterRef:
+      type: object
+      nullable: true
+      properties: { position: { type: integer }, title: { type: string }, locked: { type: boolean } }
+    Chapter:
+      type: object
+      properties:
+        bookSlug: { type: string }
+        position: { type: integer }
+        title: { type: string }
+        part: { type: string, nullable: true }
+        body: { type: string, description: "Plain text with *italic*, **bold**, ***bold italic***, blank-line paragraphs and scene-break lines. See 04_READER_SPEC.md." }
+        wordCount: { type: integer }
+        releaseAt: { type: string, format: date-time }
+        updatedAt: { type: string, format: date-time }
+        prev: { $ref: "#/components/schemas/ChapterRef" }
+        next: { $ref: "#/components/schemas/ChapterRef" }
+    BulkChapters:
+      type: object
+      properties:
+        items: { type: array, maxItems: 50, items: { $ref: "#/components/schemas/Chapter" } }
+        skippedLocked: { type: array, items: { type: integer } }
+    Series:
+      type: object
+      properties:
+        name: { type: string }
+        authorPenName: { type: string }
+        totalWords: { type: integer }
+        totalChapters: { type: integer }
+        genres: { type: array, items: { type: string } }
+        books: { type: array, items: { $ref: "#/components/schemas/BookSummary" } }
+        missingNumbers: { type: array, items: { type: integer } }
+    Author:
+      type: object
+      properties:
+        penName: { type: string }
+        bio: { type: string }
+        books: { type: array, items: { $ref: "#/components/schemas/BookSummary" } }
+    DeviceInfo:
+      type: object
+      required: [id]
+      properties: { id: { type: string }, name: { type: string }, platform: { type: string, enum: [android] }, appVersion: { type: string } }
+    RegisterRequest:
+      type: object
+      required: [firstName, lastName, email, username, password, termsAccepted, device]
+      properties:
+        firstName: { type: string, minLength: 1, maxLength: 80 }
+        lastName: { type: string, minLength: 1, maxLength: 80 }
+        email: { type: string, format: email }
+        username: { type: string, minLength: 3, maxLength: 32, pattern: "^[a-z0-9][a-z0-9._-]*[a-z0-9]$" }
+        password: { type: string, minLength: 12, description: "At least 12 characters with an uppercase letter, a lowercase letter and a number; not equal to the email or username" }
+        termsAccepted: { type: boolean, enum: [true] }
+        integrityToken: { type: string, description: "Google Play Integrity token, required when /config features.requireIntegrity is true" }
+        device: { $ref: "#/components/schemas/DeviceInfo" }
+    EmailRequest:
+      type: object
+      required: [email]
+      properties:
+        email: { type: string, format: email }
+        integrityToken: { type: string }
+    ResetPasswordRequest:
+      type: object
+      required: [token, password]
+      properties:
+        token: { type: string }
+        password: { type: string, minLength: 12 }
+    LoginRequest:
+      type: object
+      required: [identifier, password, device]
+      properties:
+        identifier: { type: string }
+        password: { type: string, minLength: 8 }
+        device: { $ref: "#/components/schemas/DeviceInfo" }
+    RefreshRequest:
+      type: object
+      required: [refreshToken, deviceId]
+      properties: { refreshToken: { type: string }, deviceId: { type: string } }
+    LogoutRequest:
+      type: object
+      required: [refreshToken]
+      properties: { refreshToken: { type: string } }
+    User:
+      type: object
+      properties:
+        id: { type: string }
+        displayName: { type: string }
+        username: { type: string, nullable: true }
+        email: { type: string }
+        emailVerified: { type: boolean }
+        adultConfirmed: { type: boolean }
+        communityRestricted: { type: boolean }
+    Session:
+      type: object
+      properties:
+        accessToken: { type: string }
+        accessExpiresAt: { type: string, format: date-time }
+        refreshToken: { type: string }
+        refreshExpiresAt: { type: string, format: date-time }
+        user: { $ref: "#/components/schemas/User" }
+    Me:
+      allOf:
+        - { $ref: "#/components/schemas/User" }
+        - type: object
+          properties:
+            devices: { type: array, items: { type: object, properties: { id: { type: string }, name: { type: string }, lastSeenAt: { type: string, format: date-time }, current: { type: boolean } } } }
+    LibraryItem:
+      type: object
+      properties:
+        book: { $ref: "#/components/schemas/BookSummary" }
+        following: { type: boolean }
+        saved: { type: boolean }
+        progress: { allOf: [{ $ref: "#/components/schemas/Progress" }], nullable: true }
+        unreadChapters: { type: integer }
+        lastChapterAt: { type: string, format: date-time, nullable: true }
+    LibraryPage:
+      type: object
+      properties:
+        items: { type: array, items: { $ref: "#/components/schemas/LibraryItem" } }
+        nextCursor: { type: string, nullable: true }
+    ShelfUpdate:
+      type: object
+      properties: { following: { type: boolean }, saved: { type: boolean } }
+    ProgressUpdate:
+      type: object
+      required: [position, offset, clientTime]
+      properties:
+        position: { type: integer, minimum: 1 }
+        offset: { type: integer, minimum: 0, maximum: 1000 }
+        clientTime: { type: string, format: date-time }
+    UpdatesPage:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            type: object
+            properties:
+              chapterId: { type: string }
+              bookSlug: { type: string }
+              bookTitle: { type: string }
+              coverUrl: { type: string, nullable: true }
+              position: { type: integer }
+              chapterTitle: { type: string }
+              releaseAt: { type: string, format: date-time }
+              unread: { type: boolean }
+        nextCursor: { type: string, nullable: true }
+        unreadCount: { type: integer }
+    ReviewInput:
+      type: object
+      nullable: true
+      required: [overall, story, style, grammar, characters]
+      properties:
+        overall: { type: integer, minimum: 1, maximum: 5 }
+        story: { type: integer, minimum: 1, maximum: 5 }
+        style: { type: integer, minimum: 1, maximum: 5 }
+        grammar: { type: integer, minimum: 1, maximum: 5 }
+        characters: { type: integer, minimum: 1, maximum: 5 }
+        body: { type: string, maxLength: 3000 }
+    Review:
+      allOf:
+        - { $ref: "#/components/schemas/ReviewInput" }
+        - type: object
+          nullable: true
+          properties: { userId: { type: string }, displayName: { type: string }, createdAt: { type: string, format: date-time } }
+    ReviewPage:
+      type: object
+      properties:
+        summary:
+          type: object
+          properties:
+            count: { type: integer }
+            average: { type: object, additionalProperties: { type: number } }
+            distribution: { type: object, additionalProperties: { type: integer } }
+        items: { type: array, items: { $ref: "#/components/schemas/Review" } }
+        nextCursor: { type: string, nullable: true }
+        mine: { allOf: [{ $ref: "#/components/schemas/Review" }], nullable: true }
+    Comment:
+      type: object
+      properties: { id: { type: string }, displayName: { type: string }, body: { type: string }, createdAt: { type: string, format: date-time } }
+    CommentPage:
+      type: object
+      properties:
+        items: { type: array, items: { $ref: "#/components/schemas/Comment" } }
+        nextCursor: { type: string, nullable: true }
+    ReportInput:
+      type: object
+      required: [slug, target, reason]
+      properties:
+        slug: { type: string }
+        target: { type: string, enum: [book, chapter, comment, review] }
+        id: { type: string, description: "Chapter id, comment id or the reviewer's user id; omit for a book" }
+        reason: { type: string, minLength: 1, maxLength: 1200 }
+    DeviceInput:
+      type: object
+      properties:
+        fcmToken: { type: string }
+        appVersion: { type: string }
+        locale: { type: string }
+        timezone: { type: string }
+        pushEnabled: { type: boolean }

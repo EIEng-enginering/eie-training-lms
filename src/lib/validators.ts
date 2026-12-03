@@ -1,9 +1,9 @@
 import { CouponType, Difficulty, ModuleStatus, ProductType, QuestionType, Role } from "@prisma/client";
 import { z } from "zod";
 
-const normalizedEmail = z.string().trim().toLowerCase().pipe(z.email());
-const trimmedName = z.string().trim().min(1).max(80);
-const normalizedUsername = z
+export const normalizedEmail = z.string().trim().toLowerCase().pipe(z.email());
+export const trimmedName = z.string().trim().min(1).max(80);
+export const normalizedUsername = z
   .string()
   .trim()
   .toLowerCase()
@@ -16,7 +16,7 @@ const loginIdentifier = z
   .toLowerCase()
   .min(3)
   .max(254);
-const strongPassword = z
+export const strongPassword = z
   .string()
   .min(12, "Use at least 12 characters.")
   .regex(/[A-Z]/, "Include an uppercase letter.")

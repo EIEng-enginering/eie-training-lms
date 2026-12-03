@@ -1,0 +1,3469 @@
+[
+ {
+  "id": "171",
+  "batch": 1,
+  "slug": "drone-shadow-protocol",
+  "file_name": "171-drone-shadow-protocol.png",
+  "title": "Drone Shadow Protocol",
+  "series": null,
+  "volume": null,
+  "byline": "A. E. Voss",
+  "genre": "Thriller",
+  "tags": [
+   "Thriller",
+   "Mystery"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+  "palette": "indigo and coral",
+  "visual_direction": "tense noir lighting, a single silhouette, a sense of being watched"
+ },
+ {
+  "id": "172",
+  "batch": 1,
+  "slug": "murder-in-babylons-holy-city",
+  "file_name": "172-murder-in-babylons-holy-city.png",
+  "title": "Murder in Babylon's Holy City",
+  "series": "Nabium Mysteries",
+  "volume": 1,
+  "byline": "Maren Ford",
+  "genre": "Fantasy",
+  "tags": [
+   "Fantasy",
+   "Adventure"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+  "palette": "rose gold and deep plum",
+  "visual_direction": "a distinctive fantasy scene with a clear central image that hints at the story"
+ },
+ {
+  "id": "173",
+  "batch": 1,
+  "slug": "shadows-in-the-pharaohs-court",
+  "file_name": "173-shadows-in-the-pharaohs-court.png",
+  "title": "Shadows in the Pharaoh's Court",
+  "series": "Nabium Mysteries",
+  "volume": 2,
+  "byline": "Maren Ford",
+  "genre": "Thriller",
+  "tags": [
+   "Thriller",
+   "Mystery"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+  "palette": "rose gold and deep plum",
+  "visual_direction": "tense noir lighting, a single silhouette, a sense of being watched"
+ },
+ {
+  "id": "174",
+  "batch": 1,
+  "slug": "the-rune-scribe",
+  "file_name": "174-the-rune-scribe.png",
+  "title": "The Rune Scribe",
+  "series": null,
+  "volume": null,
+  "byline": "Posy Strand",
+  "genre": "LitRPG",
+  "tags": [
+   "LitRPG",
+   "Progression"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+  "palette": "ice blue and white",
+  "visual_direction": "an adventurer before a luminous gate or dungeon entrance, with faint abstract game-interface glow (shapes only, no readable text)"
+ },
+ {
+  "id": "175",
+  "batch": 1,
+  "slug": "hero-of-the-reverse-world",
+  "file_name": "175-hero-of-the-reverse-world.png",
+  "title": "Hero of the Reverse World",
+  "series": "Hero of the Reverse World",
+  "volume": 1,
+  "byline": "A. Morrow",
+  "genre": "LitRPG",
+  "tags": [
+   "LitRPG",
+   "Progression"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+  "palette": "crimson and charcoal",
+  "visual_direction": "an adventurer before a luminous gate or dungeon entrance, with faint abstract game-interface glow (shapes only, no readable text)"
+ },
+ {
+  "id": "176",
+  "batch": 1,
+  "slug": "city-of-blackmail",
+  "file_name": "176-city-of-blackmail.png",
+  "title": "City of Blackmail",
+  "series": "Hero of the Reverse World",
+  "volume": 2,
+  "byline": "A. Morrow",
+  "genre": "Fantasy",
+  "tags": [
+   "Fantasy",
+   "Adventure"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+  "palette": "crimson and charcoal",
+  "visual_direction": "a distinctive fantasy scene with a clear central image that hints at the story"
+ },
+ {
+  "id": "177",
+  "batch": 1,
+  "slug": "hero-of-the-reverse-world-book-3",
+  "file_name": "177-hero-of-the-reverse-world-book-3.png",
+  "title": "Hero of the Reverse World, Book 3",
+  "series": "Hero of the Reverse World",
+  "volume": 3,
+  "byline": "A. Morrow",
+  "genre": "LitRPG",
+  "tags": [
+   "LitRPG",
+   "Progression"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+  "palette": "crimson and charcoal",
+  "visual_direction": "an adventurer before a luminous gate or dungeon entrance, with faint abstract game-interface glow (shapes only, no readable text)"
+ },
+ {
+  "id": "178",
+  "batch": 1,
+  "slug": "hero-of-the-reverse-world-book-4",
+  "file_name": "178-hero-of-the-reverse-world-book-4.png",
+  "title": "Hero of the Reverse World, Book 4",
+  "series": "Hero of the Reverse World",
+  "volume": 4,
+  "byline": "A. Morrow",
+  "genre": "Romance",
+  "tags": [
+   "Romance"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+  "palette": "crimson and charcoal",
+  "visual_direction": "warm cinematic light, two silhouettes or an evocative place, soft bokeh, emotional and inviting"
+ },
+ {
+  "id": "179",
+  "batch": 1,
+  "slug": "judge-fortune-and-the-slag-heap",
+  "file_name": "179-judge-fortune-and-the-slag-heap.png",
+  "title": "Judge Fortune and the Slag Heap",
+  "series": null,
+  "volume": null,
+  "byline": "Keir Sinclair",
+  "genre": "Fantasy",
+  "tags": [
+   "Fantasy",
+   "Adventure"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+  "palette": "mint and graphite",
+  "visual_direction": "a distinctive fantasy scene with a clear central image that hints at the story"
+ },
+ {
+  "id": "180",
+  "batch": 1,
+  "slug": "the-sundergate-exile",
+  "file_name": "180-the-sundergate-exile.png",
+  "title": "The Sundergate Exile",
+  "series": null,
+  "volume": null,
+  "byline": "A. E. Voss",
+  "genre": "Fantasy",
+  "tags": [
+   "Fantasy",
+   "Adventure"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+  "palette": "burnt orange and slate",
+  "visual_direction": "a distinctive fantasy scene with a clear central image that hints at the story"
+ },
+ {
+  "id": "181",
+  "batch": 2,
+  "slug": "mind-games",
+  "file_name": "181-mind-games.png",
+  "title": "Mind Games",
+  "series": null,
+  "volume": null,
+  "byline": "A. E. Voss",
+  "genre": "Fiction",
+  "tags": [
+   "Fiction"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+  "palette": "silver-white and royal purple",
+  "visual_direction": "a distinctive image that clearly signals the genre and the central idea of the story"
+ },
+ {
+  "id": "182",
+  "batch": 2,
+  "slug": "genesis-a-modern-english-translation",
+  "file_name": "182-genesis-a-modern-english-translation.png",
+  "title": "Genesis: A Modern English Translation",
+  "series": null,
+  "volume": null,
+  "byline": "A. E. Voss",
+  "genre": "Non-fiction",
+  "tags": [
+   "Non-fiction"
+  ],
+  "mature_18plus": false,
+  "non_fiction": true,
+  "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+  "palette": "peach dawn and teal",
+  "visual_direction": "a refined, sober non-fiction book-jacket: symbolic imagery (manuscripts, ancient sites, light through windows), restrained palette"
+ },
+ {
+  "id": "183",
+  "batch": 2,
+  "slug": "isaiah-the-holy-one-and-zion",
+  "file_name": "183-isaiah-the-holy-one-and-zion.png",
+  "title": "Isaiah: The Holy One and Zion",
+  "series": null,
+  "volume": null,
+  "byline": "Piers Blake",
+  "genre": "Fantasy",
+  "tags": [
+   "Fantasy",
+   "Adventure"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "Before sunrise the eastern sky was only a paler darkness above the Mount of Olives, but Jerusalem had already begun its daily argument with hunger, gravity, animals, and stone. Isaiah heard the grinding stones before he reached the lower end of the lane.",
+  "palette": "ochre and ink black",
+  "visual_direction": "a distinctive fantasy scene with a clear central image that hints at the story"
+ },
+ {
+  "id": "184",
+  "batch": 2,
+  "slug": "revelation-the-lamb-and-the-new-jerusalem",
+  "file_name": "184-revelation-the-lamb-and-the-new-jerusalem.png",
+  "title": "Revelation: The Lamb and the New Jerusalem",
+  "series": null,
+  "volume": null,
+  "byline": "Raina Carraway",
+  "genre": "Fantasy",
+  "tags": [
+   "Fantasy",
+   "Adventure"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "The sea was close enough to hear even when John could not see it. On still mornings it moved against the stone below the settlement with a long patient folding sound, as though the island were breathing in its sleep.",
+  "palette": "violet dusk and copper",
+  "visual_direction": "a distinctive fantasy scene with a clear central image that hints at the story"
+ },
+ {
+  "id": "185",
+  "batch": 2,
+  "slug": "private-dungeon-superhero",
+  "file_name": "185-private-dungeon-superhero.png",
+  "title": "Private Dungeon Superhero",
+  "series": "Private Dungeon Superhero",
+  "volume": 1,
+  "byline": "Harriet Haldane",
+  "genre": "LitRPG",
+  "tags": [
+   "LitRPG",
+   "Progression"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+  "palette": "olive and sunrise yellow",
+  "visual_direction": "an adventurer before a luminous gate or dungeon entrance, with faint abstract game-interface glow (shapes only, no readable text)"
+ },
+ {
+  "id": "186",
+  "batch": 2,
+  "slug": "golden-garden-food-paradise",
+  "file_name": "186-golden-garden-food-paradise.png",
+  "title": "Golden Garden Food Paradise",
+  "series": null,
+  "volume": null,
+  "byline": "M. A. Bard",
+  "genre": "Fantasy",
+  "tags": [
+   "Fantasy",
+   "Adventure"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+  "palette": "midnight blue and silver",
+  "visual_direction": "a distinctive fantasy scene with a clear central image that hints at the story"
+ },
+ {
+  "id": "187",
+  "batch": 2,
+  "slug": "canvas-of-secrets",
+  "file_name": "187-canvas-of-secrets.png",
+  "title": "Canvas of Secrets",
+  "series": null,
+  "volume": null,
+  "byline": "M. A. Bard",
+  "genre": "Science Fiction",
+  "tags": [
+   "Science Fiction"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+  "palette": "sandstone and turquoise",
+  "visual_direction": "a striking science-fiction scene: starfield, megastructure or vast habitat, cinematic scale"
+ },
+ {
+  "id": "188",
+  "batch": 2,
+  "slug": "cupid-and-psyche",
+  "file_name": "188-cupid-and-psyche.png",
+  "title": "Cupid and Psyche",
+  "series": null,
+  "volume": null,
+  "byline": "M. A. Bard",
+  "genre": "Romance",
+  "tags": [
+   "Romance"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+  "palette": "deep teal and amber gold",
+  "visual_direction": "warm cinematic light, two silhouettes or an evocative place, soft bokeh, emotional and inviting"
+ },
+ {
+  "id": "189",
+  "batch": 2,
+  "slug": "the-internet-gods",
+  "file_name": "189-the-internet-gods.png",
+  "title": "The Internet Gods",
+  "series": null,
+  "volume": null,
+  "byline": "Imogen Penhale",
+  "genre": "Fantasy",
+  "tags": [
+   "Fantasy",
+   "Adventure"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+  "palette": "sapphire and gold leaf",
+  "visual_direction": "a distinctive fantasy scene with a clear central image that hints at the story"
+ },
+ {
+  "id": "190",
+  "batch": 3,
+  "slug": "a-random-tour-of-asia",
+  "file_name": "190-a-random-tour-of-asia.png",
+  "title": "A Random Tour of Asia",
+  "series": "A Random Tour",
+  "volume": 1,
+  "byline": "A. E. Voss",
+  "genre": "Romance",
+  "tags": [
+   "Romance"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+  "palette": "storm grey and lightning gold",
+  "visual_direction": "warm cinematic light, two silhouettes or an evocative place, soft bokeh, emotional and inviting"
+ },
+ {
+  "id": "191",
+  "batch": 3,
+  "slug": "a-random-cruise-of-the-mediterranean",
+  "file_name": "191-a-random-cruise-of-the-mediterranean.png",
+  "title": "A Random Cruise of the Mediterranean",
+  "series": "A Random Tour",
+  "volume": 2,
+  "byline": "A. E. Voss",
+  "genre": "Fantasy",
+  "tags": [
+   "Fantasy",
+   "Adventure"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+  "palette": "storm grey and lightning gold",
+  "visual_direction": "a distinctive fantasy scene with a clear central image that hints at the story"
+ },
+ {
+  "id": "192",
+  "batch": 3,
+  "slug": "the-quiet-code",
+  "file_name": "192-the-quiet-code.png",
+  "title": "The Quiet Code",
+  "series": null,
+  "volume": null,
+  "byline": "A. E. Voss",
+  "genre": "Romance",
+  "tags": [
+   "Romance"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+  "palette": "ruby and midnight",
+  "visual_direction": "warm cinematic light, two silhouettes or an evocative place, soft bokeh, emotional and inviting"
+ },
+ {
+  "id": "193",
+  "batch": 3,
+  "slug": "portal-coa",
+  "file_name": "193-portal-coa.png",
+  "title": "Portal COA",
+  "series": null,
+  "volume": null,
+  "byline": "Fenella Upton",
+  "genre": "LitRPG",
+  "tags": [
+   "LitRPG",
+   "Progression"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+  "palette": "rust and pine",
+  "visual_direction": "an adventurer before a luminous gate or dungeon entrance, with faint abstract game-interface glow (shapes only, no readable text)"
+ },
+ {
+  "id": "194",
+  "batch": 3,
+  "slug": "lazarus-seed",
+  "file_name": "194-lazarus-seed.png",
+  "title": "Lazarus Seed",
+  "series": null,
+  "volume": null,
+  "byline": "Ian N. Rank",
+  "genre": "LitRPG",
+  "tags": [
+   "LitRPG",
+   "Progression"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+  "palette": "sea-glass green and navy",
+  "visual_direction": "an adventurer before a luminous gate or dungeon entrance, with faint abstract game-interface glow (shapes only, no readable text)"
+ },
+ {
+  "id": "195",
+  "batch": 3,
+  "slug": "expert-on-women",
+  "file_name": "195-expert-on-women.png",
+  "title": "Expert on Women",
+  "series": "Expert on Women",
+  "volume": 1,
+  "byline": "Blythe Reyes",
+  "genre": "Fantasy",
+  "tags": [
+   "Fantasy",
+   "Adventure"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+  "palette": "moss and bone white",
+  "visual_direction": "a distinctive fantasy scene with a clear central image that hints at the story"
+ },
+ {
+  "id": "196",
+  "batch": 3,
+  "slug": "expert-on-women-book-2",
+  "file_name": "196-expert-on-women-book-2.png",
+  "title": "Expert on Women, Book 2",
+  "series": "Expert on Women",
+  "volume": 2,
+  "byline": "Blythe Reyes",
+  "genre": "Fantasy",
+  "tags": [
+   "Fantasy",
+   "Adventure"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+  "palette": "moss and bone white",
+  "visual_direction": "a distinctive fantasy scene with a clear central image that hints at the story"
+ },
+ {
+  "id": "197",
+  "batch": 3,
+  "slug": "expert-on-women-book-3",
+  "file_name": "197-expert-on-women-book-3.png",
+  "title": "Expert on Women, Book 3",
+  "series": "Expert on Women",
+  "volume": 3,
+  "byline": "Blythe Reyes",
+  "genre": "Fantasy",
+  "tags": [
+   "Fantasy",
+   "Adventure"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+  "palette": "moss and bone white",
+  "visual_direction": "a distinctive fantasy scene with a clear central image that hints at the story"
+ },
+ {
+  "id": "198",
+  "batch": 4,
+  "slug": "strange-new-world-alpha-onset",
+  "file_name": "198-strange-new-world-alpha-onset.png",
+  "title": "Strange New World: Alpha Onset",
+  "series": "Strange New World",
+  "volume": 1,
+  "byline": "Clement Bellamy",
+  "genre": "Fantasy",
+  "tags": [
+   "Fantasy",
+   "Adventure"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+  "palette": "ember red and smoke",
+  "visual_direction": "a distinctive fantasy scene with a clear central image that hints at the story"
+ },
+ {
+  "id": "199",
+  "batch": 4,
+  "slug": "strange-new-world-book-2",
+  "file_name": "199-strange-new-world-book-2.png",
+  "title": "Strange New World, Book 2",
+  "series": "Strange New World",
+  "volume": 2,
+  "byline": "Seraphine Castell",
+  "genre": "Fantasy",
+  "tags": [
+   "Fantasy",
+   "Adventure"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+  "palette": "ember red and smoke",
+  "visual_direction": "a distinctive fantasy scene with a clear central image that hints at the story"
+ },
+ {
+  "id": "200",
+  "batch": 4,
+  "slug": "strange-new-world-book-3",
+  "file_name": "200-strange-new-world-book-3.png",
+  "title": "Strange New World, Book 3",
+  "series": "Strange New World",
+  "volume": 3,
+  "byline": "Hugo Ashcroft",
+  "genre": "Fantasy",
+  "tags": [
+   "Fantasy",
+   "Adventure"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+  "palette": "ember red and smoke",
+  "visual_direction": "a distinctive fantasy scene with a clear central image that hints at the story"
+ },
+ {
+  "id": "201",
+  "batch": 4,
+  "slug": "strange-new-world-book-4",
+  "file_name": "201-strange-new-world-book-4.png",
+  "title": "Strange New World, Book 4",
+  "series": "Strange New World",
+  "volume": 4,
+  "byline": "Fiona Finch",
+  "genre": "Fantasy",
+  "tags": [
+   "Fantasy",
+   "Adventure"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+  "palette": "ember red and smoke",
+  "visual_direction": "a distinctive fantasy scene with a clear central image that hints at the story"
+ },
+ {
+  "id": "202",
+  "batch": 4,
+  "slug": "alpha-fugitive",
+  "file_name": "202-alpha-fugitive.png",
+  "title": "Alpha Fugitive",
+  "series": "Strange New World",
+  "volume": 5,
+  "byline": "Wynne Cross",
+  "genre": "Fantasy",
+  "tags": [
+   "Fantasy",
+   "Adventure"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+  "palette": "ember red and smoke",
+  "visual_direction": "a distinctive fantasy scene with a clear central image that hints at the story"
+ },
+ {
+  "id": "203",
+  "batch": 4,
+  "slug": "the-quark-sea-in-the-proton",
+  "file_name": "203-the-quark-sea-in-the-proton.png",
+  "title": "The Quark Sea in the Proton",
+  "series": null,
+  "volume": null,
+  "byline": "Anselm Lowe",
+  "genre": "Non-fiction",
+  "tags": [
+   "Non-fiction"
+  ],
+  "mature_18plus": false,
+  "non_fiction": true,
+  "blurb": "The Quark Sea in the Proton: Beyond the Atom offers a comprehensive journey into the core of particle physics, meticulously piecing together the scientific breakthroughs that have shaped our understanding of the quark sea within protons. Driven by curiosity, the author delves into fundamental questi",
+  "palette": "bronze and night sky",
+  "visual_direction": "a refined, sober non-fiction book-jacket: symbolic imagery (manuscripts, ancient sites, light through windows), restrained palette"
+ },
+ {
+  "id": "204",
+  "batch": 4,
+  "slug": "entropic-gravity-beyond-the-atom",
+  "file_name": "204-entropic-gravity-beyond-the-atom.png",
+  "title": "Entropic Gravity: Beyond the Atom",
+  "series": null,
+  "volume": null,
+  "byline": "Corin Eastwood",
+  "genre": "Non-fiction",
+  "tags": [
+   "Non-fiction"
+  ],
+  "mature_18plus": false,
+  "non_fiction": true,
+  "blurb": "What if gravity—the invisible glue binding planets, galaxies, and the cosmos—is not a fundamental force at all, but an emergent illusion arising from the universe's drive toward disorder? In this groundbreaking exploration, Entropic Gravity: Beyond The Atom challenges centuries of orthodoxy by revea",
+  "palette": "lavender and charcoal",
+  "visual_direction": "a refined, sober non-fiction book-jacket: symbolic imagery (manuscripts, ancient sites, light through windows), restrained palette"
+ },
+ {
+  "id": "205",
+  "batch": 4,
+  "slug": "black-holes-from-theory-to-reality",
+  "file_name": "205-black-holes-from-theory-to-reality.png",
+  "title": "Black Holes: From Theory to Reality",
+  "series": null,
+  "volume": null,
+  "byline": "Rowan Stone",
+  "genre": "Non-fiction",
+  "tags": [
+   "Non-fiction"
+  ],
+  "mature_18plus": false,
+  "non_fiction": true,
+  "blurb": "The Event Horizon: A Guided Tour of the Universe’s Point of No Return Black holes began as a line in Einstein’s equations—and turned into the universe’s most unforgiving reality check. They don’t just swallow light; they force our two best theories—general relativity and quantum mechanics—into direc",
+  "palette": "forest green and brass",
+  "visual_direction": "a refined, sober non-fiction book-jacket: symbolic imagery (manuscripts, ancient sites, light through windows), restrained palette"
+ },
+ {
+  "id": "206",
+  "batch": 4,
+  "slug": "how-empty-is-space",
+  "file_name": "206-how-empty-is-space.png",
+  "title": "How Empty Is Space?",
+  "series": null,
+  "volume": null,
+  "byline": "Rafe Wynn",
+  "genre": "Non-fiction",
+  "tags": [
+   "Non-fiction"
+  ],
+  "mature_18plus": false,
+  "non_fiction": true,
+  "blurb": "What if the universe’s greatest secret isn’t what fills the void, but the vast nothingness itself? In How Empty Is Space, embark on an intellectual journey that spans from the subatomic realms of quantum mechanics to the boundless stretches of the cosmic web.",
+  "palette": "pearl and steel blue",
+  "visual_direction": "a refined, sober non-fiction book-jacket: symbolic imagery (manuscripts, ancient sites, light through windows), restrained palette"
+ },
+ {
+  "id": "207",
+  "batch": 4,
+  "slug": "the-gaze-protocol",
+  "file_name": "207-the-gaze-protocol.png",
+  "title": "The Gaze Protocol",
+  "series": null,
+  "volume": null,
+  "byline": "Ian N. Rank",
+  "genre": "LitRPG",
+  "tags": [
+   "LitRPG",
+   "Progression"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+  "palette": "terracotta and deep blue",
+  "visual_direction": "an adventurer before a luminous gate or dungeon entrance, with faint abstract game-interface glow (shapes only, no readable text)"
+ },
+ {
+  "id": "208",
+  "batch": 5,
+  "slug": "the-book-of-the-dead-adventure",
+  "file_name": "208-the-book-of-the-dead-adventure.png",
+  "title": "The Book of the Dead Adventure",
+  "series": "EBOD",
+  "volume": 1,
+  "byline": "A. E. Voss",
+  "genre": "Romance",
+  "tags": [
+   "Romance"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+  "palette": "magenta and deep navy",
+  "visual_direction": "warm cinematic light, two silhouettes or an evocative place, soft bokeh, emotional and inviting"
+ },
+ {
+  "id": "209",
+  "batch": 5,
+  "slug": "the-book-of-the-dead-political-labyrinth",
+  "file_name": "209-the-book-of-the-dead-political-labyrinth.png",
+  "title": "The Book of the Dead: Political Labyrinth",
+  "series": "EBOD",
+  "volume": 2,
+  "byline": "A. E. Voss",
+  "genre": "Fantasy",
+  "tags": [
+   "Fantasy",
+   "Adventure"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+  "palette": "magenta and deep navy",
+  "visual_direction": "a distinctive fantasy scene with a clear central image that hints at the story"
+ },
+ {
+  "id": "210",
+  "batch": 5,
+  "slug": "iron-badges-and-bad-mornings",
+  "file_name": "210-iron-badges-and-bad-mornings.png",
+  "title": "Iron Badges and Bad Mornings",
+  "series": "The Time Fantasy Series",
+  "volume": 1,
+  "byline": "A. E. Voss",
+  "genre": "Fantasy",
+  "tags": [
+   "Fantasy",
+   "Adventure"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+  "palette": "jade and cream",
+  "visual_direction": "a distinctive fantasy scene with a clear central image that hints at the story"
+ },
+ {
+  "id": "211",
+  "batch": 5,
+  "slug": "time-fantasy-book-2",
+  "file_name": "211-time-fantasy-book-2.png",
+  "title": "Time Fantasy, Book 2",
+  "series": "The Time Fantasy Series",
+  "volume": 2,
+  "byline": "A. E. Voss",
+  "genre": "Fantasy",
+  "tags": [
+   "Fantasy",
+   "Adventure"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+  "palette": "jade and cream",
+  "visual_direction": "a distinctive fantasy scene with a clear central image that hints at the story"
+ },
+ {
+  "id": "212",
+  "batch": 5,
+  "slug": "time-fantasy-book-3",
+  "file_name": "212-time-fantasy-book-3.png",
+  "title": "Time Fantasy, Book 3",
+  "series": "The Time Fantasy Series",
+  "volume": 3,
+  "byline": "A. E. Voss",
+  "genre": "Fantasy",
+  "tags": [
+   "Fantasy",
+   "Adventure"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+  "palette": "jade and cream",
+  "visual_direction": "a distinctive fantasy scene with a clear central image that hints at the story"
+ },
+ {
+  "id": "213",
+  "batch": 5,
+  "slug": "gold-from-rot",
+  "file_name": "213-gold-from-rot.png",
+  "title": "Gold from Rot",
+  "series": "The Truth Engine Chronicles",
+  "volume": 1,
+  "byline": "A. E. Voss",
+  "genre": "Fantasy",
+  "tags": [
+   "Fantasy",
+   "Adventure"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+  "palette": "obsidian black and electric cyan",
+  "visual_direction": "a distinctive fantasy scene with a clear central image that hints at the story"
+ },
+ {
+  "id": "214",
+  "batch": 5,
+  "slug": "privateer-of-the-distant-zone",
+  "file_name": "214-privateer-of-the-distant-zone.png",
+  "title": "Privateer of the Distant Zone",
+  "series": "Gateheld Imperium Side Books",
+  "volume": 1,
+  "byline": "Gavin Norwood",
+  "genre": "Science Fiction",
+  "tags": [
+   "Science Fiction"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+  "palette": "emerald green and warm ivory",
+  "visual_direction": "a striking science-fiction scene: starfield, megastructure or vast habitat, cinematic scale"
+ },
+ {
+  "id": "215",
+  "batch": 5,
+  "slug": "house-of-the-fleet",
+  "file_name": "215-house-of-the-fleet.png",
+  "title": "House of the Fleet",
+  "series": "Gateheld Imperium Side Books",
+  "volume": 2,
+  "byline": "Gavin Norwood",
+  "genre": "Fantasy",
+  "tags": [
+   "Fantasy",
+   "Adventure"
+  ],
+  "mature_18plus": true,
+  "non_fiction": false,
+  "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+  "palette": "emerald green and warm ivory",
+  "visual_direction": "a distinctive fantasy scene with a clear central image that hints at the story"
+ },
+ {
+  "id": "216",
+  "batch": 5,
+  "slug": "house-of-the-fleet-book-2",
+  "file_name": "216-house-of-the-fleet-book-2.png",
+  "title": "House of the Fleet, Book 2",
+  "series": "Gateheld Imperium Side Books",
+  "volume": 3,
+  "byline": "Gavin Norwood",
+  "genre": "Fantasy",
+  "tags": [
+   "Fantasy",
+   "Adventure"
+  ],
+  "mature_18plus": true,
+  "non_fiction": false,
+  "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+  "palette": "emerald green and warm ivory",
+  "visual_direction": "a distinctive fantasy scene with a clear central image that hints at the story"
+ },
+ {
+  "id": "217",
+  "batch": 6,
+  "slug": "the-gateheld-imperium",
+  "file_name": "217-the-gateheld-imperium.png",
+  "title": "The Gateheld Imperium",
+  "series": "The Gateheld Imperium",
+  "volume": 1,
+  "byline": "Nell Marlow",
+  "genre": "LitRPG",
+  "tags": [
+   "LitRPG",
+   "Progression"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+  "palette": "indigo and coral",
+  "visual_direction": "an adventurer before a luminous gate or dungeon entrance, with faint abstract game-interface glow (shapes only, no readable text)"
+ },
+ {
+  "id": "218",
+  "batch": 6,
+  "slug": "the-gateheld-imperium-book-2",
+  "file_name": "218-the-gateheld-imperium-book-2.png",
+  "title": "The Gateheld Imperium, Book 2",
+  "series": "The Gateheld Imperium",
+  "volume": 2,
+  "byline": "Leander Whitlock",
+  "genre": "LitRPG",
+  "tags": [
+   "LitRPG",
+   "Progression"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+  "palette": "indigo and coral",
+  "visual_direction": "an adventurer before a luminous gate or dungeon entrance, with faint abstract game-interface glow (shapes only, no readable text)"
+ },
+ {
+  "id": "219",
+  "batch": 6,
+  "slug": "the-gateheld-imperium-book-3",
+  "file_name": "219-the-gateheld-imperium-book-3.png",
+  "title": "The Gateheld Imperium, Book 3",
+  "series": "The Gateheld Imperium",
+  "volume": 3,
+  "byline": "Lyra Ashcroft",
+  "genre": "LitRPG",
+  "tags": [
+   "LitRPG",
+   "Progression"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+  "palette": "indigo and coral",
+  "visual_direction": "an adventurer before a luminous gate or dungeon entrance, with faint abstract game-interface glow (shapes only, no readable text)"
+ },
+ {
+  "id": "220",
+  "batch": 6,
+  "slug": "math-space",
+  "file_name": "220-math-space.png",
+  "title": "Math Space",
+  "series": "The Corin Vale Trilogy",
+  "volume": 1,
+  "byline": "Piers Thorne",
+  "genre": "Fantasy",
+  "tags": [
+   "Fantasy",
+   "Adventure"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+  "palette": "rose gold and deep plum",
+  "visual_direction": "a distinctive fantasy scene with a clear central image that hints at the story"
+ },
+ {
+  "id": "221",
+  "batch": 6,
+  "slug": "speed",
+  "file_name": "221-speed.png",
+  "title": "Speed",
+  "series": null,
+  "volume": null,
+  "byline": "Declan Shaw",
+  "genre": "Romance",
+  "tags": [
+   "Romance"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+  "palette": "ice blue and white",
+  "visual_direction": "warm cinematic light, two silhouettes or an evocative place, soft bokeh, emotional and inviting"
+ },
+ {
+  "id": "222",
+  "batch": 6,
+  "slug": "image",
+  "file_name": "222-image.png",
+  "title": "Image",
+  "series": "The Image Chronicles",
+  "volume": 1,
+  "byline": "Gideon Crane",
+  "genre": "Science Fiction",
+  "tags": [
+   "Science Fiction"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+  "palette": "crimson and charcoal",
+  "visual_direction": "a striking science-fiction scene: starfield, megastructure or vast habitat, cinematic scale"
+ },
+ {
+  "id": "223",
+  "batch": 6,
+  "slug": "image-book-2",
+  "file_name": "223-image-book-2.png",
+  "title": "Image, Book 2",
+  "series": "The Image Chronicles",
+  "volume": 2,
+  "byline": "Gideon Crane",
+  "genre": "Fantasy",
+  "tags": [
+   "Fantasy",
+   "Adventure"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+  "palette": "crimson and charcoal",
+  "visual_direction": "a distinctive fantasy scene with a clear central image that hints at the story"
+ },
+ {
+  "id": "224",
+  "batch": 6,
+  "slug": "image-book-3",
+  "file_name": "224-image-book-3.png",
+  "title": "Image, Book 3",
+  "series": "The Image Chronicles",
+  "volume": 3,
+  "byline": "Gideon Crane",
+  "genre": "Fantasy",
+  "tags": [
+   "Fantasy",
+   "Adventure"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+  "palette": "crimson and charcoal",
+  "visual_direction": "a distinctive fantasy scene with a clear central image that hints at the story"
+ },
+ {
+  "id": "225",
+  "batch": 6,
+  "slug": "untitled-web-novel-b35-book-4",
+  "file_name": "225-untitled-web-novel-b35-book-4.png",
+  "title": "Untitled Web Novel (B35, book 4)",
+  "series": null,
+  "volume": null,
+  "byline": "Barnaby Ward",
+  "genre": "Science Fiction",
+  "tags": [
+   "Science Fiction"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+  "palette": "mint and graphite",
+  "visual_direction": "a striking science-fiction scene: starfield, megastructure or vast habitat, cinematic scale"
+ },
+ {
+  "id": "226",
+  "batch": 6,
+  "slug": "untitled-web-novel-b35-book-5-chat-output",
+  "file_name": "226-untitled-web-novel-b35-book-5-chat-output.png",
+  "title": "Untitled Web Novel (B35, book 5, chat output)",
+  "series": null,
+  "volume": null,
+  "byline": "Tristan Grey",
+  "genre": "LitRPG",
+  "tags": [
+   "LitRPG",
+   "Progression"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "I am uploading the locked Plot Bible for Book 1 of my web novel. Your job in this thread is to act as my long-form fiction drafting engine for the entire book.",
+  "palette": "burnt orange and slate",
+  "visual_direction": "an adventurer before a luminous gate or dungeon entrance, with faint abstract game-interface glow (shapes only, no readable text)"
+ },
+ {
+  "id": "227",
+  "batch": 7,
+  "slug": "untitled-dungeon-crawl-b35-book-5",
+  "file_name": "227-untitled-dungeon-crawl-b35-book-5.png",
+  "title": "Untitled Dungeon Crawl (B35, book 5)",
+  "series": null,
+  "volume": null,
+  "byline": "Fiona Pryce",
+  "genre": "LitRPG",
+  "tags": [
+   "LitRPG",
+   "Progression"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+  "palette": "silver-white and royal purple",
+  "visual_direction": "an adventurer before a luminous gate or dungeon entrance, with faint abstract game-interface glow (shapes only, no readable text)"
+ },
+ {
+  "id": "228",
+  "batch": 7,
+  "slug": "untitled-dungeon-crawl-b36-book-2",
+  "file_name": "228-untitled-dungeon-crawl-b36-book-2.png",
+  "title": "Untitled Dungeon Crawl (B36, book 2)",
+  "series": null,
+  "volume": null,
+  "byline": "Xanthe Strand",
+  "genre": "LitRPG",
+  "tags": [
+   "LitRPG",
+   "Progression"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+  "palette": "peach dawn and teal",
+  "visual_direction": "an adventurer before a luminous gate or dungeon entrance, with faint abstract game-interface glow (shapes only, no readable text)"
+ },
+ {
+  "id": "229",
+  "batch": 7,
+  "slug": "nuclear-disarmament",
+  "file_name": "229-nuclear-disarmament.png",
+  "title": "Nuclear Disarmament",
+  "series": null,
+  "volume": null,
+  "byline": "Jocelyn Thorne",
+  "genre": "LitRPG",
+  "tags": [
+   "LitRPG",
+   "Progression"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+  "palette": "ochre and ink black",
+  "visual_direction": "an adventurer before a luminous gate or dungeon entrance, with faint abstract game-interface glow (shapes only, no readable text)"
+ },
+ {
+  "id": "230",
+  "batch": 7,
+  "slug": "untitled-web-novel-b36-book-3",
+  "file_name": "230-untitled-web-novel-b36-book-3.png",
+  "title": "Untitled Web Novel (B36, book 3)",
+  "series": null,
+  "volume": null,
+  "byline": "Ursula Crewe",
+  "genre": "LitRPG",
+  "tags": [
+   "LitRPG",
+   "Progression"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+  "palette": "violet dusk and copper",
+  "visual_direction": "an adventurer before a luminous gate or dungeon entrance, with faint abstract game-interface glow (shapes only, no readable text)"
+ },
+ {
+  "id": "231",
+  "batch": 7,
+  "slug": "untitled-web-novel-b36-book-4",
+  "file_name": "231-untitled-web-novel-b36-book-4.png",
+  "title": "Untitled Web Novel (B36, book 4)",
+  "series": null,
+  "volume": null,
+  "byline": "Kestrel Haldane",
+  "genre": "Fantasy",
+  "tags": [
+   "Fantasy",
+   "Adventure"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+  "palette": "olive and sunrise yellow",
+  "visual_direction": "a distinctive fantasy scene with a clear central image that hints at the story"
+ },
+ {
+  "id": "232",
+  "batch": 7,
+  "slug": "untitled-web-novel-b36-book-5",
+  "file_name": "232-untitled-web-novel-b36-book-5.png",
+  "title": "Untitled Web Novel (B36, book 5)",
+  "series": null,
+  "volume": null,
+  "byline": "Beatrix Alder",
+  "genre": "Fantasy",
+  "tags": [
+   "Fantasy",
+   "Adventure"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+  "palette": "midnight blue and silver",
+  "visual_direction": "a distinctive fantasy scene with a clear central image that hints at the story"
+ },
+ {
+  "id": "233",
+  "batch": 7,
+  "slug": "untitled-web-novel-b36-book-6",
+  "file_name": "233-untitled-web-novel-b36-book-6.png",
+  "title": "Untitled Web Novel (B36, book 6)",
+  "series": null,
+  "volume": null,
+  "byline": "Rafe Winslow",
+  "genre": "LitRPG",
+  "tags": [
+   "LitRPG",
+   "Progression"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+  "palette": "sandstone and turquoise",
+  "visual_direction": "an adventurer before a luminous gate or dungeon entrance, with faint abstract game-interface glow (shapes only, no readable text)"
+ },
+ {
+  "id": "234",
+  "batch": 7,
+  "slug": "untitled-b37-influencer",
+  "file_name": "234-untitled-b37-influencer.png",
+  "title": "Untitled (B37, influencer)",
+  "series": null,
+  "volume": null,
+  "byline": "Theo Ivers",
+  "genre": "Fantasy",
+  "tags": [
+   "Fantasy",
+   "Adventure"
+  ],
+  "mature_18plus": true,
+  "non_fiction": false,
+  "blurb": "Las Vegas at night was a room with no ceiling, paneled in black glass and stitched with neon. Light ran up hotel spines and spilled down onto the Strip in slow, expensive waves, as if the city were laundering its own emptiness through color.",
+  "palette": "deep teal and amber gold",
+  "visual_direction": "a distinctive fantasy scene with a clear central image that hints at the story"
+ },
+ {
+  "id": "235",
+  "batch": 7,
+  "slug": "the-mistress-dispeller",
+  "file_name": "235-the-mistress-dispeller.png",
+  "title": "The Mistress Dispeller",
+  "series": null,
+  "volume": null,
+  "byline": "Sylvie Selwyn",
+  "genre": "Fantasy",
+  "tags": [
+   "Fantasy",
+   "Adventure"
+  ],
+  "mature_18plus": true,
+  "non_fiction": false,
+  "blurb": "The hotel rose from Wenzhou’s night like a monolith cut from black glass, reflecting the city back at itself—neon, rain, headlights, the pale smear of the Oujiang beyond the ring road. Even the sky looked lacquered.",
+  "palette": "sapphire and gold leaf",
+  "visual_direction": "a distinctive fantasy scene with a clear central image that hints at the story"
+ },
+ {
+  "id": "236",
+  "batch": 7,
+  "slug": "untitled-b39",
+  "file_name": "236-untitled-b39.png",
+  "title": "Untitled (B39)",
+  "series": null,
+  "volume": null,
+  "byline": "Bronwen Cole",
+  "genre": "Fantasy",
+  "tags": [
+   "Fantasy",
+   "Adventure"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+  "palette": "storm grey and lightning gold",
+  "visual_direction": "a distinctive fantasy scene with a clear central image that hints at the story"
+ },
+ {
+  "id": "237",
+  "batch": 8,
+  "slug": "untitled-b40-vaelor-alchemist",
+  "file_name": "237-untitled-b40-vaelor-alchemist.png",
+  "title": "Untitled (B40, Vaelor alchemist)",
+  "series": null,
+  "volume": null,
+  "byline": "Rhea Radley",
+  "genre": "LitRPG",
+  "tags": [
+   "LitRPG",
+   "Progression"
+  ],
+  "mature_18plus": true,
+  "non_fiction": false,
+  "blurb": "CHAPTER ALIGNMENT REPORT - **Chapter number:** 1 - **POV:** Elarion (close third) - **Time and location:** Morning to evening, Vaelor (workshop → city routes/guild interface → near College perimeter → streets/market → workshop → Elarion’s room) - **Chapter purpose:** Establish trapped brilliance, ap",
+  "palette": "ruby and midnight",
+  "visual_direction": "an adventurer before a luminous gate or dungeon entrance, with faint abstract game-interface glow (shapes only, no readable text)"
+ },
+ {
+  "id": "238",
+  "batch": 9,
+  "slug": "the-cordon",
+  "file_name": "238-the-cordon.png",
+  "title": "The Cordon",
+  "series": "The Accord Universe",
+  "volume": 1,
+  "byline": "Robert Stevens",
+  "genre": "Fantasy",
+  "tags": [
+   "Fantasy",
+   "Adventure"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+  "palette": "rust and pine",
+  "visual_direction": "a distinctive fantasy scene with a clear central image that hints at the story"
+ },
+ {
+  "id": "239",
+  "batch": 9,
+  "slug": "exceptional-conditions",
+  "file_name": "239-exceptional-conditions.png",
+  "title": "Exceptional Conditions",
+  "series": "The Accord Universe",
+  "volume": 2,
+  "byline": "Robert Stevens",
+  "genre": "LitRPG",
+  "tags": [
+   "LitRPG",
+   "Progression"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "At 09:11 local, the Registry’s automated cross-reference system did what all young bureaucratic systems do when they meet an inconsistency: it became certain. The certainty was not dramatic.",
+  "palette": "rust and pine",
+  "visual_direction": "an adventurer before a luminous gate or dungeon entrance, with faint abstract game-interface glow (shapes only, no readable text)"
+ },
+ {
+  "id": "240",
+  "batch": 9,
+  "slug": "the-long-reach",
+  "file_name": "240-the-long-reach.png",
+  "title": "The Long Reach",
+  "series": "The Accord Universe",
+  "volume": 3,
+  "byline": "Robert Stevens",
+  "genre": "LitRPG",
+  "tags": [
+   "LitRPG",
+   "Progression"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+  "palette": "rust and pine",
+  "visual_direction": "an adventurer before a luminous gate or dungeon entrance, with faint abstract game-interface glow (shapes only, no readable text)"
+ },
+ {
+  "id": "241",
+  "batch": 9,
+  "slug": "the-signal-sent",
+  "file_name": "241-the-signal-sent.png",
+  "title": "The Signal Sent",
+  "series": "The Accord Universe",
+  "volume": 4,
+  "byline": "Robert Stevens",
+  "genre": "LitRPG",
+  "tags": [
+   "LitRPG",
+   "Progression"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "Log begins in transit because transit is when a ship has enough quiet to become reflective without it looking like dereliction. We are between assignments.",
+  "palette": "rust and pine",
+  "visual_direction": "an adventurer before a luminous gate or dungeon entrance, with faint abstract game-interface glow (shapes only, no readable text)"
+ },
+ {
+  "id": "242",
+  "batch": 9,
+  "slug": "the-winners-burden",
+  "file_name": "242-the-winners-burden.png",
+  "title": "The Winner's Burden",
+  "series": "The Accord Universe",
+  "volume": 5,
+  "byline": "Robert Stevens",
+  "genre": "LitRPG",
+  "tags": [
+   "LitRPG",
+   "Progression"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "The corridor outside Exceptional Conditions Briefing Three smelled like nothing at all, which was always the point. Davan had been in spaces like this often enough that his feet knew the pacing before his eyes finished confirming it: the soft, sound-deadening floor; the wall panels with no seams you",
+  "palette": "rust and pine",
+  "visual_direction": "an adventurer before a luminous gate or dungeon entrance, with faint abstract game-interface glow (shapes only, no readable text)"
+ },
+ {
+  "id": "243",
+  "batch": 9,
+  "slug": "genesis-reach",
+  "file_name": "243-genesis-reach.png",
+  "title": "Genesis Reach",
+  "series": "The Accord Universe",
+  "volume": 6,
+  "byline": "Robert Stevens",
+  "genre": "Fantasy",
+  "tags": [
+   "Fantasy",
+   "Adventure"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "Rest Mass Energy Vel Than built the clock because she wanted to feel friction. Not the metaphorical sort—she was surrounded by that, politely packaged into schedules and budgets and the soft social cautions of a civilisation that had been comfortable long enough to become careful—but the literal kin",
+  "palette": "rust and pine",
+  "visual_direction": "a distinctive fantasy scene with a clear central image that hints at the story"
+ },
+ {
+  "id": "244",
+  "batch": 9,
+  "slug": "the-reinstatement-war",
+  "file_name": "244-the-reinstatement-war.png",
+  "title": "The Reinstatement War",
+  "series": "The Accord Universe",
+  "volume": 7,
+  "byline": "Robert Stevens",
+  "genre": "Fantasy",
+  "tags": [
+   "Fantasy",
+   "Adventure"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "The public feed did not _announce_ the ultimatum so much as lay it down, verified, tagged, and cross-signed until it could not be called rumor by anyone who mattered. Sev watched it arrive on Olan’s nearest wall—one of the ship’s deliberately ordinary displays, the sort that made a city-ship’s inter",
+  "palette": "rust and pine",
+  "visual_direction": "a distinctive fantasy scene with a clear central image that hints at the story"
+ },
+ {
+  "id": "245",
+  "batch": 9,
+  "slug": "every-light-still-burning",
+  "file_name": "245-every-light-still-burning.png",
+  "title": "Every Light Still Burning",
+  "series": "The Accord Universe",
+  "volume": 8,
+  "byline": "Robert Stevens",
+  "genre": "LitRPG",
+  "tags": [
+   "LitRPG",
+   "Progression"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "At 09:00:00.000 shiptime, we disengaged cloak. The transition registered first as a change in our own noise: systems that had been running with their output folded inward allowed their edges to show.",
+  "palette": "rust and pine",
+  "visual_direction": "an adventurer before a luminous gate or dungeon entrance, with faint abstract game-interface glow (shapes only, no readable text)"
+ },
+ {
+  "id": "246",
+  "batch": 9,
+  "slug": "the-convergence-proof",
+  "file_name": "246-the-convergence-proof.png",
+  "title": "The Convergence Proof",
+  "series": "The Accord Universe",
+  "volume": 9,
+  "byline": "Robert Stevens",
+  "genre": "LitRPG",
+  "tags": [
+   "LitRPG",
+   "Progression"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "Kael had read the message twice. The first time because it was there, in his inbox, with a header that did not belong to any Teran institution and could not be mistaken for anything else.",
+  "palette": "rust and pine",
+  "visual_direction": "an adventurer before a luminous gate or dungeon entrance, with faint abstract game-interface glow (shapes only, no readable text)"
+ },
+ {
+  "id": "247",
+  "batch": 9,
+  "slug": "unconditional",
+  "file_name": "247-unconditional.png",
+  "title": "Unconditional",
+  "series": "The Accord Universe",
+  "volume": 10,
+  "byline": "Robert Stevens",
+  "genre": "LitRPG",
+  "tags": [
+   "LitRPG",
+   "Progression"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "Mission Log: Day Eight of Protective Deployment — Aethon Operational status: all nominal. Shield lattice integrity: 100%.",
+  "palette": "rust and pine",
+  "visual_direction": "an adventurer before a luminous gate or dungeon entrance, with faint abstract game-interface glow (shapes only, no readable text)"
+ },
+ {
+  "id": "248",
+  "batch": 9,
+  "slug": "everything-defensible",
+  "file_name": "248-everything-defensible.png",
+  "title": "Everything Defensible",
+  "series": "The Accord Universe",
+  "volume": 11,
+  "byline": "Robert Stevens",
+  "genre": "Science Fiction",
+  "tags": [
+   "Science Fiction"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "Operational Log — Day 4,847 of Current Operational Period We are mid-approach to Veth-3. We have been monitoring Veth-3 for fifteen local years, which is long enough for a civilisation to change its mind about itself several times and short enough that it will deny having done so.",
+  "palette": "rust and pine",
+  "visual_direction": "a striking science-fiction scene: starfield, megastructure or vast habitat, cinematic scale"
+ },
+ {
+  "id": "249",
+  "batch": 9,
+  "slug": "one-way",
+  "file_name": "249-one-way.png",
+  "title": "One Way",
+  "series": "The Accord Universe",
+  "volume": 12,
+  "byline": "Robert Stevens",
+  "genre": "LitRPG",
+  "tags": [
+   "LitRPG",
+   "Progression"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "Dara. We read the communication.",
+  "palette": "rust and pine",
+  "visual_direction": "an adventurer before a luminous gate or dungeon entrance, with faint abstract game-interface glow (shapes only, no readable text)"
+ },
+ {
+  "id": "250",
+  "batch": 9,
+  "slug": "everything-she-wants",
+  "file_name": "250-everything-she-wants.png",
+  "title": "Everything She Wants",
+  "series": "The Accord Universe",
+  "volume": 13,
+  "byline": "Robert Stevens",
+  "genre": "LitRPG",
+  "tags": [
+   "LitRPG",
+   "Progression"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "Sensible was enjoying the concert. This was not a statement he often found worth noticing.",
+  "palette": "rust and pine",
+  "visual_direction": "an adventurer before a luminous gate or dungeon entrance, with faint abstract game-interface glow (shapes only, no readable text)"
+ },
+ {
+  "id": "251",
+  "batch": 9,
+  "slug": "the-time-horizon",
+  "file_name": "251-the-time-horizon.png",
+  "title": "The Time Horizon",
+  "series": "The Accord Universe",
+  "volume": 14,
+  "byline": "Robert Stevens",
+  "genre": "Fantasy",
+  "tags": [
+   "Fantasy",
+   "Adventure"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "The last note was still in her bones when the stage dissolved. Not vanished—nothing in the Continuance vanished unless you wanted it to.",
+  "palette": "rust and pine",
+  "visual_direction": "a distinctive fantasy scene with a clear central image that hints at the story"
+ },
+ {
+  "id": "252",
+  "batch": 9,
+  "slug": "the-threshold-ascending",
+  "file_name": "252-the-threshold-ascending.png",
+  "title": "The Threshold Ascending",
+  "series": "The Accord Universe",
+  "volume": 15,
+  "byline": "Robert Stevens",
+  "genre": "LitRPG",
+  "tags": [
+   "LitRPG",
+   "Progression"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "The Threshold woke slowly, the way a place woke when it had decided to keep itself alive. Light climbed through the artificial canopy of the wilderness section in a colour that was not exactly morning, because the station did not have a sky to convince.",
+  "palette": "rust and pine",
+  "visual_direction": "an adventurer before a luminous gate or dungeon entrance, with faint abstract game-interface glow (shapes only, no readable text)"
+ },
+ {
+  "id": "253",
+  "batch": 9,
+  "slug": "the-measure-of-ordinary",
+  "file_name": "253-the-measure-of-ordinary.png",
+  "title": "The Measure of Ordinary",
+  "series": "The Accord Universe",
+  "volume": 16,
+  "byline": "Robert Stevens",
+  "genre": "LitRPG",
+  "tags": [
+   "LitRPG",
+   "Progression"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "The Threshold had never looked like a place meant for a person. Even when it had been nothing but a set of coordinates and an argument in the shape of a doorway, it had carried the same quality: purpose without comfort, function without ritual.",
+  "palette": "rust and pine",
+  "visual_direction": "an adventurer before a luminous gate or dungeon entrance, with faint abstract game-interface glow (shapes only, no readable text)"
+ },
+ {
+  "id": "254",
+  "batch": 9,
+  "slug": "the-long-watch",
+  "file_name": "254-the-long-watch.png",
+  "title": "The Long Watch",
+  "series": "The Accord Universe",
+  "volume": 17,
+  "byline": "Robert Stevens",
+  "genre": "Fantasy",
+  "tags": [
+   "Fantasy",
+   "Adventure"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "The first thing she noticed, on the morning it occurred to her, was that she was not bracing herself. Light lay in the park in the way it did in Iridis in late spring—angled, patient, without the sharpness of planets with thinner air.",
+  "palette": "rust and pine",
+  "visual_direction": "a distinctive fantasy scene with a clear central image that hints at the story"
+ },
+ {
+  "id": "255",
+  "batch": 10,
+  "slug": "high-functioning",
+  "file_name": "255-high-functioning.png",
+  "title": "High Functioning",
+  "series": null,
+  "volume": null,
+  "byline": "Elliot Marchetti",
+  "genre": "LitRPG",
+  "tags": [
+   "LitRPG",
+   "Progression"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "[verified epigraph to add] The first thing you learn, if you pay attention to wars rather than their posters, is that armies are not powered by ideals. Ideals are useful, of course.",
+  "palette": "sea-glass green and navy",
+  "visual_direction": "an adventurer before a luminous gate or dungeon entrance, with faint abstract game-interface glow (shapes only, no readable text)"
+ },
+ {
+  "id": "256",
+  "batch": 10,
+  "slug": "her-most-difficult-acquisition",
+  "file_name": "256-her-most-difficult-acquisition.png",
+  "title": "Her Most Difficult Acquisition",
+  "series": null,
+  "volume": null,
+  "byline": "Kestrel Brook",
+  "genre": "LitRPG",
+  "tags": [
+   "LitRPG",
+   "Progression"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "The boardroom had been designed to make women feel merciful. Glass walls, softened angles, brass inlay that caught the morning sun and made every hard edge glow like a promise.",
+  "palette": "moss and bone white",
+  "visual_direction": "an adventurer before a luminous gate or dungeon entrance, with faint abstract game-interface glow (shapes only, no readable text)"
+ },
+ {
+  "id": "257",
+  "batch": 10,
+  "slug": "stillhold",
+  "file_name": "257-stillhold.png",
+  "title": "Stillhold",
+  "series": "Stillhold",
+  "volume": 1,
+  "byline": "Raina Abbott",
+  "genre": "LitRPG",
+  "tags": [
+   "LitRPG",
+   "Progression"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "My left shoulder was wedged against a steel control box that had been installed sometime around the invention of regret. The loading bay smelled like wet cardboard, diesel, and whatever sweet chemical cold-storage places used to convince themselves they weren’t just keeping old air on ice.",
+  "palette": "ember red and smoke",
+  "visual_direction": "an adventurer before a luminous gate or dungeon entrance, with faint abstract game-interface glow (shapes only, no readable text)"
+ },
+ {
+  "id": "258",
+  "batch": 10,
+  "slug": "underworld-husband",
+  "file_name": "258-underworld-husband.png",
+  "title": "Underworld Husband",
+  "series": null,
+  "volume": null,
+  "byline": "Fenella Lyle",
+  "genre": "LitRPG",
+  "tags": [
+   "LitRPG",
+   "Progression"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+  "palette": "bronze and night sky",
+  "visual_direction": "an adventurer before a luminous gate or dungeon entrance, with faint abstract game-interface glow (shapes only, no readable text)"
+ },
+ {
+  "id": "259",
+  "batch": 10,
+  "slug": "one-man-one-hundred-lies",
+  "file_name": "259-one-man-one-hundred-lies.png",
+  "title": "One Man, One Hundred Lies",
+  "series": null,
+  "volume": null,
+  "byline": "Nigel Stone",
+  "genre": "Fantasy",
+  "tags": [
+   "Fantasy",
+   "Adventure"
+  ],
+  "mature_18plus": true,
+  "non_fiction": false,
+  "blurb": "Cassian Mercer wore borrowed money the way old families wore blood: like it had always belonged to him. The auction house sat behind a facade of limestone and discretion, the kind of building that pretended it had nothing to prove.",
+  "palette": "lavender and charcoal",
+  "visual_direction": "a distinctive fantasy scene with a clear central image that hints at the story"
+ },
+ {
+  "id": "260",
+  "batch": 10,
+  "slug": "the-least-protected-man-in-the-city",
+  "file_name": "260-the-least-protected-man-in-the-city.png",
+  "title": "The Least Protected Man in the City",
+  "series": null,
+  "volume": null,
+  "byline": "Cassius Castell",
+  "genre": "LitRPG",
+  "tags": [
+   "LitRPG",
+   "Progression"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "Evren Calmere woke to the soft chime of a schedule that had been weaponized into music. It began as a harp note—gentle, tasteful, impossible to argue with—and then unfolded into a full, optimistic arpeggio, as if the day itself had hired an orchestra to insist he was grateful.",
+  "palette": "forest green and brass",
+  "visual_direction": "an adventurer before a luminous gate or dungeon entrance, with faint abstract game-interface glow (shapes only, no readable text)"
+ },
+ {
+  "id": "261",
+  "batch": 10,
+  "slug": "speed-system-in-a-city-of-women",
+  "file_name": "261-speed-system-in-a-city-of-women.png",
+  "title": "Speed System in a City of Women",
+  "series": null,
+  "volume": null,
+  "byline": "Edmund Yardley",
+  "genre": "LitRPG",
+  "tags": [
+   "LitRPG",
+   "Progression"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "Jace Arlen’s phone decided it hated him personally. It sat in its handlebar mount like a smug little oracle, chirping recalculations with the cheerful confidence of an app that had never tried to squeeze a bicycle between a rideshare drifting left and a bus that viewed lanes as gentle suggestions.",
+  "palette": "pearl and steel blue",
+  "visual_direction": "an adventurer before a luminous gate or dungeon entrance, with faint abstract game-interface glow (shapes only, no readable text)"
+ },
+ {
+  "id": "262",
+  "batch": 10,
+  "slug": "the-most-borrowed-man-in-the-city-book-1",
+  "file_name": "262-the-most-borrowed-man-in-the-city-book-1.png",
+  "title": "The Most Borrowed Man in the City, Book 1",
+  "series": "The Most Borrowed Man in the City",
+  "volume": 1,
+  "byline": "A. E. Voss",
+  "genre": "Fantasy",
+  "tags": [
+   "Fantasy",
+   "Adventure"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "Tavin woke to the sound of silk whispering. Not the ordinary whisper of his own sheets sliding against his legs when he turned over—this was the brisk, purposeful shush of women moving with practiced coordination, the way attendants moved when a room belonged to a schedule instead of a sleeper.",
+  "palette": "terracotta and deep blue",
+  "visual_direction": "a distinctive fantasy scene with a clear central image that hints at the story"
+ },
+ {
+  "id": "263",
+  "batch": 10,
+  "slug": "the-most-borrowed-man-in-the-city-book-2",
+  "file_name": "263-the-most-borrowed-man-in-the-city-book-2.png",
+  "title": "The Most Borrowed Man in the City, Book 2",
+  "series": "The Most Borrowed Man in the City",
+  "volume": 2,
+  "byline": "A. E. Voss",
+  "genre": "Fantasy",
+  "tags": [
+   "Fantasy",
+   "Adventure"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+  "palette": "terracotta and deep blue",
+  "visual_direction": "a distinctive fantasy scene with a clear central image that hints at the story"
+ },
+ {
+  "id": "264",
+  "batch": 10,
+  "slug": "beauty-is-cheap-here",
+  "file_name": "264-beauty-is-cheap-here.png",
+  "title": "Beauty Is Cheap Here",
+  "series": null,
+  "volume": null,
+  "byline": "Ottilie Reyes",
+  "genre": "Romance",
+  "tags": [
+   "Romance"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "Morning arrived in the hotel suite as if it had been paid to behave. It slipped through sheer white curtains in a pale, flattering wash, touched the rumpled white bedding, glanced off the chrome feet of the chaise, and softened itself over the polished marble floor.",
+  "palette": "magenta and deep navy",
+  "visual_direction": "warm cinematic light, two silhouettes or an evocative place, soft bokeh, emotional and inviting"
+ },
+ {
+  "id": "265",
+  "batch": 11,
+  "slug": "the-only-man-at-the-university",
+  "file_name": "265-the-only-man-at-the-university.png",
+  "title": "The Only Man at the University",
+  "series": null,
+  "volume": null,
+  "byline": "A. E. Voss",
+  "genre": "Fantasy",
+  "tags": [
+   "Fantasy",
+   "Adventure"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+  "palette": "jade and cream",
+  "visual_direction": "a distinctive fantasy scene with a clear central image that hints at the story"
+ },
+ {
+  "id": "266",
+  "batch": 11,
+  "slug": "the-oasis-no-woman-could-find",
+  "file_name": "266-the-oasis-no-woman-could-find.png",
+  "title": "The Oasis No Woman Could Find",
+  "series": null,
+  "volume": null,
+  "byline": "Barnaby Teague",
+  "genre": "LitRPG",
+  "tags": [
+   "LitRPG",
+   "Progression"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "On the morning House Avarn declared him a man, Cael woke in a room that had been designed never to let him be alone by accident. Silk curtains breathed against the high windows, pale as cream where the filtered morning light pressed through them.",
+  "palette": "obsidian black and electric cyan",
+  "visual_direction": "an adventurer before a luminous gate or dungeon entrance, with faint abstract game-interface glow (shapes only, no readable text)"
+ },
+ {
+  "id": "267",
+  "batch": 11,
+  "slug": "dungeon-dating",
+  "file_name": "267-dungeon-dating.png",
+  "title": "Dungeon & Dating",
+  "series": "Dungeon & Dating",
+  "volume": 1,
+  "byline": "Briar Tarrant",
+  "genre": "LitRPG",
+  "tags": [
+   "LitRPG",
+   "Progression"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "Marcus Hale’s first problem was that reality failed to load cleanly. Not in the dramatic sense.",
+  "palette": "emerald green and warm ivory",
+  "visual_direction": "an adventurer before a luminous gate or dungeon entrance, with faint abstract game-interface glow (shapes only, no readable text)"
+ },
+ {
+  "id": "268",
+  "batch": 11,
+  "slug": "untitled-b50-book-20",
+  "file_name": "268-untitled-b50-book-20.png",
+  "title": "Untitled (B50, book 20)",
+  "series": null,
+  "volume": null,
+  "byline": "Alistair Harrow",
+  "genre": "Fantasy",
+  "tags": [
+   "Fantasy",
+   "Adventure"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "The Male Placement Office had been built by someone who understood that a trap should never look like one. Its facade rose in pale glass curves shaped like lily petals, all soft white light and brushed silver lines, with warm amber shining through the high windows as though inside waited music, expe",
+  "palette": "indigo and coral",
+  "visual_direction": "a distinctive fantasy scene with a clear central image that hints at the story"
+ },
+ {
+  "id": "269",
+  "batch": 11,
+  "slug": "the-men-in-the-golden-towers",
+  "file_name": "269-the-men-in-the-golden-towers.png",
+  "title": "The Men in the Golden Towers",
+  "series": null,
+  "volume": null,
+  "byline": "Dashiell Marren",
+  "genre": "Fantasy",
+  "tags": [
+   "Fantasy",
+   "Adventure"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "The villa woke before dawn, long before the sun reached the rim of the desert. It did not wake all at once.",
+  "palette": "rose gold and deep plum",
+  "visual_direction": "a distinctive fantasy scene with a clear central image that hints at the story"
+ },
+ {
+  "id": "270",
+  "batch": 11,
+  "slug": "untitled-b50-book-22",
+  "file_name": "270-untitled-b50-book-22.png",
+  "title": "Untitled (B50, book 22)",
+  "series": null,
+  "volume": null,
+  "byline": "Fiona Alderidge",
+  "genre": "LitRPG",
+  "tags": [
+   "LitRPG",
+   "Progression"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "Morning light lay across a room that was almost his. It touched the same crooked chair by the wall, the same jacket slung over the back, the same boots dropped carelessly near the bed.",
+  "palette": "ice blue and white",
+  "visual_direction": "an adventurer before a luminous gate or dungeon entrance, with faint abstract game-interface glow (shapes only, no readable text)"
+ },
+ {
+  "id": "271",
+  "batch": 11,
+  "slug": "reversed-virtue",
+  "file_name": "271-reversed-virtue.png",
+  "title": "Reversed Virtue",
+  "series": null,
+  "volume": null,
+  "byline": "Bronwen Blake",
+  "genre": "Fiction",
+  "tags": [
+   "Fiction"
+  ],
+  "mature_18plus": true,
+  "non_fiction": false,
+  "blurb": "Leo Hart woke up expecting an ordinary university morning. The first thing he saw was his ceiling, which was the same cracked white rectangle it had always been.",
+  "palette": "crimson and charcoal",
+  "visual_direction": "a distinctive image that clearly signals the genre and the central idea of the story"
+ },
+ {
+  "id": "272",
+  "batch": 11,
+  "slug": "the-scarcity-principle",
+  "file_name": "272-the-scarcity-principle.png",
+  "title": "The Scarcity Principle",
+  "series": null,
+  "volume": null,
+  "byline": "Arlo Brandt",
+  "genre": "Fantasy",
+  "tags": [
+   "Fantasy",
+   "Adventure"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "Julian woke beneath linen that felt expensive enough to have opinions. He lay still for a moment, not because he was stunned, but because stillness made inventory easier.",
+  "palette": "mint and graphite",
+  "visual_direction": "a distinctive fantasy scene with a clear central image that hints at the story"
+ },
+ {
+  "id": "273",
+  "batch": 11,
+  "slug": "the-unclaimed-vow",
+  "file_name": "273-the-unclaimed-vow.png",
+  "title": "The Unclaimed Vow",
+  "series": null,
+  "volume": null,
+  "byline": "Gavin Frost",
+  "genre": "Fantasy",
+  "tags": [
+   "Fantasy",
+   "Adventure"
+  ],
+  "mature_18plus": true,
+  "non_fiction": false,
+  "blurb": "## The Apartment That Was Too Expensive Daniel woke in sheets that felt too expensive to trust. For a few disoriented seconds he lay still beneath a cloud of pale fabric, staring up at a ceiling so clean and softly lit it looked less built than persuaded into existence.",
+  "palette": "burnt orange and slate",
+  "visual_direction": "a distinctive fantasy scene with a clear central image that hints at the story"
+ },
+ {
+  "id": "274",
+  "batch": 11,
+  "slug": "three-men-adrift-in-venusville",
+  "file_name": "274-three-men-adrift-in-venusville.png",
+  "title": "Three Men Adrift in Venusville",
+  "series": null,
+  "volume": null,
+  "byline": "Sylvie Marren",
+  "genre": "Fantasy",
+  "tags": [
+   "Fantasy",
+   "Adventure"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "**Chapter One. In which three men wake where they ought not.—Harry denies responsibility.—George finds the sofa adequate.—The city is discovered to contain too many helpful women.—A plan is made, which is the first mistake.** There are three kinds of waking to which a man may reasonably object.",
+  "palette": "silver-white and royal purple",
+  "visual_direction": "a distinctive fantasy scene with a clear central image that hints at the story"
+ },
+ {
+  "id": "275",
+  "batch": 12,
+  "slug": "three-men-in-a-dungeon-to-say-nothing-of-the-bakery",
+  "file_name": "275-three-men-in-a-dungeon-to-say-nothing-of-the-bakery.png",
+  "title": "Three Men in a Dungeon, to Say Nothing of the Bakery",
+  "series": null,
+  "volume": null,
+  "byline": "Piers Lovell",
+  "genre": "LitRPG",
+  "tags": [
+   "LitRPG",
+   "Progression"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "There are three classes of boating excursion. The first is undertaken by people who understand boats, currents, weather, knots, and the difference between confidence and seamanship.",
+  "palette": "peach dawn and teal",
+  "visual_direction": "an adventurer before a luminous gate or dungeon entrance, with faint abstract game-interface glow (shapes only, no readable text)"
+ },
+ {
+  "id": "276",
+  "batch": 12,
+  "slug": "jack-and-the-difficult-woman-who-came-in-a-box",
+  "file_name": "276-jack-and-the-difficult-woman-who-came-in-a-box.png",
+  "title": "Jack and the Difficult Woman Who Came in a Box",
+  "series": null,
+  "volume": null,
+  "byline": "Lyra Selwyn",
+  "genre": "Romance",
+  "tags": [
+   "Romance"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "## The Profile A man’s dating profile is a small public building in which he must pretend to live. There is the frontage, by which I mean the photographs arranged to imply both daylight access and a tolerable relationship with one’s own face.",
+  "palette": "ochre and ink black",
+  "visual_direction": "warm cinematic light, two silhouettes or an evocative place, soft bokeh, emotional and inviting"
+ },
+ {
+  "id": "277",
+  "batch": 12,
+  "slug": "unreal-women",
+  "file_name": "277-unreal-women.png",
+  "title": "Unreal Women",
+  "series": null,
+  "volume": null,
+  "byline": "Harriet Marchetti",
+  "genre": "Fantasy",
+  "tags": [
+   "Fantasy",
+   "Adventure"
+  ],
+  "mature_18plus": true,
+  "non_fiction": false,
+  "blurb": "“Algorithm-driven, image-based platforms expose girls to unrealistic body standards and gender stereotypes that can harm self-esteem, mental health, learning, and career aspirations.” — UNESCO, 2024 The woman on my screen has a neck that doesn’t know what it is. At first glance it’s fine—fine in the",
+  "palette": "violet dusk and copper",
+  "visual_direction": "a distinctive fantasy scene with a clear central image that hints at the story"
+ },
+ {
+  "id": "278",
+  "batch": 12,
+  "slug": "by-design",
+  "file_name": "278-by-design.png",
+  "title": "By Design",
+  "series": null,
+  "volume": null,
+  "byline": "Saoirse Marlowe",
+  "genre": "Fantasy",
+  "tags": [
+   "Fantasy",
+   "Adventure"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "### Transit The car had been moving long enough for the motion to feel like a room. Vera sat with her shoulder against the cool seam of the door, the glass beside her faintly tinted and very clean, the kind of clean that did not happen by accident.",
+  "palette": "olive and sunrise yellow",
+  "visual_direction": "a distinctive fantasy scene with a clear central image that hints at the story"
+ },
+ {
+  "id": "279",
+  "batch": 12,
+  "slug": "the-labyrinth",
+  "file_name": "279-the-labyrinth.png",
+  "title": "The Labyrinth",
+  "series": null,
+  "volume": null,
+  "byline": "Magnus Rivers",
+  "genre": "LitRPG",
+  "tags": [
+   "LitRPG",
+   "Progression"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "INTAKE 0415-7712 The number sat alone on the page, printed in a font that did not carry identity. Not handwriting.",
+  "palette": "midnight blue and silver",
+  "visual_direction": "an adventurer before a luminous gate or dungeon entrance, with faint abstract game-interface glow (shapes only, no readable text)"
+ },
+ {
+  "id": "280",
+  "batch": 12,
+  "slug": "working-title",
+  "file_name": "280-working-title.png",
+  "title": "Working Title",
+  "series": null,
+  "volume": null,
+  "byline": "Kendra Holt",
+  "genre": "LitRPG",
+  "tags": [
+   "LitRPG",
+   "Progression"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "The van’s tires bit into wet gravel and kept biting, the sound a steady grind under the hiss of the wipers. Trees pressed close on both sides of the private road—old, tall, and bare enough to show their bones against a low sky—so the van felt tunneled forward, pushed deeper with every curve.",
+  "palette": "sandstone and turquoise",
+  "visual_direction": "an adventurer before a luminous gate or dungeon entrance, with faint abstract game-interface glow (shapes only, no readable text)"
+ },
+ {
+  "id": "281",
+  "batch": 12,
+  "slug": "runes-women-and-bad-decisions",
+  "file_name": "281-runes-women-and-bad-decisions.png",
+  "title": "Runes, Women, and Bad Decisions",
+  "series": "Runes, Women, and Bad Decisions",
+  "volume": 1,
+  "byline": "Isidore Pemberton",
+  "genre": "Fantasy",
+  "tags": [
+   "Fantasy",
+   "Adventure"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+  "palette": "deep teal and amber gold",
+  "visual_direction": "a distinctive fantasy scene with a clear central image that hints at the story"
+ },
+ {
+  "id": "282",
+  "batch": 12,
+  "slug": "runes-women-and-bad-decisions-book-2",
+  "file_name": "282-runes-women-and-bad-decisions-book-2.png",
+  "title": "Runes, Women, and Bad Decisions, Book 2",
+  "series": "Runes, Women, and Bad Decisions",
+  "volume": 2,
+  "byline": "Isidore Pemberton",
+  "genre": "Fantasy",
+  "tags": [
+   "Fantasy",
+   "Adventure"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+  "palette": "deep teal and amber gold",
+  "visual_direction": "a distinctive fantasy scene with a clear central image that hints at the story"
+ },
+ {
+  "id": "283",
+  "batch": 12,
+  "slug": "runes-women-and-bad-decisions-book-3",
+  "file_name": "283-runes-women-and-bad-decisions-book-3.png",
+  "title": "Runes, Women, and Bad Decisions, Book 3",
+  "series": "Runes, Women, and Bad Decisions",
+  "volume": 3,
+  "byline": "Isidore Pemberton",
+  "genre": "Fantasy",
+  "tags": [
+   "Fantasy",
+   "Adventure"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+  "palette": "deep teal and amber gold",
+  "visual_direction": "a distinctive fantasy scene with a clear central image that hints at the story"
+ },
+ {
+  "id": "284",
+  "batch": 12,
+  "slug": "one-man-in-ten",
+  "file_name": "284-one-man-in-ten.png",
+  "title": "One Man in Ten",
+  "series": null,
+  "volume": null,
+  "byline": "Daphne Merrick",
+  "genre": "LitRPG",
+  "tags": [
+   "LitRPG",
+   "Progression"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+  "palette": "sapphire and gold leaf",
+  "visual_direction": "an adventurer before a luminous gate or dungeon entrance, with faint abstract game-interface glow (shapes only, no readable text)"
+ },
+ {
+  "id": "285",
+  "batch": 13,
+  "slug": "the-comedy-of-errant-envoys",
+  "file_name": "285-the-comedy-of-errant-envoys.png",
+  "title": "The Comedy of Errant Envoys",
+  "series": null,
+  "volume": null,
+  "byline": "A. E. Voss",
+  "genre": "Comedy",
+  "tags": [
+   "Comedy"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+  "palette": "storm grey and lightning gold",
+  "visual_direction": "bright, playful and witty: an exaggerated visual gag that hints at the premise, bold saturated colour"
+ },
+ {
+  "id": "286",
+  "batch": 13,
+  "slug": "have-i-got-folly-for-thee",
+  "file_name": "286-have-i-got-folly-for-thee.png",
+  "title": "Have I Got Folly for Thee",
+  "series": null,
+  "volume": null,
+  "byline": "Viggo Ellery",
+  "genre": "Fantasy",
+  "tags": [
+   "Fantasy",
+   "Adventure"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "When the red light came on it did not glow so much as declare itself, a small, hard ruby above Camera One that made the whole room sit up straighter and pretend to be a single organism. Kev the floor manager stood where the audience could see him and nobody important would acknowledge him.",
+  "palette": "ruby and midnight",
+  "visual_direction": "a distinctive fantasy scene with a clear central image that hints at the story"
+ },
+ {
+  "id": "287",
+  "batch": 13,
+  "slug": "against-all-odds",
+  "file_name": "287-against-all-odds.png",
+  "title": "Against All Odds",
+  "series": null,
+  "volume": null,
+  "byline": "Lucan Haldane",
+  "genre": "Science Fiction",
+  "tags": [
+   "Science Fiction"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "At 10:58 p.m., Daniel Marsh was in the part of the day that made sense. His desk lamp made a clean circle of light on a clean rectangle of plywood.",
+  "palette": "rust and pine",
+  "visual_direction": "a striking science-fiction scene: starfield, megastructure or vast habitat, cinematic scale"
+ },
+ {
+  "id": "288",
+  "batch": 13,
+  "slug": "the-clip-was-edited",
+  "file_name": "288-the-clip-was-edited.png",
+  "title": "The Clip Was Edited",
+  "series": null,
+  "volume": null,
+  "byline": "Rosalind Lovell",
+  "genre": "Fantasy",
+  "tags": [
+   "Fantasy",
+   "Adventure"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "## The Chair Was Too Low Mara Vale sat down and immediately understood what the room thought of her. The chair wasn’t comically tiny.",
+  "palette": "sea-glass green and navy",
+  "visual_direction": "a distinctive fantasy scene with a clear central image that hints at the story"
+ },
+ {
+  "id": "289",
+  "batch": 13,
+  "slug": "stranded-in-paradise",
+  "file_name": "289-stranded-in-paradise.png",
+  "title": "Stranded in Paradise",
+  "series": null,
+  "volume": null,
+  "byline": "Seraphine Garrick",
+  "genre": "LitRPG",
+  "tags": [
+   "LitRPG",
+   "Progression"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "### MEET YOUR PERFECT MATCH (TERMS AND CONDITIONS APPLY) The island looked like a screensaver someone had charged rent for. Cara stood on the upper deck of the boat with her sunglasses on and her face arranged into what she hoped read as calm.",
+  "palette": "moss and bone white",
+  "visual_direction": "an adventurer before a luminous gate or dungeon entrance, with faint abstract game-interface glow (shapes only, no readable text)"
+ },
+ {
+  "id": "290",
+  "batch": 13,
+  "slug": "stranded",
+  "file_name": "290-stranded.png",
+  "title": "Stranded",
+  "series": null,
+  "volume": null,
+  "byline": "Edmund Ivers",
+  "genre": "Science Fiction",
+  "tags": [
+   "Science Fiction"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "Kai Mercer woke on his back, staring straight up. The sky was the first problem.",
+  "palette": "ember red and smoke",
+  "visual_direction": "a striking science-fiction scene: starfield, megastructure or vast habitat, cinematic scale"
+ },
+ {
+  "id": "291",
+  "batch": 13,
+  "slug": "untitled-comedy-b51-book-7",
+  "file_name": "291-untitled-comedy-b51-book-7.png",
+  "title": "Untitled Comedy (B51, book 7)",
+  "series": null,
+  "volume": null,
+  "byline": "Posy Pemberton",
+  "genre": "LitRPG",
+  "tags": [
+   "LitRPG",
+   "Progression"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "The ferry’s ramp hit the dock with a wet metal groan, and the island air rushed in like it had been waiting its turn. Ha-rin stepped down with one suitcase and shoes that had never once forgiven gravel.",
+  "palette": "bronze and night sky",
+  "visual_direction": "an adventurer before a luminous gate or dungeon entrance, with faint abstract game-interface glow (shapes only, no readable text)"
+ },
+ {
+  "id": "292",
+  "batch": 13,
+  "slug": "the-reputation-market",
+  "file_name": "292-the-reputation-market.png",
+  "title": "The Reputation Market",
+  "series": null,
+  "volume": null,
+  "byline": "Magnus Brook",
+  "genre": "Fantasy",
+  "tags": [
+   "Fantasy",
+   "Adventure"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "The Glass Mile had been named by people who liked to pretend that describing a thing was the same as understanding it. In the morning, when the city’s older stone still held the night’s cold and the river looked as though it had been poured into its banks and set there to cool, the Glass Mile lit it",
+  "palette": "lavender and charcoal",
+  "visual_direction": "a distinctive fantasy scene with a clear central image that hints at the story"
+ },
+ {
+  "id": "293",
+  "batch": 13,
+  "slug": "aurevias-most-wanted",
+  "file_name": "293-aurevias-most-wanted.png",
+  "title": "Aurevia's Most Wanted",
+  "series": null,
+  "volume": null,
+  "byline": "Verity Marlow",
+  "genre": "Fantasy",
+  "tags": [
+   "Fantasy",
+   "Adventure"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "Julian Mercer died because Gary from loading had said, “It’ll clear.” It did not clear. The forklift clipped the corner of the stacked pallets, the pallets leaned with the slow, majestic confidence of a bad decision achieving its destiny, and Julian had just enough time to think that workplace safet",
+  "palette": "forest green and brass",
+  "visual_direction": "a distinctive fantasy scene with a clear central image that hints at the story"
+ },
+ {
+  "id": "294",
+  "batch": 13,
+  "slug": "we-told-you-not-to-wait",
+  "file_name": "294-we-told-you-not-to-wait.png",
+  "title": "We Told You Not to Wait",
+  "series": null,
+  "volume": null,
+  "byline": "Wren Crowe",
+  "genre": "LitRPG",
+  "tags": [
+   "LitRPG",
+   "Progression"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "Vaelith Sen ran through a beautiful city while the streets pulsed beneath their feet. Talen-Rho had been designed to make motion graceful.",
+  "palette": "pearl and steel blue",
+  "visual_direction": "an adventurer before a luminous gate or dungeon entrance, with faint abstract game-interface glow (shapes only, no readable text)"
+ },
+ {
+  "id": "295",
+  "batch": 14,
+  "slug": "the-causality-prison",
+  "file_name": "295-the-causality-prison.png",
+  "title": "The Causality Prison",
+  "series": null,
+  "volume": null,
+  "byline": "Mara Pike",
+  "genre": "LitRPG",
+  "tags": [
+   "LitRPG",
+   "Progression"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "Beer sweat ran over Thomas Ward’s knuckles and gathered at the base of the bottle before dripping onto the lead looped around his wrist like a bad bracelet. Cheap folding chairs sank crooked into the lawn.",
+  "palette": "terracotta and deep blue",
+  "visual_direction": "an adventurer before a luminous gate or dungeon entrance, with faint abstract game-interface glow (shapes only, no readable text)"
+ },
+ {
+  "id": "296",
+  "batch": 14,
+  "slug": "the-man-who-asked",
+  "file_name": "296-the-man-who-asked.png",
+  "title": "The Man Who Asked",
+  "series": null,
+  "volume": null,
+  "byline": "Orla Jessop",
+  "genre": "Fantasy",
+  "tags": [
+   "Fantasy",
+   "Adventure"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "The pavement at the edge of Marston Civic Square was smoother than it looked and less forgiving than Noah Vale wanted it to be. His board slapped down, skittered sideways, and shot out from under him hard enough to sting through his palms when he caught himself.",
+  "palette": "magenta and deep navy",
+  "visual_direction": "a distinctive fantasy scene with a clear central image that hints at the story"
+ },
+ {
+  "id": "297",
+  "batch": 14,
+  "slug": "the-amothica-exit-plan",
+  "file_name": "297-the-amothica-exit-plan.png",
+  "title": "The Amothica Exit Plan",
+  "series": null,
+  "volume": null,
+  "byline": "Ottilie Carraway",
+  "genre": "Fantasy",
+  "tags": [
+   "Fantasy",
+   "Adventure"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "## The Shuttle That Did Not Believe in Destinations Al Zafira International Airport gleamed like a jewellery box that had appointed itself head of customs. Everything in it shone.",
+  "palette": "jade and cream",
+  "visual_direction": "a distinctive fantasy scene with a clear central image that hints at the story"
+ },
+ {
+  "id": "298",
+  "batch": 14,
+  "slug": "naturally-i-had-no-competitive-motive",
+  "file_name": "298-naturally-i-had-no-competitive-motive.png",
+  "title": "Naturally, I Had No Competitive Motive",
+  "series": null,
+  "volume": null,
+  "byline": "Daphne Marren",
+  "genre": "Fantasy",
+  "tags": [
+   "Fantasy",
+   "Adventure"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "—C.A.R.L. records what decency would have omitted.—A gentleman says thank you four times and the atmosphere alters.** Naturally, I had no competitive motive in joining the Ladies’ Competitive Improvement Society, and if this declaration was later quoted back to me by Mirrorfeed, preserved in two Bur",
+  "palette": "obsidian black and electric cyan",
+  "visual_direction": "a distinctive fantasy scene with a clear central image that hints at the story"
+ },
+ {
+  "id": "299",
+  "batch": 14,
+  "slug": "untitled-comic-novel-b60",
+  "file_name": "299-untitled-comic-novel-b60.png",
+  "title": "Untitled Comic Novel (B60)",
+  "series": null,
+  "volume": null,
+  "byline": "Viggo Reyes",
+  "genre": "Science Fiction",
+  "tags": [
+   "Science Fiction"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+  "palette": "emerald green and warm ivory",
+  "visual_direction": "a striking science-fiction scene: starfield, megastructure or vast habitat, cinematic scale"
+ },
+ {
+  "id": "300",
+  "batch": 14,
+  "slug": "the-comfort-cage",
+  "file_name": "300-the-comfort-cage.png",
+  "title": "The Comfort Cage",
+  "series": null,
+  "volume": null,
+  "byline": "Jasper Marlow",
+  "genre": "Fantasy",
+  "tags": [
+   "Fantasy",
+   "Adventure"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "At the Institute for Human Attachment, the emergency clinical intake room was officially called a de-escalation suite. The name suited the room better than the man inside it.",
+  "palette": "indigo and coral",
+  "visual_direction": "a distinctive fantasy scene with a clear central image that hints at the story"
+ },
+ {
+  "id": "301",
+  "batch": 14,
+  "slug": "the-formula-of-home",
+  "file_name": "301-the-formula-of-home.png",
+  "title": "The Formula of Home",
+  "series": null,
+  "volume": null,
+  "byline": "Briar Oakes",
+  "genre": "Fantasy",
+  "tags": [
+   "Fantasy",
+   "Adventure"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "## Two Moons over the Canal River heat woke him first. It pressed over his face and bare forearms like breath from the mouth of a kiln, damp with water and thick with the smell of wet clay.",
+  "palette": "rose gold and deep plum",
+  "visual_direction": "a distinctive fantasy scene with a clear central image that hints at the story"
+ },
+ {
+  "id": "302",
+  "batch": 14,
+  "slug": "clearflow-ascendant",
+  "file_name": "302-clearflow-ascendant.png",
+  "title": "Clearflow Ascendant",
+  "series": null,
+  "volume": null,
+  "byline": "Thea Drake",
+  "genre": "Fantasy",
+  "tags": [
+   "Fantasy",
+   "Adventure"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "I woke with my cheek against wet concrete and the taste of something dead in my mouth. For one long, ugly second, I lay there and listened to the city breathe around me.",
+  "palette": "ice blue and white",
+  "visual_direction": "a distinctive fantasy scene with a clear central image that hints at the story"
+ },
+ {
+  "id": "303",
+  "batch": 14,
+  "slug": "untitled-fantasy-litrpg-b65",
+  "file_name": "303-untitled-fantasy-litrpg-b65.png",
+  "title": "Untitled Fantasy LitRPG (B65)",
+  "series": null,
+  "volume": null,
+  "byline": "Dashiell Lyle",
+  "genre": "Fantasy",
+  "tags": [
+   "Fantasy",
+   "Adventure"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "Marcus Hale woke with his cheek pressed into dirt that smelled wrong. Not bad, exactly.",
+  "palette": "crimson and charcoal",
+  "visual_direction": "a distinctive fantasy scene with a clear central image that hints at the story"
+ },
+ {
+  "id": "304",
+  "batch": 14,
+  "slug": "worth-a-look-charms-wards-repairs",
+  "file_name": "304-worth-a-look-charms-wards-repairs.png",
+  "title": "Worth a Look: Charms, Wards, Repairs",
+  "series": "Worth a Look",
+  "volume": 1,
+  "byline": "Fiona Rook",
+  "genre": "Fantasy",
+  "tags": [
+   "Fantasy",
+   "Adventure"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "Dane Mercer made the sale in under three minutes and watched another man pocket eight hundred dollars of it. The customer was exactly the kind of buyer his boss liked and Dane liked better: wealthy enough not to ask the first price, stylish enough to want a story with the purchase, and beautiful eno",
+  "palette": "mint and graphite",
+  "visual_direction": "a distinctive fantasy scene with a clear central image that hints at the story"
+ },
+ {
+  "id": "305",
+  "batch": 15,
+  "slug": "untitled-b67-cr2",
+  "file_name": "305-untitled-b67-cr2.png",
+  "title": "Untitled (B67, CR2)",
+  "series": null,
+  "volume": null,
+  "byline": "Ivo Kingsley",
+  "genre": "Fantasy",
+  "tags": [
+   "Fantasy",
+   "Adventure"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "My phone was empty again. I checked it while I waited for the crossing light to change, thumb waking the screen with the tired little hope of a man who had apparently not learned anything all day.",
+  "palette": "burnt orange and slate",
+  "visual_direction": "a distinctive fantasy scene with a clear central image that hints at the story"
+ },
+ {
+  "id": "306",
+  "batch": 15,
+  "slug": "untitled-b67-sh",
+  "file_name": "306-untitled-b67-sh.png",
+  "title": "Untitled (B67, SH)",
+  "series": null,
+  "volume": null,
+  "byline": "Tamar Pike",
+  "genre": "Fiction",
+  "tags": [
+   "Fiction"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "I was fired between a cracked shock gauntlet and lunch. Not dramatically.",
+  "palette": "silver-white and royal purple",
+  "visual_direction": "a distinctive image that clearly signals the genre and the central idea of the story"
+ },
+ {
+  "id": "307",
+  "batch": 15,
+  "slug": "the-man-who-could-not-be-surprised",
+  "file_name": "307-the-man-who-could-not-be-surprised.png",
+  "title": "The Man Who Could Not Be Surprised",
+  "series": null,
+  "volume": null,
+  "byline": "Ingram Alder",
+  "genre": "LitRPG",
+  "tags": [
+   "LitRPG",
+   "Progression"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "The rain touched the old glass in thin, disciplined threads, slowed by the treatment on the exterior panes and pulled sideways by a wind the street below would barely feel. On the western wall, the climate system answered half a beat late.",
+  "palette": "peach dawn and teal",
+  "visual_direction": "an adventurer before a luminous gate or dungeon entrance, with faint abstract game-interface glow (shapes only, no readable text)"
+ },
+ {
+  "id": "308",
+  "batch": 15,
+  "slug": "hive-telepath",
+  "file_name": "308-hive-telepath.png",
+  "title": "Hive Telepath",
+  "series": "Hive Telepath",
+  "volume": 1,
+  "byline": "Gideon Winslow",
+  "genre": "LitRPG",
+  "tags": [
+   "LitRPG",
+   "Progression"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "Kael Voss caught the problem twelve seconds before the software did, which was just enough time to feel insufferably pleased with himself and not quite enough time to pretend he had not. On the wall-curved display in front of him, a dozen routine overlays moved in quiet color: silver transit lines,",
+  "palette": "ochre and ink black",
+  "visual_direction": "an adventurer before a luminous gate or dungeon entrance, with faint abstract game-interface glow (shapes only, no readable text)"
+ },
+ {
+  "id": "309",
+  "batch": 15,
+  "slug": "the-men-who-stopped-waiting",
+  "file_name": "309-the-men-who-stopped-waiting.png",
+  "title": "The Men Who Stopped Waiting",
+  "series": "The Men Who Stopped Waiting",
+  "volume": 1,
+  "byline": "Una Wynn",
+  "genre": "Fantasy",
+  "tags": [
+   "Fantasy",
+   "Adventure"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "Rain tapped softly against the kitchen window, not hard enough to be weather, only enough to remind the glass that it was autumn now. Daniel Mercer stood at the stove with his sleeves rolled once above the wrist, a pan warming on low heat and a tray of potatoes finishing in the oven.",
+  "palette": "violet dusk and copper",
+  "visual_direction": "a distinctive fantasy scene with a clear central image that hints at the story"
+ },
+ {
+  "id": "310",
+  "batch": 15,
+  "slug": "the-men-who-stopped-waiting-book-2",
+  "file_name": "310-the-men-who-stopped-waiting-book-2.png",
+  "title": "The Men Who Stopped Waiting, Book 2",
+  "series": "The Men Who Stopped Waiting",
+  "volume": 2,
+  "byline": "Una Wynn",
+  "genre": "Fantasy",
+  "tags": [
+   "Fantasy",
+   "Adventure"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "### The Man Who Froze By the time Marcus got to the part where the printer had started spitting out Melissa Garner’s performance review with Darren’s comments still visible in the margins, Simon had taken off his glasses. “I’m not exaggerating,” Marcus said, holding up a hand like a man swearing bef",
+  "palette": "violet dusk and copper",
+  "visual_direction": "a distinctive fantasy scene with a clear central image that hints at the story"
+ },
+ {
+  "id": "311",
+  "batch": 15,
+  "slug": "the-men-who-stopped-waiting-book-4",
+  "file_name": "311-the-men-who-stopped-waiting-book-4.png",
+  "title": "The Men Who Stopped Waiting, Book 4",
+  "series": "The Men Who Stopped Waiting",
+  "volume": 4,
+  "byline": "Una Wynn",
+  "genre": "Fantasy",
+  "tags": [
+   "Fantasy",
+   "Adventure"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "The Attention Had Not Vanished** Natalie stood in the excellent light of her bedroom mirror, adjusting an outfit that said effortless in a way that had already taken twenty minutes. The light in the corner of the room was almost offensively kind.",
+  "palette": "violet dusk and copper",
+  "visual_direction": "a distinctive fantasy scene with a clear central image that hints at the story"
+ },
+ {
+  "id": "312",
+  "batch": 15,
+  "slug": "untitled-fantasy-b71",
+  "file_name": "312-untitled-fantasy-b71.png",
+  "title": "Untitled Fantasy (B71)",
+  "series": null,
+  "volume": null,
+  "byline": "Anselm Oakes",
+  "genre": "LitRPG",
+  "tags": [
+   "LitRPG",
+   "Progression"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "Varkesh slit the skin from the fourth blood bowl with the edge of a brass measuring rod and watched the clot fold back into itself. The blood was ox, tithed two days before and thickened with powdered salt and the ash of condemned oath-breakers.",
+  "palette": "olive and sunrise yellow",
+  "visual_direction": "an adventurer before a luminous gate or dungeon entrance, with faint abstract game-interface glow (shapes only, no readable text)"
+ },
+ {
+  "id": "313",
+  "batch": 15,
+  "slug": "three-women-in-search-of-a-man-to-say-nothing-of-the-auntie",
+  "file_name": "313-three-women-in-search-of-a-man-to-say-nothing-of-the-auntie.png",
+  "title": "Three Women in Search of a Man, to Say Nothing of the Auntie",
+  "series": null,
+  "volume": null,
+  "byline": "Tobiah Strand",
+  "genre": "LitRPG",
+  "tags": [
+   "LitRPG",
+   "Progression"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "## The Scientific Problem of Men It is a mistake to suppose that foreign men arrive with luggage only. They arrive, certainly, with wheeled suitcases, neck pillows of unnatural confidence, chargers that do not fit our sockets, and a printed booking confirmation they insist on presenting to a woman a",
+  "palette": "midnight blue and silver",
+  "visual_direction": "an adventurer before a luminous gate or dungeon entrance, with faint abstract game-interface glow (shapes only, no readable text)"
+ },
+ {
+  "id": "314",
+  "batch": 15,
+  "slug": "the-mango-index",
+  "file_name": "314-the-mango-index.png",
+  "title": "The Mango Index",
+  "series": null,
+  "volume": null,
+  "byline": "Briar Quill",
+  "genre": "Romance",
+  "tags": [
+   "Romance"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "Mina Arvelo turned the cups upside down in two neat rows and listened to the ceiling fans fail politely against the heat. They were trying.",
+  "palette": "sandstone and turquoise",
+  "visual_direction": "warm cinematic light, two silhouettes or an evocative place, soft bokeh, emotional and inviting"
+ },
+ {
+  "id": "315",
+  "batch": 16,
+  "slug": "player",
+  "file_name": "315-player.png",
+  "title": "Player",
+  "series": "Player",
+  "volume": 1,
+  "byline": "Viggo Lockhart",
+  "genre": "Fantasy",
+  "tags": [
+   "Fantasy",
+   "Adventure"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "By ten past nine on orientation day, Noah Mercer had already made three tactical errors. The first had been deciding he did not need breakfast because nerves counted as a full internal weather system and seemed likely to sustain him.",
+  "palette": "deep teal and amber gold",
+  "visual_direction": "a distinctive fantasy scene with a clear central image that hints at the story"
+ },
+ {
+  "id": "316",
+  "batch": 16,
+  "slug": "reverse-ascent",
+  "file_name": "316-reverse-ascent.png",
+  "title": "Reverse Ascent",
+  "series": "Reverse Ascent",
+  "volume": 1,
+  "byline": "Cassius Upton",
+  "genre": "Fantasy",
+  "tags": [
+   "Fantasy",
+   "Adventure"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+  "palette": "sapphire and gold leaf",
+  "visual_direction": "a distinctive fantasy scene with a clear central image that hints at the story"
+ },
+ {
+  "id": "317",
+  "batch": 16,
+  "slug": "losing-gold-to-become-the-demon-king",
+  "file_name": "317-losing-gold-to-become-the-demon-king.png",
+  "title": "Losing Gold to Become the Demon King",
+  "series": "Losing Gold to Become the Demon King",
+  "volume": 1,
+  "byline": "Magnus Holloway",
+  "genre": "LitRPG",
+  "tags": [
+   "LitRPG",
+   "Progression"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "The seals closed before Cassian Vale understood he was going to die. He had expected prison.",
+  "palette": "storm grey and lightning gold",
+  "visual_direction": "an adventurer before a luminous gate or dungeon entrance, with faint abstract game-interface glow (shapes only, no readable text)"
+ },
+ {
+  "id": "318",
+  "batch": 16,
+  "slug": "i-refuse-to-become-a-scoundrel-at-university",
+  "file_name": "318-i-refuse-to-become-a-scoundrel-at-university.png",
+  "title": "I Refuse to Become a Scoundrel at University",
+  "series": "I Refuse to Become a Scoundrel at University",
+  "volume": 1,
+  "byline": "Lenore Crowe",
+  "genre": "Romance",
+  "tags": [
+   "Romance"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+  "palette": "ruby and midnight",
+  "visual_direction": "warm cinematic light, two silhouettes or an evocative place, soft bokeh, emotional and inviting"
+ },
+ {
+  "id": "319",
+  "batch": 16,
+  "slug": "untitled-web-novel-b75-s4",
+  "file_name": "319-untitled-web-novel-b75-s4.png",
+  "title": "Untitled Web Novel (B75, S4)",
+  "series": null,
+  "volume": null,
+  "byline": "Stellan Lyle",
+  "genre": "LitRPG",
+  "tags": [
+   "LitRPG",
+   "Progression"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+  "palette": "rust and pine",
+  "visual_direction": "an adventurer before a luminous gate or dungeon entrance, with faint abstract game-interface glow (shapes only, no readable text)"
+ },
+ {
+  "id": "320",
+  "batch": 16,
+  "slug": "the-bridge-of-crowns",
+  "file_name": "320-the-bridge-of-crowns.png",
+  "title": "The Bridge of Crowns",
+  "series": "The Bridge of Crowns",
+  "volume": 1,
+  "byline": "Marigold Wynn",
+  "genre": "LitRPG",
+  "tags": [
+   "LitRPG",
+   "Progression"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+  "palette": "sea-glass green and navy",
+  "visual_direction": "an adventurer before a luminous gate or dungeon entrance, with faint abstract game-interface glow (shapes only, no readable text)"
+ },
+ {
+  "id": "321",
+  "batch": 16,
+  "slug": "the-tomorrow-ledger",
+  "file_name": "321-the-tomorrow-ledger.png",
+  "title": "The Tomorrow Ledger",
+  "series": "The Tomorrow Ledger",
+  "volume": 1,
+  "byline": "Felix Wetherby",
+  "genre": "LitRPG",
+  "tags": [
+   "LitRPG",
+   "Progression"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+  "palette": "moss and bone white",
+  "visual_direction": "an adventurer before a luminous gate or dungeon entrance, with faint abstract game-interface glow (shapes only, no readable text)"
+ },
+ {
+  "id": "322",
+  "batch": 16,
+  "slug": "the-field-engineer",
+  "file_name": "322-the-field-engineer.png",
+  "title": "The Field Engineer",
+  "series": "The Field Engineer",
+  "volume": 1,
+  "byline": "Lachlan Lane",
+  "genre": "Fantasy",
+  "tags": [
+   "Fantasy",
+   "Adventure"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+  "palette": "ember red and smoke",
+  "visual_direction": "a distinctive fantasy scene with a clear central image that hints at the story"
+ },
+ {
+  "id": "323",
+  "batch": 16,
+  "slug": "the-threshold-gamer",
+  "file_name": "323-the-threshold-gamer.png",
+  "title": "The Threshold Gamer",
+  "series": "The Threshold Gamer",
+  "volume": 1,
+  "byline": "Theo Quill",
+  "genre": "LitRPG",
+  "tags": [
+   "LitRPG",
+   "Progression"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+  "palette": "bronze and night sky",
+  "visual_direction": "an adventurer before a luminous gate or dungeon entrance, with faint abstract game-interface glow (shapes only, no readable text)"
+ },
+ {
+  "id": "324",
+  "batch": 16,
+  "slug": "untitled-b76-internet-truth",
+  "file_name": "324-untitled-b76-internet-truth.png",
+  "title": "Untitled (B76, internet truth)",
+  "series": null,
+  "volume": null,
+  "byline": "Una Whitlock",
+  "genre": "Fantasy",
+  "tags": [
+   "Fantasy",
+   "Adventure"
+  ],
+  "mature_18plus": true,
+  "non_fiction": false,
+  "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+  "palette": "lavender and charcoal",
+  "visual_direction": "a distinctive fantasy scene with a clear central image that hints at the story"
+ },
+ {
+  "id": "325",
+  "batch": 17,
+  "slug": "untitled-b77-book-1-2",
+  "file_name": "325-untitled-b77-book-1-2.png",
+  "title": "Untitled (B77, book 1)",
+  "series": null,
+  "volume": null,
+  "byline": "Kestrel Ashdown",
+  "genre": "Fiction",
+  "tags": [
+   "Fiction"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "## The Headache by the Sea By the time the fish had gone lukewarm around the edges of the plate, Adrian Mercer had rewritten the same three bullet points twice and disliked them more each time. The restaurant stood open to the road and the sea beyond it, not directly on the sand but near enough that",
+  "palette": "forest green and brass",
+  "visual_direction": "a distinctive image that clearly signals the genre and the central idea of the story"
+ },
+ {
+  "id": "326",
+  "batch": 17,
+  "slug": "the-portal-physician",
+  "file_name": "326-the-portal-physician.png",
+  "title": "The Portal Physician",
+  "series": "The Portal Physician",
+  "volume": 1,
+  "byline": "Kit Abbott",
+  "genre": "LitRPG",
+  "tags": [
+   "LitRPG",
+   "Progression"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+  "palette": "pearl and steel blue",
+  "visual_direction": "an adventurer before a luminous gate or dungeon entrance, with faint abstract game-interface glow (shapes only, no readable text)"
+ },
+ {
+  "id": "327",
+  "batch": 17,
+  "slug": "hollowvale-sanctuary",
+  "file_name": "327-hollowvale-sanctuary.png",
+  "title": "Hollowvale Sanctuary",
+  "series": "Hollowvale Sanctuary",
+  "volume": 1,
+  "byline": "Oren Blackwell",
+  "genre": "Fantasy",
+  "tags": [
+   "Fantasy",
+   "Adventure"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+  "palette": "terracotta and deep blue",
+  "visual_direction": "a distinctive fantasy scene with a clear central image that hints at the story"
+ },
+ {
+  "id": "328",
+  "batch": 17,
+  "slug": "the-second-sun-runecrafter",
+  "file_name": "328-the-second-sun-runecrafter.png",
+  "title": "The Second-Sun Runecrafter",
+  "series": "The Second-Sun Runecrafter",
+  "volume": 1,
+  "byline": "Greer Marlow",
+  "genre": "LitRPG",
+  "tags": [
+   "LitRPG",
+   "Progression"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+  "palette": "magenta and deep navy",
+  "visual_direction": "an adventurer before a luminous gate or dungeon entrance, with faint abstract game-interface glow (shapes only, no readable text)"
+ },
+ {
+  "id": "329",
+  "batch": 17,
+  "slug": "reverse-world-wound-transfer",
+  "file_name": "329-reverse-world-wound-transfer.png",
+  "title": "Reverse-World Wound Transfer",
+  "series": "Reverse-World Wound Transfer",
+  "volume": 1,
+  "byline": "Tamsin Holt",
+  "genre": "LitRPG",
+  "tags": [
+   "LitRPG",
+   "Progression"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+  "palette": "jade and cream",
+  "visual_direction": "an adventurer before a luminous gate or dungeon entrance, with faint abstract game-interface glow (shapes only, no readable text)"
+ },
+ {
+  "id": "330",
+  "batch": 17,
+  "slug": "the-imago-artist",
+  "file_name": "330-the-imago-artist.png",
+  "title": "The Imago Artist",
+  "series": "The Imago Artist",
+  "volume": 1,
+  "byline": "Harriet Marsh",
+  "genre": "Fantasy",
+  "tags": [
+   "Fantasy",
+   "Adventure"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+  "palette": "obsidian black and electric cyan",
+  "visual_direction": "a distinctive fantasy scene with a clear central image that hints at the story"
+ },
+ {
+  "id": "331",
+  "batch": 17,
+  "slug": "depthsight",
+  "file_name": "331-depthsight.png",
+  "title": "Depthsight",
+  "series": "Depthsight",
+  "volume": 1,
+  "byline": "Yarrow Ellery",
+  "genre": "LitRPG",
+  "tags": [
+   "LitRPG",
+   "Progression"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+  "palette": "emerald green and warm ivory",
+  "visual_direction": "an adventurer before a luminous gate or dungeon entrance, with faint abstract game-interface glow (shapes only, no readable text)"
+ },
+ {
+  "id": "332",
+  "batch": 17,
+  "slug": "the-divine-lens-master-of-hidden-treasures",
+  "file_name": "332-the-divine-lens-master-of-hidden-treasures.png",
+  "title": "The Divine Lens: Master of Hidden Treasures",
+  "series": "The Divine Lens",
+  "volume": 1,
+  "byline": "Matthias Lovell",
+  "genre": "LitRPG",
+  "tags": [
+   "LitRPG",
+   "Progression"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+  "palette": "indigo and coral",
+  "visual_direction": "an adventurer before a luminous gate or dungeon entrance, with faint abstract game-interface glow (shapes only, no readable text)"
+ },
+ {
+  "id": "333",
+  "batch": 17,
+  "slug": "the-aetheric-method",
+  "file_name": "333-the-aetheric-method.png",
+  "title": "The Aetheric Method",
+  "series": "The Aetheric Method",
+  "volume": 1,
+  "byline": "Yarrow Hargreave",
+  "genre": "LitRPG",
+  "tags": [
+   "LitRPG",
+   "Progression"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+  "palette": "rose gold and deep plum",
+  "visual_direction": "an adventurer before a luminous gate or dungeon entrance, with faint abstract game-interface glow (shapes only, no readable text)"
+ },
+ {
+  "id": "334",
+  "batch": 17,
+  "slug": "neon-ascendant",
+  "file_name": "334-neon-ascendant.png",
+  "title": "Neon Ascendant",
+  "series": "Neon Ascendant",
+  "volume": 1,
+  "byline": "Cordelia Finch",
+  "genre": "LitRPG",
+  "tags": [
+   "LitRPG",
+   "Progression"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+  "palette": "ice blue and white",
+  "visual_direction": "an adventurer before a luminous gate or dungeon entrance, with faint abstract game-interface glow (shapes only, no readable text)"
+ },
+ {
+  "id": "335",
+  "batch": 18,
+  "slug": "paths-beyond-the-gate",
+  "file_name": "335-paths-beyond-the-gate.png",
+  "title": "Paths Beyond the Gate",
+  "series": "Paths Beyond the Gate",
+  "volume": 1,
+  "byline": "Corin Ford",
+  "genre": "LitRPG",
+  "tags": [
+   "LitRPG",
+   "Progression"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+  "palette": "crimson and charcoal",
+  "visual_direction": "an adventurer before a luminous gate or dungeon entrance, with faint abstract game-interface glow (shapes only, no readable text)"
+ },
+ {
+  "id": "336",
+  "batch": 18,
+  "slug": "the-worldscar-archive",
+  "file_name": "336-the-worldscar-archive.png",
+  "title": "The Worldscar Archive",
+  "series": "The Worldscar Archive",
+  "volume": 1,
+  "byline": "Nerys Abbott",
+  "genre": "LitRPG",
+  "tags": [
+   "LitRPG",
+   "Progression"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+  "palette": "mint and graphite",
+  "visual_direction": "an adventurer before a luminous gate or dungeon entrance, with faint abstract game-interface glow (shapes only, no readable text)"
+ },
+ {
+  "id": "337",
+  "batch": 18,
+  "slug": "sovereign-freedom-system",
+  "file_name": "337-sovereign-freedom-system.png",
+  "title": "Sovereign Freedom System",
+  "series": "Sovereign Freedom System",
+  "volume": 1,
+  "byline": "Bronwen Reyes",
+  "genre": "LitRPG",
+  "tags": [
+   "LitRPG",
+   "Progression"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+  "palette": "burnt orange and slate",
+  "visual_direction": "an adventurer before a luminous gate or dungeon entrance, with faint abstract game-interface glow (shapes only, no readable text)"
+ },
+ {
+  "id": "338",
+  "batch": 18,
+  "slug": "legacy-ascension-the-attribute-investor",
+  "file_name": "338-legacy-ascension-the-attribute-investor.png",
+  "title": "Legacy Ascension: The Attribute Investor",
+  "series": "Legacy Ascension",
+  "volume": 1,
+  "byline": "Quentin Tennant",
+  "genre": "Romance",
+  "tags": [
+   "Romance"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+  "palette": "silver-white and royal purple",
+  "visual_direction": "warm cinematic light, two silhouettes or an evocative place, soft bokeh, emotional and inviting"
+ },
+ {
+  "id": "339",
+  "batch": 18,
+  "slug": "the-roads-between-worlds",
+  "file_name": "339-the-roads-between-worlds.png",
+  "title": "The Roads Between Worlds",
+  "series": "The Roads Between Worlds",
+  "volume": 1,
+  "byline": "Nadia Ellery",
+  "genre": "Science Fiction",
+  "tags": [
+   "Science Fiction"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+  "palette": "peach dawn and teal",
+  "visual_direction": "a striking science-fiction scene: starfield, megastructure or vast habitat, cinematic scale"
+ },
+ {
+  "id": "340",
+  "batch": 18,
+  "slug": "wardens-of-the-broken-veil",
+  "file_name": "340-wardens-of-the-broken-veil.png",
+  "title": "Wardens of the Broken Veil",
+  "series": "Wardens of the Broken Veil",
+  "volume": 1,
+  "byline": "Soren Alderton",
+  "genre": "LitRPG",
+  "tags": [
+   "LitRPG",
+   "Progression"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+  "palette": "ochre and ink black",
+  "visual_direction": "an adventurer before a luminous gate or dungeon entrance, with faint abstract game-interface glow (shapes only, no readable text)"
+ },
+ {
+  "id": "341",
+  "batch": 18,
+  "slug": "billionaire-cashback-system",
+  "file_name": "341-billionaire-cashback-system.png",
+  "title": "Billionaire Cashback System",
+  "series": "Billionaire Cashback System",
+  "volume": 1,
+  "byline": "Dorothea Brandt",
+  "genre": "Fantasy",
+  "tags": [
+   "Fantasy",
+   "Adventure"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+  "palette": "violet dusk and copper",
+  "visual_direction": "a distinctive fantasy scene with a clear central image that hints at the story"
+ },
+ {
+  "id": "342",
+  "batch": 18,
+  "slug": "aetherlink-online",
+  "file_name": "342-aetherlink-online.png",
+  "title": "Aetherlink Online",
+  "series": "Aetherlink Online",
+  "volume": 1,
+  "byline": "Emmett Oakes",
+  "genre": "Science Fiction",
+  "tags": [
+   "Science Fiction"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+  "palette": "olive and sunrise yellow",
+  "visual_direction": "a striking science-fiction scene: starfield, megastructure or vast habitat, cinematic scale"
+ },
+ {
+  "id": "343",
+  "batch": 18,
+  "slug": "sovereign-of-the-worldspire",
+  "file_name": "343-sovereign-of-the-worldspire.png",
+  "title": "Sovereign of the Worldspire",
+  "series": "Sovereign of the Worldspire",
+  "volume": 1,
+  "byline": "Posy Alder",
+  "genre": "Fiction",
+  "tags": [
+   "Fiction"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+  "palette": "midnight blue and silver",
+  "visual_direction": "a distinctive image that clearly signals the genre and the central idea of the story"
+ },
+ {
+  "id": "344",
+  "batch": 18,
+  "slug": "the-prosperity-engine",
+  "file_name": "344-the-prosperity-engine.png",
+  "title": "The Prosperity Engine",
+  "series": "The Prosperity Engine",
+  "volume": 1,
+  "byline": "Rowan Tarrant",
+  "genre": "Fantasy",
+  "tags": [
+   "Fantasy",
+   "Adventure"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+  "palette": "sandstone and turquoise",
+  "visual_direction": "a distinctive fantasy scene with a clear central image that hints at the story"
+ },
+ {
+  "id": "345",
+  "batch": 19,
+  "slug": "keep-the-light-on",
+  "file_name": "345-keep-the-light-on.png",
+  "title": "Keep the Light On",
+  "series": null,
+  "volume": null,
+  "byline": "Nerys Reed",
+  "genre": "Romance",
+  "tags": [
+   "Romance"
+  ],
+  "mature_18plus": false,
+  "non_fiction": false,
+  "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+  "palette": "deep teal and amber gold",
+  "visual_direction": "warm cinematic light, two silhouettes or an evocative place, soft bokeh, emotional and inviting"
+ }
+]

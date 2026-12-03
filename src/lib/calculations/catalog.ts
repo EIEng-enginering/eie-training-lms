@@ -183,6 +183,45 @@ export const calculationModules = [
       },
     },
   },
+  {
+    slug: "process-thermodynamics",
+    key: "process-thermodynamics",
+    label: "Process & Thermodynamics",
+    title: "Process & Thermodynamics",
+    description: "AI-guided process-safety thermodynamics and process design screening calculations with deterministic engineering outputs.",
+    demoInputs: {
+      problem_description: "Natural-gas stream process-safety screening calculation.",
+      calculation_mode: "PT Flash & Stream Properties",
+      thermodynamic_method: "EIE Screening PR/Wilson",
+      upstream_pressure_bar_a: 50,
+      upstream_temperature_c: 30,
+      downstream_pressure_bar_a: 10,
+      target_enthalpy_kj_kg: 600,
+      mass_flow_kg_s: 10,
+      vessel_volume_m3: 50,
+      liquid_fill_fraction: 0.25,
+      compressor_efficiency: 0.75,
+      pipe_internal_diameter_mm: 300,
+      pipe_length_m: 1000,
+      outlet_temperature_c: 80,
+      composition: [
+        { component: "Methane", mole_fraction: 0.82 },
+        { component: "Ethane", mole_fraction: 0.08 },
+        { component: "Propane", mole_fraction: 0.05 },
+        { component: "Carbon Dioxide", mole_fraction: 0.03 },
+        { component: "Nitrogen", mole_fraction: 0.02 },
+      ],
+      input_provenance: {},
+    },
+  },
+  {
+    slug: "consequence",
+    key: "consequence-scenario",
+    label: "Consequence Scenario",
+    title: "Integrated Consequence Scenario",
+    description:
+      "Orchestrates the existing release, gas-dispersion and jet-fire engines into one chained scenario -- proof-of-concept, not a full QRA (see docs/consequence/).",
+  },
 ] as const satisfies readonly CalculationModuleDef[];
 
 export type CalculationSlug = (typeof calculationModules)[number]["slug"];

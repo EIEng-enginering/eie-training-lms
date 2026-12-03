@@ -1,0 +1,69 @@
+{
+  "slug": "the-lantern-road",
+  "title": "The Lantern Road",
+  "byline": "Maren Finch",
+  "coverUrl": "https://example.org/api/mobile/v1/books/the-lantern-road/cover?v=a1b2c3&w=300",
+  "genre": "Epic Fantasy",
+  "genres": [
+    "Portal Fantasy"
+  ],
+  "tags": [
+    "Found Family",
+    "Quest",
+    "Magic System"
+  ],
+  "status": "ONGOING",
+  "format": {
+    "serial": true,
+    "ebook": false
+  },
+  "series": {
+    "name": "The Lantern Road",
+    "order": 1,
+    "authorId": "cmauthor0001",
+    "slug": "the-lantern-road",
+    "books": [
+      {
+        "slug": "the-lantern-road",
+        "title": "The Lantern Road",
+        "order": 1
+      },
+      {
+        "slug": "the-lantern-road-book-2",
+        "title": "The Lantern Road, Book 2",
+        "order": 2
+      }
+    ]
+  },
+  "authorId": "cmauthor0001",
+  "words": 162318,
+  "chapterCount": 38,
+  "rating": {
+    "average": 4.3,
+    "count": 28
+  },
+  "lastChapterAt": "2026-11-28T00:00:00Z",
+  "mature": false,
+  "blurbSnippet": "A lamplighter's apprentice finds a door in a road that does not exist.",
+  "blurb": "A lamplighter's apprentice finds a door in a road that does not exist.\n\nBeyond it are markets that trade in memory, a king who hates thrones, and a debt older than the road itself.",
+  "warnings": [
+    "Profanity"
+  ],
+  "access": {
+    "entitled": false,
+    "hasLockedChapters": true,
+    "firstLockedPosition": 13,
+    "invitationOnly": false,
+    "webAccess": null
+  },
+  "myShelf": {
+    "following": true,
+    "saved": false
+  },
+  "myProgress": {
+    "position": 12,
+    "offset": 380,
+    "updatedAt": "2026-12-01T10:22:00Z"
+  },
+  "updatedAt": "2026-11-28T00:00:00Z"
+}

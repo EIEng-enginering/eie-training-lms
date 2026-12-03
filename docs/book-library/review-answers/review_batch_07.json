@@ -1,0 +1,259 @@
+[
+  {
+    "slug": "developing-intelligence-book-3",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Science Fiction",
+    "extra_genres": [
+      "Drama"
+    ],
+    "tags": [
+      "Artificial Intelligence",
+      "Community",
+      "Technology",
+      "Social Commentary",
+      "Thought-provoking",
+      "Identity"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "keep",
+    "cover_file": "",
+    "cover_notes": "The red network visibly connects the book to its siblings; title and number match."
+  },
+  {
+    "slug": "developing-intelligence-book-4",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Science Fiction",
+    "extra_genres": [
+      "Slice of Life",
+      "Drama"
+    ],
+    "tags": [
+      "Artificial Intelligence",
+      "Marriage and Family",
+      "Community",
+      "Technology",
+      "Thought-provoking",
+      "Hopeful"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "keep",
+    "cover_file": "",
+    "cover_notes": "The family grouping brings a domestic focus to the established network motif."
+  },
+  {
+    "slug": "arimel",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Portal Fantasy",
+    "extra_genres": [
+      "Adventure",
+      "Progression Fantasy"
+    ],
+    "tags": [
+      "Another World",
+      "Wilderness",
+      "Survival",
+      "Exploration",
+      "Male Lead",
+      "Personal Growth"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "keep",
+    "cover_file": "",
+    "cover_notes": "An injured traveller’s route into green wilderness establishes the adventure. Arimel is the named world."
+  },
+  {
+    "slug": "the-day-of-the-viper",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Thriller",
+    "extra_genres": [
+      "Contemporary Fiction",
+      "Drama"
+    ],
+    "tags": [
+      "Espionage",
+      "Political Intrigue",
+      "Identity",
+      "Modern Day",
+      "City",
+      "Suspenseful"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "keep",
+    "cover_file": "",
+    "cover_notes": "A lone figure outside a dark civic building suits the political and espionage tension."
+  },
+  {
+    "slug": "under-the-wasatch-sky",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Historical Fiction",
+    "extra_genres": [
+      "Drama",
+      "Slice of Life"
+    ],
+    "tags": [
+      "Marriage and Family",
+      "Family Drama",
+      "Faith",
+      "Community",
+      "Multiple Perspectives",
+      "Small Town"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "keep",
+    "cover_file": "",
+    "cover_notes": "The family and Wasatch landscape capture the domestic and regional focus."
+  },
+  {
+    "slug": "meds-book-1",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Science Fiction",
+    "extra_genres": [
+      "Dystopian",
+      "Drama"
+    ],
+    "tags": [
+      "Technology",
+      "Social Commentary",
+      "Community",
+      "Thought-provoking",
+      "Workplace",
+      "Identity"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "keep",
+    "cover_file": "",
+    "cover_notes": "A planned city and watching resident establish the organised society. MEDS is an established series title."
+  },
+  {
+    "slug": "meds-book-2",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Science Fiction",
+    "extra_genres": [
+      "Drama"
+    ],
+    "tags": [
+      "Technology",
+      "Personal Growth",
+      "Identity",
+      "Social Commentary",
+      "Community",
+      "Thought-provoking"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "keep",
+    "cover_file": "",
+    "cover_notes": "The solitary figure in a controlled city setting fits the book’s personal awakening and series style."
+  },
+  {
+    "slug": "meds-book-3",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Science Fiction",
+    "extra_genres": [
+      "Drama"
+    ],
+    "tags": [
+      "Technology",
+      "Identity",
+      "Community",
+      "Dating and Relationships",
+      "Personal Growth",
+      "Thought-provoking"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "keep",
+    "cover_file": "",
+    "cover_notes": "The intergenerational garden scene suits the ageing questions and keeps the series palette."
+  },
+  {
+    "slug": "dawn-of-adventure-pride-and-prejudice",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Romance",
+    "extra_genres": [
+      "Fantasy",
+      "Romantic Comedy"
+    ],
+    "tags": [
+      "Retelling",
+      "Court Politics",
+      "Royalty",
+      "Dating and Relationships",
+      "Social Commentary",
+      "Slow Burn Romance"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "keep",
+    "cover_file": "",
+    "cover_notes": "A formal ballroom conveys social rank and courtship; the printed retelling title matches."
+  },
+  {
+    "slug": "love-like-a-k-drama",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Romance",
+    "extra_genres": [
+      "Romantic Comedy",
+      "Contemporary Fiction"
+    ],
+    "tags": [
+      "Modern Day",
+      "City",
+      "Dating and Relationships",
+      "Cross-cultural Relationships",
+      "Slow Burn Romance",
+      "Lighthearted"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "keep",
+    "cover_file": "",
+    "cover_notes": "The couple and twilight city setting communicate the romance and K-drama mood."
+  }
+]

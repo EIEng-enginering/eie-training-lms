@@ -1,0 +1,4008 @@
+{
+ "books": [
+  {
+   "slug": "drone-shadow-protocol",
+   "title": "Drone Shadow Protocol",
+   "series": null,
+   "order": null,
+   "byline": "A. E. Voss",
+   "genre": "Thriller",
+   "tags": [
+    "Thriller",
+    "Mystery"
+   ],
+   "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+   "mature": false,
+   "nf": false,
+   "art": "stars",
+   "status": "COMPLETE",
+   "files": [
+    "B01 - Drone attack\\Drone attack Rev B.docx"
+   ],
+   "chapters": 29,
+   "words": 84683,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "murder-in-babylons-holy-city",
+   "title": "Murder in Babylon's Holy City",
+   "series": "Nabium Mysteries",
+   "order": 1,
+   "byline": "Maren Ford",
+   "genre": "Fantasy",
+   "tags": [
+    "Fantasy",
+    "Adventure"
+   ],
+   "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "ONGOING",
+   "files": [
+    "B02 - Murder mystery\\2026 - B02 Murder myster Rev A.docx"
+   ],
+   "chapters": 11,
+   "words": 40440,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "shadows-in-the-pharaohs-court",
+   "title": "Shadows in the Pharaoh's Court",
+   "series": "Nabium Mysteries",
+   "order": 2,
+   "byline": "Maren Ford",
+   "genre": "Thriller",
+   "tags": [
+    "Thriller",
+    "Mystery"
+   ],
+   "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+   "mature": false,
+   "nf": false,
+   "art": "stars",
+   "status": "ONGOING",
+   "files": [
+    "B02 - Murder mystery\\2026 - B02-2 Murder myster (book 2) Rev A.docx"
+   ],
+   "chapters": 16,
+   "words": 57829,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "the-rune-scribe",
+   "title": "The Rune Scribe",
+   "series": null,
+   "order": null,
+   "byline": "Posy Strand",
+   "genre": "LitRPG",
+   "tags": [
+    "LitRPG",
+    "Progression"
+   ],
+   "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "B03 - Rune Scribe\\Rune Scribe Rev A.docx"
+   ],
+   "chapters": 32,
+   "words": 151271,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "city-of-blackmail",
+   "title": "City of Blackmail",
+   "series": "Hero of the Reverse World",
+   "order": 2,
+   "byline": "A. Morrow",
+   "genre": "Fantasy",
+   "tags": [
+    "Fantasy",
+    "Adventure"
+   ],
+   "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "B04 - Super Rev\\B04 - B2 - Super Reverse Rev A.docx"
+   ],
+   "chapters": 11,
+   "words": 75210,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "hero-of-the-reverse-world-book-3",
+   "title": "Hero of the Reverse World, Book 3",
+   "series": "Hero of the Reverse World",
+   "order": 3,
+   "byline": "A. Morrow",
+   "genre": "LitRPG",
+   "tags": [
+    "LitRPG",
+    "Progression"
+   ],
+   "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "ONGOING",
+   "files": [
+    "B04 - Super Rev\\B04 - B3 - Super Reverse Rev A.docx"
+   ],
+   "chapters": 9,
+   "words": 48238,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "hero-of-the-reverse-world-book-4",
+   "title": "Hero of the Reverse World, Book 4",
+   "series": "Hero of the Reverse World",
+   "order": 4,
+   "byline": "A. Morrow",
+   "genre": "Romance",
+   "tags": [
+    "Romance"
+   ],
+   "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+   "mature": false,
+   "nf": false,
+   "art": "city",
+   "status": "COMPLETE",
+   "files": [
+    "B04 - Super Rev\\B04 - B4 - Super Reverse Rev A.docx"
+   ],
+   "chapters": 29,
+   "words": 115617,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "hero-of-the-reverse-world",
+   "title": "Hero of the Reverse World",
+   "series": "Hero of the Reverse World",
+   "order": 1,
+   "byline": "A. Morrow",
+   "genre": "LitRPG",
+   "tags": [
+    "LitRPG",
+    "Progression"
+   ],
+   "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "B04 - Super Rev\\B04 - Super Reverse Rev A.docx"
+   ],
+   "chapters": 22,
+   "words": 85924,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "judge-fortune-and-the-slag-heap",
+   "title": "Judge Fortune and the Slag Heap",
+   "series": null,
+   "order": null,
+   "byline": "Keir Sinclair",
+   "genre": "Fantasy",
+   "tags": [
+    "Fantasy",
+    "Adventure"
+   ],
+   "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "B05 - Justice Mage\\B05- B1 - Justice Mage Rev A.docx"
+   ],
+   "chapters": 20,
+   "words": 82701,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "the-sundergate-exile",
+   "title": "The Sundergate Exile",
+   "series": null,
+   "order": null,
+   "byline": "A. E. Voss",
+   "genre": "Fantasy",
+   "tags": [
+    "Fantasy",
+    "Adventure"
+   ],
+   "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "B06 - Dragon Lords\\B06- B1 - Dragon Lords Rev A.docx"
+   ],
+   "chapters": 27,
+   "words": 127466,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "mind-games",
+   "title": "Mind Games",
+   "series": null,
+   "order": null,
+   "byline": "A. E. Voss",
+   "genre": "Fiction",
+   "tags": [
+    "Fiction"
+   ],
+   "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+   "mature": false,
+   "nf": false,
+   "art": "city",
+   "status": "COMPLETE",
+   "files": [
+    "B07 - Mind Game\\B07- B1 -Mind Games Rev B.docx"
+   ],
+   "chapters": 9,
+   "words": 67294,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "genesis-a-modern-english-translation",
+   "title": "Genesis: A Modern English Translation",
+   "series": null,
+   "order": null,
+   "byline": "A. E. Voss",
+   "genre": "Non-fiction",
+   "tags": [
+    "Non-fiction"
+   ],
+   "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+   "mature": false,
+   "nf": true,
+   "art": "gateway",
+   "status": "ONGOING",
+   "files": [
+    "B08 - Bible translation\\B08- B1 -Bilble - Genisis Rev B.docx"
+   ],
+   "chapters": 0,
+   "words": 39341,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "isaiah-the-holy-one-and-zion",
+   "title": "Isaiah: The Holy One and Zion",
+   "series": null,
+   "order": null,
+   "byline": "Piers Blake",
+   "genre": "Fantasy",
+   "tags": [
+    "Fantasy",
+    "Adventure"
+   ],
+   "blurb": "Before sunrise the eastern sky was only a paler darkness above the Mount of Olives, but Jerusalem had already begun its daily argument with hunger, gravity, animals, and stone. Isaiah heard the grinding stones before he reached the lower end of the lane.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "B08 - Bible translation\\Is\\Isaiah_The_Holy_One_and_Zion_Act_1_Full.docx",
+    "B08 - Bible translation\\Is\\Isaiah_The_Holy_One_and_Zion_Act_2_Full.docx",
+    "B08 - Bible translation\\Is\\Isaiah_The_Holy_One_and_Zion_Act_3_Full.docx",
+    "B08 - Bible translation\\Is\\Isaiah_The_Holy_One_and_Zion_Act_4_Full.docx",
+    "B08 - Bible translation\\Is\\Isaiah_The_Holy_One_and_Zion_Act_5_Full.docx",
+    "B08 - Bible translation\\Is\\Isaiah_The_Holy_One_and_Zion_Act_6_Full.docx"
+   ],
+   "chapters": 9,
+   "words": 108632,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "revelation-the-lamb-and-the-new-jerusalem",
+   "title": "Revelation: The Lamb and the New Jerusalem",
+   "series": null,
+   "order": null,
+   "byline": "Raina Carraway",
+   "genre": "Fantasy",
+   "tags": [
+    "Fantasy",
+    "Adventure"
+   ],
+   "blurb": "The sea was close enough to hear even when John could not see it. On still mornings it moved against the stone below the settlement with a long patient folding sound, as though the island were breathing in its sleep.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "B08 - Bible translation\\Reverlations\\Revelation_The_Lamb_and_the_New_Jerusalem_Act_I_Full_Prose.docx",
+    "B08 - Bible translation\\Reverlations\\Revelation_The_Lamb_and_the_New_Jerusalem_Act_II_Full_Prose.docx",
+    "B08 - Bible translation\\Reverlations\\Revelation_The_Lamb_and_the_New_Jerusalem_Act_III_Full_Prose.docx",
+    "B08 - Bible translation\\Reverlations\\Revelation_The_Lamb_and_the_New_Jerusalem_Act_IV_Full_Prose.docx",
+    "B08 - Bible translation\\Reverlations\\Revelation_The_Lamb_and_the_New_Jerusalem_Act_V_Full_Prose.docx",
+    "B08 - Bible translation\\Reverlations\\Revelation_The_Lamb_and_the_New_Jerusalem_Act_VI_Full_Prose.docx",
+    "B08 - Bible translation\\Reverlations\\Revelation_The_Lamb_and_the_New_Jerusalem_Act_VII_Full_Prose.docx",
+    "B08 - Bible translation\\Reverlations\\Revelation_The_Lamb_and_the_New_Jerusalem_Act_VIII_Full_Prose.docx"
+   ],
+   "chapters": 0,
+   "words": 174496,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "private-dungeon-superhero",
+   "title": "Private Dungeon Superhero",
+   "series": "Private Dungeon Superhero",
+   "order": 1,
+   "byline": "Harriet Haldane",
+   "genre": "LitRPG",
+   "tags": [
+    "LitRPG",
+    "Progression"
+   ],
+   "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "B09 - Dungeon Super\\Dsuper Rev B1.docx"
+   ],
+   "chapters": 16,
+   "words": 230940,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "golden-garden-food-paradise",
+   "title": "Golden Garden Food Paradise",
+   "series": null,
+   "order": null,
+   "byline": "M. A. Bard",
+   "genre": "Fantasy",
+   "tags": [
+    "Fantasy",
+    "Adventure"
+   ],
+   "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "B10 - Food wars\\B10 - Food Wars Rev B.docx"
+   ],
+   "chapters": 20,
+   "words": 94414,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "canvas-of-secrets",
+   "title": "Canvas of Secrets",
+   "series": null,
+   "order": null,
+   "byline": "M. A. Bard",
+   "genre": "Science Fiction",
+   "tags": [
+    "Science Fiction"
+   ],
+   "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+   "mature": false,
+   "nf": false,
+   "art": "stars",
+   "status": "COMPLETE",
+   "files": [
+    "B11 - Canvas of Secrets\\B11 - Canvas of Secrets Rev B.docx"
+   ],
+   "chapters": 18,
+   "words": 81928,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "cupid-and-psyche",
+   "title": "Cupid and Psyche",
+   "series": null,
+   "order": null,
+   "byline": "M. A. Bard",
+   "genre": "Romance",
+   "tags": [
+    "Romance"
+   ],
+   "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+   "mature": false,
+   "nf": false,
+   "art": "city",
+   "status": "COMPLETE",
+   "files": [
+    "B12 - Cupid and Psyche\\B12 - Cupid and psyche Rev A.docx"
+   ],
+   "chapters": 28,
+   "words": 77137,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "the-internet-gods",
+   "title": "The Internet Gods",
+   "series": null,
+   "order": null,
+   "byline": "Imogen Penhale",
+   "genre": "Fantasy",
+   "tags": [
+    "Fantasy",
+    "Adventure"
+   ],
+   "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "B13 - Internt gods\\B13 -The internet gods Rev a.docx"
+   ],
+   "chapters": 17,
+   "words": 75388,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "a-random-cruise-of-the-mediterranean",
+   "title": "A Random Cruise of the Mediterranean",
+   "series": "A Random Tour",
+   "order": 2,
+   "byline": "A. E. Voss",
+   "genre": "Fantasy",
+   "tags": [
+    "Fantasy",
+    "Adventure"
+   ],
+   "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "B14 - Tour\\B14 -B2 -Tour Rev A.docx"
+   ],
+   "chapters": 20,
+   "words": 69506,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "a-random-tour-of-asia",
+   "title": "A Random Tour of Asia",
+   "series": "A Random Tour",
+   "order": 1,
+   "byline": "A. E. Voss",
+   "genre": "Romance",
+   "tags": [
+    "Romance"
+   ],
+   "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+   "mature": false,
+   "nf": false,
+   "art": "city",
+   "status": "COMPLETE",
+   "files": [
+    "B14 - Tour\\B14 -Tour Rev A.docx"
+   ],
+   "chapters": 20,
+   "words": 72588,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "the-quiet-code",
+   "title": "The Quiet Code",
+   "series": null,
+   "order": null,
+   "byline": "A. E. Voss",
+   "genre": "Romance",
+   "tags": [
+    "Romance"
+   ],
+   "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+   "mature": false,
+   "nf": false,
+   "art": "city",
+   "status": "COMPLETE",
+   "files": [
+    "B15 - The Quiet Code\\B15 -The Queit Code Rev A.docx"
+   ],
+   "chapters": 15,
+   "words": 73023,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "portal-coa",
+   "title": "Portal COA",
+   "series": null,
+   "order": null,
+   "byline": "Fenella Upton",
+   "genre": "LitRPG",
+   "tags": [
+    "LitRPG",
+    "Progression"
+   ],
+   "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "B16 - Dungeon COA\\B16 Portal COA Rev A.docx"
+   ],
+   "chapters": 16,
+   "words": 65830,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "lazarus-seed",
+   "title": "Lazarus Seed",
+   "series": null,
+   "order": null,
+   "byline": "Ian N. Rank",
+   "genre": "LitRPG",
+   "tags": [
+    "LitRPG",
+    "Progression"
+   ],
+   "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "B17 - Thriller Sci-fi\\B17 - Thriller Sci-fi  Rev A.docx"
+   ],
+   "chapters": 32,
+   "words": 105191,
+   "title_status": "from copyright page"
+  },
+  {
+   "slug": "expert-on-women",
+   "title": "Expert on Women",
+   "series": "Expert on Women",
+   "order": 1,
+   "byline": "Blythe Reyes",
+   "genre": "Fantasy",
+   "tags": [
+    "Fantasy",
+    "Adventure"
+   ],
+   "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "B18 - Expert on women (previous)\\Expert on women Rev Editting (book 1).docx"
+   ],
+   "chapters": 49,
+   "words": 300235,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "expert-on-women-book-2",
+   "title": "Expert on Women, Book 2",
+   "series": "Expert on Women",
+   "order": 2,
+   "byline": "Blythe Reyes",
+   "genre": "Fantasy",
+   "tags": [
+    "Fantasy",
+    "Adventure"
+   ],
+   "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "B18 - Expert on women (previous)\\Book 2\\Expert on women Rev A (book 2).docx"
+   ],
+   "chapters": 45,
+   "words": 296823,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "expert-on-women-book-3",
+   "title": "Expert on Women, Book 3",
+   "series": "Expert on Women",
+   "order": 3,
+   "byline": "Blythe Reyes",
+   "genre": "Fantasy",
+   "tags": [
+    "Fantasy",
+    "Adventure"
+   ],
+   "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "B18 - Expert on women (previous)\\Book 3\\Expert on women Draft (book 3).docx"
+   ],
+   "chapters": 21,
+   "words": 138440,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "alpha-fugitive",
+   "title": "Alpha Fugitive",
+   "series": "Strange New World",
+   "order": 5,
+   "byline": "Wynne Cross",
+   "genre": "Fantasy",
+   "tags": [
+    "Fantasy",
+    "Adventure"
+   ],
+   "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "B19 - Strange new World (Alpha)\\B19 - Book 5\\B19 - B5 - SNW Rev B.docx"
+   ],
+   "chapters": 26,
+   "words": 112224,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "strange-new-world-alpha-onset",
+   "title": "Strange New World: Alpha Onset",
+   "series": "Strange New World",
+   "order": 1,
+   "byline": "Clement Bellamy",
+   "genre": "Fantasy",
+   "tags": [
+    "Fantasy",
+    "Adventure"
+   ],
+   "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "B19 - Strange new World (Alpha)\\Book 1\\Snw Rev Rev 0 (book 1).docx"
+   ],
+   "chapters": 71,
+   "words": 190702,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "strange-new-world-book-2",
+   "title": "Strange New World, Book 2",
+   "series": "Strange New World",
+   "order": 2,
+   "byline": "Seraphine Castell",
+   "genre": "Fantasy",
+   "tags": [
+    "Fantasy",
+    "Adventure"
+   ],
+   "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "B19 - Strange new World (Alpha)\\Book 2\\Snw Rev 0 (book 2) Ebook.docx"
+   ],
+   "chapters": 33,
+   "words": 112881,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "strange-new-world-book-3",
+   "title": "Strange New World, Book 3",
+   "series": "Strange New World",
+   "order": 3,
+   "byline": "Hugo Ashcroft",
+   "genre": "Fantasy",
+   "tags": [
+    "Fantasy",
+    "Adventure"
+   ],
+   "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "B19 - Strange new World (Alpha)\\Book 3\\Snw Rev 0 (book 3).docx"
+   ],
+   "chapters": 22,
+   "words": 78349,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "strange-new-world-book-4",
+   "title": "Strange New World, Book 4",
+   "series": "Strange New World",
+   "order": 4,
+   "byline": "Fiona Finch",
+   "genre": "Fantasy",
+   "tags": [
+    "Fantasy",
+    "Adventure"
+   ],
+   "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "B19 - Strange new World (Alpha)\\Book 4\\Snw Rev 0 (book 4).docx"
+   ],
+   "chapters": 23,
+   "words": 85391,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "the-quark-sea-in-the-proton",
+   "title": "The Quark Sea in the Proton",
+   "series": null,
+   "order": null,
+   "byline": "Anselm Lowe",
+   "genre": "Non-fiction",
+   "tags": [
+    "Non-fiction"
+   ],
+   "blurb": "The Quark Sea in the Proton: Beyond the Atom offers a comprehensive journey into the core of particle physics, meticulously piecing together the scientific breakthroughs that have shaped our understanding of the quark sea within protons. Driven by curiosity, the author delves into fundamental questi",
+   "mature": false,
+   "nf": true,
+   "art": "gateway",
+   "status": "COMPLETE",
+   "files": [
+    "B20 - The quark sea\\The quark sea full method Rev A.docx"
+   ],
+   "chapters": 9,
+   "words": 64096,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "entropic-gravity-beyond-the-atom",
+   "title": "Entropic Gravity: Beyond the Atom",
+   "series": null,
+   "order": null,
+   "byline": "Corin Eastwood",
+   "genre": "Non-fiction",
+   "tags": [
+    "Non-fiction"
+   ],
+   "blurb": "What if gravity—the invisible glue binding planets, galaxies, and the cosmos—is not a fundamental force at all, but an emergent illusion arising from the universe's drive toward disorder? In this groundbreaking exploration, Entropic Gravity: Beyond The Atom challenges centuries of orthodoxy by revea",
+   "mature": false,
+   "nf": true,
+   "art": "gateway",
+   "status": "ONGOING",
+   "files": [
+    "B21 - Entropic Gravity\\Entropic Gravity  Rev A.docx"
+   ],
+   "chapters": 0,
+   "words": 35727,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "black-holes-from-theory-to-reality",
+   "title": "Black Holes: From Theory to Reality",
+   "series": null,
+   "order": null,
+   "byline": "Rowan Stone",
+   "genre": "Non-fiction",
+   "tags": [
+    "Non-fiction"
+   ],
+   "blurb": "The Event Horizon: A Guided Tour of the Universe’s Point of No Return Black holes began as a line in Einstein’s equations—and turned into the universe’s most unforgiving reality check. They don’t just swallow light; they force our two best theories—general relativity and quantum mechanics—into direc",
+   "mature": false,
+   "nf": true,
+   "art": "gateway",
+   "status": "ONGOING",
+   "files": [
+    "B23 - Black Holes\\B23 - Black hole  Rev 0 (no figures).docx"
+   ],
+   "chapters": 15,
+   "words": 37384,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "how-empty-is-space",
+   "title": "How Empty Is Space?",
+   "series": null,
+   "order": null,
+   "byline": "Rafe Wynn",
+   "genre": "Non-fiction",
+   "tags": [
+    "Non-fiction"
+   ],
+   "blurb": "What if the universe’s greatest secret isn’t what fills the void, but the vast nothingness itself? In How Empty Is Space, embark on an intellectual journey that spans from the subatomic realms of quantum mechanics to the boundless stretches of the cosmic web.",
+   "mature": false,
+   "nf": true,
+   "art": "gateway",
+   "status": "ONGOING",
+   "files": [
+    "B25 - How empty is Space\\B25 -How Empty is Space Rev Draft.docx"
+   ],
+   "chapters": 0,
+   "words": 49369,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "the-gaze-protocol",
+   "title": "The Gaze Protocol",
+   "series": null,
+   "order": null,
+   "byline": "Ian N. Rank",
+   "genre": "LitRPG",
+   "tags": [
+    "LitRPG",
+    "Progression"
+   ],
+   "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "B27 - Attension\\B27 Attension Rev A.docx"
+   ],
+   "chapters": 27,
+   "words": 132275,
+   "title_status": "from copyright page"
+  },
+  {
+   "slug": "the-book-of-the-dead-adventure",
+   "title": "The Book of the Dead Adventure",
+   "series": "EBOD",
+   "order": 1,
+   "byline": "A. E. Voss",
+   "genre": "Romance",
+   "tags": [
+    "Romance"
+   ],
+   "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+   "mature": false,
+   "nf": false,
+   "art": "city",
+   "status": "COMPLETE",
+   "files": [
+    "B28 - EBOD\\B28 EBOD Rev A.docx"
+   ],
+   "chapters": 20,
+   "words": 124802,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "the-book-of-the-dead-political-labyrinth",
+   "title": "The Book of the Dead: Political Labyrinth",
+   "series": "EBOD",
+   "order": 2,
+   "byline": "A. E. Voss",
+   "genre": "Fantasy",
+   "tags": [
+    "Fantasy",
+    "Adventure"
+   ],
+   "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "ONGOING",
+   "files": [
+    "B28 - EBOD\\B28- B2 political EBOD Rev A.docx"
+   ],
+   "chapters": 16,
+   "words": 59555,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "time-fantasy-book-3",
+   "title": "Time Fantasy, Book 3",
+   "series": "The Time Fantasy Series",
+   "order": 3,
+   "byline": "A. E. Voss",
+   "genre": "Fantasy",
+   "tags": [
+    "Fantasy",
+    "Adventure"
+   ],
+   "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "B29 Time fantasy\\B29 - B3 - Time fantasy Rev A.docx"
+   ],
+   "chapters": 16,
+   "words": 100176,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "iron-badges-and-bad-mornings",
+   "title": "Iron Badges and Bad Mornings",
+   "series": "The Time Fantasy Series",
+   "order": 1,
+   "byline": "A. E. Voss",
+   "genre": "Fantasy",
+   "tags": [
+    "Fantasy",
+    "Adventure"
+   ],
+   "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "B29 Time fantasy\\Book 1 (ebook)\\Iron-Badges-and-Bad-Mornings.epub"
+   ],
+   "chapters": 14,
+   "words": 75589,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "time-fantasy-book-2",
+   "title": "Time Fantasy, Book 2",
+   "series": "The Time Fantasy Series",
+   "order": 2,
+   "byline": "A. E. Voss",
+   "genre": "Fantasy",
+   "tags": [
+    "Fantasy",
+    "Adventure"
+   ],
+   "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "B29 Time fantasy\\Book 2 (ebook)\\B29 - B2 - A. E. Voss.epub"
+   ],
+   "chapters": 16,
+   "words": 85955,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "gold-from-rot",
+   "title": "Gold from Rot",
+   "series": "The Truth Engine Chronicles",
+   "order": 1,
+   "byline": "A. E. Voss",
+   "genre": "Fantasy",
+   "tags": [
+    "Fantasy",
+    "Adventure"
+   ],
+   "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "B30 - Gold from rot\\B30- Gold from rot Rev A.docx"
+   ],
+   "chapters": 28,
+   "words": 111651,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "privateer-of-the-distant-zone",
+   "title": "Privateer of the Distant Zone",
+   "series": "Gateheld Imperium Side Books",
+   "order": 1,
+   "byline": "Gavin Norwood",
+   "genre": "Science Fiction",
+   "tags": [
+    "Science Fiction"
+   ],
+   "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+   "mature": false,
+   "nf": false,
+   "art": "stars",
+   "status": "COMPLETE",
+   "files": [
+    "B31 - G E\\B31- 2nd s-S1- Gateheild imperiium side book Rev B.docx"
+   ],
+   "chapters": 22,
+   "words": 92873,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "house-of-the-fleet",
+   "title": "House of the Fleet",
+   "series": "Gateheld Imperium Side Books",
+   "order": 2,
+   "byline": "Gavin Norwood",
+   "genre": "Fantasy",
+   "tags": [
+    "Fantasy",
+    "Adventure"
+   ],
+   "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+   "mature": true,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "B31 - G E\\B31- 2nd s-S2- Gateheild imperiium side book Rev A.docx"
+   ],
+   "chapters": 21,
+   "words": 88804,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "house-of-the-fleet-book-2",
+   "title": "House of the Fleet, Book 2",
+   "series": "Gateheld Imperium Side Books",
+   "order": 3,
+   "byline": "Gavin Norwood",
+   "genre": "Fantasy",
+   "tags": [
+    "Fantasy",
+    "Adventure"
+   ],
+   "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+   "mature": true,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "B31 - G E\\B31- 2nd s-S3- Gateheild imperiium side book Rev A.docx"
+   ],
+   "chapters": 23,
+   "words": 112115,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "the-gateheld-imperium",
+   "title": "The Gateheld Imperium",
+   "series": "The Gateheld Imperium",
+   "order": 1,
+   "byline": "Nell Marlow",
+   "genre": "LitRPG",
+   "tags": [
+    "LitRPG",
+    "Progression"
+   ],
+   "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "B31 - G E\\B31- B1- Gateheild imperiium Rev C.docx"
+   ],
+   "chapters": 24,
+   "words": 112235,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "the-gateheld-imperium-book-2",
+   "title": "The Gateheld Imperium, Book 2",
+   "series": "The Gateheld Imperium",
+   "order": 2,
+   "byline": "Leander Whitlock",
+   "genre": "LitRPG",
+   "tags": [
+    "LitRPG",
+    "Progression"
+   ],
+   "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "B31 - G E\\B31- B2- Gateheild imperiium Rev C.docx"
+   ],
+   "chapters": 24,
+   "words": 124829,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "the-gateheld-imperium-book-3",
+   "title": "The Gateheld Imperium, Book 3",
+   "series": "The Gateheld Imperium",
+   "order": 3,
+   "byline": "Lyra Ashcroft",
+   "genre": "LitRPG",
+   "tags": [
+    "LitRPG",
+    "Progression"
+   ],
+   "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "B31 - G E\\B31- B3- Gateheild imperiium Rev C.docx"
+   ],
+   "chapters": 26,
+   "words": 130245,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "math-space",
+   "title": "Math Space",
+   "series": "The Corin Vale Trilogy",
+   "order": 1,
+   "byline": "Piers Thorne",
+   "genre": "Fantasy",
+   "tags": [
+    "Fantasy",
+    "Adventure"
+   ],
+   "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "ONGOING",
+   "files": [
+    "B32 - Math space\\B32- B1- Math Space Rev A.docx"
+   ],
+   "chapters": 7,
+   "words": 35811,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "speed",
+   "title": "Speed",
+   "series": null,
+   "order": null,
+   "byline": "Declan Shaw",
+   "genre": "Romance",
+   "tags": [
+    "Romance"
+   ],
+   "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+   "mature": false,
+   "nf": false,
+   "art": "city",
+   "status": "COMPLETE",
+   "files": [
+    "B33 - Speed\\B33- B1- Speed Rev A.docx"
+   ],
+   "chapters": 18,
+   "words": 73146,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "image",
+   "title": "Image",
+   "series": "The Image Chronicles",
+   "order": 1,
+   "byline": "Gideon Crane",
+   "genre": "Science Fiction",
+   "tags": [
+    "Science Fiction"
+   ],
+   "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+   "mature": false,
+   "nf": false,
+   "art": "stars",
+   "status": "COMPLETE",
+   "files": [
+    "B34 - Image\\B34- B1- Image Rev A.docx"
+   ],
+   "chapters": 32,
+   "words": 92812,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "image-book-2",
+   "title": "Image, Book 2",
+   "series": "The Image Chronicles",
+   "order": 2,
+   "byline": "Gideon Crane",
+   "genre": "Fantasy",
+   "tags": [
+    "Fantasy",
+    "Adventure"
+   ],
+   "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "B34 - Image\\B34- B2- Image Rev A.docx"
+   ],
+   "chapters": 32,
+   "words": 113427,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "image-book-3",
+   "title": "Image, Book 3",
+   "series": "The Image Chronicles",
+   "order": 3,
+   "byline": "Gideon Crane",
+   "genre": "Fantasy",
+   "tags": [
+    "Fantasy",
+    "Adventure"
+   ],
+   "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "B34 - Image\\B34- B3- Image Rev A.docx"
+   ],
+   "chapters": 34,
+   "words": 147533,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "untitled-web-novel-b35-book-4",
+   "title": "Untitled Web Novel (B35, book 4)",
+   "series": null,
+   "order": null,
+   "byline": "Barnaby Ward",
+   "genre": "Science Fiction",
+   "tags": [
+    "Science Fiction"
+   ],
+   "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+   "mature": false,
+   "nf": false,
+   "art": "stars",
+   "status": "COMPLETE",
+   "files": [
+    "B35 - Web novel\\4th book\\B35- B4- Web Rev C.docx"
+   ],
+   "chapters": 39,
+   "words": 168216,
+   "title_status": "untitled"
+  },
+  {
+   "slug": "untitled-web-novel-b35-book-5-chat-output",
+   "title": "Untitled Web Novel (B35, book 5, chat output)",
+   "series": null,
+   "order": null,
+   "byline": "Tristan Grey",
+   "genre": "LitRPG",
+   "tags": [
+    "LitRPG",
+    "Progression"
+   ],
+   "blurb": "I am uploading the locked Plot Bible for Book 1 of my web novel. Your job in this thread is to act as my long-form fiction drafting engine for the entire book.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "B35 - Web novel\\5th\\B35- 5th-output Rev A.docx"
+   ],
+   "chapters": 0,
+   "words": 146114,
+   "title_status": "untitled"
+  },
+  {
+   "slug": "untitled-dungeon-crawl-b35-book-5",
+   "title": "Untitled Dungeon Crawl (B35, book 5)",
+   "series": null,
+   "order": null,
+   "byline": "Fiona Pryce",
+   "genre": "LitRPG",
+   "tags": [
+    "LitRPG",
+    "Progression"
+   ],
+   "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "_converted/rechunk-untitled-dungeon-crawl-b35-book-5.md"
+   ],
+   "chapters": 0,
+   "words": 75217,
+   "title_status": "untitled"
+  },
+  {
+   "slug": "untitled-dungeon-crawl-b36-book-2",
+   "title": "Untitled Dungeon Crawl (B36, book 2)",
+   "series": null,
+   "order": null,
+   "byline": "Xanthe Strand",
+   "genre": "LitRPG",
+   "tags": [
+    "LitRPG",
+    "Progression"
+   ],
+   "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "B36 - Book writing tech\\B36- B2 DCw Rev A.docx"
+   ],
+   "chapters": 23,
+   "words": 63136,
+   "title_status": "untitled"
+  },
+  {
+   "slug": "nuclear-disarmament",
+   "title": "Nuclear Disarmament",
+   "series": null,
+   "order": null,
+   "byline": "Jocelyn Thorne",
+   "genre": "LitRPG",
+   "tags": [
+    "LitRPG",
+    "Progression"
+   ],
+   "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "ONGOING",
+   "files": [
+    "B36 - Book writing tech\\Test Book 1\\B36- B1 Nuclear Disparment Rev A.docx"
+   ],
+   "chapters": 24,
+   "words": 58918,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "untitled-web-novel-b36-book-3",
+   "title": "Untitled Web Novel (B36, book 3)",
+   "series": null,
+   "order": null,
+   "byline": "Ursula Crewe",
+   "genre": "LitRPG",
+   "tags": [
+    "LitRPG",
+    "Progression"
+   ],
+   "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "B36 - Book writing tech\\Test book 3\\B36- B3 Web Rev C.docx"
+   ],
+   "chapters": 21,
+   "words": 70373,
+   "title_status": "untitled"
+  },
+  {
+   "slug": "untitled-web-novel-b36-book-4",
+   "title": "Untitled Web Novel (B36, book 4)",
+   "series": null,
+   "order": null,
+   "byline": "Kestrel Haldane",
+   "genre": "Fantasy",
+   "tags": [
+    "Fantasy",
+    "Adventure"
+   ],
+   "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "B36 - Book writing tech\\Test Book 4\\B36- B4 Web Rev A.docx"
+   ],
+   "chapters": 35,
+   "words": 134998,
+   "title_status": "untitled"
+  },
+  {
+   "slug": "untitled-web-novel-b36-book-5",
+   "title": "Untitled Web Novel (B36, book 5)",
+   "series": null,
+   "order": null,
+   "byline": "Beatrix Alder",
+   "genre": "Fantasy",
+   "tags": [
+    "Fantasy",
+    "Adventure"
+   ],
+   "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "ONGOING",
+   "files": [
+    "B36 - Book writing tech\\Test book 5\\B36- B5 Web Rev A.docx"
+   ],
+   "chapters": 5,
+   "words": 20420,
+   "title_status": "untitled"
+  },
+  {
+   "slug": "untitled-web-novel-b36-book-6",
+   "title": "Untitled Web Novel (B36, book 6)",
+   "series": null,
+   "order": null,
+   "byline": "Rafe Winslow",
+   "genre": "LitRPG",
+   "tags": [
+    "LitRPG",
+    "Progression"
+   ],
+   "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "B36 - Book writing tech\\Test book 6\\B36- B6 Web Rev C.docx"
+   ],
+   "chapters": 66,
+   "words": 253247,
+   "title_status": "untitled"
+  },
+  {
+   "slug": "untitled-b37-influencer",
+   "title": "Untitled (B37, influencer)",
+   "series": null,
+   "order": null,
+   "byline": "Theo Ivers",
+   "genre": "Fantasy",
+   "tags": [
+    "Fantasy",
+    "Adventure"
+   ],
+   "blurb": "Las Vegas at night was a room with no ceiling, paneled in black glass and stitched with neon. Light ran up hotel spines and spilled down onto the Strip in slow, expensive waves, as if the city were laundering its own emptiness through color.",
+   "mature": true,
+   "nf": false,
+   "art": "mountains",
+   "status": "ONGOING",
+   "files": [
+    "_converted\\37-105.md"
+   ],
+   "chapters": 20,
+   "words": 47783,
+   "title_status": "untitled"
+  },
+  {
+   "slug": "the-mistress-dispeller",
+   "title": "The Mistress Dispeller",
+   "series": null,
+   "order": null,
+   "byline": "Sylvie Selwyn",
+   "genre": "Fantasy",
+   "tags": [
+    "Fantasy",
+    "Adventure"
+   ],
+   "blurb": "The hotel rose from Wenzhou’s night like a monolith cut from black glass, reflecting the city back at itself—neon, rain, headlights, the pale smear of the Oujiang beyond the ring road. Even the sky looked lacquered.",
+   "mature": true,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "_converted\\38-107.md"
+   ],
+   "chapters": 20,
+   "words": 80513,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "untitled-b39",
+   "title": "Untitled (B39)",
+   "series": null,
+   "order": null,
+   "byline": "Bronwen Cole",
+   "genre": "Fantasy",
+   "tags": [
+    "Fantasy",
+    "Adventure"
+   ],
+   "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "B39 - Writing\\B39- B1 Writing Rev B.docx"
+   ],
+   "chapters": 0,
+   "words": 76647,
+   "title_status": "untitled"
+  },
+  {
+   "slug": "untitled-b40-vaelor-alchemist",
+   "title": "Untitled (B40, Vaelor alchemist)",
+   "series": null,
+   "order": null,
+   "byline": "Rhea Radley",
+   "genre": "LitRPG",
+   "tags": [
+    "LitRPG",
+    "Progression"
+   ],
+   "blurb": "CHAPTER ALIGNMENT REPORT - **Chapter number:** 1 - **POV:** Elarion (close third) - **Time and location:** Morning to evening, Vaelor (workshop → city routes/guild interface → near College perimeter → streets/market → workshop → Elarion’s room) - **Chapter purpose:** Establish trapped brilliance, ap",
+   "mature": true,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "_converted\\40-110.md"
+   ],
+   "chapters": 35,
+   "words": 162901,
+   "title_status": "untitled"
+  },
+  {
+   "slug": "the-cordon",
+   "title": "The Cordon",
+   "series": "The Accord Universe",
+   "order": 1,
+   "byline": "Robert Stevens",
+   "genre": "Fantasy",
+   "tags": [
+    "Fantasy",
+    "Adventure"
+   ],
+   "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "B42 - The Cordon\\Book 1\\B42- B1 Cordon Rev B.docx"
+   ],
+   "chapters": 0,
+   "words": 111022,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "unconditional",
+   "title": "Unconditional",
+   "series": "The Accord Universe",
+   "order": 10,
+   "byline": "Robert Stevens",
+   "genre": "LitRPG",
+   "tags": [
+    "LitRPG",
+    "Progression"
+   ],
+   "blurb": "Mission Log: Day Eight of Protective Deployment — Aethon Operational status: all nominal. Shield lattice integrity: 100%.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "_converted\\42-117.md"
+   ],
+   "chapters": 43,
+   "words": 127868,
+   "title_status": "from plan"
+  },
+  {
+   "slug": "everything-defensible",
+   "title": "Everything Defensible",
+   "series": "The Accord Universe",
+   "order": 11,
+   "byline": "Robert Stevens",
+   "genre": "Science Fiction",
+   "tags": [
+    "Science Fiction"
+   ],
+   "blurb": "Operational Log — Day 4,847 of Current Operational Period We are mid-approach to Veth-3. We have been monitoring Veth-3 for fifteen local years, which is long enough for a civilisation to change its mind about itself several times and short enough that it will deny having done so.",
+   "mature": false,
+   "nf": false,
+   "art": "stars",
+   "status": "COMPLETE",
+   "files": [
+    "_converted\\42-118.md"
+   ],
+   "chapters": 45,
+   "words": 122846,
+   "title_status": "from plan"
+  },
+  {
+   "slug": "one-way",
+   "title": "One Way",
+   "series": "The Accord Universe",
+   "order": 12,
+   "byline": "Robert Stevens",
+   "genre": "LitRPG",
+   "tags": [
+    "LitRPG",
+    "Progression"
+   ],
+   "blurb": "Dara. We read the communication.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "_converted\\42-119.md"
+   ],
+   "chapters": 48,
+   "words": 133926,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "everything-she-wants",
+   "title": "Everything She Wants",
+   "series": "The Accord Universe",
+   "order": 13,
+   "byline": "Robert Stevens",
+   "genre": "LitRPG",
+   "tags": [
+    "LitRPG",
+    "Progression"
+   ],
+   "blurb": "Sensible was enjoying the concert. This was not a statement he often found worth noticing.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "_converted\\42-120.md"
+   ],
+   "chapters": 44,
+   "words": 123665,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "the-time-horizon",
+   "title": "The Time Horizon",
+   "series": "The Accord Universe",
+   "order": 14,
+   "byline": "Robert Stevens",
+   "genre": "Fantasy",
+   "tags": [
+    "Fantasy",
+    "Adventure"
+   ],
+   "blurb": "The last note was still in her bones when the stage dissolved. Not vanished—nothing in the Continuance vanished unless you wanted it to.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "_converted\\42-121.md"
+   ],
+   "chapters": 26,
+   "words": 101419,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "the-threshold-ascending",
+   "title": "The Threshold Ascending",
+   "series": "The Accord Universe",
+   "order": 15,
+   "byline": "Robert Stevens",
+   "genre": "LitRPG",
+   "tags": [
+    "LitRPG",
+    "Progression"
+   ],
+   "blurb": "The Threshold woke slowly, the way a place woke when it had decided to keep itself alive. Light climbed through the artificial canopy of the wilderness section in a colour that was not exactly morning, because the station did not have a sky to convince.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "_converted\\42-122.md"
+   ],
+   "chapters": 46,
+   "words": 119597,
+   "title_status": "from plan"
+  },
+  {
+   "slug": "the-measure-of-ordinary",
+   "title": "The Measure of Ordinary",
+   "series": "The Accord Universe",
+   "order": 16,
+   "byline": "Robert Stevens",
+   "genre": "LitRPG",
+   "tags": [
+    "LitRPG",
+    "Progression"
+   ],
+   "blurb": "The Threshold had never looked like a place meant for a person. Even when it had been nothing but a set of coordinates and an argument in the shape of a doorway, it had carried the same quality: purpose without comfort, function without ritual.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "_converted\\42-123.md"
+   ],
+   "chapters": 41,
+   "words": 100182,
+   "title_status": "from plan"
+  },
+  {
+   "slug": "the-long-watch",
+   "title": "The Long Watch",
+   "series": "The Accord Universe",
+   "order": 17,
+   "byline": "Robert Stevens",
+   "genre": "Fantasy",
+   "tags": [
+    "Fantasy",
+    "Adventure"
+   ],
+   "blurb": "The first thing she noticed, on the morning it occurred to her, was that she was not bracing herself. Light lay in the park in the way it did in Iridis in late spring—angled, patient, without the sharpness of planets with thinner air.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "_converted\\42-124.md"
+   ],
+   "chapters": 44,
+   "words": 93821,
+   "title_status": "from plan"
+  },
+  {
+   "slug": "exceptional-conditions",
+   "title": "Exceptional Conditions",
+   "series": "The Accord Universe",
+   "order": 2,
+   "byline": "Robert Stevens",
+   "genre": "LitRPG",
+   "tags": [
+    "LitRPG",
+    "Progression"
+   ],
+   "blurb": "At 09:11 local, the Registry’s automated cross-reference system did what all young bureaucratic systems do when they meet an inconsistency: it became certain. The certainty was not dramatic.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "ONGOING",
+   "files": [
+    "_converted\\42-127.md"
+   ],
+   "chapters": 10,
+   "words": 33959,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "the-long-reach",
+   "title": "The Long Reach",
+   "series": "The Accord Universe",
+   "order": 3,
+   "byline": "Robert Stevens",
+   "genre": "LitRPG",
+   "tags": [
+    "LitRPG",
+    "Progression"
+   ],
+   "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "B42 - The Cordon\\Book 3\\B42- B3 Rev A.docx"
+   ],
+   "chapters": 1,
+   "words": 94062,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "the-signal-sent",
+   "title": "The Signal Sent",
+   "series": "The Accord Universe",
+   "order": 4,
+   "byline": "Robert Stevens",
+   "genre": "LitRPG",
+   "tags": [
+    "LitRPG",
+    "Progression"
+   ],
+   "blurb": "Log begins in transit because transit is when a ship has enough quiet to become reflective without it looking like dereliction. We are between assignments.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "_converted\\42-131.md"
+   ],
+   "chapters": 26,
+   "words": 99312,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "the-winners-burden",
+   "title": "The Winner's Burden",
+   "series": "The Accord Universe",
+   "order": 5,
+   "byline": "Robert Stevens",
+   "genre": "LitRPG",
+   "tags": [
+    "LitRPG",
+    "Progression"
+   ],
+   "blurb": "The corridor outside Exceptional Conditions Briefing Three smelled like nothing at all, which was always the point. Davan had been in spaces like this often enough that his feet knew the pacing before his eyes finished confirming it: the soft, sound-deadening floor; the wall panels with no seams you",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "_converted\\42-132.md"
+   ],
+   "chapters": 26,
+   "words": 95457,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "genesis-reach",
+   "title": "Genesis Reach",
+   "series": "The Accord Universe",
+   "order": 6,
+   "byline": "Robert Stevens",
+   "genre": "Fantasy",
+   "tags": [
+    "Fantasy",
+    "Adventure"
+   ],
+   "blurb": "Rest Mass Energy Vel Than built the clock because she wanted to feel friction. Not the metaphorical sort—she was surrounded by that, politely packaged into schedules and budgets and the soft social cautions of a civilisation that had been comfortable long enough to become careful—but the literal kin",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "_converted\\42-133.md"
+   ],
+   "chapters": 44,
+   "words": 142229,
+   "title_status": "from plan"
+  },
+  {
+   "slug": "the-reinstatement-war",
+   "title": "The Reinstatement War",
+   "series": "The Accord Universe",
+   "order": 7,
+   "byline": "Robert Stevens",
+   "genre": "Fantasy",
+   "tags": [
+    "Fantasy",
+    "Adventure"
+   ],
+   "blurb": "The public feed did not _announce_ the ultimatum so much as lay it down, verified, tagged, and cross-signed until it could not be called rumor by anyone who mattered. Sev watched it arrive on Olan’s nearest wall—one of the ship’s deliberately ordinary displays, the sort that made a city-ship’s inter",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "_converted\\42-134.md"
+   ],
+   "chapters": 44,
+   "words": 139613,
+   "title_status": "from plan"
+  },
+  {
+   "slug": "every-light-still-burning",
+   "title": "Every Light Still Burning",
+   "series": "The Accord Universe",
+   "order": 8,
+   "byline": "Robert Stevens",
+   "genre": "LitRPG",
+   "tags": [
+    "LitRPG",
+    "Progression"
+   ],
+   "blurb": "At 09:00:00.000 shiptime, we disengaged cloak. The transition registered first as a change in our own noise: systems that had been running with their output folded inward allowed their edges to show.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "_converted\\42-135.md"
+   ],
+   "chapters": 35,
+   "words": 103037,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "the-convergence-proof",
+   "title": "The Convergence Proof",
+   "series": "The Accord Universe",
+   "order": 9,
+   "byline": "Robert Stevens",
+   "genre": "LitRPG",
+   "tags": [
+    "LitRPG",
+    "Progression"
+   ],
+   "blurb": "Kael had read the message twice. The first time because it was there, in his inbox, with a header that did not belong to any Teran institution and could not be mistaken for anything else.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "_converted\\42-136.md"
+   ],
+   "chapters": 50,
+   "words": 145564,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "high-functioning",
+   "title": "High Functioning",
+   "series": null,
+   "order": null,
+   "byline": "Elliot Marchetti",
+   "genre": "LitRPG",
+   "tags": [
+    "LitRPG",
+    "Progression"
+   ],
+   "blurb": "[verified epigraph to add] The first thing you learn, if you pay attention to wars rather than their posters, is that armies are not powered by ideals. Ideals are useful, of course.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "_converted\\45-141.md"
+   ],
+   "chapters": 22,
+   "words": 88573,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "her-most-difficult-acquisition",
+   "title": "Her Most Difficult Acquisition",
+   "series": null,
+   "order": null,
+   "byline": "Kestrel Brook",
+   "genre": "LitRPG",
+   "tags": [
+    "LitRPG",
+    "Progression"
+   ],
+   "blurb": "The boardroom had been designed to make women feel merciful. Glass walls, softened angles, brass inlay that caught the morning sun and made every hard edge glow like a promise.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "_converted\\50-142.md"
+   ],
+   "chapters": 52,
+   "words": 112481,
+   "title_status": "from plan"
+  },
+  {
+   "slug": "stillhold",
+   "title": "Stillhold",
+   "series": "Stillhold",
+   "order": 1,
+   "byline": "Raina Abbott",
+   "genre": "LitRPG",
+   "tags": [
+    "LitRPG",
+    "Progression"
+   ],
+   "blurb": "My left shoulder was wedged against a steel control box that had been installed sometime around the invention of regret. The loading bay smelled like wet cardboard, diesel, and whatever sweet chemical cold-storage places used to convince themselves they weren’t just keeping old air on ice.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "_converted\\50-143.md"
+   ],
+   "chapters": 24,
+   "words": 87580,
+   "title_status": "from plan"
+  },
+  {
+   "slug": "underworld-husband",
+   "title": "Underworld Husband",
+   "series": null,
+   "order": null,
+   "byline": "Fenella Lyle",
+   "genre": "LitRPG",
+   "tags": [
+    "LitRPG",
+    "Progression"
+   ],
+   "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "B50 - My Style\\Test Book 10\\B50- B10 CP Rev A (book 1).docx"
+   ],
+   "chapters": 56,
+   "words": 119735,
+   "title_status": "from plan"
+  },
+  {
+   "slug": "one-man-one-hundred-lies",
+   "title": "One Man, One Hundred Lies",
+   "series": null,
+   "order": null,
+   "byline": "Nigel Stone",
+   "genre": "Fantasy",
+   "tags": [
+    "Fantasy",
+    "Adventure"
+   ],
+   "blurb": "Cassian Mercer wore borrowed money the way old families wore blood: like it had always belonged to him. The auction house sat behind a facade of limestone and discretion, the kind of building that pretended it had nothing to prove.",
+   "mature": true,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "_converted\\50-146.md"
+   ],
+   "chapters": 56,
+   "words": 116145,
+   "title_status": "from plan"
+  },
+  {
+   "slug": "the-least-protected-man-in-the-city",
+   "title": "The Least Protected Man in the City",
+   "series": null,
+   "order": null,
+   "byline": "Cassius Castell",
+   "genre": "LitRPG",
+   "tags": [
+    "LitRPG",
+    "Progression"
+   ],
+   "blurb": "Evren Calmere woke to the soft chime of a schedule that had been weaponized into music. It began as a harp note—gentle, tasteful, impossible to argue with—and then unfolded into a full, optimistic arpeggio, as if the day itself had hired an orchestra to insist he was grateful.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "_converted\\50-147.md"
+   ],
+   "chapters": 56,
+   "words": 108040,
+   "title_status": "from plan"
+  },
+  {
+   "slug": "speed-system-in-a-city-of-women",
+   "title": "Speed System in a City of Women",
+   "series": null,
+   "order": null,
+   "byline": "Edmund Yardley",
+   "genre": "LitRPG",
+   "tags": [
+    "LitRPG",
+    "Progression"
+   ],
+   "blurb": "Jace Arlen’s phone decided it hated him personally. It sat in its handlebar mount like a smug little oracle, chirping recalculations with the cheerful confidence of an app that had never tried to squeeze a bicycle between a rideshare drifting left and a bus that viewed lanes as gentle suggestions.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "_converted\\50-148.md"
+   ],
+   "chapters": 68,
+   "words": 119831,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "the-most-borrowed-man-in-the-city-book-1",
+   "title": "The Most Borrowed Man in the City, Book 1",
+   "series": "The Most Borrowed Man in the City",
+   "order": 1,
+   "byline": "A. E. Voss",
+   "genre": "Fantasy",
+   "tags": [
+    "Fantasy",
+    "Adventure"
+   ],
+   "blurb": "Tavin woke to the sound of silk whispering. Not the ordinary whisper of his own sheets sliding against his legs when he turned over—this was the brisk, purposeful shush of women moving with practiced coordination, the way attendants moved when a room belonged to a schedule instead of a sleeper.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "_converted\\50-150.md"
+   ],
+   "chapters": 54,
+   "words": 123920,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "the-most-borrowed-man-in-the-city-book-2",
+   "title": "The Most Borrowed Man in the City, Book 2",
+   "series": "The Most Borrowed Man in the City",
+   "order": 2,
+   "byline": "A. E. Voss",
+   "genre": "Fantasy",
+   "tags": [
+    "Fantasy",
+    "Adventure"
+   ],
+   "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "B50 - My Style\\Test Book 15\\B50- B15 Dax Rev A (book 1).docx"
+   ],
+   "chapters": 56,
+   "words": 218986,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "beauty-is-cheap-here",
+   "title": "Beauty Is Cheap Here",
+   "series": null,
+   "order": null,
+   "byline": "Ottilie Reyes",
+   "genre": "Romance",
+   "tags": [
+    "Romance"
+   ],
+   "blurb": "Morning arrived in the hotel suite as if it had been paid to behave. It slipped through sheer white curtains in a pale, flattering wash, touched the rumpled white bedding, glanced off the chrome feet of the chaise, and softened itself over the polished marble floor.",
+   "mature": false,
+   "nf": false,
+   "art": "city",
+   "status": "COMPLETE",
+   "files": [
+    "_converted\\50-153.md"
+   ],
+   "chapters": 50,
+   "words": 198751,
+   "title_status": "from plan"
+  },
+  {
+   "slug": "the-only-man-at-the-university",
+   "title": "The Only Man at the University",
+   "series": null,
+   "order": null,
+   "byline": "A. E. Voss",
+   "genre": "Fantasy",
+   "tags": [
+    "Fantasy",
+    "Adventure"
+   ],
+   "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "B50 - My Style\\Test Book 17\\B50- B17 Adventure Rev A (book 1).docx"
+   ],
+   "chapters": 50,
+   "words": 206220,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "the-oasis-no-woman-could-find",
+   "title": "The Oasis No Woman Could Find",
+   "series": null,
+   "order": null,
+   "byline": "Barnaby Teague",
+   "genre": "LitRPG",
+   "tags": [
+    "LitRPG",
+    "Progression"
+   ],
+   "blurb": "On the morning House Avarn declared him a man, Cael woke in a room that had been designed never to let him be alone by accident. Silk curtains breathed against the high windows, pale as cream where the filtered morning light pressed through them.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "_converted\\50-156.md"
+   ],
+   "chapters": 27,
+   "words": 97189,
+   "title_status": "from plan"
+  },
+  {
+   "slug": "dungeon-dating",
+   "title": "Dungeon & Dating",
+   "series": "Dungeon & Dating",
+   "order": 1,
+   "byline": "Briar Tarrant",
+   "genre": "LitRPG",
+   "tags": [
+    "LitRPG",
+    "Progression"
+   ],
+   "blurb": "Marcus Hale’s first problem was that reality failed to load cleanly. Not in the dramatic sense.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "_converted\\50-159.md"
+   ],
+   "chapters": 33,
+   "words": 90533,
+   "title_status": "from plan"
+  },
+  {
+   "slug": "untitled-b50-book-20",
+   "title": "Untitled (B50, book 20)",
+   "series": null,
+   "order": null,
+   "byline": "Alistair Harrow",
+   "genre": "Fantasy",
+   "tags": [
+    "Fantasy",
+    "Adventure"
+   ],
+   "blurb": "The Male Placement Office had been built by someone who understood that a trap should never look like one. Its facade rose in pale glass curves shaped like lily petals, all soft white light and brushed silver lines, with warm amber shining through the high windows as though inside waited music, expe",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "_converted\\50-160.md"
+   ],
+   "chapters": 50,
+   "words": 116117,
+   "title_status": "untitled"
+  },
+  {
+   "slug": "the-men-in-the-golden-towers",
+   "title": "The Men in the Golden Towers",
+   "series": null,
+   "order": null,
+   "byline": "Dashiell Marren",
+   "genre": "Fantasy",
+   "tags": [
+    "Fantasy",
+    "Adventure"
+   ],
+   "blurb": "The villa woke before dawn, long before the sun reached the rim of the desert. It did not wake all at once.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "_converted\\50-161.md"
+   ],
+   "chapters": 56,
+   "words": 129338,
+   "title_status": "from plan"
+  },
+  {
+   "slug": "untitled-b50-book-22",
+   "title": "Untitled (B50, book 22)",
+   "series": null,
+   "order": null,
+   "byline": "Fiona Alderidge",
+   "genre": "LitRPG",
+   "tags": [
+    "LitRPG",
+    "Progression"
+   ],
+   "blurb": "Morning light lay across a room that was almost his. It touched the same crooked chair by the wall, the same jacket slung over the back, the same boots dropped carelessly near the bed.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "_converted\\50-162.md"
+   ],
+   "chapters": 49,
+   "words": 138707,
+   "title_status": "untitled"
+  },
+  {
+   "slug": "reversed-virtue",
+   "title": "Reversed Virtue",
+   "series": null,
+   "order": null,
+   "byline": "Bronwen Blake",
+   "genre": "Fiction",
+   "tags": [
+    "Fiction"
+   ],
+   "blurb": "Leo Hart woke up expecting an ordinary university morning. The first thing he saw was his ceiling, which was the same cracked white rectangle it had always been.",
+   "mature": true,
+   "nf": false,
+   "art": "city",
+   "status": "COMPLETE",
+   "files": [
+    "_converted\\50-163.md"
+   ],
+   "chapters": 20,
+   "words": 64344,
+   "title_status": "from plan"
+  },
+  {
+   "slug": "the-scarcity-principle",
+   "title": "The Scarcity Principle",
+   "series": null,
+   "order": null,
+   "byline": "Arlo Brandt",
+   "genre": "Fantasy",
+   "tags": [
+    "Fantasy",
+    "Adventure"
+   ],
+   "blurb": "Julian woke beneath linen that felt expensive enough to have opinions. He lay still for a moment, not because he was stunned, but because stillness made inventory easier.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "_converted\\50-164.md"
+   ],
+   "chapters": 20,
+   "words": 66386,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "the-unclaimed-vow",
+   "title": "The Unclaimed Vow",
+   "series": null,
+   "order": null,
+   "byline": "Gavin Frost",
+   "genre": "Fantasy",
+   "tags": [
+    "Fantasy",
+    "Adventure"
+   ],
+   "blurb": "## The Apartment That Was Too Expensive Daniel woke in sheets that felt too expensive to trust. For a few disoriented seconds he lay still beneath a cloud of pale fabric, staring up at a ceiling so clean and softly lit it looked less built than persuaded into existence.",
+   "mature": true,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "_converted\\50-165.md"
+   ],
+   "chapters": 20,
+   "words": 78919,
+   "title_status": "from plan"
+  },
+  {
+   "slug": "three-men-adrift-in-venusville",
+   "title": "Three Men Adrift in Venusville",
+   "series": null,
+   "order": null,
+   "byline": "Sylvie Marren",
+   "genre": "Fantasy",
+   "tags": [
+    "Fantasy",
+    "Adventure"
+   ],
+   "blurb": "**Chapter One. In which three men wake where they ought not.—Harry denies responsibility.—George finds the sofa adequate.—The city is discovered to contain too many helpful women.—A plan is made, which is the first mistake.** There are three kinds of waking to which a man may reasonably object.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "_converted\\50-166.md"
+   ],
+   "chapters": 36,
+   "words": 126247,
+   "title_status": "from plan"
+  },
+  {
+   "slug": "three-men-in-a-dungeon-to-say-nothing-of-the-bakery",
+   "title": "Three Men in a Dungeon, to Say Nothing of the Bakery",
+   "series": null,
+   "order": null,
+   "byline": "Piers Lovell",
+   "genre": "LitRPG",
+   "tags": [
+    "LitRPG",
+    "Progression"
+   ],
+   "blurb": "There are three classes of boating excursion. The first is undertaken by people who understand boats, currents, weather, knots, and the difference between confidence and seamanship.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "_converted\\50-167.md"
+   ],
+   "chapters": 36,
+   "words": 136427,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "jack-and-the-difficult-woman-who-came-in-a-box",
+   "title": "Jack and the Difficult Woman Who Came in a Box",
+   "series": null,
+   "order": null,
+   "byline": "Lyra Selwyn",
+   "genre": "Romance",
+   "tags": [
+    "Romance"
+   ],
+   "blurb": "## The Profile A man’s dating profile is a small public building in which he must pretend to live. There is the frontage, by which I mean the photographs arranged to imply both daylight access and a tolerable relationship with one’s own face.",
+   "mature": false,
+   "nf": false,
+   "art": "city",
+   "status": "COMPLETE",
+   "files": [
+    "_converted\\50-168.md"
+   ],
+   "chapters": 39,
+   "words": 109939,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "unreal-women",
+   "title": "Unreal Women",
+   "series": null,
+   "order": null,
+   "byline": "Harriet Marchetti",
+   "genre": "Fantasy",
+   "tags": [
+    "Fantasy",
+    "Adventure"
+   ],
+   "blurb": "“Algorithm-driven, image-based platforms expose girls to unrealistic body standards and gender stereotypes that can harm self-esteem, mental health, learning, and career aspirations.” — UNESCO, 2024 The woman on my screen has a neck that doesn’t know what it is. At first glance it’s fine—fine in the",
+   "mature": true,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "_converted\\50-169.md"
+   ],
+   "chapters": 27,
+   "words": 75193,
+   "title_status": "from plan"
+  },
+  {
+   "slug": "by-design",
+   "title": "By Design",
+   "series": null,
+   "order": null,
+   "byline": "Saoirse Marlowe",
+   "genre": "Fantasy",
+   "tags": [
+    "Fantasy",
+    "Adventure"
+   ],
+   "blurb": "### Transit The car had been moving long enough for the motion to feel like a room. Vera sat with her shoulder against the cool seam of the door, the glass beside her faintly tinted and very clean, the kind of clean that did not happen by accident.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "_converted\\50-170.md"
+   ],
+   "chapters": 35,
+   "words": 88191,
+   "title_status": "from plan"
+  },
+  {
+   "slug": "the-labyrinth",
+   "title": "The Labyrinth",
+   "series": null,
+   "order": null,
+   "byline": "Magnus Rivers",
+   "genre": "LitRPG",
+   "tags": [
+    "LitRPG",
+    "Progression"
+   ],
+   "blurb": "INTAKE 0415-7712 The number sat alone on the page, printed in a font that did not carry identity. Not handwriting.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "_converted\\50-173.md"
+   ],
+   "chapters": 28,
+   "words": 84860,
+   "title_status": "from plan"
+  },
+  {
+   "slug": "working-title",
+   "title": "Working Title",
+   "series": null,
+   "order": null,
+   "byline": "Kendra Holt",
+   "genre": "LitRPG",
+   "tags": [
+    "LitRPG",
+    "Progression"
+   ],
+   "blurb": "The van’s tires bit into wet gravel and kept biting, the sound a steady grind under the hiss of the wipers. Trees pressed close on both sides of the private road—old, tall, and bare enough to show their bones against a low sky—so the van felt tunneled forward, pushed deeper with every curve.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "_converted\\50-174.md"
+   ],
+   "chapters": 45,
+   "words": 115099,
+   "title_status": "from plan"
+  },
+  {
+   "slug": "runes-women-and-bad-decisions-book-2",
+   "title": "Runes, Women, and Bad Decisions, Book 2",
+   "series": "Runes, Women, and Bad Decisions",
+   "order": 2,
+   "byline": "Isidore Pemberton",
+   "genre": "Fantasy",
+   "tags": [
+    "Fantasy",
+    "Adventure"
+   ],
+   "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "_converted/rechunk-runes-women-and-bad-decisions-book-2.md"
+   ],
+   "chapters": 0,
+   "words": 91918,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "runes-women-and-bad-decisions-book-3",
+   "title": "Runes, Women, and Bad Decisions, Book 3",
+   "series": "Runes, Women, and Bad Decisions",
+   "order": 3,
+   "byline": "Isidore Pemberton",
+   "genre": "Fantasy",
+   "tags": [
+    "Fantasy",
+    "Adventure"
+   ],
+   "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "_converted/rechunk-runes-women-and-bad-decisions-book-3.md"
+   ],
+   "chapters": 0,
+   "words": 66300,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "runes-women-and-bad-decisions",
+   "title": "Runes, Women, and Bad Decisions",
+   "series": "Runes, Women, and Bad Decisions",
+   "order": 1,
+   "byline": "Isidore Pemberton",
+   "genre": "Fantasy",
+   "tags": [
+    "Fantasy",
+    "Adventure"
+   ],
+   "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "B50 - My Style\\Test Book 8\\B50- B8 Mar Rev B (book 1).docx"
+   ],
+   "chapters": 34,
+   "words": 96178,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "one-man-in-ten",
+   "title": "One Man in Ten",
+   "series": null,
+   "order": null,
+   "byline": "Daphne Merrick",
+   "genre": "LitRPG",
+   "tags": [
+    "LitRPG",
+    "Progression"
+   ],
+   "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "_converted/rechunk-one-man-in-ten.md"
+   ],
+   "chapters": 0,
+   "words": 129114,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "the-comedy-of-errant-envoys",
+   "title": "The Comedy of Errant Envoys",
+   "series": null,
+   "order": null,
+   "byline": "A. E. Voss",
+   "genre": "Comedy",
+   "tags": [
+    "Comedy"
+   ],
+   "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+   "mature": false,
+   "nf": false,
+   "art": "city",
+   "status": "ONGOING",
+   "files": [
+    "B51 Comedy\\Book 1\\B51-B1 - A, E. Voss.docx"
+   ],
+   "chapters": 20,
+   "words": 41061,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "have-i-got-folly-for-thee",
+   "title": "Have I Got Folly for Thee",
+   "series": null,
+   "order": null,
+   "byline": "Viggo Ellery",
+   "genre": "Fantasy",
+   "tags": [
+    "Fantasy",
+    "Adventure"
+   ],
+   "blurb": "When the red light came on it did not glow so much as declare itself, a small, hard ruby above Camera One that made the whole room sit up straighter and pretend to be a single organism. Kev the floor manager stood where the audience could see him and nobody important would acknowledge him.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "ONGOING",
+   "files": [
+    "_converted\\51-188.md"
+   ],
+   "chapters": 20,
+   "words": 33241,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "against-all-odds",
+   "title": "Against All Odds",
+   "series": null,
+   "order": null,
+   "byline": "Lucan Haldane",
+   "genre": "Science Fiction",
+   "tags": [
+    "Science Fiction"
+   ],
+   "blurb": "At 10:58 p.m., Daniel Marsh was in the part of the day that made sense. His desk lamp made a clean circle of light on a clean rectangle of plywood.",
+   "mature": false,
+   "nf": false,
+   "art": "stars",
+   "status": "COMPLETE",
+   "files": [
+    "_converted\\51-189.md"
+   ],
+   "chapters": 27,
+   "words": 67133,
+   "title_status": "from plan"
+  },
+  {
+   "slug": "the-clip-was-edited",
+   "title": "The Clip Was Edited",
+   "series": null,
+   "order": null,
+   "byline": "Rosalind Lovell",
+   "genre": "Fantasy",
+   "tags": [
+    "Fantasy",
+    "Adventure"
+   ],
+   "blurb": "## The Chair Was Too Low Mara Vale sat down and immediately understood what the room thought of her. The chair wasn’t comically tiny.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "_converted\\51-190.md"
+   ],
+   "chapters": 30,
+   "words": 75215,
+   "title_status": "from plan"
+  },
+  {
+   "slug": "stranded-in-paradise",
+   "title": "Stranded in Paradise",
+   "series": null,
+   "order": null,
+   "byline": "Seraphine Garrick",
+   "genre": "LitRPG",
+   "tags": [
+    "LitRPG",
+    "Progression"
+   ],
+   "blurb": "### MEET YOUR PERFECT MATCH (TERMS AND CONDITIONS APPLY) The island looked like a screensaver someone had charged rent for. Cara stood on the upper deck of the boat with her sunglasses on and her face arranged into what she hoped read as calm.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "_converted\\51-192.md"
+   ],
+   "chapters": 26,
+   "words": 67665,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "stranded",
+   "title": "Stranded",
+   "series": null,
+   "order": null,
+   "byline": "Edmund Ivers",
+   "genre": "Science Fiction",
+   "tags": [
+    "Science Fiction"
+   ],
+   "blurb": "Kai Mercer woke on his back, staring straight up. The sky was the first problem.",
+   "mature": false,
+   "nf": false,
+   "art": "stars",
+   "status": "COMPLETE",
+   "files": [
+    "_converted\\51-193.md"
+   ],
+   "chapters": 28,
+   "words": 85287,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "untitled-comedy-b51-book-7",
+   "title": "Untitled Comedy (B51, book 7)",
+   "series": null,
+   "order": null,
+   "byline": "Posy Pemberton",
+   "genre": "LitRPG",
+   "tags": [
+    "LitRPG",
+    "Progression"
+   ],
+   "blurb": "The ferry’s ramp hit the dock with a wet metal groan, and the island air rushed in like it had been waiting its turn. Ha-rin stepped down with one suitcase and shoes that had never once forgiven gravel.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "_converted\\51-194.md"
+   ],
+   "chapters": 30,
+   "words": 76163,
+   "title_status": "untitled"
+  },
+  {
+   "slug": "the-reputation-market",
+   "title": "The Reputation Market",
+   "series": null,
+   "order": null,
+   "byline": "Magnus Brook",
+   "genre": "Fantasy",
+   "tags": [
+    "Fantasy",
+    "Adventure"
+   ],
+   "blurb": "The Glass Mile had been named by people who liked to pretend that describing a thing was the same as understanding it. In the morning, when the city’s older stone still held the night’s cold and the river looked as though it had been poured into its banks and set there to cool, the Glass Mile lit it",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "_converted\\52-195.md"
+   ],
+   "chapters": 40,
+   "words": 131483,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "aurevias-most-wanted",
+   "title": "Aurevia's Most Wanted",
+   "series": null,
+   "order": null,
+   "byline": "Verity Marlow",
+   "genre": "Fantasy",
+   "tags": [
+    "Fantasy",
+    "Adventure"
+   ],
+   "blurb": "Julian Mercer died because Gary from loading had said, “It’ll clear.” It did not clear. The forklift clipped the corner of the stacked pallets, the pallets leaned with the slow, majestic confidence of a bad decision achieving its destiny, and Julian had just enough time to think that workplace safet",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "_converted\\53-196.md"
+   ],
+   "chapters": 30,
+   "words": 99032,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "we-told-you-not-to-wait",
+   "title": "We Told You Not to Wait",
+   "series": null,
+   "order": null,
+   "byline": "Wren Crowe",
+   "genre": "LitRPG",
+   "tags": [
+    "LitRPG",
+    "Progression"
+   ],
+   "blurb": "Vaelith Sen ran through a beautiful city while the streets pulsed beneath their feet. Talen-Rho had been designed to make motion graceful.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "_converted\\54-197.md"
+   ],
+   "chapters": 30,
+   "words": 71752,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "the-causality-prison",
+   "title": "The Causality Prison",
+   "series": null,
+   "order": null,
+   "byline": "Mara Pike",
+   "genre": "LitRPG",
+   "tags": [
+    "LitRPG",
+    "Progression"
+   ],
+   "blurb": "Beer sweat ran over Thomas Ward’s knuckles and gathered at the base of the bottle before dripping onto the lead looped around his wrist like a bad bracelet. Cheap folding chairs sank crooked into the lawn.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "_converted\\55-198.md"
+   ],
+   "chapters": 35,
+   "words": 97947,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "the-man-who-asked",
+   "title": "The Man Who Asked",
+   "series": null,
+   "order": null,
+   "byline": "Orla Jessop",
+   "genre": "Fantasy",
+   "tags": [
+    "Fantasy",
+    "Adventure"
+   ],
+   "blurb": "The pavement at the edge of Marston Civic Square was smoother than it looked and less forgiving than Noah Vale wanted it to be. His board slapped down, skittered sideways, and shot out from under him hard enough to sting through his palms when he caught himself.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "_converted\\57-199.md"
+   ],
+   "chapters": 40,
+   "words": 91961,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "the-amothica-exit-plan",
+   "title": "The Amothica Exit Plan",
+   "series": null,
+   "order": null,
+   "byline": "Ottilie Carraway",
+   "genre": "Fantasy",
+   "tags": [
+    "Fantasy",
+    "Adventure"
+   ],
+   "blurb": "## The Shuttle That Did Not Believe in Destinations Al Zafira International Airport gleamed like a jewellery box that had appointed itself head of customs. Everything in it shone.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "_converted\\58-200.md"
+   ],
+   "chapters": 30,
+   "words": 92004,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "naturally-i-had-no-competitive-motive",
+   "title": "Naturally, I Had No Competitive Motive",
+   "series": null,
+   "order": null,
+   "byline": "Daphne Marren",
+   "genre": "Fantasy",
+   "tags": [
+    "Fantasy",
+    "Adventure"
+   ],
+   "blurb": "—C.A.R.L. records what decency would have omitted.—A gentleman says thank you four times and the atmosphere alters.** Naturally, I had no competitive motive in joining the Ladies’ Competitive Improvement Society, and if this declaration was later quoted back to me by Mirrorfeed, preserved in two Bur",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "_converted\\59-201.md"
+   ],
+   "chapters": 36,
+   "words": 111507,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "untitled-comic-novel-b60",
+   "title": "Untitled Comic Novel (B60)",
+   "series": null,
+   "order": null,
+   "byline": "Viggo Reyes",
+   "genre": "Science Fiction",
+   "tags": [
+    "Science Fiction"
+   ],
+   "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+   "mature": false,
+   "nf": false,
+   "art": "stars",
+   "status": "COMPLETE",
+   "files": [
+    "_converted/rechunk-untitled-comic-novel-b60.md"
+   ],
+   "chapters": 0,
+   "words": 73592,
+   "title_status": "untitled"
+  },
+  {
+   "slug": "the-comfort-cage",
+   "title": "The Comfort Cage",
+   "series": null,
+   "order": null,
+   "byline": "Jasper Marlow",
+   "genre": "Fantasy",
+   "tags": [
+    "Fantasy",
+    "Adventure"
+   ],
+   "blurb": "At the Institute for Human Attachment, the emergency clinical intake room was officially called a de-escalation suite. The name suited the room better than the man inside it.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "_converted\\61-203.md"
+   ],
+   "chapters": 36,
+   "words": 79885,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "the-formula-of-home",
+   "title": "The Formula of Home",
+   "series": null,
+   "order": null,
+   "byline": "Briar Oakes",
+   "genre": "Fantasy",
+   "tags": [
+    "Fantasy",
+    "Adventure"
+   ],
+   "blurb": "## Two Moons over the Canal River heat woke him first. It pressed over his face and bare forearms like breath from the mouth of a kiln, damp with water and thick with the smell of wet clay.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "_converted\\63-205.md"
+   ],
+   "chapters": 80,
+   "words": 185469,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "clearflow-ascendant",
+   "title": "Clearflow Ascendant",
+   "series": null,
+   "order": null,
+   "byline": "Thea Drake",
+   "genre": "Fantasy",
+   "tags": [
+    "Fantasy",
+    "Adventure"
+   ],
+   "blurb": "I woke with my cheek against wet concrete and the taste of something dead in my mouth. For one long, ugly second, I lay there and listened to the city breathe around me.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "_converted\\64-206.md"
+   ],
+   "chapters": 80,
+   "words": 218267,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "untitled-fantasy-litrpg-b65",
+   "title": "Untitled Fantasy LitRPG (B65)",
+   "series": null,
+   "order": null,
+   "byline": "Dashiell Lyle",
+   "genre": "Fantasy",
+   "tags": [
+    "Fantasy",
+    "Adventure"
+   ],
+   "blurb": "Marcus Hale woke with his cheek pressed into dirt that smelled wrong. Not bad, exactly.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "_converted\\65-207.md"
+   ],
+   "chapters": 22,
+   "words": 105950,
+   "title_status": "untitled"
+  },
+  {
+   "slug": "worth-a-look-charms-wards-repairs",
+   "title": "Worth a Look: Charms, Wards, Repairs",
+   "series": "Worth a Look",
+   "order": 1,
+   "byline": "Fiona Rook",
+   "genre": "Fantasy",
+   "tags": [
+    "Fantasy",
+    "Adventure"
+   ],
+   "blurb": "Dane Mercer made the sale in under three minutes and watched another man pocket eight hundred dollars of it. The customer was exactly the kind of buyer his boss liked and Dane liked better: wealthy enough not to ask the first price, stylish enough to want a story with the purchase, and beautiful eno",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "_converted\\66-208.md"
+   ],
+   "chapters": 60,
+   "words": 159145,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "untitled-b67-cr2",
+   "title": "Untitled (B67, CR2)",
+   "series": null,
+   "order": null,
+   "byline": "Ivo Kingsley",
+   "genre": "Fantasy",
+   "tags": [
+    "Fantasy",
+    "Adventure"
+   ],
+   "blurb": "My phone was empty again. I checked it while I waited for the crossing light to change, thumb waking the screen with the tired little hope of a man who had apparently not learned anything all day.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "_converted\\67-210.md"
+   ],
+   "chapters": 36,
+   "words": 100043,
+   "title_status": "untitled"
+  },
+  {
+   "slug": "untitled-b67-sh",
+   "title": "Untitled (B67, SH)",
+   "series": null,
+   "order": null,
+   "byline": "Tamar Pike",
+   "genre": "Fiction",
+   "tags": [
+    "Fiction"
+   ],
+   "blurb": "I was fired between a cracked shock gauntlet and lunch. Not dramatically.",
+   "mature": false,
+   "nf": false,
+   "art": "city",
+   "status": "COMPLETE",
+   "files": [
+    "_converted\\67-211.md"
+   ],
+   "chapters": 36,
+   "words": 105186,
+   "title_status": "untitled"
+  },
+  {
+   "slug": "the-man-who-could-not-be-surprised",
+   "title": "The Man Who Could Not Be Surprised",
+   "series": null,
+   "order": null,
+   "byline": "Ingram Alder",
+   "genre": "LitRPG",
+   "tags": [
+    "LitRPG",
+    "Progression"
+   ],
+   "blurb": "The rain touched the old glass in thin, disciplined threads, slowed by the treatment on the exterior panes and pulled sideways by a wind the street below would barely feel. On the western wall, the climate system answered half a beat late.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "_converted\\68-212.md"
+   ],
+   "chapters": 36,
+   "words": 106101,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "hive-telepath",
+   "title": "Hive Telepath",
+   "series": "Hive Telepath",
+   "order": 1,
+   "byline": "Gideon Winslow",
+   "genre": "LitRPG",
+   "tags": [
+    "LitRPG",
+    "Progression"
+   ],
+   "blurb": "Kael Voss caught the problem twelve seconds before the software did, which was just enough time to feel insufferably pleased with himself and not quite enough time to pretend he had not. On the wall-curved display in front of him, a dozen routine overlays moved in quiet color: silver transit lines,",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "_converted\\69-213.md"
+   ],
+   "chapters": 24,
+   "words": 92767,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "the-men-who-stopped-waiting-book-2",
+   "title": "The Men Who Stopped Waiting, Book 2",
+   "series": "The Men Who Stopped Waiting",
+   "order": 2,
+   "byline": "Una Wynn",
+   "genre": "Fantasy",
+   "tags": [
+    "Fantasy",
+    "Adventure"
+   ],
+   "blurb": "### The Man Who Froze By the time Marcus got to the part where the printer had started spitting out Melissa Garner’s performance review with Darren’s comments still visible in the margins, Simon had taken off his glasses. “I’m not exaggerating,” Marcus said, holding up a hand like a man swearing bef",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "_converted\\70-214.md"
+   ],
+   "chapters": 32,
+   "words": 89046,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "the-men-who-stopped-waiting-book-4",
+   "title": "The Men Who Stopped Waiting, Book 4",
+   "series": "The Men Who Stopped Waiting",
+   "order": 4,
+   "byline": "Una Wynn",
+   "genre": "Fantasy",
+   "tags": [
+    "Fantasy",
+    "Adventure"
+   ],
+   "blurb": "The Attention Had Not Vanished** Natalie stood in the excellent light of her bedroom mirror, adjusting an outfit that said effortless in a way that had already taken twenty minutes. The light in the corner of the room was almost offensively kind.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "_converted\\70-215.md"
+   ],
+   "chapters": 36,
+   "words": 97190,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "the-men-who-stopped-waiting",
+   "title": "The Men Who Stopped Waiting",
+   "series": "The Men Who Stopped Waiting",
+   "order": 1,
+   "byline": "Una Wynn",
+   "genre": "Fantasy",
+   "tags": [
+    "Fantasy",
+    "Adventure"
+   ],
+   "blurb": "Rain tapped softly against the kitchen window, not hard enough to be weather, only enough to remind the glass that it was autumn now. Daniel Mercer stood at the stove with his sleeves rolled once above the wrist, a pan warming on low heat and a tray of potatoes finishing in the oven.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "_converted\\70-216.md"
+   ],
+   "chapters": 32,
+   "words": 81364,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "untitled-fantasy-b71",
+   "title": "Untitled Fantasy (B71)",
+   "series": null,
+   "order": null,
+   "byline": "Anselm Oakes",
+   "genre": "LitRPG",
+   "tags": [
+    "LitRPG",
+    "Progression"
+   ],
+   "blurb": "Varkesh slit the skin from the fourth blood bowl with the edge of a brass measuring rod and watched the clot fold back into itself. The blood was ox, tithed two days before and thickened with powdered salt and the ash of condemned oath-breakers.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "_converted\\71-217.md"
+   ],
+   "chapters": 51,
+   "words": 146596,
+   "title_status": "untitled"
+  },
+  {
+   "slug": "three-women-in-search-of-a-man-to-say-nothing-of-the-auntie",
+   "title": "Three Women in Search of a Man, to Say Nothing of the Auntie",
+   "series": null,
+   "order": null,
+   "byline": "Tobiah Strand",
+   "genre": "LitRPG",
+   "tags": [
+    "LitRPG",
+    "Progression"
+   ],
+   "blurb": "## The Scientific Problem of Men It is a mistake to suppose that foreign men arrive with luggage only. They arrive, certainly, with wheeled suitcases, neck pillows of unnatural confidence, chargers that do not fit our sockets, and a printed booking confirmation they insist on presenting to a woman a",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "_converted\\72-218.md"
+   ],
+   "chapters": 36,
+   "words": 85884,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "the-mango-index",
+   "title": "The Mango Index",
+   "series": null,
+   "order": null,
+   "byline": "Briar Quill",
+   "genre": "Romance",
+   "tags": [
+    "Romance"
+   ],
+   "blurb": "Mina Arvelo turned the cups upside down in two neat rows and listened to the ceiling fans fail politely against the heat. They were trying.",
+   "mature": false,
+   "nf": false,
+   "art": "city",
+   "status": "COMPLETE",
+   "files": [
+    "_converted\\72-219.md"
+   ],
+   "chapters": 36,
+   "words": 95726,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "player",
+   "title": "Player",
+   "series": "Player",
+   "order": 1,
+   "byline": "Viggo Lockhart",
+   "genre": "Fantasy",
+   "tags": [
+    "Fantasy",
+    "Adventure"
+   ],
+   "blurb": "By ten past nine on orientation day, Noah Mercer had already made three tactical errors. The first had been deciding he did not need breakfast because nerves counted as a full internal weather system and seemed likely to sustain him.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "_converted\\73-220.md"
+   ],
+   "chapters": 30,
+   "words": 91185,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "reverse-ascent",
+   "title": "Reverse Ascent",
+   "series": "Reverse Ascent",
+   "order": 1,
+   "byline": "Cassius Upton",
+   "genre": "Fantasy",
+   "tags": [
+    "Fantasy",
+    "Adventure"
+   ],
+   "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "B75 - Web Novel Rich\\S10\\B75- S10 book rev A.docx"
+   ],
+   "chapters": 20,
+   "words": 115408,
+   "title_status": "from plan"
+  },
+  {
+   "slug": "losing-gold-to-become-the-demon-king",
+   "title": "Losing Gold to Become the Demon King",
+   "series": "Losing Gold to Become the Demon King",
+   "order": 1,
+   "byline": "Magnus Holloway",
+   "genre": "LitRPG",
+   "tags": [
+    "LitRPG",
+    "Progression"
+   ],
+   "blurb": "The seals closed before Cassian Vale understood he was going to die. He had expected prison.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "ONGOING",
+   "files": [
+    "_converted\\75-224.md"
+   ],
+   "chapters": 7,
+   "words": 28605,
+   "title_status": "from plan"
+  },
+  {
+   "slug": "i-refuse-to-become-a-scoundrel-at-university",
+   "title": "I Refuse to Become a Scoundrel at University",
+   "series": "I Refuse to Become a Scoundrel at University",
+   "order": 1,
+   "byline": "Lenore Crowe",
+   "genre": "Romance",
+   "tags": [
+    "Romance"
+   ],
+   "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+   "mature": false,
+   "nf": false,
+   "art": "city",
+   "status": "COMPLETE",
+   "files": [
+    "B75 - Web Novel Rich\\S3\\B75- S3 Book 1 Rev A.docx"
+   ],
+   "chapters": 15,
+   "words": 99248,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "untitled-web-novel-b75-s4",
+   "title": "Untitled Web Novel (B75, S4)",
+   "series": null,
+   "order": null,
+   "byline": "Stellan Lyle",
+   "genre": "LitRPG",
+   "tags": [
+    "LitRPG",
+    "Progression"
+   ],
+   "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "ONGOING",
+   "files": [
+    "B75 - Web Novel Rich\\S4\\B75- S4 Book 1 Rev A.docx"
+   ],
+   "chapters": 8,
+   "words": 38557,
+   "title_status": "untitled"
+  },
+  {
+   "slug": "the-bridge-of-crowns",
+   "title": "The Bridge of Crowns",
+   "series": "The Bridge of Crowns",
+   "order": 1,
+   "byline": "Marigold Wynn",
+   "genre": "LitRPG",
+   "tags": [
+    "LitRPG",
+    "Progression"
+   ],
+   "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "ONGOING",
+   "files": [
+    "B75 - Web Novel Rich\\S6\\B75- S5 Book 1 Rev A.docx"
+   ],
+   "chapters": 10,
+   "words": 42950,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "the-tomorrow-ledger",
+   "title": "The Tomorrow Ledger",
+   "series": "The Tomorrow Ledger",
+   "order": 1,
+   "byline": "Felix Wetherby",
+   "genre": "LitRPG",
+   "tags": [
+    "LitRPG",
+    "Progression"
+   ],
+   "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "B75 - Web Novel Rich\\S7\\B75- S7 Book 1 Rev A.docx"
+   ],
+   "chapters": 31,
+   "words": 173823,
+   "title_status": "from plan"
+  },
+  {
+   "slug": "the-field-engineer",
+   "title": "The Field Engineer",
+   "series": "The Field Engineer",
+   "order": 1,
+   "byline": "Lachlan Lane",
+   "genre": "Fantasy",
+   "tags": [
+    "Fantasy",
+    "Adventure"
+   ],
+   "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "B75 - Web Novel Rich\\S8\\B75- S8 Book 1 Rev A.docx"
+   ],
+   "chapters": 15,
+   "words": 76721,
+   "title_status": "from plan"
+  },
+  {
+   "slug": "the-threshold-gamer",
+   "title": "The Threshold Gamer",
+   "series": "The Threshold Gamer",
+   "order": 1,
+   "byline": "Theo Quill",
+   "genre": "LitRPG",
+   "tags": [
+    "LitRPG",
+    "Progression"
+   ],
+   "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "B75 - Web Novel Rich\\S9\\B75- S9 Book 1 Rev A.docx"
+   ],
+   "chapters": 14,
+   "words": 99565,
+   "title_status": "from plan"
+  },
+  {
+   "slug": "untitled-b76-internet-truth",
+   "title": "Untitled (B76, internet truth)",
+   "series": null,
+   "order": null,
+   "byline": "Una Whitlock",
+   "genre": "Fantasy",
+   "tags": [
+    "Fantasy",
+    "Adventure"
+   ],
+   "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+   "mature": true,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "B76 - Internet Truth\\2nd try\\B76 book rev A (2nd try).docx"
+   ],
+   "chapters": 0,
+   "words": 157890,
+   "title_status": "untitled"
+  },
+  {
+   "slug": "untitled-b77-book-1-2",
+   "title": "Untitled (B77, book 1)",
+   "series": null,
+   "order": null,
+   "byline": "Kestrel Ashdown",
+   "genre": "Fiction",
+   "tags": [
+    "Fiction"
+   ],
+   "blurb": "## The Headache by the Sea By the time the fish had gone lukewarm around the edges of the plate, Adrian Mercer had rewritten the same three bullet points twice and disliked them more each time. The restaurant stood open to the road and the sea beyond it, not directly on the sand but near enough that",
+   "mature": false,
+   "nf": false,
+   "art": "city",
+   "status": "COMPLETE",
+   "files": [
+    "_converted\\77-234.md"
+   ],
+   "chapters": 28,
+   "words": 97467,
+   "title_status": "untitled"
+  },
+  {
+   "slug": "the-portal-physician",
+   "title": "The Portal Physician",
+   "series": "The Portal Physician",
+   "order": 1,
+   "byline": "Kit Abbott",
+   "genre": "LitRPG",
+   "tags": [
+    "LitRPG",
+    "Progression"
+   ],
+   "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "B78 - Healer\\B78 Healer rev A.docx"
+   ],
+   "chapters": 16,
+   "words": 92339,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "hollowvale-sanctuary",
+   "title": "Hollowvale Sanctuary",
+   "series": "Hollowvale Sanctuary",
+   "order": 1,
+   "byline": "Oren Blackwell",
+   "genre": "Fantasy",
+   "tags": [
+    "Fantasy",
+    "Adventure"
+   ],
+   "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "B79 - Monsters\\Book 1 HOLLOWVALE SANCTUARY\\B79  B1 rev A.docx"
+   ],
+   "chapters": 20,
+   "words": 91678,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "the-second-sun-runecrafter",
+   "title": "The Second-Sun Runecrafter",
+   "series": "The Second-Sun Runecrafter",
+   "order": 1,
+   "byline": "Greer Marlow",
+   "genre": "LitRPG",
+   "tags": [
+    "LitRPG",
+    "Progression"
+   ],
+   "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "B79 - Monsters\\Book 10 The Second-Sun Runecrafter\\B79  B10  rev A.docx"
+   ],
+   "chapters": 20,
+   "words": 124970,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "reverse-world-wound-transfer",
+   "title": "Reverse-World Wound Transfer",
+   "series": "Reverse-World Wound Transfer",
+   "order": 1,
+   "byline": "Tamsin Holt",
+   "genre": "LitRPG",
+   "tags": [
+    "LitRPG",
+    "Progression"
+   ],
+   "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "B79 - Monsters\\Book 11 REVERSE-WORLD WOUND TRANSFER SERIES\\B79  B11  rev A.docx"
+   ],
+   "chapters": 16,
+   "words": 96688,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "the-imago-artist",
+   "title": "The Imago Artist",
+   "series": "The Imago Artist",
+   "order": 1,
+   "byline": "Harriet Marsh",
+   "genre": "Fantasy",
+   "tags": [
+    "Fantasy",
+    "Adventure"
+   ],
+   "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "B79 - Monsters\\Book 12 THE IMAGO ARTIST\\B79  B12  rev A.docx"
+   ],
+   "chapters": 20,
+   "words": 122021,
+   "title_status": "from plan"
+  },
+  {
+   "slug": "depthsight",
+   "title": "Depthsight",
+   "series": "Depthsight",
+   "order": 1,
+   "byline": "Yarrow Ellery",
+   "genre": "LitRPG",
+   "tags": [
+    "LitRPG",
+    "Progression"
+   ],
+   "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "B79 - Monsters\\Book 13 Depthsight\\B79  B13  rev A.docx"
+   ],
+   "chapters": 19,
+   "words": 103308,
+   "title_status": "from plan"
+  },
+  {
+   "slug": "the-divine-lens-master-of-hidden-treasures",
+   "title": "The Divine Lens: Master of Hidden Treasures",
+   "series": "The Divine Lens",
+   "order": 1,
+   "byline": "Matthias Lovell",
+   "genre": "LitRPG",
+   "tags": [
+    "LitRPG",
+    "Progression"
+   ],
+   "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "B79 - Monsters\\Book 14 The Divine Lens\\B79  B14  rev A.docx"
+   ],
+   "chapters": 38,
+   "words": 98474,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "the-aetheric-method",
+   "title": "The Aetheric Method",
+   "series": "The Aetheric Method",
+   "order": 1,
+   "byline": "Yarrow Hargreave",
+   "genre": "LitRPG",
+   "tags": [
+    "LitRPG",
+    "Progression"
+   ],
+   "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "B79 - Monsters\\Book 15 THE AETHERIC METHOD\\B79  B15  rev A.docx"
+   ],
+   "chapters": 15,
+   "words": 88741,
+   "title_status": "from plan"
+  },
+  {
+   "slug": "neon-ascendant",
+   "title": "Neon Ascendant",
+   "series": "Neon Ascendant",
+   "order": 1,
+   "byline": "Cordelia Finch",
+   "genre": "LitRPG",
+   "tags": [
+    "LitRPG",
+    "Progression"
+   ],
+   "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "B79 - Monsters\\Book 16 NEON ASCENDANT\\B79  B16  rev A.docx"
+   ],
+   "chapters": 11,
+   "words": 70664,
+   "title_status": "from plan"
+  },
+  {
+   "slug": "paths-beyond-the-gate",
+   "title": "Paths Beyond the Gate",
+   "series": "Paths Beyond the Gate",
+   "order": 1,
+   "byline": "Corin Ford",
+   "genre": "LitRPG",
+   "tags": [
+    "LitRPG",
+    "Progression"
+   ],
+   "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "B79 - Monsters\\Book 17 PATHS BEYOND THE GATE\\B79  B17  rev A.docx"
+   ],
+   "chapters": 27,
+   "words": 105567,
+   "title_status": "from plan"
+  },
+  {
+   "slug": "the-worldscar-archive",
+   "title": "The Worldscar Archive",
+   "series": "The Worldscar Archive",
+   "order": 1,
+   "byline": "Nerys Abbott",
+   "genre": "LitRPG",
+   "tags": [
+    "LitRPG",
+    "Progression"
+   ],
+   "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "B79 - Monsters\\Book 18 THE WORLDSCAR ARCHIVE\\B79  B18  rev A.docx"
+   ],
+   "chapters": 25,
+   "words": 126313,
+   "title_status": "from plan"
+  },
+  {
+   "slug": "sovereign-freedom-system",
+   "title": "Sovereign Freedom System",
+   "series": "Sovereign Freedom System",
+   "order": 1,
+   "byline": "Bronwen Reyes",
+   "genre": "LitRPG",
+   "tags": [
+    "LitRPG",
+    "Progression"
+   ],
+   "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "B79 - Monsters\\Book 2 Sovereign Freedom System\\B79  B2 rev A.docx"
+   ],
+   "chapters": 15,
+   "words": 94227,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "legacy-ascension-the-attribute-investor",
+   "title": "Legacy Ascension: The Attribute Investor",
+   "series": "Legacy Ascension",
+   "order": 1,
+   "byline": "Quentin Tennant",
+   "genre": "Romance",
+   "tags": [
+    "Romance"
+   ],
+   "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+   "mature": false,
+   "nf": false,
+   "art": "city",
+   "status": "COMPLETE",
+   "files": [
+    "B79 - Monsters\\Book 3 LEGACY ASCENSION\\B79  B3 rev A.docx"
+   ],
+   "chapters": 14,
+   "words": 81520,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "the-roads-between-worlds",
+   "title": "The Roads Between Worlds",
+   "series": "The Roads Between Worlds",
+   "order": 1,
+   "byline": "Nadia Ellery",
+   "genre": "Science Fiction",
+   "tags": [
+    "Science Fiction"
+   ],
+   "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+   "mature": false,
+   "nf": false,
+   "art": "stars",
+   "status": "COMPLETE",
+   "files": [
+    "B79 - Monsters\\Book 4 The Roads Between Worlds\\B79  B4 rev B.docx"
+   ],
+   "chapters": 26,
+   "words": 133222,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "wardens-of-the-broken-veil",
+   "title": "Wardens of the Broken Veil",
+   "series": "Wardens of the Broken Veil",
+   "order": 1,
+   "byline": "Soren Alderton",
+   "genre": "LitRPG",
+   "tags": [
+    "LitRPG",
+    "Progression"
+   ],
+   "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "B79 - Monsters\\Book 5 WARDENS OF THE BROKEN VEIL\\B79  B5 rev A.docx"
+   ],
+   "chapters": 24,
+   "words": 126125,
+   "title_status": "from plan"
+  },
+  {
+   "slug": "billionaire-cashback-system",
+   "title": "Billionaire Cashback System",
+   "series": "Billionaire Cashback System",
+   "order": 1,
+   "byline": "Dorothea Brandt",
+   "genre": "Fantasy",
+   "tags": [
+    "Fantasy",
+    "Adventure"
+   ],
+   "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "B79 - Monsters\\Book 6 Billionaire Cashback System\\B79  B6 rev A.docx"
+   ],
+   "chapters": 14,
+   "words": 84320,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "aetherlink-online",
+   "title": "Aetherlink Online",
+   "series": "Aetherlink Online",
+   "order": 1,
+   "byline": "Emmett Oakes",
+   "genre": "Science Fiction",
+   "tags": [
+    "Science Fiction"
+   ],
+   "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+   "mature": false,
+   "nf": false,
+   "art": "stars",
+   "status": "COMPLETE",
+   "files": [
+    "B79 - Monsters\\Book 7 Aetherlink\\B79  B7 rev B.docx"
+   ],
+   "chapters": 18,
+   "words": 88324,
+   "title_status": "from plan"
+  },
+  {
+   "slug": "sovereign-of-the-worldspire",
+   "title": "Sovereign of the Worldspire",
+   "series": "Sovereign of the Worldspire",
+   "order": 1,
+   "byline": "Posy Alder",
+   "genre": "Fiction",
+   "tags": [
+    "Fiction"
+   ],
+   "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+   "mature": false,
+   "nf": false,
+   "art": "city",
+   "status": "ONGOING",
+   "files": [
+    "B79 - Monsters\\Book 8 Sovereign of the Worldspire\\B79  B8 rev A.docx"
+   ],
+   "chapters": 7,
+   "words": 39617,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "the-prosperity-engine",
+   "title": "The Prosperity Engine",
+   "series": "The Prosperity Engine",
+   "order": 1,
+   "byline": "Rowan Tarrant",
+   "genre": "Fantasy",
+   "tags": [
+    "Fantasy",
+    "Adventure"
+   ],
+   "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "B79 - Monsters\\Book 9 The Prosperity Engine\\B79  B9 rev A.docx"
+   ],
+   "chapters": 16,
+   "words": 84274,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "keep-the-light-on",
+   "title": "Keep the Light On",
+   "series": null,
+   "order": null,
+   "byline": "Nerys Reed",
+   "genre": "Romance",
+   "tags": [
+    "Romance"
+   ],
+   "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+   "mature": false,
+   "nf": false,
+   "art": "city",
+   "status": "COMPLETE",
+   "files": [
+    "B80 - Keep the lights on\\B80 - Keep the lights on  rev A.docx"
+   ],
+   "chapters": 25,
+   "words": 112530,
+   "title_status": "set from your files"
+  }
+ ]
+}

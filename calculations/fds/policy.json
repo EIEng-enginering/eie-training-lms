@@ -1,0 +1,35 @@
+{
+  "$schemaNote": "Read by both calculations/fds/eie_fds/validation.py (Policy.from_dict) and src/lib/fds/policy.ts. Keep both readers' field lists in sync; parity is checked by calculations/fds/tests/test_policy_parity.py.",
+  "maxCells": 750000,
+  "maxSimulationTimeS": 900,
+  "maxDevices": 50,
+  "maxSlices": 12,
+  "maxObstructions": 100,
+  "maxOpenings": 20,
+  "maxWallClockS": 1800,
+  "minCellSizeM": 0.05,
+  "maxCellSizeM": 1.0,
+  "maxHrrpuaKwM2": 5000,
+  "maxJobOutputBytes": 536870912,
+  "minDeviceOutputIntervalS": 0.5,
+  "minHrrOutputIntervalS": 0.5,
+  "maxQueuedJobsPerUser": 2,
+  "maxRunningJobsPerUser": 1,
+  "maxWorkerAttempts": 3,
+  "allowedFuels": ["PROPANE", "METHANE"],
+  "allowedDeviceQuantities": ["TEMPERATURE", "VELOCITY", "VISIBILITY", "GAUGE HEAT FLUX"],
+  "allowedSliceQuantities": ["TEMPERATURE", "VELOCITY", "VISIBILITY", "HRRPUV"],
+  "rawFds": {
+    "$note": "Policy scoped to the RAW_FDS_TEXT scenario mode (calculations/fds/eie_fds/raw_validation.py). Kept separate from the allowlists above so the structured PRESCRIBED_SURFACE_FIRE path's behavior can't regress.",
+    "allowedNamelistGroups": [
+      "MESH", "TIME", "DUMP", "MISC", "REAC", "SPEC", "MATL", "SURF", "RAMP",
+      "OBST", "HOLE", "VENT", "INIT", "ZONE", "PRES", "RADI", "DEVC", "SLCF",
+      "BNDF", "CTRL"
+    ],
+    "allowedQuantities": [
+      "TEMPERATURE", "VELOCITY", "VISIBILITY", "GAUGE HEAT FLUX", "HRRPUV",
+      "MASS FRACTION", "VOLUME FRACTION", "MOLE FRACTION", "CONCENTRATION"
+    ],
+    "maxMeshBlocks": 4
+  }
+}

@@ -1,0 +1,266 @@
+[
+  {
+    "slug": "princes-book-2",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Thriller",
+    "extra_genres": [
+      "Science Fiction",
+      "Drama"
+    ],
+    "tags": [
+      "Immortality",
+      "Political Intrigue",
+      "Economics",
+      "City",
+      "Social Commentary",
+      "Suspenseful"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "keep",
+    "cover_file": "",
+    "cover_notes": "The directed gaze down the civic corridor suits an institutional crisis; number matches."
+  },
+  {
+    "slug": "princes-book-3",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Thriller",
+    "extra_genres": [
+      "Science Fiction",
+      "Drama"
+    ],
+    "tags": [
+      "Immortality",
+      "Economics",
+      "Technology",
+      "Political Intrigue",
+      "Social Commentary",
+      "Suspenseful"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "keep",
+    "cover_file": "",
+    "cover_notes": "The late-night institutional interior supports the financial-system stakes."
+  },
+  {
+    "slug": "princes-book-4",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Thriller",
+    "extra_genres": [
+      "Science Fiction",
+      "Drama"
+    ],
+    "tags": [
+      "Immortality",
+      "War",
+      "Diplomacy",
+      "Political Intrigue",
+      "Suspenseful",
+      "Military History"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "keep",
+    "cover_file": "",
+    "cover_notes": "The taut figure in a watchful office setting fits the political response to war."
+  },
+  {
+    "slug": "princes-book-5",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Thriller",
+    "extra_genres": [
+      "Science Fiction",
+      "Drama"
+    ],
+    "tags": [
+      "Immortality",
+      "Political Intrigue",
+      "Diplomacy",
+      "Economics",
+      "Social Commentary",
+      "Thought-provoking"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "keep",
+    "cover_file": "",
+    "cover_notes": "The empty negotiation room suggests obligations and institutional leverage."
+  },
+  {
+    "slug": "princes-book-6",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Thriller",
+    "extra_genres": [
+      "Science Fiction",
+      "Drama"
+    ],
+    "tags": [
+      "Immortality",
+      "Engineering",
+      "Technology",
+      "Political Intrigue",
+      "Economics",
+      "Thought-provoking"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "keep",
+    "cover_file": "",
+    "cover_notes": "The solitary figure in a public building carries the series look, though the railway is not foregrounded."
+  },
+  {
+    "slug": "behind-the-glass",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Thriller",
+    "extra_genres": [
+      "Science Fiction",
+      "Drama"
+    ],
+    "tags": [
+      "Immortality",
+      "Political Intrigue",
+      "Social Commentary",
+      "Identity",
+      "Thought-provoking",
+      "Technology"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "keep",
+    "cover_file": "",
+    "cover_notes": "The glass and reflections reinforce the title and theme of stepping away from visibility."
+  },
+  {
+    "slug": "infinite-rebate",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Urban Fantasy",
+    "extra_genres": [
+      "Comedy",
+      "Slice of Life"
+    ],
+    "tags": [
+      "Wish Fulfilment",
+      "Modern Day",
+      "City",
+      "Economics",
+      "Humorous",
+      "Clever Protagonist"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "keep",
+    "cover_file": "",
+    "cover_notes": "Bangkok nightlife and a relaxed lead fit a story about enjoying a private windfall."
+  },
+  {
+    "slug": "romance-rebate",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Romantic Comedy",
+    "extra_genres": [
+      "Urban Fantasy",
+      "Slice of Life"
+    ],
+    "tags": [
+      "Dating and Relationships",
+      "Modern Day",
+      "Exploration",
+      "Humorous",
+      "Wish Fulfilment",
+      "Cross-cultural Relationships"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "keep",
+    "cover_file": "",
+    "cover_notes": "Two people on a sunlit waterfront convey romance with the travel setting."
+  },
+  {
+    "slug": "gender-reversed-world",
+    "title_ok": false,
+    "title_problem": "Working label or broad concept description.",
+    "new_title": "The Freedom He Keeps",
+    "title_options": [
+      "Under Familiar Skies",
+      "A Life of His Choosing",
+      "The Quiet Advantage"
+    ],
+    "title_reason": "The lead wakes into a different social order and must choose how to live with hidden power. The title foregrounds his freedom to make those choices.",
+    "genre": "Urban Fantasy",
+    "extra_genres": [
+      "Progression Fantasy",
+      "Romance"
+    ],
+    "tags": [
+      "Wish Fulfilment",
+      "Modern Day",
+      "Dating and Relationships",
+      "Social Commentary",
+      "Personal Growth",
+      "Another World"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "recreate",
+    "cover_file": "109-gender-reversed-world.png",
+    "cover_notes": "Replacement artwork typeset with the proposed title. Apply the cover with the corresponding title approval."
+  },
+  {
+    "slug": "velisar-book-1",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Fantasy",
+    "extra_genres": [
+      "LitRPG",
+      "Progression Fantasy"
+    ],
+    "tags": [
+      "Dungeon",
+      "Rune Magic",
+      "City",
+      "Exploration",
+      "Magic System",
+      "Male Lead"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "keep",
+    "cover_file": "",
+    "cover_notes": "The figure stepping into a green ruin signals the city’s relationship to a Labyrinth."
+  }
+]

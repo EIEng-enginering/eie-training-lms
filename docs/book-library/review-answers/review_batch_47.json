@@ -1,0 +1,268 @@
+[
+  {
+    "slug": "herodotus-editting-4",
+    "title_ok": false,
+    "title_problem": "Working label or broad concept description.",
+    "new_title": "Herodotus at the Thracian Frontier",
+    "title_options": [
+      "Persian Ambition in Thrace",
+      "Herodotus on the Edge of Empire",
+      "Thrace Under Persian Influence"
+    ],
+    "title_reason": "Persian influence in Thrace opens opportunities for local and imperial figures.",
+    "genre": "Historical Fiction",
+    "extra_genres": [
+      "Drama"
+    ],
+    "tags": [
+      "Ancient History",
+      "Ancient World",
+      "Empire",
+      "Political Intrigue",
+      "Royalty",
+      "Retelling"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Show a Thracian frontier settlement receiving a Persian delegation. Replacement artwork pending."
+  },
+  {
+    "slug": "herodotus-editting-5",
+    "title_ok": false,
+    "title_problem": "Working label or broad concept description.",
+    "new_title": "Herodotus on the Origins of War",
+    "title_options": [
+      "The Historian and the War",
+      "Herodotus Remembering the Conflict",
+      "What Herodotus Set Out to Preserve"
+    ],
+    "title_reason": "The imagined historian considers why the conflict began and what future readers might learn from it.",
+    "genre": "Historical Fiction",
+    "extra_genres": [
+      "Drama"
+    ],
+    "tags": [
+      "Ancient Greece",
+      "Ancient History",
+      "Retelling",
+      "War",
+      "Classical History",
+      "Thought-provoking"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Show Herodotus considering the records of the conflict. Replacement artwork pending."
+  },
+  {
+    "slug": "herodotus-the-amazons",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Historical Fiction",
+    "extra_genres": [
+      "Adventure"
+    ],
+    "tags": [
+      "Ancient Greece",
+      "Retelling",
+      "Ocean",
+      "War",
+      "Survival",
+      "Ancient World"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Show the captive warriors aboard a Greek vessel. Replacement artwork pending."
+  },
+  {
+    "slug": "h1-editting-1",
+    "title_ok": false,
+    "title_problem": "Working label or broad concept description.",
+    "new_title": "The Stories That Began the War",
+    "title_options": [
+      "Before the Greek and Persian Wars",
+      "Abductions and Ancient Claims",
+      "The Origins Herodotus Was Told"
+    ],
+    "title_reason": "The opening compares traditions about abductions and the origins of conflict.",
+    "genre": "Non-fiction",
+    "extra_genres": [
+      "History"
+    ],
+    "tags": [
+      "Ancient Greece",
+      "Ancient History",
+      "Classical History",
+      "Retelling",
+      "War",
+      "Educational"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Use a restrained ancient Mediterranean voyage motif. Replacement artwork pending."
+  },
+  {
+    "slug": "icks",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Contemporary Fiction",
+    "extra_genres": [
+      "Thriller",
+      "Drama"
+    ],
+    "tags": [
+      "City",
+      "Modern Day",
+      "Political Intrigue",
+      "Social Commentary",
+      "Suspenseful",
+      "Community"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Show the street incident at a distance with the civic setting prominent. Replacement artwork pending."
+  },
+  {
+    "slug": "intelligent",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Science Fiction",
+    "extra_genres": [
+      "Drama"
+    ],
+    "tags": [
+      "Identity",
+      "Personal Growth",
+      "Psychology",
+      "Neuroscience",
+      "Modern Day",
+      "Thought-provoking"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Use Mark in the halfway house, quietly absorbing his changed circumstances. Replacement artwork pending."
+  },
+  {
+    "slug": "intervention",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Fantasy",
+    "extra_genres": [
+      "Adventure",
+      "Drama"
+    ],
+    "tags": [
+      "Underdog",
+      "Survival",
+      "City",
+      "Community",
+      "Second Chances",
+      "Suspenseful"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Show the crowded marketplace and Davo at its edge without graphic violence. Replacement artwork pending."
+  },
+  {
+    "slug": "long-life",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Science Fiction",
+    "extra_genres": [
+      "Drama"
+    ],
+    "tags": [
+      "Biology",
+      "Technology",
+      "Immortality",
+      "Workplace",
+      "Engineering",
+      "Thought-provoking"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Use Law and the gleaming laboratory bioreactor. Replacement artwork pending."
+  },
+  {
+    "slug": "low-intelligence",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Dystopian",
+    "extra_genres": [
+      "Science Fiction",
+      "Drama"
+    ],
+    "tags": [
+      "School",
+      "Resistance",
+      "Technology",
+      "Social Commentary",
+      "Female Lead",
+      "Thought-provoking"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Show Rosa preparing a lesson from a carefully preserved book. Replacement artwork pending."
+  },
+  {
+    "slug": "redundant",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Science Fiction",
+    "extra_genres": [
+      "Drama",
+      "Satire"
+    ],
+    "tags": [
+      "Artificial Intelligence",
+      "Workplace",
+      "Engineering",
+      "Technology",
+      "Social Commentary",
+      "Identity"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Use the windowless room and the impersonal automated representative. Replacement artwork pending."
+  }
+]

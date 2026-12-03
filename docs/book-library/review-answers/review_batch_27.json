@@ -1,0 +1,270 @@
+[
+  {
+    "slug": "speed-system-in-a-city-of-women",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "LitRPG",
+    "extra_genres": [
+      "Urban Fantasy",
+      "Progression Fantasy"
+    ],
+    "tags": [
+      "Level System",
+      "Superpowers",
+      "Male Rarity",
+      "City",
+      "Workplace",
+      "Clever Protagonist"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "261-speed-system-in-a-city-of-women.png",
+    "cover_notes": "Use Jace on his e-bike threading a narrow opening in busy traffic."
+  },
+  {
+    "slug": "the-most-borrowed-man-in-the-city-book-1",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Fantasy",
+    "extra_genres": [
+      "Romantic Comedy",
+      "Slice of Life"
+    ],
+    "tags": [
+      "Male Rarity",
+      "Coming of Age",
+      "Family Drama",
+      "Royalty",
+      "Humorous",
+      "Social Commentary"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "262-the-most-borrowed-man-in-the-city-book-1.png",
+    "cover_notes": "Stage Tavin's birthday preparations as affectionate ceremony with an undercurrent of obligation."
+  },
+  {
+    "slug": "the-most-borrowed-man-in-the-city-book-2",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Fantasy",
+    "extra_genres": [
+      "Drama",
+      "Dystopian"
+    ],
+    "tags": [
+      "Male Rarity",
+      "Family Drama",
+      "Social Commentary",
+      "Identity",
+      "Royalty",
+      "Coming of Age"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "263-the-most-borrowed-man-in-the-city-book-2.png",
+    "cover_notes": "Put Dax just inside Brightline's elegant entrance, with controlled access hinted at through the architecture."
+  },
+  {
+    "slug": "beauty-is-cheap-here",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Contemporary Fiction",
+    "extra_genres": [
+      "Drama",
+      "Thriller"
+    ],
+    "tags": [
+      "Female Lead",
+      "Modern Day",
+      "City",
+      "Social Commentary",
+      "Identity",
+      "Suspenseful"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "264-beauty-is-cheap-here.png",
+    "cover_notes": "Use Sienna in a luxurious suite with an invitation to the collectors' gathering as the focal prop."
+  },
+  {
+    "slug": "the-only-man-at-the-university",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Fantasy",
+    "extra_genres": [
+      "Progression Fantasy",
+      "Slice of Life"
+    ],
+    "tags": [
+      "Male Rarity",
+      "School",
+      "Magic System",
+      "Training and Mentorship",
+      "Personal Growth",
+      "Clever Protagonist"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "265-the-only-man-at-the-university.png",
+    "cover_notes": "Show Elias poring over a magical experiment in a university setting."
+  },
+  {
+    "slug": "the-oasis-no-woman-could-find",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Fantasy",
+    "extra_genres": [
+      "Adventure",
+      "Drama"
+    ],
+    "tags": [
+      "Male Rarity",
+      "Coming of Age",
+      "Family Drama",
+      "Royalty",
+      "Survival",
+      "Social Commentary"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "266-the-oasis-no-woman-could-find.png",
+    "cover_notes": "Use Cael at a window that opens only as far as the house permits, with the desert beyond."
+  },
+  {
+    "slug": "dungeon-dating",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "LitRPG",
+    "extra_genres": [
+      "Portal Fantasy",
+      "Romantic Comedy"
+    ],
+    "tags": [
+      "Isekai",
+      "Level System",
+      "Skill System",
+      "Dungeon",
+      "Dating and Relationships",
+      "Humorous"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "267-dungeon-dating.png",
+    "cover_notes": "Use Marcus stepping through a visibly incomplete landscape with faint interface geometry."
+  },
+  {
+    "slug": "untitled-b50-book-20",
+    "title_ok": false,
+    "title_problem": "Working label or broad concept description.",
+    "new_title": "The Unplaced Man",
+    "title_options": [
+      "The Polite Summons",
+      "Renn Vale’s Reassessment",
+      "Three Postponements"
+    ],
+    "title_reason": "Renn has already postponed the reassessment three times. The title uses the classification that makes the visit matter.",
+    "genre": "Fantasy",
+    "extra_genres": [
+      "Drama",
+      "Slice of Life"
+    ],
+    "tags": [
+      "Male Rarity",
+      "City",
+      "Social Commentary",
+      "Identity",
+      "Coming of Age",
+      "Male Lead"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "268-untitled-b50-book-20.png",
+    "cover_notes": "Use Renn hesitating at the ornate entrance to the placement office."
+  },
+  {
+    "slug": "the-men-in-the-golden-towers",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Fantasy",
+    "extra_genres": [
+      "Drama",
+      "Dystopian"
+    ],
+    "tags": [
+      "Male Rarity",
+      "Desert",
+      "City",
+      "Technology and Magic",
+      "Social Commentary",
+      "Identity"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "269-the-men-in-the-golden-towers.png",
+    "cover_notes": "Show Riven looking from the luxurious villa across Auravale's golden towers and bridges."
+  },
+  {
+    "slug": "untitled-b50-book-22",
+    "title_ok": false,
+    "title_problem": "Working label or broad concept description.",
+    "new_title": "The Trams Outside His Window",
+    "title_options": [
+      "The City Beneath His Feet",
+      "Elias in an Unfamiliar Room",
+      "The Morning the Floor Hummed"
+    ],
+    "title_reason": "Elias wakes somewhere nearly familiar, then notices trams operating on unfamiliar principles. The title asks the reader to share that first glimpse.",
+    "genre": "Portal Fantasy",
+    "extra_genres": [
+      "Slice of Life",
+      "Progression Fantasy"
+    ],
+    "tags": [
+      "Isekai",
+      "City",
+      "Technology and Magic",
+      "Identity",
+      "Exploration",
+      "Male Lead"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "270-untitled-b50-book-22.png",
+    "cover_notes": "Use Elias at a familiar window overlooking unfamiliar trams and streets."
+  }
+]

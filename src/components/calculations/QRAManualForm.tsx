@@ -1,7 +1,18 @@
-import { useMemo } from 'react'
+import { useMemo, useState } from 'react'
 
 import type { InputValue, ModuleDetail } from './types'
 import { InfoBanner } from './ui'
+import { QRA_AI_DESCRIPTION_MAX_CHARS } from '@/lib/calculations/qraAiProvider'
+import type { QraEventTreeStructureResponse, QraMaterialDraftResponse, QraProjectDraftResponse } from '@/lib/calculations/qraAiProvider'
+import { buildAcceptedBranchRow, buildAcceptedScenarioStructureRow } from '@/lib/calculations/qraEventTreeStructureProposal'
+import { QRA_MATERIAL_ASSISTANT_INPUT_GUIDE } from '@/lib/calculations/qraMaterialAssistantGuide'
+import { buildAcceptedMaterialRow } from '@/lib/calculations/qraMaterialProposal'
+import {
+  buildAcceptedInventoryRow,
+  buildAcceptedPopulationSetRow,
+  buildAcceptedSystemRow,
+  buildAcceptedWeatherRow,
+} from '@/lib/calculations/qraProjectProposal'
 
 type Props = {
   schema: ModuleDetail['inputSchema']
@@ -89,6 +100,16 @@ function removeRow(rows: InputValue[], index: number) {
   return rows.filter((_, rowIndex) => rowIndex !== index)
 }
 
+function downloadTextFile(filename: string, contents: string) {
+  const blob = new Blob([contents], { type: 'text/markdown' })
+  const url = URL.createObjectURL(blob)
+  const link = document.createElement('a')
+  link.href = url
+  link.download = filename
+  link.click()
+  URL.revokeObjectURL(url)
+}
+
 function SummaryTable({
   title,
   rows,
@@ -167,6 +188,199 @@ export function QRAManualForm({ schema, values, onChange, caseId }: Props) {
   const consequenceSettings = asObject(values.consequence_settings, defaults.consequenceSettings)
   const monteCarloSettings = asObject(values.monte_carlo_settings, defaults.monteCarloSettings)
   const aiSettings = asObject(values.ai_settings, defaults.aiSettings)
+
+  // Integrated QRA programme, Phase 6 (docs/consequence/INTEGRATED_QRA_PROGRAMME.md):
+  // QRA Material Input Assistant review state. An AI draft is held only in
+  // this local component state -- it is never written into `values` (the
+  // only thing the calculation engine ever sees) until the user explicitly
+  // accepts one proposal at a time.
+  const [materialAiDescription, setMaterialAiDescription] = useState('')
+  const [materialAiDraft, setMaterialAiDraft] = useState<QraMaterialDraftResponse | null>(null)
+  const [materialAiBusy, setMaterialAiBusy] = useState(false)
+  const [materialAiError, setMaterialAiError] = useState<string | null>(null)
+
+  async function askMaterialAi() {
+    setMaterialAiBusy(true)
+    setMaterialAiError(null)
+    try {
+      const response = await fetch('/api/calculations/qra/ai/material-draft', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ description: materialAiDescription, currentMaterials: materials }),
+      })
+      if (!response.ok) {
+        const body = (await response.json().catch(() => null)) as { error?: string } | null
+        throw new Error(body?.error || 'The AI material assistant is temporarily unavailable.')
+      }
+      const data = (await response.json()) as QraMaterialDraftResponse
+      setMaterialAiDraft(data)
+    } catch (error) {
+      setMaterialAiError(error instanceof Error ? error.message : 'Could not reach the AI material assistant.')
+    } finally {
+      setMaterialAiBusy(false)
+    }
+  }
+
+  function acceptMaterialProposal(proposal: NonNullable<typeof materialAiDraft>['materialProposals'][number]) {
+    const row = buildAcceptedMaterialRow(proposal, { name: 'the signed-in user' })
+    onChange('materials', addRow(materials, row as Record<string, InputValue>))
+    setMaterialAiDraft((prev) => (prev ? { ...prev, materialProposals: prev.materialProposals.filter((p) => p !== proposal) } : prev))
+  }
+
+  function rejectMaterialProposal(proposal: NonNullable<typeof materialAiDraft>['materialProposals'][number]) {
+    setMaterialAiDraft((prev) => (prev ? { ...prev, materialProposals: prev.materialProposals.filter((p) => p !== proposal) } : prev))
+  }
+
+  // AI whole-project draft assistant. Same review discipline as the
+  // material assistant above: held only in local state, never written
+  // into `values` until an explicit per-item Accept click. Deliberately
+  // has no event-tree/scenario/parts-count proposals to accept at all --
+  // the response schema itself has no such fields (see
+  // QRA_PROJECT_DRAFT_SYSTEM_RULES).
+  const [projectAiDescription, setProjectAiDescription] = useState('')
+  const [projectAiDraft, setProjectAiDraft] = useState<QraProjectDraftResponse | null>(null)
+  const [projectAiBusy, setProjectAiBusy] = useState(false)
+  const [projectAiError, setProjectAiError] = useState<string | null>(null)
+
+  async function askProjectAi() {
+    setProjectAiBusy(true)
+    setProjectAiError(null)
+    try {
+      const currentProject = {
+        materials,
+        systems,
+        inventories,
+        weather: weatherSets,
+        population: populationSets,
+      }
+      const response = await fetch('/api/calculations/qra/ai/project-draft', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          description: projectAiDescription,
+          // Sending what's already accepted lets the assistant refine/
+          // extend the project on a second or third call instead of
+          // reproposing the same records (QRA_PROJECT_DRAFT_SYSTEM_RULES's
+          // "Iteration" rule) -- omit entirely on a genuinely empty project
+          // so the not-yet-defined case still reads as "first draft".
+          currentProject:
+            materials.length || systems.length || inventories.length || weatherSets.length || populationSets.length
+              ? currentProject
+              : undefined,
+        }),
+      })
+      if (!response.ok) {
+        const body = (await response.json().catch(() => null)) as { error?: string } | null
+        throw new Error(body?.error || 'The AI project assistant is temporarily unavailable.')
+      }
+      const data = (await response.json()) as QraProjectDraftResponse
+      setProjectAiDraft(data)
+    } catch (error) {
+      setProjectAiError(error instanceof Error ? error.message : 'Could not reach the AI project assistant.')
+    } finally {
+      setProjectAiBusy(false)
+    }
+  }
+
+  function acceptProjectMaterial(proposal: NonNullable<typeof projectAiDraft>['materialProposals'][number]) {
+    const row = buildAcceptedMaterialRow(proposal, { name: 'the signed-in user' })
+    onChange('materials', addRow(materials, row as Record<string, InputValue>))
+    setProjectAiDraft((prev) => (prev ? { ...prev, materialProposals: prev.materialProposals.filter((p) => p !== proposal) } : prev))
+  }
+
+  function acceptProjectSystem(proposal: NonNullable<typeof projectAiDraft>['systemProposals'][number]) {
+    const row = buildAcceptedSystemRow(proposal, { name: 'the signed-in user' })
+    onChange('systems', addRow(systems, row as Record<string, InputValue>))
+    setProjectAiDraft((prev) => (prev ? { ...prev, systemProposals: prev.systemProposals.filter((p) => p !== proposal) } : prev))
+  }
+
+  function acceptProjectInventory(proposal: NonNullable<typeof projectAiDraft>['inventoryProposals'][number]) {
+    const row = buildAcceptedInventoryRow(proposal, { name: 'the signed-in user' })
+    onChange('inventories', addRow(inventories, row as Record<string, InputValue>))
+    setProjectAiDraft((prev) => (prev ? { ...prev, inventoryProposals: prev.inventoryProposals.filter((p) => p !== proposal) } : prev))
+  }
+
+  function acceptProjectWeather(proposal: NonNullable<typeof projectAiDraft>['weatherProposals'][number]) {
+    const row = buildAcceptedWeatherRow(proposal, { name: 'the signed-in user' })
+    onChange('weather_sets', addRow(weatherSets, row as Record<string, InputValue>))
+    setProjectAiDraft((prev) => (prev ? { ...prev, weatherProposals: prev.weatherProposals.filter((p) => p !== proposal) } : prev))
+  }
+
+  function acceptProjectPopulation(proposal: NonNullable<typeof projectAiDraft>['populationProposals'][number]) {
+    const row = buildAcceptedPopulationSetRow(proposal)
+    onChange('population_sets', addRow(populationSets, row as Record<string, InputValue>))
+    setProjectAiDraft((prev) => (prev ? { ...prev, populationProposals: prev.populationProposals.filter((p) => p !== proposal) } : prev))
+  }
+
+  function rejectProjectProposal<K extends 'materialProposals' | 'systemProposals' | 'inventoryProposals' | 'weatherProposals' | 'populationProposals'>(
+    key: K,
+    proposal: NonNullable<typeof projectAiDraft>[K][number],
+  ) {
+    setProjectAiDraft((prev) => (prev ? { ...prev, [key]: (prev[key] as typeof proposal[]).filter((p) => p !== proposal) } : prev))
+  }
+
+  // AI event-tree/scenario *structure* assistant. Deliberately a separate
+  // tool from the project assistant above, with a stricter response
+  // schema that has no field for a probability, frequency or occupancy
+  // value anywhere in it -- see QRA_EVENT_TREE_STRUCTURE_SYSTEM_RULES.
+  // Every accepted branch/scenario is written via
+  // qraEventTreeStructureProposal.ts, which always leaves probability/
+  // occupancy_factor/wind_direction_probability as an empty string,
+  // exactly like a manually added blank row.
+  const [eventTreeAiGuidance, setEventTreeAiGuidance] = useState('')
+  const [eventTreeAiDraft, setEventTreeAiDraft] = useState<QraEventTreeStructureResponse | null>(null)
+  const [eventTreeAiBusy, setEventTreeAiBusy] = useState(false)
+  const [eventTreeAiError, setEventTreeAiError] = useState<string | null>(null)
+
+  async function askEventTreeAi() {
+    setEventTreeAiBusy(true)
+    setEventTreeAiError(null)
+    try {
+      const currentProject = {
+        materials,
+        systems,
+        inventories,
+        weather: weatherSets,
+        eventTreeBranches,
+        scenarioDefinitions,
+      }
+      const response = await fetch('/api/calculations/qra/ai/event-tree-draft', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ description: eventTreeAiGuidance, currentProject }),
+      })
+      if (!response.ok) {
+        const body = (await response.json().catch(() => null)) as { error?: string } | null
+        throw new Error(body?.error || 'The AI event-tree assistant is temporarily unavailable.')
+      }
+      const data = (await response.json()) as QraEventTreeStructureResponse
+      setEventTreeAiDraft(data)
+    } catch (error) {
+      setEventTreeAiError(error instanceof Error ? error.message : 'Could not reach the AI event-tree assistant.')
+    } finally {
+      setEventTreeAiBusy(false)
+    }
+  }
+
+  function acceptEventTreeBranch(proposal: NonNullable<typeof eventTreeAiDraft>['branchProposals'][number]) {
+    const row = buildAcceptedBranchRow(proposal, { name: 'the signed-in user' })
+    onChange('event_tree_branches', addRow(eventTreeBranches, row as Record<string, InputValue>))
+    setEventTreeAiDraft((prev) => (prev ? { ...prev, branchProposals: prev.branchProposals.filter((p) => p !== proposal) } : prev))
+  }
+
+  function acceptEventTreeScenario(proposal: NonNullable<typeof eventTreeAiDraft>['scenarioProposals'][number]) {
+    const row = buildAcceptedScenarioStructureRow(proposal, { name: 'the signed-in user' })
+    onChange('scenario_definitions', addRow(scenarioDefinitions, row as Record<string, InputValue>))
+    setEventTreeAiDraft((prev) => (prev ? { ...prev, scenarioProposals: prev.scenarioProposals.filter((p) => p !== proposal) } : prev))
+  }
+
+  function rejectEventTreeProposal<K extends 'branchProposals' | 'scenarioProposals'>(
+    key: K,
+    proposal: NonNullable<typeof eventTreeAiDraft>[K][number],
+  ) {
+    setEventTreeAiDraft((prev) => (prev ? { ...prev, [key]: (prev[key] as typeof proposal[]).filter((p) => p !== proposal) } : prev))
+  }
+
   const selectedReferences = asArray(values.selected_references).length ? asArray(values.selected_references) : defaults.selectedReferences
   const notes = asArray(values.notes_and_assumptions).length ? asArray(values.notes_and_assumptions) : defaults.notes
 
@@ -195,6 +409,166 @@ export function QRAManualForm({ schema, values, onChange, caseId }: Props) {
 
   return (
     <div className="stack">
+      <div className="button-row">
+        <button
+          className="ghost-button"
+          type="button"
+          onClick={() => downloadTextFile('qra-material-assistant-input-guide.md', QRA_MATERIAL_ASSISTANT_INPUT_GUIDE)}
+        >
+          Download AI material assistant input guide
+        </button>
+      </div>
+      {sectionHeader(
+        'AI Project Assistant',
+        'Describe the facility once and review a proposed starting draft across materials, systems, inventories, an illustrative weather case, and population points -- every proposal is unconfirmed until you accept it individually below, section by section. Call it again after accepting some proposals (with a refined or extended description) to add more without repeating what you already have -- it is iterative, not one-shot. An AI event-tree/scenario structure assistant further down proposes branch and scenario skeletons once materials and systems exist; leak-frequency parts count and every probability/occupancy value are never proposed anywhere -- they need your project’s approved methodology and real equipment data, not an AI guess.',
+      )}
+      <div className="field field-span-2">
+        <textarea
+          rows={10}
+          placeholder="e.g. Offshore gas platform: wellhead intake, three-phase separator, gas processing train (dehydration, compression), export compressor to a subsea pipeline. Manned control room during operations."
+          value={projectAiDescription}
+          onChange={(event) => setProjectAiDescription(event.target.value)}
+        />
+        <small>
+          {projectAiDescription.length.toLocaleString('en-US')} / {QRA_AI_DESCRIPTION_MAX_CHARS.toLocaleString('en-US')} characters -- long, detailed descriptions (up to roughly 10,000-15,000 words) are fine and will generally give the assistant more to work with.
+        </small>
+      </div>
+      <button className="secondary-button" type="button" disabled={projectAiBusy || !projectAiDescription.trim()} onClick={() => void askProjectAi()}>
+        {projectAiBusy ? 'Thinking...' : 'Ask assistant to draft the project'}
+      </button>
+      {projectAiError ? <InfoBanner tone="warning">{projectAiError}</InfoBanner> : null}
+      {projectAiDraft ? (
+        <div className="engineering-table-wrap">
+          <p>{projectAiDraft.assistantMessage}</p>
+
+          {projectAiDraft.materialProposals.length ? (
+            <>
+              <h4>Materials</h4>
+              {projectAiDraft.materialProposals.map((proposal, index) => (
+                <div key={`project-material-${index}`} className="gas-chip-editor-header">
+                  <div>
+                    <strong>{proposal.material.name}</strong> — {proposal.material.hazard_class}, {proposal.material.phase}
+                    <div><small>{proposal.reason}</small></div>
+                  </div>
+                  <div>
+                    <button className="secondary-button" type="button" onClick={() => acceptProjectMaterial(proposal)}>Accept</button>
+                    <button className="ghost-button" type="button" onClick={() => rejectProjectProposal('materialProposals', proposal)}>Reject</button>
+                  </div>
+                </div>
+              ))}
+            </>
+          ) : null}
+
+          {projectAiDraft.systemProposals.length ? (
+            <>
+              <h4>Systems</h4>
+              {projectAiDraft.systemProposals.map((proposal, index) => (
+                <div key={`project-system-${index}`} className="gas-chip-editor-header">
+                  <div>
+                    <strong>{proposal.system.system_name}</strong> — {proposal.system.fluid || 'fluid not stated'}, {proposal.system.phase}, {proposal.system.segment_kind}
+                    <div><small>{proposal.reason}</small></div>
+                  </div>
+                  <div>
+                    <button className="secondary-button" type="button" onClick={() => acceptProjectSystem(proposal)}>Accept</button>
+                    <button className="ghost-button" type="button" onClick={() => rejectProjectProposal('systemProposals', proposal)}>Reject</button>
+                  </div>
+                </div>
+              ))}
+            </>
+          ) : null}
+
+          {projectAiDraft.inventoryProposals.length ? (
+            <>
+              <h4>Inventories</h4>
+              {projectAiDraft.inventoryProposals.map((proposal, index) => (
+                <div key={`project-inventory-${index}`} className="gas-chip-editor-header">
+                  <div>
+                    <strong>{proposal.inventory.inventory_name}</strong> — {proposal.inventory.system_name} / {proposal.inventory.material_name}
+                    <div><small>{proposal.reason}</small></div>
+                  </div>
+                  <div>
+                    <button className="secondary-button" type="button" onClick={() => acceptProjectInventory(proposal)}>Accept</button>
+                    <button className="ghost-button" type="button" onClick={() => rejectProjectProposal('inventoryProposals', proposal)}>Reject</button>
+                  </div>
+                </div>
+              ))}
+            </>
+          ) : null}
+
+          {projectAiDraft.weatherProposals.length ? (
+            <>
+              <h4>Weather</h4>
+              {projectAiDraft.weatherProposals.map((proposal, index) => (
+                <div key={`project-weather-${index}`} className="gas-chip-editor-header">
+                  <div>
+                    <strong>{proposal.weather.name}</strong> — stability {proposal.weather.stability_class}, {proposal.weather.wind_speed_m_s} m/s
+                    <div><small>Illustrative placeholder — replace with real site meteorological data. {proposal.reason}</small></div>
+                  </div>
+                  <div>
+                    <button className="secondary-button" type="button" onClick={() => acceptProjectWeather(proposal)}>Accept</button>
+                    <button className="ghost-button" type="button" onClick={() => rejectProjectProposal('weatherProposals', proposal)}>Reject</button>
+                  </div>
+                </div>
+              ))}
+            </>
+          ) : null}
+
+          {projectAiDraft.populationProposals.length ? (
+            <>
+              <h4>Population</h4>
+              {projectAiDraft.populationProposals.map((proposal, index) => (
+                <div key={`project-population-${index}`} className="gas-chip-editor-header">
+                  <div>
+                    <strong>{proposal.populationSet.name}</strong> — {proposal.populationSet.points.length} point(s)
+                    <div><small>{proposal.reason}</small></div>
+                  </div>
+                  <div>
+                    <button className="secondary-button" type="button" onClick={() => acceptProjectPopulation(proposal)}>Accept</button>
+                    <button className="ghost-button" type="button" onClick={() => rejectProjectProposal('populationProposals', proposal)}>Reject</button>
+                  </div>
+                </div>
+              ))}
+            </>
+          ) : null}
+
+          {projectAiDraft.deferredSections.length ? (
+            <div>
+              <h4>Not proposed — needs your approved methodology</h4>
+              <ul>
+                {projectAiDraft.deferredSections.map((item, index) => (
+                  <li key={`deferred-${index}`}>
+                    <strong>{item.section}:</strong> {item.reason}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
+
+          {projectAiDraft.questions.length ? (
+            <div className="space-y-1">
+              <h4>Open questions</h4>
+              {projectAiDraft.questions.map((question) => (
+                <p key={question.id}>
+                  <span className="mr-2 rounded-full bg-amber-50 px-2 py-0.5 text-xs font-semibold text-amber-700">{question.importance}</span>
+                  {question.question}
+                </p>
+              ))}
+            </div>
+          ) : null}
+
+          {projectAiDraft.assumptions.length ? (
+            <div>
+              <h4>Assumptions</h4>
+              <ul>
+                {projectAiDraft.assumptions.map((assumption, index) => (
+                  <li key={`project-assumption-${index}`}>{assumption}</li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
+        </div>
+      ) : null}
+
       {sectionHeader(
         'Project Setup',
         'Define the QRA scope, engineering grid, and report intent before configuring the deterministic or AI-assisted workflow.',
@@ -397,6 +771,68 @@ export function QRAManualForm({ schema, values, onChange, caseId }: Props) {
           </tbody>
         </table>
       </div>
+
+      <div className="gas-chip-editor-header">
+        <small>AI material assistant: describe a hazardous material in plain language and review proposed field values before accepting any of them. Every proposal starts unconfirmed and is never written into this project until you click Accept.</small>
+      </div>
+      <div className="field field-span-2">
+        <textarea
+          rows={6}
+          placeholder="e.g. Methane feed gas at the separator inlet, mostly methane with some ethane, pipeline-quality natural gas."
+          value={materialAiDescription}
+          onChange={(event) => setMaterialAiDescription(event.target.value)}
+        />
+        <small>
+          {materialAiDescription.length.toLocaleString('en-US')} / {QRA_AI_DESCRIPTION_MAX_CHARS.toLocaleString('en-US')} characters -- a long, detailed description is fine.
+        </small>
+      </div>
+      <button className="secondary-button" type="button" disabled={materialAiBusy || !materialAiDescription.trim()} onClick={() => void askMaterialAi()}>
+        {materialAiBusy ? 'Thinking...' : 'Ask assistant'}
+      </button>
+      {materialAiError ? <InfoBanner tone="warning">{materialAiError}</InfoBanner> : null}
+      {materialAiDraft ? (
+        <div className="engineering-table-wrap">
+          <p>{materialAiDraft.assistantMessage}</p>
+          {materialAiDraft.materialProposals.map((proposal, index) => (
+            <div key={`material-proposal-${index}`} className="gas-chip-editor-header">
+              <div>
+                <strong>{proposal.material.name}</strong> — {proposal.material.hazard_class}, {proposal.material.phase}
+                <div><small>{proposal.reason}</small></div>
+              </div>
+              <div>
+                <button className="secondary-button" type="button" onClick={() => acceptMaterialProposal(proposal)}>
+                  Accept
+                </button>
+                <button className="ghost-button" type="button" onClick={() => rejectMaterialProposal(proposal)}>
+                  Reject
+                </button>
+              </div>
+            </div>
+          ))}
+          {materialAiDraft.questions.length ? (
+            <div>
+              <small>Open questions</small>
+              <ul>
+                {materialAiDraft.questions.map((question) => (
+                  <li key={question.id}>
+                    [{question.importance}] {question.question}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
+          {materialAiDraft.assumptions.length ? (
+            <div>
+              <small>Assumptions</small>
+              <ul>
+                {materialAiDraft.assumptions.map((assumption, index) => (
+                  <li key={index}>{assumption}</li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
+        </div>
+      ) : null}
 
       <div className="gas-chip-editor-header">
         <small>Inventories link a system to a material and provide the pressure, temperature, and isolated quantity used by the consequence engine.</small>
@@ -608,6 +1044,101 @@ export function QRAManualForm({ schema, values, onChange, caseId }: Props) {
         </table>
       </div>
 
+      <div className="gas-chip-editor-header">
+        <small>
+          AI event-tree structure assistant: proposes branch and scenario <em>structure</em> (names and groupings only) from the
+          materials/systems/weather already defined above -- it never proposes a probability, frequency, occupancy factor, or
+          wind-direction probability. Every accepted branch and scenario still needs those filled in from your approved
+          methodology before the case can run. Add optional guidance below (or leave blank to let it work from the project alone),
+          and call it again as you add more materials/systems to extend the tree incrementally.
+        </small>
+      </div>
+      <div className="field field-span-2">
+        <textarea
+          rows={4}
+          placeholder="Optional -- e.g. Focus on the export compressor system; use a single flammable-gas tree covering all systems."
+          value={eventTreeAiGuidance}
+          onChange={(event) => setEventTreeAiGuidance(event.target.value)}
+        />
+      </div>
+      <button
+        className="secondary-button"
+        type="button"
+        disabled={eventTreeAiBusy || (!materials.length && !systems.length)}
+        onClick={() => void askEventTreeAi()}
+      >
+        {eventTreeAiBusy ? 'Thinking...' : 'Ask assistant to propose event-tree structure'}
+      </button>
+      {!materials.length && !systems.length ? (
+        <InfoBanner tone="warning">Define at least one material and system above first -- the assistant only references records already in this project.</InfoBanner>
+      ) : null}
+      {eventTreeAiError ? <InfoBanner tone="warning">{eventTreeAiError}</InfoBanner> : null}
+      {eventTreeAiDraft ? (
+        <div className="engineering-table-wrap">
+          <p>{eventTreeAiDraft.assistantMessage}</p>
+
+          {eventTreeAiDraft.branchProposals.length ? (
+            <>
+              <h4>Branches (structure only -- no probability)</h4>
+              {eventTreeAiDraft.branchProposals.map((proposal, index) => (
+                <div key={`event-tree-branch-${index}`} className="gas-chip-editor-header">
+                  <div>
+                    <strong>{proposal.branch.tree_name}</strong> — {proposal.branch.branch_group}: {proposal.branch.branch_name}
+                    <div><small>{proposal.reason}</small></div>
+                  </div>
+                  <div>
+                    <button className="secondary-button" type="button" onClick={() => acceptEventTreeBranch(proposal)}>Accept</button>
+                    <button className="ghost-button" type="button" onClick={() => rejectEventTreeProposal('branchProposals', proposal)}>Reject</button>
+                  </div>
+                </div>
+              ))}
+            </>
+          ) : null}
+
+          {eventTreeAiDraft.scenarioProposals.length ? (
+            <>
+              <h4>Scenarios (structure only -- no occupancy/wind-direction probability)</h4>
+              {eventTreeAiDraft.scenarioProposals.map((proposal, index) => (
+                <div key={`event-tree-scenario-${index}`} className="gas-chip-editor-header">
+                  <div>
+                    <strong>{proposal.scenario.scenario_name}</strong> — {proposal.scenario.applies_to_system} / {proposal.scenario.material_name},{' '}
+                    branches: {proposal.scenario.selected_branch_names.join(', ')}, modes: {proposal.scenario.consequence_modes.join(', ')}
+                    <div><small>{proposal.reason}</small></div>
+                  </div>
+                  <div>
+                    <button className="secondary-button" type="button" onClick={() => acceptEventTreeScenario(proposal)}>Accept</button>
+                    <button className="ghost-button" type="button" onClick={() => rejectEventTreeProposal('scenarioProposals', proposal)}>Reject</button>
+                  </div>
+                </div>
+              ))}
+            </>
+          ) : null}
+
+          {eventTreeAiDraft.questions.length ? (
+            <div className="space-y-1">
+              <h4>Open questions</h4>
+              {eventTreeAiDraft.questions.map((question) => (
+                <p key={question.id}>
+                  <span className="mr-2 rounded-full bg-amber-50 px-2 py-0.5 text-xs font-semibold text-amber-700">{question.importance}</span>
+                  {question.question}
+                </p>
+              ))}
+            </div>
+          ) : null}
+
+          {eventTreeAiDraft.assumptions.length ? (
+            <div>
+              <h4>Assumptions</h4>
+              <ul>
+                {eventTreeAiDraft.assumptions.map((assumption, index) => (
+                  <li key={`event-tree-assumption-${index}`}>{assumption}</li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
+        </div>
+      ) : null}
+
       {sectionHeader(
         'Consequence Model Setup',
         'These settings control which deterministic screening engines are active and how weather, population, and uncertainty are represented in the run.',
@@ -629,6 +1160,10 @@ export function QRAManualForm({ schema, values, onChange, caseId }: Props) {
           <input type="checkbox" checked={booleanValue(consequenceSettings.enable_toxic_screening, false)} onChange={(event) => onChange('consequence_settings', { ...consequenceSettings, enable_toxic_screening: event.target.checked })} />
           <span>Enable toxic screening</span>
         </label>
+        <label className="checkbox-field">
+          <input type="checkbox" checked={booleanValue(consequenceSettings.enable_pool_fire_screening, false)} onChange={(event) => onChange('consequence_settings', { ...consequenceSettings, enable_pool_fire_screening: event.target.checked })} />
+          <span>Enable pool fire screening</span>
+        </label>
         <label className="field">
           <span>Flammable endpoint (ppm)</span>
           <input type="number" value={stringValue(consequenceSettings.target_flammable_concentration_ppm)} onChange={(event) => onChange('consequence_settings', { ...consequenceSettings, target_flammable_concentration_ppm: event.target.value })} />
@@ -640,6 +1175,30 @@ export function QRAManualForm({ schema, values, onChange, caseId }: Props) {
         <label className="field">
           <span>Explosion threshold (kPa)</span>
           <input type="number" value={stringValue(consequenceSettings.explosion_overpressure_threshold_kpa)} onChange={(event) => onChange('consequence_settings', { ...consequenceSettings, explosion_overpressure_threshold_kpa: event.target.value })} />
+        </label>
+        <label className="field">
+          <span>Pool fire threshold (kW/m²)</span>
+          <input type="number" value={stringValue(consequenceSettings.pool_fire_threshold_kw_m2)} onChange={(event) => onChange('consequence_settings', { ...consequenceSettings, pool_fire_threshold_kw_m2: event.target.value })} />
+        </label>
+        <label className="field">
+          <span>Pool fire confinement mode</span>
+          <select value={stringValue(consequenceSettings.pool_fire_confinement_mode)} onChange={(event) => onChange('consequence_settings', { ...consequenceSettings, pool_fire_confinement_mode: event.target.value })}>
+            <option value="">Not configured</option>
+            <option value="bunded">Bunded</option>
+            <option value="unconfined">Unconfined</option>
+          </select>
+        </label>
+        <label className="field">
+          <span>Pool fire bund area (m²)</span>
+          <input type="number" value={stringValue(consequenceSettings.pool_fire_bund_area_m2)} onChange={(event) => onChange('consequence_settings', { ...consequenceSettings, pool_fire_bund_area_m2: event.target.value })} />
+        </label>
+        <label className="field">
+          <span>Pool fire bund wall height (m)</span>
+          <input type="number" value={stringValue(consequenceSettings.pool_fire_bund_wall_height_m)} onChange={(event) => onChange('consequence_settings', { ...consequenceSettings, pool_fire_bund_wall_height_m: event.target.value })} />
+        </label>
+        <label className="field">
+          <span>Pool fire unconfined depth (m)</span>
+          <input type="number" value={stringValue(consequenceSettings.pool_fire_unconfined_depth_m)} onChange={(event) => onChange('consequence_settings', { ...consequenceSettings, pool_fire_unconfined_depth_m: event.target.value })} />
         </label>
         <label className="field">
           <span>Occupancy default</span>

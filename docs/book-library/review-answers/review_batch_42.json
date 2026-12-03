@@ -1,0 +1,282 @@
+[
+  {
+    "slug": "political-sci-fi",
+    "title_ok": false,
+    "title_problem": "Working label or broad concept description.",
+    "new_title": "Four Heirs on a Harvest Moon",
+    "title_options": [
+      "The House Beyond the Capital",
+      "A Moon Far From the Throne",
+      "Seeds of a Lost House"
+    ],
+    "title_reason": "The four siblings live on an agricultural moon and have ties to a forgotten noble house.",
+    "genre": "Space Opera",
+    "extra_genres": [
+      "Science Fiction",
+      "Drama"
+    ],
+    "tags": [
+      "Spaceships",
+      "Empire",
+      "Political Intrigue",
+      "Family Drama",
+      "Identity",
+      "Royalty"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Show the four siblings on their agricultural moon with the imperial world suggested at a distance. Replacement artwork pending."
+  },
+  {
+    "slug": "the-chrysalis-prophecy",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Space Opera",
+    "extra_genres": [
+      "Science Fiction",
+      "Drama"
+    ],
+    "tags": [
+      "Empire",
+      "Royalty",
+      "Court Politics",
+      "Family Drama",
+      "Female Lead",
+      "Prophecy"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Show Cassia beneath the palace arches, with courtly attention visible in the background. Replacement artwork pending."
+  },
+  {
+    "slug": "pretty-privilege",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Contemporary Fiction",
+    "extra_genres": [
+      "Satire",
+      "Drama"
+    ],
+    "tags": [
+      "Modern Day",
+      "Female Lead",
+      "Social Commentary",
+      "Identity",
+      "City",
+      "Dating and Relationships"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Show Clara in an everyday transaction where the attention directed at her tells the story. Replacement artwork pending."
+  },
+  {
+    "slug": "the-situationship-carol",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Romantic Comedy",
+    "extra_genres": [
+      "Contemporary Fiction",
+      "Satire"
+    ],
+    "tags": [
+      "Dating and Relationships",
+      "Modern Day",
+      "Humorous",
+      "Entrepreneurship",
+      "Social Commentary",
+      "Personal Growth"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Use the language of a formal deal visually, with Nate and Maya at opposite ends of a relationship agreement. Replacement artwork pending."
+  },
+  {
+    "slug": "untitled-rom-rc-rev-a-docx",
+    "title_ok": false,
+    "title_problem": "Working label or broad concept description.",
+    "new_title": "Earthworks on the Rhône",
+    "title_options": [
+      "A Legion on the River",
+      "Marcus at Caesar’s Wall",
+      "Where the Rhône Must Hold"
+    ],
+    "title_reason": "Marcus’s first duties with the legion take him to the Rhône defensive works.",
+    "genre": "Historical Fiction",
+    "extra_genres": [
+      "Adventure",
+      "Drama"
+    ],
+    "tags": [
+      "Ancient Rome",
+      "Ancient World",
+      "Military History",
+      "War",
+      "Engineering",
+      "Survival"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Show legionaries constructing the Rhône earthworks with Marcus in the foreground. Replacement artwork pending."
+  },
+  {
+    "slug": "voice-of-the-law",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Historical Fiction",
+    "extra_genres": [
+      "Thriller",
+      "Drama"
+    ],
+    "tags": [
+      "Ancient Rome",
+      "Ancient World",
+      "Political Intrigue",
+      "Court Politics",
+      "Suspenseful",
+      "Classical History"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Use Gaius stopped at the threshold in Misenum and make the unseen room the source of tension. Replacement artwork pending."
+  },
+  {
+    "slug": "untitled-sat-ssh-rev-a-docx",
+    "title_ok": false,
+    "title_problem": "Working label or broad concept description.",
+    "new_title": "The Hero on the Billboard",
+    "title_options": [
+      "Verity Vale Comes to Neon City",
+      "Sponsored by a Superhero",
+      "The Maglev to Neon City"
+    ],
+    "title_reason": "The opening puts a superhero in a commercial advertisement above Verity’s arrival.",
+    "genre": "Satire",
+    "extra_genres": [
+      "Science Fiction",
+      "Comedy"
+    ],
+    "tags": [
+      "Superpowers",
+      "Technology",
+      "City",
+      "Workplace",
+      "Female Lead",
+      "Social Commentary"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Show Verity beneath a commercial superhero billboard without readable brand marks. Replacement artwork pending."
+  },
+  {
+    "slug": "system-streetwalker",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "LitRPG",
+    "extra_genres": [
+      "Cyberpunk",
+      "Progression Fantasy"
+    ],
+    "tags": [
+      "City",
+      "Level System",
+      "Survival",
+      "Family Drama",
+      "Underdog",
+      "Technology"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Use Jet on a demanding courier route through the undercity, with Lexi’s safety implied rather than pictured as peril. Replacement artwork pending."
+  },
+  {
+    "slug": "soft-fantasy",
+    "title_ok": false,
+    "title_problem": "Working label or broad concept description.",
+    "new_title": "The Cottages at Kelan’s Shore",
+    "title_options": [
+      "Kelan by the Sea",
+      "The Quiet Coast of Kelan",
+      "The Gift in the Coastal Cottage"
+    ],
+    "title_reason": "The story opens in Kelan’s modest seaside home, before the scale of his abilities becomes clear.",
+    "genre": "Fantasy",
+    "extra_genres": [
+      "Slice of Life",
+      "Progression Fantasy"
+    ],
+    "tags": [
+      "Ocean",
+      "Coming of Age",
+      "Family Drama",
+      "Magic System",
+      "Personal Growth",
+      "Male Lead"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Use the coastal cottage and a quiet hint of Kelan’s unusual capabilities. Replacement artwork pending."
+  },
+  {
+    "slug": "soft-fantasy-book-2",
+    "title_ok": false,
+    "title_problem": "Working label or broad concept description.",
+    "new_title": "Kelan and the Road South",
+    "title_options": [
+      "Early Spring on the Southern Road",
+      "The Road Away From Battle",
+      "Kelan and Astrid Ride South"
+    ],
+    "title_reason": "Kelan and Astrid begin their ride towards the southern lands in early spring.",
+    "genre": "Fantasy",
+    "extra_genres": [
+      "Adventure",
+      "Romance"
+    ],
+    "tags": [
+      "Quest",
+      "Magic System",
+      "Wilderness",
+      "Personal Growth",
+      "Slow Burn Romance",
+      "Second Chances"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Show Kelan and Astrid riding south in early spring, with the road carrying the sense of possibility. Replacement artwork pending."
+  }
+]

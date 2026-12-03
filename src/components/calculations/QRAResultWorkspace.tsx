@@ -1,6 +1,8 @@
 import { useMemo, useState } from 'react'
 
 import { api } from './portal-api'
+import { QRARiskContourPlot } from './QRARiskContourPlot'
+import { QRAAiConsequenceReportExportPanel } from './QRAAiConsequenceReportExportPanel'
 import type { CaseRecord } from './types'
 import { EmptyState, InfoBanner, MetricCard, Panel, StatusPill } from './ui'
 
@@ -230,6 +232,61 @@ function StringListCard({
 export function QRAResultWorkspace({ caseRecord }: { caseRecord: CaseRecord }) {
   const [selectedTab, setSelectedTab] = useState<QRATab>('summary')
 
+  // Integrated QRA programme, Phase 7 (docs/consequence/INTEGRATED_QRA_PROGRAMME.md):
+  // QRA Output Analyst review state. Kept entirely separate from the
+  // deterministic result above -- the AI narrative is advisory only and
+  // never merges with or overwrites any calculated value.
+  const [interpretation, setInterpretation] = useState<Awaited<ReturnType<typeof api.interpretQraRun>> | null>(null)
+  const [interpretationBusy, setInterpretationBusy] = useState(false)
+  const [interpretationError, setInterpretationError] = useState<string | null>(null)
+
+  // Integrated QRA programme, Phase 9 (docs/consequence/INTEGRATED_QRA_PROGRAMME.md):
+  // integrated QRA report state. Purely a read/display of an already-
+  // assembled report from the server; nothing here is calculated
+  // client-side.
+  const [report, setReport] = useState<Record<string, unknown> | null>(null)
+  const [reportBusy, setReportBusy] = useState(false)
+  const [reportError, setReportError] = useState<string | null>(null)
+
+  async function loadQraReport() {
+    if (!caseRecord.result) return
+    setReportBusy(true)
+    setReportError(null)
+    try {
+      const result = await api.getQraReport(caseRecord.result.id)
+      setReport(result)
+    } catch (error) {
+      setReportError(error instanceof Error ? error.message : 'Could not generate the QRA report.')
+    } finally {
+      setReportBusy(false)
+    }
+  }
+
+  function downloadQraReport() {
+    if (!report) return
+    const blob = new Blob([JSON.stringify(report, null, 2)], { type: 'application/json' })
+    const url = URL.createObjectURL(blob)
+    const link = document.createElement('a')
+    link.href = url
+    link.download = `${caseRecord.title || 'qra-report'}.report.json`
+    link.click()
+    URL.revokeObjectURL(url)
+  }
+
+  async function askAiAnalyst() {
+    if (!caseRecord.result) return
+    setInterpretationBusy(true)
+    setInterpretationError(null)
+    try {
+      const result = await api.interpretQraRun(caseRecord.result.id)
+      setInterpretation(result)
+    } catch (error) {
+      setInterpretationError(error instanceof Error ? error.message : 'Could not reach the AI interpretation assistant.')
+    } finally {
+      setInterpretationBusy(false)
+    }
+  }
+
   const moduleResult = useMemo(() => {
     if (!caseRecord.result) {
       return null
@@ -328,6 +385,29 @@ export function QRAResultWorkspace({ caseRecord }: { caseRecord: CaseRecord }) {
             <ObjectCard title="Metric Snapshot" description="Top-level saved metrics from the case result." value={maxRisk} />
           </div>
           <StringListCard title="Warnings" description="Visible warning list carried into reports and exports." values={warnings} />
+
+          <Panel
+            title="AI-assisted interpretation"
+            description="Advisory only -- grounded in this run's own stored results. Never a substitute for, or a replacement of, the deterministic result above."
+          >
+            <button className="secondary-button" type="button" disabled={interpretationBusy} onClick={() => void askAiAnalyst()}>
+              {interpretationBusy ? 'Thinking...' : interpretation ? 'Ask again' : 'Ask AI analyst'}
+            </button>
+            {interpretationError ? <InfoBanner tone="warning">{interpretationError}</InfoBanner> : null}
+            {interpretation ? (
+              <div className="stack">
+                <InfoBanner>{interpretation.narrative}</InfoBanner>
+                <p>
+                  <strong>Most important result:</strong> {interpretation.mostImportantResult}
+                </p>
+                <StringListCard title="Principal result drivers" values={interpretation.principalResultDrivers} />
+                <StringListCard title="Major assumptions" values={interpretation.majorAssumptions} />
+                <StringListCard title="Noteworthy anomalies" values={interpretation.noteworthyAnomalies} />
+                <StringListCard title="Limitations" values={interpretation.limitations} />
+                <StringListCard title="Suggested next engineering checks" values={interpretation.suggestedNextChecks} />
+              </div>
+            ) : null}
+          </Panel>
         </div>
       ) : null}
 
@@ -401,6 +481,12 @@ export function QRAResultWorkspace({ caseRecord }: { caseRecord: CaseRecord }) {
 
       {selectedTab === 'contours' ? (
         <div className="stack">
+          <QRARiskContourPlot
+            riskGrid={riskGrid ?? {}}
+            contourSegments={contourSegments}
+            systems={systems}
+            populationSets={populationSets}
+          />
           <div className="two-column">
             <ObjectCard title="Risk grid" description="Engineering XY risk-grid metadata and maximum individual risk." value={riskGrid} />
             <ObjectCard title="Audit contour basis" description="Audit-trail result summary for the risk engine." value={asRecord(auditTrail?.results)} />
@@ -481,7 +567,43 @@ export function QRAResultWorkspace({ caseRecord }: { caseRecord: CaseRecord }) {
               Export JSON
             </button>
           </div>
+          <QRAAiConsequenceReportExportPanel runId={caseRecord.result.id} />
           <ObjectCard title="Review / approval gating" description="Saved final-report gating notes." value={reviewApproval} />
+
+          <Panel
+            title="Integrated QRA report"
+            description="Assembles this run's own stored results into the report content REPORTING_AND_EXPORT_SPEC.md asks for -- project/facility basis, methodology, sources, frequency/event-tree/weather/population basis, consequence and vulnerability basis, individual-risk results, PLL, F-N curve, top contributors, sensitivity results, assumptions, warnings, limitations, a model/version register, and the review/approval record. No map figure image is produced yet (Phase 5's geospatial subsystem covers numeric contour data, not a rendered map)."
+          >
+            <div className="button-row">
+              <button className="secondary-button" type="button" disabled={reportBusy} onClick={() => void loadQraReport()}>
+                {reportBusy ? 'Generating...' : report ? 'Regenerate report' : 'Generate QRA report'}
+              </button>
+              {report ? (
+                <button className="secondary-button" type="button" onClick={downloadQraReport}>
+                  Download report JSON
+                </button>
+              ) : null}
+            </div>
+            {reportError ? <InfoBanner tone="warning">{reportError}</InfoBanner> : null}
+            {report
+              ? (() => {
+                  const reviewApprovalReport = asRecord(report.reviewApproval) ?? {}
+                  const blockingReasons = asArray(reviewApprovalReport.blockingReasons).map((value) => String(value))
+                  return (
+                    <div className="stack">
+                      <InfoBanner tone={report.reportStatus === 'FINAL' ? 'default' : 'warning'}>
+                        Report status: <strong>{String(report.reportStatus)}</strong>.{' '}
+                        {blockingReasons.length
+                          ? `Not ready for final issue: ${blockingReasons.join(' ')}`
+                          : 'All final-issue review/approval prerequisites are satisfied.'}
+                      </InfoBanner>
+                      <ObjectCard title="Review / approval" value={reviewApprovalReport} />
+                      <ObjectCard title="Model / version register" value={{ modules: report.modelVersionRegister }} />
+                    </div>
+                  )
+                })()
+              : null}
+          </Panel>
         </div>
       ) : null}
     </div>

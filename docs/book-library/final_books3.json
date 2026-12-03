@@ -1,0 +1,2219 @@
+{
+ "books": [
+  {
+   "slug": "adventure",
+   "title": "Adventure",
+   "series": null,
+   "order": null,
+   "byline": "Yarrow Bellamy",
+   "genre": "Science Fiction",
+   "tags": [
+    "Science Fiction"
+   ],
+   "blurb": "Kai wiped the sweat from his brow as he stepped out into the late afternoon sun, scanning the horizon of the arid plain beyond his village. The sky was a brilliant expanse of blue interrupted only by the silhouettes of distant ruined skyscrapers on the horizon and the slow-turning blades of a homema",
+   "mature": false,
+   "nf": false,
+   "art": "stars",
+   "status": "COMPLETE",
+   "files": [
+    "Adventure\\Adventure Rev B.docx"
+   ],
+   "chapters": 39,
+   "words": 127603,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "roots-beneath-the-ring",
+   "title": "Roots Beneath the Ring",
+   "series": null,
+   "order": null,
+   "byline": "Ian N. Rank",
+   "genre": "LitRPG",
+   "tags": [
+    "LitRPG",
+    "Progression"
+   ],
+   "blurb": "Morning light broke over the megacity with a languid grace, washing its chrome and crystal spires in hues of gold. From a high vantage, one could see the grand design of this urban colossus: layers of sky-bridges latticing between needle-like towers, hover lanes buzzing with automated pods, and far",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "Base human\\Base human Rev B.docx"
+   ],
+   "chapters": 0,
+   "words": 133772,
+   "title_status": "from copyright page"
+  },
+  {
+   "slug": "bridging-the-void",
+   "title": "Bridging the Void",
+   "series": null,
+   "order": null,
+   "byline": "K. Orion Vale",
+   "genre": "Fantasy",
+   "tags": [
+    "Fantasy",
+    "Adventure"
+   ],
+   "blurb": "Kaelen Dovren balanced on the top rail of the wooden fence, the worn planks warm under his bare feet in the late afternoon sun. In the pasture beyond, golden grain swayed gently in a mild breeze and a trio of woolly grexton calves trotted after their mother.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "Best test\\BT Rev 0 Book1.docx"
+   ],
+   "chapters": 37,
+   "words": 93953,
+   "title_status": "from copyright page"
+  },
+  {
+   "slug": "black-holes",
+   "title": "Black Holes",
+   "series": null,
+   "order": null,
+   "byline": "Kit Whitlock",
+   "genre": "Non-fiction",
+   "tags": [
+    "Non-fiction"
+   ],
+   "blurb": "Dr. Imani Rao floated in the dim glow of Planck Array L1’s observation deck, tethered to the console by a padded harness.",
+   "mature": false,
+   "nf": true,
+   "art": "gateway",
+   "status": "ONGOING",
+   "files": [
+    "Black hole\\Black hole Rev A.docx"
+   ],
+   "chapters": 18,
+   "words": 43789,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "black-hole-thermodynamics",
+   "title": "Black Hole Thermodynamics",
+   "series": null,
+   "order": null,
+   "byline": "Thea Merrick",
+   "genre": "Non-fiction",
+   "tags": [
+    "Non-fiction"
+   ],
+   "blurb": "Dive into the enigmatic world of black holes with Black Hole Thermodynamics, a comprehensive exploration that takes you on a journey from the very origins of gravitational theory to the forefront of quantum research. This book begins by laying a solid foundation with an accessible introduction to bl",
+   "mature": false,
+   "nf": true,
+   "art": "gateway",
+   "status": "ONGOING",
+   "files": [
+    "Black hole\\Black Hole Thermodynamics Rev Draft.docx"
+   ],
+   "chapters": 0,
+   "words": 32441,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "entropy",
+   "title": "Entropy",
+   "series": null,
+   "order": null,
+   "byline": "Marigold Thornton",
+   "genre": "Non-fiction",
+   "tags": [
+    "Non-fiction"
+   ],
+   "blurb": "In this opening chapter, we embark on an exploration of entropy—a concept that, despite its reputation for complexity and abstraction, lies at the heart of understanding how energy disperses and transforms in both physical and informational systems. We will trace the evolution of entropy from its ea",
+   "mature": false,
+   "nf": true,
+   "art": "gateway",
+   "status": "ONGOING",
+   "files": [
+    "Black hole\\Entropy Rev A.docx"
+   ],
+   "chapters": 13,
+   "words": 39885,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "plancks-length-and-below",
+   "title": "Planck's Length and Below",
+   "series": null,
+   "order": null,
+   "byline": "Moira Carraway",
+   "genre": "Non-fiction",
+   "tags": [
+    "Non-fiction"
+   ],
+   "blurb": "At the turn of the 20th century, physics was in a state of excitement and confusion. Classical physics, governed by Newton's laws and Maxwell's equations, had successfully explained many natural phenomena.",
+   "mature": false,
+   "nf": true,
+   "art": "gateway",
+   "status": "ONGOING",
+   "files": [
+    "_converted/rechunk-plancks-length-and-below.md"
+   ],
+   "chapters": 12,
+   "words": 43560,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "a-puzzle-in-cosmology",
+   "title": "A Puzzle in Cosmology",
+   "series": null,
+   "order": null,
+   "byline": "Saoirse Selwyn",
+   "genre": "Non-fiction",
+   "tags": [
+    "Non-fiction"
+   ],
+   "blurb": "In the vast tapestry of the cosmos, few episodes are as transformative as the inflationary epoch—a period of rapid, almost unimaginable expansion that set the stage for the universe we observe today. This chapter delves into the theory of cosmic inflation and its indelible imprint on the cosmic micr",
+   "mature": false,
+   "nf": true,
+   "art": "gateway",
+   "status": "ONGOING",
+   "files": [
+    "Black hole\\puzzle in cosmology   Rev Draft.docx"
+   ],
+   "chapters": 0,
+   "words": 51621,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "strange-quark-stars",
+   "title": "Strange Quark Stars",
+   "series": null,
+   "order": null,
+   "byline": "Keir Grey",
+   "genre": "Non-fiction",
+   "tags": [
+    "Non-fiction"
+   ],
+   "blurb": "In the grand tapestry of the cosmos, compact objects such as white dwarfs, neutron stars, and black holes have long fascinated astrophysicists with their extreme physical conditions and enigmatic behaviors. Among these, strange stars occupy a particularly intriguing niche.",
+   "mature": false,
+   "nf": true,
+   "art": "gateway",
+   "status": "ONGOING",
+   "files": [
+    "Black hole\\Strange Quark Star  Rev Draft.docx"
+   ],
+   "chapters": 11,
+   "words": 34172,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "the-structure-of-the-universe",
+   "title": "The Structure of the Universe",
+   "series": null,
+   "order": null,
+   "byline": "Wynne Alderidge",
+   "genre": "Non-fiction",
+   "tags": [
+    "Non-fiction"
+   ],
+   "blurb": "Chapter 3: Inside the Proton: From the Quark to the Proton Scale 24 Chapter 9: From DNA to the Nucleus: The Organization of Genetic Material 61 Chapter 13: The Human Scale: Life’s Scale and Why It Exists This Way 87 Chapter 26: The Extended Space Around the Milky Way and Larger Structures 166 Our ex",
+   "mature": false,
+   "nf": true,
+   "art": "gateway",
+   "status": "ONGOING",
+   "files": [
+    "Black hole\\The sturture of the universe 0.docx"
+   ],
+   "chapters": 30,
+   "words": 48500,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "arc-anchor",
+   "title": "Arc & Anchor",
+   "series": null,
+   "order": null,
+   "byline": "A. E. Voss",
+   "genre": "Fantasy",
+   "tags": [
+    "Fantasy",
+    "Adventure"
+   ],
+   "blurb": "A thin haze hung above the alley, glowing faintly in the early dawn light. The air was acrid with the scent of burnt ozone and sour garbage, and a distant hum resonated through the metal walls — the aftershocks of spent warding magic dissipating with the night.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "China\\Rift front Rev A.docx"
+   ],
+   "chapters": 44,
+   "words": 104068,
+   "title_status": "from copyright page"
+  },
+  {
+   "slug": "untitled-com",
+   "title": "Untitled (Com)",
+   "series": null,
+   "order": null,
+   "byline": "Rhea Strand",
+   "genre": "LitRPG",
+   "tags": [
+    "LitRPG",
+    "Progression"
+   ],
+   "blurb": "Not Earth birds—their cousins here sounded like crystal wind chimes shaken inside a kettle drum—but the melody was close enough to snap my eyes open. I lay on a warm slate walkway halfway up a terraced farm that floated in mid-air.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "Com\\Com Rev A.docx"
+   ],
+   "chapters": 43,
+   "words": 95089,
+   "title_status": "untitled"
+  },
+  {
+   "slug": "dark-scifi",
+   "title": "Dark scifi",
+   "series": null,
+   "order": null,
+   "byline": "Saoirse Kerr",
+   "genre": "Thriller",
+   "tags": [
+    "Thriller",
+    "Mystery"
+   ],
+   "blurb": "Axis Bulletin #785: \"Radiance requires silence; listen closely for the solitude beneath the glory.\" The throne room hummed with a light so bright it cast shadows within shadows, pale ghosts of power on the gold-veined marble floor. Imperator Cael Solis stood at the center of it all in ceremonial sti",
+   "mature": false,
+   "nf": false,
+   "art": "stars",
+   "status": "COMPLETE",
+   "files": [
+    "Dark Scifi\\Dark scifi Rev A.docx"
+   ],
+   "chapters": 24,
+   "words": 81445,
+   "title_status": "working (from file name)"
+  },
+  {
+   "slug": "untitled-detailed-development-story",
+   "title": "Untitled (Detailed Development story)",
+   "series": null,
+   "order": null,
+   "byline": "Perdita Dunn",
+   "genre": "Fantasy",
+   "tags": [
+    "Fantasy",
+    "Adventure"
+   ],
+   "blurb": "Nick’s day began like any other. The sun, low in the sky, cast a golden sheen across the ocean, the rolling waves a constant companion to his thoughts.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "ONGOING",
+   "files": [
+    "Detailed Development story\\DD Rev A.docx"
+   ],
+   "chapters": 21,
+   "words": 33385,
+   "title_status": "untitled"
+  },
+  {
+   "slug": "untitled-dic-dl-rev-a-docx",
+   "title": "Untitled (Dic DL Rev A.docx)",
+   "series": null,
+   "order": null,
+   "byline": "Kit Kerr",
+   "genre": "Thriller",
+   "tags": [
+    "Thriller",
+    "Mystery"
+   ],
+   "blurb": "In the bustling heart of the city, billionaire Magnus \"Max\" Harpwell strode out of the courthouse into a sea of flashing cameras and murmuring onlookers. The midday sun glinted off the marble columns behind him, but it was another kind of shine that lit his face: triumph.",
+   "mature": false,
+   "nf": false,
+   "art": "stars",
+   "status": "ONGOING",
+   "files": [
+    "Dickings like\\DL Rev A.docx"
+   ],
+   "chapters": 9,
+   "words": 31715,
+   "title_status": "untitled"
+  },
+  {
+   "slug": "dictatorship-to-democracy-side-story",
+   "title": "Dictatorship to Democracy: Side Story",
+   "series": null,
+   "order": null,
+   "byline": "Tamar Holt",
+   "genre": "Romance",
+   "tags": [
+    "Romance"
+   ],
+   "blurb": "The early January dawn in Columbia was cold and grey, as if the sky itself were resigned to what was coming. Colonel Marcus Hall stood at the center of the capital plaza, motionless in the hush of that grim morning.",
+   "mature": false,
+   "nf": false,
+   "art": "city",
+   "status": "COMPLETE",
+   "files": [
+    "Dictorship to demococy\\Dic to demococy  (Side story) Rev A.docx"
+   ],
+   "chapters": 29,
+   "words": 100176,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "the-rise-of-the-dictator",
+   "title": "The Rise of the Dictator",
+   "series": "Dictatorship to Democracy",
+   "order": 1,
+   "byline": "A. E. Voss",
+   "genre": "LitRPG",
+   "tags": [
+    "LitRPG",
+    "Progression"
+   ],
+   "blurb": "Victor Trumbull paced behind the Resolute Desk in the Oval Office of the White Palace, eyes glued to the array of television screens mounted on the wall. Election Night in Columbia was in full swing.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "Dictorship to demococy\\Dic to demococy (book 1) Rev A.docx"
+   ],
+   "chapters": 36,
+   "words": 109781,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "dictatorship-to-democracy-book-2",
+   "title": "Dictatorship to Democracy, Book 2",
+   "series": "Dictatorship to Democracy",
+   "order": 2,
+   "byline": "A. E. Voss",
+   "genre": "LitRPG",
+   "tags": [
+    "LitRPG",
+    "Progression"
+   ],
+   "blurb": "Elaine Buchanan stood behind the inaugural platform on a cold, bright January noon and surveyed what Washington had become. Pennsylvania Avenue was lined with double layers of fencing, and beyond it the roar of protesters echoed off federal facades.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "Dictorship to demococy\\Dic to demococy (book 2) Rev A.docx"
+   ],
+   "chapters": 48,
+   "words": 138818,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "dictatorship-to-democracy-book-3",
+   "title": "Dictatorship to Democracy, Book 3",
+   "series": "Dictatorship to Democracy",
+   "order": 3,
+   "byline": "A. E. Voss",
+   "genre": "LitRPG",
+   "tags": [
+    "LitRPG",
+    "Progression"
+   ],
+   "blurb": "A low tremor of voices filled the underground conference room as General Alan Mercer pushed open the heavy door. It was just past midnight in Washington D.C., and the air was stifling despite the hum of the ventilation.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "ONGOING",
+   "files": [
+    "Dictorship to demococy\\SS\\Dic to demococy (book 3) Rev A.docx"
+   ],
+   "chapters": 18,
+   "words": 38779,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "downfall",
+   "title": "Downfall",
+   "series": null,
+   "order": null,
+   "byline": "Bronwen Fairweather",
+   "genre": "Fantasy",
+   "tags": [
+    "Fantasy",
+    "Adventure"
+   ],
+   "blurb": "I hadn't set foot in a campaign war room in six years, and the smell still hit me like a nostalgic punch in the gut. Stale coffee, printer toner, a faint whiff of desperation – ah, how I'd missed it.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "ONGOING",
+   "files": [
+    "Down Fall\\Down fall Rev A.docx"
+   ],
+   "chapters": 10,
+   "words": 24165,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "why-did-trump-win",
+   "title": "Why Did Trump Win?",
+   "series": null,
+   "order": null,
+   "byline": "Fiona Ashgrove",
+   "genre": "LitRPG",
+   "tags": [
+    "LitRPG",
+    "Progression"
+   ],
+   "blurb": "In this incisive and meticulously researched book, the authors delve deep into the multifaceted forces that reshaped American politics in 2024. From the turbulent economic landscape to the surge of populist rhetoric, this work unravels the complex interplay between voter discontent and strategic pol",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "ONGOING",
+   "files": [
+    "Down Fall\\Why did trump win Rev Draft.docx"
+   ],
+   "chapters": 0,
+   "words": 35591,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "dyson-space",
+   "title": "Dyson Space",
+   "series": null,
+   "order": null,
+   "byline": "Orla Bellamy",
+   "genre": "Fantasy",
+   "tags": [
+    "Fantasy",
+    "Adventure"
+   ],
+   "blurb": "It is said that dawn in the Harmonic Interior is always serene, every day a gentle gift from a benevolent sky. Official archives even describe one particular morning’s events as a “minor atmospheric anomaly swiftly corrected.” As the one who corrected it, I recall it rather more vividly – as the day",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "Dyson space\\Dyson space Rev A.docx"
+   ],
+   "chapters": 25,
+   "words": 95271,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "untitled-exp-ep-rev-a-docx",
+   "title": "Untitled (Exp EP  Rev A.docx)",
+   "series": null,
+   "order": null,
+   "byline": "Nell Crane",
+   "genre": "Fantasy",
+   "tags": [
+    "Fantasy",
+    "Adventure"
+   ],
+   "blurb": "Berlin, Spring 1916 — The morning light fell pale and tentative through the high windows of the lecture hall at the Prussian Academy of Sciences. Albert Einstein stood at the blackboard, chalk dust clinging to his fingers, his hair an unkempt halo around his intense face.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "ONGOING",
+   "files": [
+    "Experimental Proof\\EP  Rev A.docx"
+   ],
+   "chapters": 10,
+   "words": 31955,
+   "title_status": "untitled"
+  },
+  {
+   "slug": "love-without-algorithms",
+   "title": "Love Without Algorithms",
+   "series": null,
+   "order": null,
+   "byline": "A. E. Voss",
+   "genre": "Romance",
+   "tags": [
+    "Romance"
+   ],
+   "blurb": "Alex Sterling stood by the floor-to-ceiling windows of his penthouse, gazing out at the hazy Los Angeles skyline. Dawn light filtered through the glass, illuminating a living room that looked like a spread from an interior design magazine – sleek Italian furniture, a grand piano that rarely sang, ab",
+   "mature": false,
+   "nf": false,
+   "art": "city",
+   "status": "COMPLETE",
+   "files": [
+    "Expert on women\\Expert on women (moden day) Rev B (re write).docx"
+   ],
+   "chapters": 43,
+   "words": 119621,
+   "title_status": "from copyright page"
+  },
+  {
+   "slug": "between-the-seconds",
+   "title": "Between the Seconds",
+   "series": null,
+   "order": null,
+   "byline": "A. E. Voss",
+   "genre": "LitRPG",
+   "tags": [
+    "LitRPG",
+    "Progression"
+   ],
+   "blurb": "The summer sun over Perth could have sautéed an egg on Lucas Vale’s scalp, but heat was background noise compared with the thrumming inside his chest. He stood on the edge of the Kings Tower roof—twenty-six stories up—hands hooked in his pockets, shirt ballooning in the coastal breeze like a sail hu",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "Fictions book 1\\F1 Rev B.docx"
+   ],
+   "chapters": 65,
+   "words": 126786,
+   "title_status": "from copyright page"
+  },
+  {
+   "slug": "not-a-fixer-upper-a-love-story",
+   "title": "Not a Fixer-Upper a Love Story",
+   "series": null,
+   "order": null,
+   "byline": "M. A. Bard",
+   "genre": "Fantasy",
+   "tags": [
+    "Fantasy",
+    "Adventure"
+   ],
+   "blurb": "The bell over the thrift shop door didn’t ring so much as cough. Riley shouldered her way inside anyway, a paper tote already sliding down her arm, the strap caught on the elbow of an oversized jacket she definitely didn’t own yet but was already committed to emotionally.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "Funny Girl\\Funny girl Rev A.docx"
+   ],
+   "chapters": 58,
+   "words": 97898,
+   "title_status": "from copyright page"
+  },
+  {
+   "slug": "untitled-gc-gc-rev-a-book-1-docx",
+   "title": "Untitled (GC GC Rev A (Book 1).docx)",
+   "series": null,
+   "order": null,
+   "byline": "Verity Fairweather",
+   "genre": "LitRPG",
+   "tags": [
+    "LitRPG",
+    "Progression"
+   ],
+   "blurb": "Lio Verene knew Vesper’s Maw by its silence. The observation deck’s viewpane was dominated by the supermassive black hole’s halo—swirling star-dust caught in eternal descent—but no sound escaped that celestial maelstrom.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "ONGOING",
+   "files": [
+    "GC\\GC Rev A (Book 1).docx"
+   ],
+   "chapters": 20,
+   "words": 22492,
+   "title_status": "untitled"
+  },
+  {
+   "slug": "galactic-embers",
+   "title": "Galactic Embers",
+   "series": "Galactic Embers",
+   "order": 1,
+   "byline": "Delphine Winslow",
+   "genre": "Fantasy",
+   "tags": [
+    "Fantasy",
+    "Adventure"
+   ],
+   "blurb": "The leaves here have their own weather. When the shields breathe, they ripple like green scales.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "Galatic Embers\\Galatice Embers Rev A.docx"
+   ],
+   "chapters": 58,
+   "words": 123743,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "galactic-embers-book-2",
+   "title": "Galactic Embers, Book 2",
+   "series": "Galactic Embers",
+   "order": 2,
+   "byline": "Delphine Winslow",
+   "genre": "LitRPG",
+   "tags": [
+    "LitRPG",
+    "Progression"
+   ],
+   "blurb": "I stepped off the shuttle ramp and into a world of cultivated starlight and living steel. The orbital highport’s atrium spread before me like a garden in a cathedral: vines of emerald green trellised over silvery alloy arches, blossoms trembling gently in the regulated breeze.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "ONGOING",
+   "files": [
+    "Galatic Embers\\Galatice Embers Rev B (Book 2).docx"
+   ],
+   "chapters": 19,
+   "words": 41511,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "galaxy",
+   "title": "Galaxy",
+   "series": null,
+   "order": null,
+   "byline": "Emmett Rivers",
+   "genre": "Science Fiction",
+   "tags": [
+    "Science Fiction"
+   ],
+   "blurb": "Aurora awoke quietly, as though gently stirred from the deepest sleep, but this sleep was unlike any she had ever known. There were no nerves tingling, no breath to draw, no body to feel.",
+   "mature": false,
+   "nf": false,
+   "art": "stars",
+   "status": "ONGOING",
+   "files": [
+    "_converted/rechunk-galaxy.md"
+   ],
+   "chapters": 4,
+   "words": 13278,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "coming-of-age",
+   "title": "Coming of Age",
+   "series": null,
+   "order": null,
+   "byline": "Osric Radley",
+   "genre": "Fantasy",
+   "tags": [
+    "Fantasy",
+    "Adventure"
+   ],
+   "blurb": "The sun hung low in the western sky, casting a golden haze over the vast plains that stretched out behind Elandor Thorne like an endless sea of swaying grass. Late afternoon light painted the towering walls of Arcania in warm amber tones, making the massive ziggurat-like gates gleam as if forged fro",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "ONGOING",
+   "files": [
+    "Grox test\\Coming of age Rev A (7th try).docx"
+   ],
+   "chapters": 31,
+   "words": 38431,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "rune-of-power",
+   "title": "Rune of Power",
+   "series": null,
+   "order": null,
+   "byline": "Marcus Garrick",
+   "genre": "Fantasy",
+   "tags": [
+    "Fantasy",
+    "Adventure"
+   ],
+   "blurb": "Rain hammered down like a relentless drumbeat, each drop splattering against the slick cobblestones and pooling in grimy puddles that reflected the flickering neon glow of overhead signs—those strange, rune-etched billboards humming with an otherworldly energy, casting the narrow alley in shades of",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "ONGOING",
+   "files": [
+    "Grox test\\Rune of power Rev A (2nd try).docx"
+   ],
+   "chapters": 24,
+   "words": 23046,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "the-iliad-of-the-helios-swarm",
+   "title": "The Iliad of the Helios Swarm",
+   "series": null,
+   "order": null,
+   "byline": "M. A. Bard",
+   "genre": "Fantasy",
+   "tags": [
+    "Fantasy",
+    "Adventure"
+   ],
+   "blurb": "Scene 2: The Gift at the Gates and the Sack of Troy 576 The palace-habitat kept perfect night by design: a diamond of engineered darkness hung in the bright economy of the Helios Swarm, all mirrors feathered down like swan wings to hush the energy rain. Gravity settled at one standard, humidity tune",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "Handel\\Iliad Rev B.docx"
+   ],
+   "chapters": 0,
+   "words": 196480,
+   "title_status": "from copyright page"
+  },
+  {
+   "slug": "the-dyson-prophecy",
+   "title": "The Dyson Prophecy",
+   "series": null,
+   "order": null,
+   "byline": "Ian N. Rank",
+   "genre": "Fantasy",
+   "tags": [
+    "Fantasy",
+    "Adventure"
+   ],
+   "blurb": "The Fall of the Celestial Babylon, Act V — Dawn of the New Order 70 These are the words that move beneath the mirrors, written in the quiet behind the stars. I am the Source: First and Last, breath of worlds and judge of thrones.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "ONGOING",
+   "files": [
+    "Handel\\Scifi BZ Rev A.docx"
+   ],
+   "chapters": 0,
+   "words": 33020,
+   "title_status": "from copyright page"
+  },
+  {
+   "slug": "hercules-science-fiction-retelling",
+   "title": "Hercules (science-fiction retelling)",
+   "series": null,
+   "order": null,
+   "byline": "Rosalind Pike",
+   "genre": "Fantasy",
+   "tags": [
+    "Fantasy",
+    "Adventure"
+   ],
+   "blurb": "Deianeira sat in silence on the marble balcony of her palace, watching an engineered sunset bleed across the sky. The distant star at the heart of the Dyson Swarm sank low, painting the high cirrus clouds in bands of gold and crimson.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "ONGOING",
+   "files": [
+    "Handel\\Scifi Herculies Rev A.docx"
+   ],
+   "chapters": 0,
+   "words": 48871,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "semele-science-fiction-retelling",
+   "title": "Semele (science-fiction retelling)",
+   "series": null,
+   "order": null,
+   "byline": "Odette Ivers",
+   "genre": "Romance",
+   "tags": [
+    "Romance"
+   ],
+   "blurb": "The Grand Temple of Vega rose like a gleaming white blossom at the heart of Aeolis, its petals of carved composites unfurling beneath an open dome. Aeolis, a massive orbiting plate in the Dyson Swarm of habitats around the sun, had rarely seen a day of such anticipation and joy.",
+   "mature": false,
+   "nf": false,
+   "art": "city",
+   "status": "COMPLETE",
+   "files": [
+    "_converted/rechunk-semele-science-fiction-retelling.md"
+   ],
+   "chapters": 0,
+   "words": 79515,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "susanna-science-fiction-retelling",
+   "title": "Susanna (science-fiction retelling)",
+   "series": null,
+   "order": null,
+   "byline": "Una Calloway",
+   "genre": "Fantasy",
+   "tags": [
+    "Fantasy",
+    "Adventure"
+   ],
+   "blurb": "Beneath the golden aegis of the central star, a hymn of supplication rose from the valley of a lower habitat plate. It was the hour of transition, when engineered daylight waned and the long artificial dusk began.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "ONGOING",
+   "files": [
+    "Handel\\Scifi Susanna Rev c.docx"
+   ],
+   "chapters": 0,
+   "words": 48641,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "twice-born-the-fire-and-the-vine",
+   "title": "Twice-Born: The Fire and the Vine",
+   "series": null,
+   "order": null,
+   "byline": "M. A. Bard",
+   "genre": "Romance",
+   "tags": [
+    "Romance"
+   ],
+   "blurb": "Act I – December in Chicago: A Gritty Beginning for a Logistics Savant 6 Eddies of fragrant smoke curled toward the high dome of the Temple of Juno in Thebes. Braziers of incense burned on the marble altar, sweetening the air with sacred perfume.",
+   "mature": false,
+   "nf": false,
+   "art": "city",
+   "status": "COMPLETE",
+   "files": [
+    "_converted/rechunk-twice-born-the-fire-and-the-vine.md"
+   ],
+   "chapters": 0,
+   "words": 119910,
+   "title_status": "from copyright page"
+  },
+  {
+   "slug": "hard-sci-fi",
+   "title": "Hard Sci-Fi",
+   "series": null,
+   "order": null,
+   "byline": "Isolde Ivers",
+   "genre": "LitRPG",
+   "tags": [
+    "LitRPG",
+    "Progression"
+   ],
+   "blurb": "The survey satellite Helios-IV skimmed Earth’s shadow line like a grain of silver dust brushing the curve of midnight. Inside its pressurised instrument bay, a bank of ultrastable sapphire oscillators ticked with a serenity that bordered on arrogance: ten-gigahertz whispers, indifferent to the storm",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "Hard scifi\\Hard scifi Rev Draft.docx"
+   ],
+   "chapters": 101,
+   "words": 114769,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "the-lion-runed-empire",
+   "title": "The Lion-Runed Empire",
+   "series": null,
+   "order": null,
+   "byline": "A. E. Voss",
+   "genre": "Fantasy",
+   "tags": [
+    "Fantasy",
+    "Adventure"
+   ],
+   "blurb": "John’s boots pounded the wet asphalt as he sprinted across the street. The shriek of tires on slick pavement cut through the night.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "Histroy swap\\History (H) Rev c.docx"
+   ],
+   "chapters": 38,
+   "words": 117729,
+   "title_status": "from copyright page"
+  },
+  {
+   "slug": "broadway-rests-on-migrant-lives",
+   "title": "Broadway Rests on Migrant Lives",
+   "series": null,
+   "order": null,
+   "byline": "A. E. Voss",
+   "genre": "Romance",
+   "tags": [
+    "Romance"
+   ],
+   "blurb": "CHAPTER 10 — “La Migra, La Luna” (Wednesday 11 June 202507 : 45 a.m. – Thursday 12 June 02 : 30 a.m.) 57 CHAPTER 15 — “Lien & Legacy” 2 October – 25 November 2025 92 Wind slices across the flood-strewn dirt road outside Tecún Umán, blowing plastic bags like frightened birds.",
+   "mature": false,
+   "nf": false,
+   "art": "city",
+   "status": "ONGOING",
+   "files": [
+    "LA migrent\\LA migrent Rev A.docx"
+   ],
+   "chapters": 17,
+   "words": 22359,
+   "title_status": "from copyright page"
+  },
+  {
+   "slug": "endless-worlds",
+   "title": "Endless Worlds",
+   "series": null,
+   "order": null,
+   "byline": "A. E. Voss",
+   "genre": "Romance",
+   "tags": [
+    "Romance"
+   ],
+   "blurb": "Chapter 18: The Motherlode and the Monster — “When the Stone Wakes” 194 Drizzle drummed a restless tattoo on the carbon-fiber pod shell, the sound oddly soothing after a twelve-hour concrete pour; yet the moment the neural jack slid home and the world inverted, I surfaced inside the Dyson Sphere to",
+   "mature": false,
+   "nf": false,
+   "art": "city",
+   "status": "COMPLETE",
+   "files": [
+    "Litrpg (grind)\\Grind Rev C.docx"
+   ],
+   "chapters": 35,
+   "words": 85788,
+   "title_status": "from copyright page"
+  },
+  {
+   "slug": "untitled-litrpg-top",
+   "title": "Untitled (Litrpg (top))",
+   "series": null,
+   "order": null,
+   "byline": "Oren Frost",
+   "genre": "Fantasy",
+   "tags": [
+    "Fantasy",
+    "Adventure"
+   ],
+   "blurb": "The smell of wet cement tickled my nostrils long before dawn, cool winter air clinging to the half-finished high-rise like damp linen. Steel rebar gleamed under the flood-lamps, skeletal ribs jutting skyward while a generator coughed behind me—chug-chug-chug—louder than my heartbeat but not half as",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "ONGOING",
+   "files": [
+    "Litrpg (top)\\Top Rev A.docx"
+   ],
+   "chapters": 12,
+   "words": 26339,
+   "title_status": "untitled"
+  },
+  {
+   "slug": "magic-system-volume-2",
+   "title": "Magic System, Volume 2",
+   "series": "Magic System",
+   "order": 2,
+   "byline": "Kit Yardley",
+   "genre": "Fantasy",
+   "tags": [
+    "Fantasy",
+    "Adventure"
+   ],
+   "blurb": "Dawn’s mist clung to the terraced streets of High Lantern Ward, softening the world to a gray hush. The rising sun was muted behind the seasonal Haze veil overhead, bathing the morning in diffuse blue light.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "Magic System\\MS 2nd try Rev A (volume 2).docx"
+   ],
+   "chapters": 45,
+   "words": 93109,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "magic-system",
+   "title": "Magic System",
+   "series": "Magic System",
+   "order": 1,
+   "byline": "Kit Yardley",
+   "genre": "Romance",
+   "tags": [
+    "Romance"
+   ],
+   "blurb": "I took my first breath with a mind full of memories that didn't belong to a newborn. The world greeted me in a haze of shapes and sounds: a muffled chorus of voices, the warmth of firelight dancing on cabin walls, and the sharp smell of iron and soot.",
+   "mature": false,
+   "nf": false,
+   "art": "city",
+   "status": "COMPLETE",
+   "files": [
+    "Magic System\\MS 2nd try Rev A.docx"
+   ],
+   "chapters": 51,
+   "words": 107716,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "men-aboard-book-2",
+   "title": "Men Aboard, Book 2",
+   "series": "Men Aboard",
+   "order": 2,
+   "byline": "A. E. Voss",
+   "genre": "Romance",
+   "tags": [
+    "Romance"
+   ],
+   "blurb": "Jack Hollis stepped off the plane into the familiar press of humid Bangkok night, already the warm darkness wrapped around him like an old, forgotten blanket. His heart thumped against his ribs—a wild, uneven beat that contained equal parts exhilaration and ache.",
+   "mature": false,
+   "nf": false,
+   "art": "city",
+   "status": "ONGOING",
+   "files": [
+    "Men aboard\\Men Aboard Rev A (book 2).docx"
+   ],
+   "chapters": 8,
+   "words": 50424,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "men-aboard-book-3",
+   "title": "Men Aboard, Book 3",
+   "series": "Men Aboard",
+   "order": 3,
+   "byline": "A. E. Voss",
+   "genre": "Science Fiction",
+   "tags": [
+    "Science Fiction"
+   ],
+   "blurb": "Silas stepped off the humming flying tuk-tuk and onto the docks of Neon City, and I swear the night air hit me like a welcome slap to the face. A riot of scents flooded my nose: sizzling chili, sweet tamarind, and the unmistakable rich oil of pad thai being tossed in a street wok.",
+   "mature": false,
+   "nf": false,
+   "art": "stars",
+   "status": "COMPLETE",
+   "files": [
+    "Men aboard\\Men Aboard Rev B (book 3).docx"
+   ],
+   "chapters": 12,
+   "words": 65928,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "beyond-the-neon",
+   "title": "Beyond the Neon",
+   "series": "Men Aboard",
+   "order": 1,
+   "byline": "A. E. Voss",
+   "genre": "Fantasy",
+   "tags": [
+    "Fantasy",
+    "Adventure"
+   ],
+   "blurb": "We glide along the elevated highway into the heart of the city, and the first thing we notice are the billboards. Towering screens flash by outside the taxi windows in a kaleidoscope of neon color.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "Men aboard\\Men Aboard Rev A.docx"
+   ],
+   "chapters": 30,
+   "words": 91975,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "men-aboard-book-4",
+   "title": "Men Aboard, Book 4",
+   "series": "Men Aboard",
+   "order": 4,
+   "byline": "A. E. Voss",
+   "genre": "Fiction",
+   "tags": [
+    "Fiction"
+   ],
+   "blurb": "The fluorescent lights hummed softly above the aisles as I double-checked my receipt, the cool linoleum under my sneakers flecked with evening shadows from the nearly empty supermarket. The cashier’s till displayed $23.70, but I had already summed my items to $23.45 in my head—a tiny discrepancy tha",
+   "mature": false,
+   "nf": false,
+   "art": "city",
+   "status": "COMPLETE",
+   "files": [
+    "Men aboard\\Four book\\MA Rev B (book 4).docx"
+   ],
+   "chapters": 67,
+   "words": 163005,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "untitled-3",
+   "title": "???",
+   "series": null,
+   "order": null,
+   "byline": "A. E. Voss",
+   "genre": "Romance",
+   "tags": [
+    "Romance"
+   ],
+   "blurb": "Natalie Russo presses two fingers to the neck of her patient, feeling for a pulse beneath cold, sallow skin. Thump-thump...",
+   "mature": false,
+   "nf": false,
+   "art": "city",
+   "status": "COMPLETE",
+   "files": [
+    "Modern dating\\Moden dating Rev A.docx"
+   ],
+   "chapters": 40,
+   "words": 95484,
+   "title_status": "from copyright page"
+  },
+  {
+   "slug": "the-heartless-algorithm",
+   "title": "The Heartless Algorithm",
+   "series": null,
+   "order": null,
+   "byline": "A. E. Voss",
+   "genre": "Romance",
+   "tags": [
+    "Romance"
+   ],
+   "blurb": "Ethan’s eyes burned as he stared at the floating holographic display that filled his dark apartment. The neon haze of the city seeped through his window, casting jittery reflections across the clutter of empty takeout containers and obsolete gadgets.",
+   "mature": false,
+   "nf": false,
+   "art": "city",
+   "status": "COMPLETE",
+   "files": [
+    "Modern dating\\Scifi dating Rev B.docx"
+   ],
+   "chapters": 31,
+   "words": 99282,
+   "title_status": "from copyright page"
+  },
+  {
+   "slug": "swm",
+   "title": "SWM",
+   "series": null,
+   "order": null,
+   "byline": "Magnus Selwyn",
+   "genre": "Romance",
+   "tags": [
+    "Romance"
+   ],
+   "blurb": "Book 3: The Psychology of Physical Attractiveness: Beyond the 1 to 10 Scale 203 Appendix: Methodology for Evaluating Personal Attractiveness on a 1 to 10 Scale 277 Appendix: Methodology for Evaluating Personal Attractiveness on a Scale from 1 to 10 Using Internet-Popular Criteria 283 Book 6: Navigat",
+   "mature": false,
+   "nf": false,
+   "art": "city",
+   "status": "COMPLETE",
+   "files": [
+    "_converted/rechunk-swm.md"
+   ],
+   "chapters": 65,
+   "words": 125315,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "mothers",
+   "title": "Mothers",
+   "series": null,
+   "order": null,
+   "byline": "Osric Hale",
+   "genre": "Romance",
+   "tags": [
+    "Romance"
+   ],
+   "blurb": "The first crimson streaks of dawn had only just brushed the tiled roofs of the Palatine when Aurelia stirred, a wave of queasiness rolling through the cradle of her swollen belly. She lay for a moment in the hush that precedes a Roman morning, letting her gaze drift across the coffered ceiling of th",
+   "mature": false,
+   "nf": false,
+   "art": "city",
+   "status": "ONGOING",
+   "files": [
+    "Mothers\\Mothers Rev A.docx"
+   ],
+   "chapters": 20,
+   "words": 54720,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "murder-mystery",
+   "title": "Murder Mystery",
+   "series": null,
+   "order": null,
+   "byline": "Silas Ivers",
+   "genre": "Thriller",
+   "tags": [
+    "Thriller",
+    "Mystery"
+   ],
+   "blurb": "Do you picture your book as a cozy, hard-boiled, police procedural, historical, or something else? Cozy with an element of humour and eccentricity Should the prevailing mood be witty, dark, suspenseful, or reflective?",
+   "mature": false,
+   "nf": false,
+   "art": "stars",
+   "status": "ONGOING",
+   "files": [
+    "Murder mystery\\Murder mystery.docx"
+   ],
+   "chapters": 15,
+   "words": 16302,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "the-all-knowing-being",
+   "title": "The All-Knowing Being",
+   "series": null,
+   "order": null,
+   "byline": "Cormac Vale",
+   "genre": "Fantasy",
+   "tags": [
+    "Fantasy",
+    "Adventure"
+   ],
+   "blurb": "The ticker in Helen’s office didn’t ring so much as worry the air—metal chatter, a thin paper ribbon spooling out in nervous curls. It had been a machine built for markets, for prices and panics, but today it carried something heavier than any number.",
+   "mature": true,
+   "nf": false,
+   "art": "mountains",
+   "status": "ONGOING",
+   "files": [
+    "O Being\\all knowing Being Rev A.docx"
+   ],
+   "chapters": 10,
+   "words": 45374,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "authority-unfinished",
+   "title": "Authority, Unfinished",
+   "series": null,
+   "order": null,
+   "byline": "Ian N. Rank",
+   "genre": "Fantasy",
+   "tags": [
+    "Fantasy",
+    "Adventure"
+   ],
+   "blurb": "Chapter 1: A perfectly ordinary morning, except for the bits that aren’t. 9 Chapter 8 — Serving a warrant on someone who can decline physics.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "O Being\\O Being Rev A.docx"
+   ],
+   "chapters": 73,
+   "words": 128819,
+   "title_status": "from copyright page"
+  },
+  {
+   "slug": "drumpf-sons-capitol-gains",
+   "title": "Drumpf & Sons: Capitol Gains",
+   "series": null,
+   "order": null,
+   "byline": "A. E. Voss",
+   "genre": "Romance",
+   "tags": [
+    "Romance"
+   ],
+   "blurb": "The second inauguration of President Donald Drumpf took place under a raw January sky, just four years after his first oath of office. An icy wind whipped across the National Plaza of the United Republic of Columbia, sending red-white-and-blue bunting flapping wildly.",
+   "mature": false,
+   "nf": false,
+   "art": "city",
+   "status": "COMPLETE",
+   "files": [
+    "PC\\PC  Rev A.docx"
+   ],
+   "chapters": 20,
+   "words": 79180,
+   "title_status": "from copyright page"
+  },
+  {
+   "slug": "nanites-is-nanites",
+   "title": "Nanites Is Nanites",
+   "series": null,
+   "order": null,
+   "byline": "A. E. Voss",
+   "genre": "Thriller",
+   "tags": [
+    "Thriller",
+    "Mystery"
+   ],
+   "blurb": "Flannery hummed an old Irish folk tune under his breath as he scribbled on a digital ledger, the pen’s tip gliding across the screen in neat but hurried loops. It was another morning at Westcote Construction Depot, and if you asked Flannery, it was grand to be busy.",
+   "mature": false,
+   "nf": false,
+   "art": "stars",
+   "status": "ONGOING",
+   "files": [
+    "Pig sis Pigs\\Pigs is pigs Rev C.docx"
+   ],
+   "chapters": 17,
+   "words": 53769,
+   "title_status": "from copyright page"
+  },
+  {
+   "slug": "children-of-the-dawn-book-2",
+   "title": "Children of the Dawn, Book 2",
+   "series": "Children of the Dawn",
+   "order": 2,
+   "byline": "C. O. Bale",
+   "genre": "Romance",
+   "tags": [
+    "Romance"
+   ],
+   "blurb": "Cassian drifted above the shell-shattered village in the dim hush before dawn. The predawn sky was ashen, tinted by distant fires on the horizon.",
+   "mature": false,
+   "nf": false,
+   "art": "city",
+   "status": "COMPLETE",
+   "files": [
+    "Plan\\COL Rev A (2nd book).docx"
+   ],
+   "chapters": 26,
+   "words": 89463,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "children-of-the-dawn",
+   "title": "Children of the Dawn",
+   "series": "Children of the Dawn",
+   "order": 1,
+   "byline": "C. O. Bale",
+   "genre": "LitRPG",
+   "tags": [
+    "LitRPG",
+    "Progression"
+   ],
+   "blurb": "Auriel felt it before she heard it: a soft resonance rippling through the pearly air of Sereneum’s morning. It was as if trumpets were sounding far in the distance, yet no audible note reached her ears.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "Plan\\COL Rev C (1st book).docx"
+   ],
+   "chapters": 33,
+   "words": 104853,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "children-of-the-dawn-book-3",
+   "title": "Children of the Dawn, Book 3",
+   "series": "Children of the Dawn",
+   "order": 3,
+   "byline": "C. O. Bale",
+   "genre": "Fantasy",
+   "tags": [
+    "Fantasy",
+    "Adventure"
+   ],
+   "blurb": "Dawn arrived gently in Paradise. The sky above the eternal city blushed in hues of rose and gold as sunlight crested the horizon.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "Plan\\COL Rev C (3rd book).docx"
+   ],
+   "chapters": 29,
+   "words": 106236,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "alma",
+   "title": "Alma",
+   "series": null,
+   "order": null,
+   "byline": "Raina Cross",
+   "genre": "Non-fiction",
+   "tags": [
+    "Non-fiction"
+   ],
+   "blurb": "Dusk settles over Zarahemla in a haze of gold and purple. The bustling marketplace quiets as cotton-loom stalls close, vendors folding bright woven fabrics under the last glow of daylight.",
+   "mature": false,
+   "nf": true,
+   "art": "gateway",
+   "status": "COMPLETE",
+   "files": [
+    "Plan\\Alama\\Alma Rev A.docx"
+   ],
+   "chapters": 35,
+   "words": 74849,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "the-book-of-abraham",
+   "title": "The Book of Abraham",
+   "series": null,
+   "order": null,
+   "byline": "Caspian Kingsley",
+   "genre": "Non-fiction",
+   "tags": [
+    "Non-fiction"
+   ],
+   "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+   "mature": false,
+   "nf": true,
+   "art": "gateway",
+   "status": "ONGOING",
+   "files": [
+    "Plan\\Book Abraham Fac\\Book of Abraham Rev A.docx"
+   ],
+   "chapters": 0,
+   "words": 27442,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "revelations",
+   "title": "Revelations",
+   "series": null,
+   "order": null,
+   "byline": "Kendra Lockhart",
+   "genre": "Non-fiction",
+   "tags": [
+    "Non-fiction"
+   ],
+   "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+   "mature": false,
+   "nf": true,
+   "art": "gateway",
+   "status": "COMPLETE",
+   "files": [
+    "_converted/rechunk-revelations.md"
+   ],
+   "chapters": 0,
+   "words": 175292,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "untitled-swb",
+   "title": "Untitled (SWB)",
+   "series": null,
+   "order": null,
+   "byline": "Esme Crowe",
+   "genre": "Fiction",
+   "tags": [
+    "Fiction"
+   ],
+   "blurb": "Javier Ruiz squinted under the harsh fluorescent lights buzzing overhead like angry hornets in glass. The prison yard was cramped and claustrophobic, every inch of concrete scarred from countless brawls.",
+   "mature": false,
+   "nf": false,
+   "art": "city",
+   "status": "COMPLETE",
+   "files": [
+    "Plan\\Spirit world books\\2n try\\SWB Rev B (2nd try).docx"
+   ],
+   "chapters": 54,
+   "words": 138788,
+   "title_status": "untitled"
+  },
+  {
+   "slug": "the-chrysalis-prophecy",
+   "title": "The Chrysalis Prophecy",
+   "series": "Political Sci-Fi",
+   "order": 2,
+   "byline": "Ian N. Rank",
+   "genre": "Fantasy",
+   "tags": [
+    "Fantasy",
+    "Adventure"
+   ],
+   "blurb": "Sunlight poured through the high transept windows of the Aurum Imperial Palace, tinting the marble colonnades with a warm golden hue. Princess-Consort Cassia walked slowly beneath the gilded arches of the court hall, one hand resting on the curve of her late-stage pregnancy.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "ONGOING",
+   "files": [
+    "Polictical Scifi\\Political Scifi Rev C (book 2).docx"
+   ],
+   "chapters": 0,
+   "words": 31996,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "political-sci-fi",
+   "title": "Political Sci-Fi",
+   "series": "Political Sci-Fi",
+   "order": 1,
+   "byline": "Ian N. Rank",
+   "genre": "Science Fiction",
+   "tags": [
+    "Science Fiction"
+   ],
+   "blurb": "“Where five pillars bear the Empire’s vault, each leans upon the others’ shadows; remove one stone, and the whole dome sings to rupture.” Amber sunlight poured over the fields of selka-grain on a remote agrarian moon at the empire’s fringe. Late afternoon heat clung to the soil, the air alive with t",
+   "mature": false,
+   "nf": false,
+   "art": "stars",
+   "status": "COMPLETE",
+   "files": [
+    "Polictical Scifi\\Political Scifi Rev A.docx"
+   ],
+   "chapters": 0,
+   "words": 100159,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "pretty-privilege",
+   "title": "Pretty Privilege",
+   "series": null,
+   "order": null,
+   "byline": "A. E. Voss",
+   "genre": "Fantasy",
+   "tags": [
+    "Fantasy",
+    "Adventure"
+   ],
+   "blurb": "Clara Evans wakes to soft sunlight spilling into her bedroom, the sky a gentle watercolor of dawn behind the floor-to-ceiling windows of her penthouse suite. The sheet-tangled linens and silks cocooning her are still warm from sleep—a luxury she’s come to take for granted.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "Preety privlage\\PP (book 2) Rev A.docx"
+   ],
+   "chapters": 31,
+   "words": 121353,
+   "title_status": "from copyright page"
+  },
+  {
+   "slug": "the-situationship-carol",
+   "title": "The Situationship Carol",
+   "series": null,
+   "order": null,
+   "byline": "M. A. Bard",
+   "genre": "Fantasy",
+   "tags": [
+    "Fantasy",
+    "Adventure"
+   ],
+   "blurb": "Chapter 9 — Silence you only got when you paid for it 151 Nate Hartwell had negotiated billion-dollar acquisitions with men who said “partnership” the way other people said “tooth extraction,” and he had never once thought to bring a bottle of Burgundy to the conference room. It breathed in the deca",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "Relationship Ghost\\RSG Rev B.docx"
+   ],
+   "chapters": 25,
+   "words": 80216,
+   "title_status": "from copyright page"
+  },
+  {
+   "slug": "untitled-rom-rc-rev-a-docx",
+   "title": "Untitled (Rom RC Rev A.docx)",
+   "series": null,
+   "order": null,
+   "byline": "Cassius Fenwick",
+   "genre": "Comedy",
+   "tags": [
+    "Comedy"
+   ],
+   "blurb": "Marcus drove the iron tip of his dolabra pickaxe into the stony soil with a grunt. The early spring air near the Rhone river was sharp and cold, each breath a mist in front of his face.",
+   "mature": false,
+   "nf": false,
+   "art": "city",
+   "status": "ONGOING",
+   "files": [
+    "Roman on campain\\RC Rev A.docx"
+   ],
+   "chapters": 5,
+   "words": 50934,
+   "title_status": "untitled"
+  },
+  {
+   "slug": "voice-of-the-law",
+   "title": "Voice of the Law",
+   "series": null,
+   "order": null,
+   "byline": "Imogen Blackwell",
+   "genre": "Fantasy",
+   "tags": [
+    "Fantasy",
+    "Adventure"
+   ],
+   "blurb": "They told me he was dead with the kind of care men use when carrying a cup filled to the brim—slowly, eyes down, expecting to spill. The villa at Misenum did not change.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "ONGOING",
+   "files": [
+    "Rule of law\\Caligula Rev A.docx"
+   ],
+   "chapters": 14,
+   "words": 54677,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "untitled-sat-ssh-rev-a-docx",
+   "title": "Untitled (Sat SSH Rev A.docx)",
+   "series": null,
+   "order": null,
+   "byline": "Esme Cole",
+   "genre": "Fantasy",
+   "tags": [
+    "Fantasy",
+    "Adventure"
+   ],
+   "blurb": "Verity Vale stepped off the maglev tram and into the heart of Neon City, a neon-drenched metropolis that pulsed with electric life. Skyscrapers climbed into a sky painted in flickering holograms and glowing billboards.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "ONGOING",
+   "files": [
+    "Satire super hero\\SSH Rev A.docx"
+   ],
+   "chapters": 10,
+   "words": 29268,
+   "title_status": "untitled"
+  },
+  {
+   "slug": "system-streetwalker",
+   "title": "System Streetwalker",
+   "series": null,
+   "order": null,
+   "byline": "A. Morrow",
+   "genre": "LitRPG",
+   "tags": [
+    "LitRPG",
+    "Progression"
+   ],
+   "blurb": "I wake to the rumble of a mag-lev train overhead and the distant hiss of neon signs powering down for dawn. My little sister Lexi is still curled against my side, her head resting on my threadbare hoodie.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "Slice of life\\Slice of life Rev A.docx"
+   ],
+   "chapters": 86,
+   "words": 213208,
+   "title_status": "from copyright page"
+  },
+  {
+   "slug": "soft-fantasy",
+   "title": "Soft Fantasy",
+   "series": "Soft Fantasy",
+   "order": 1,
+   "byline": "Ivy Shaw",
+   "genre": "Fantasy",
+   "tags": [
+    "Fantasy",
+    "Adventure"
+   ],
+   "blurb": "Kelan awoke to the gentle hush of waves lapping against the shore and the distant cry of gulls. Pale dawn light filtered through the woven palm shutters of his family's cottage, painting stripes across the packed earthen floor.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "Soft fantasy\\Soft fantasy Rev C (book 1).docx"
+   ],
+   "chapters": 61,
+   "words": 131912,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "soft-fantasy-book-2",
+   "title": "Soft Fantasy, Book 2",
+   "series": "Soft Fantasy",
+   "order": 2,
+   "byline": "Ivy Shaw",
+   "genre": "Romance",
+   "tags": [
+    "Romance"
+   ],
+   "blurb": "The road unfurled southward under a sky of rippling grey, the morning after Northhaven’s battle. Kelan rode in silence, the reins loose in his hands as his mare picked a steady pace over the rutted track.",
+   "mature": false,
+   "nf": false,
+   "art": "city",
+   "status": "COMPLETE",
+   "files": [
+    "Soft fantasy\\Soft fantasy Rev A (book 2).docx"
+   ],
+   "chapters": 38,
+   "words": 75945,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "space-opera",
+   "title": "Space Opera",
+   "series": null,
+   "order": null,
+   "byline": "Bram Knox",
+   "genre": "Fantasy",
+   "tags": [
+    "Fantasy",
+    "Adventure"
+   ],
+   "blurb": "Lyra awoke long before the dim glow of Baragon’s single solar lamp had faded. The air was cold and hard, like the stone walls of her modest room, and the only sound was the soft hiss of the colony’s water recycler cycling through its nightly purge.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "ONGOING",
+   "files": [
+    "Space opea\\Space Opea Rev A.docx"
+   ],
+   "chapters": 71,
+   "words": 54913,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "story-world",
+   "title": "Story World",
+   "series": null,
+   "order": null,
+   "byline": "Elliot Lyle",
+   "genre": "Fantasy",
+   "tags": [
+    "Fantasy",
+    "Adventure"
+   ],
+   "blurb": "Aria Sullivan’s eyes snapped open to utter darkness. A pounding headache greeted her as she tried to recall where she was or how she got here.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "ONGOING",
+   "files": [
+    "Story world\\Story world Rev A.docx"
+   ],
+   "chapters": 12,
+   "words": 42543,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "super",
+   "title": "Super",
+   "series": null,
+   "order": null,
+   "byline": "Blythe Tarrant",
+   "genre": "LitRPG",
+   "tags": [
+    "LitRPG",
+    "Progression"
+   ],
+   "blurb": "I woke to the sound of my smart alarm gently coaxing me from sleep, its volume rising gradually as the bedroom lights simulated a dawn. I had set the alarm tone to a soft chime, but this morning it felt more like a drill in my ear.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "ONGOING",
+   "files": [
+    "Super\\Super Rev A.docx"
+   ],
+   "chapters": 15,
+   "words": 53479,
+   "title_status": "working (from file name)"
+  },
+  {
+   "slug": "untitled-6",
+   "title": "??????",
+   "series": null,
+   "order": null,
+   "byline": "M. A. Bard",
+   "genre": "Fiction",
+   "tags": [
+    "Fiction"
+   ],
+   "blurb": "I woke up feeling like I'd been trampled by a herd of oxen. Bright fluorescent light stabbed at my eyes the second they cracked open, and I groaned, snapping them shut again.",
+   "mature": false,
+   "nf": false,
+   "art": "city",
+   "status": "ONGOING",
+   "files": [
+    "Super hero\\SH Rev B.docx"
+   ],
+   "chapters": 24,
+   "words": 58255,
+   "title_status": "from copyright page"
+  },
+  {
+   "slug": "writing-test-1",
+   "title": "Writing Test 1",
+   "series": null,
+   "order": null,
+   "byline": "Rafe Drake",
+   "genre": "LitRPG",
+   "tags": [
+    "LitRPG",
+    "Progression"
+   ],
+   "blurb": "Dante awakens face-down in damp earth, the taste of blood and iron on his tongue as morning light filters through swaying trees. A heartbeat passes—too loud, too frantic—before breath remembers the rhythm of living.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "ONGOING",
+   "files": [
+    "Test  writing\\Check wirting Rev A.docx"
+   ],
+   "chapters": 57,
+   "words": 41233,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "writing-test-2",
+   "title": "Writing Test 2",
+   "series": null,
+   "order": null,
+   "byline": "Bram Kerr",
+   "genre": "Science Fiction",
+   "tags": [
+    "Science Fiction"
+   ],
+   "blurb": "Cas Torren steps off a tiny shuttle and onto Spindle Ark for the first time, heart pounding with excitement. The shuttle bay—an immaculate cavern of burnished alloy ribs and translucent pressure windows—seems to breathe around him, exhaling curls of vented propellant that glitter like stardust in th",
+   "mature": false,
+   "nf": false,
+   "art": "stars",
+   "status": "COMPLETE",
+   "files": [
+    "Test Writing 2\\Check wirting 2 Rev A.docx"
+   ],
+   "chapters": 74,
+   "words": 161277,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "writing-test-3",
+   "title": "Writing Test 3",
+   "series": null,
+   "order": null,
+   "byline": "Nell Harrow",
+   "genre": "LitRPG",
+   "tags": [
+    "LitRPG",
+    "Progression"
+   ],
+   "blurb": "Act 1: Level Up: The Dating System – Act I: Tutorial Level – Lonely in the City 7 Act 1: Level Up: The Dating System – Act I: Tutorial Level – Lonely in the City I wake up to the blaring alarm on my phone, groaning as I slap it off. Morning in New York City greets me with faint sirens and the dull r",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "Test writing 3\\Check wirting 3 Rev B.docx"
+   ],
+   "chapters": 56,
+   "words": 110628,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "writing-test-4",
+   "title": "Writing Test 4",
+   "series": null,
+   "order": null,
+   "byline": "Anselm Holt",
+   "genre": "Science Fiction",
+   "tags": [
+    "Science Fiction"
+   ],
+   "blurb": "Alex sat in the front row of the community hall’s auditorium, fingers drumming lightly on his knees. Around him, rows of fellow students murmured with excitement as they waited for the Colony Academic Showcase to begin.",
+   "mature": false,
+   "nf": false,
+   "art": "stars",
+   "status": "COMPLETE",
+   "files": [
+    "Test writing 4\\Check wirting 4 Rev B.docx"
+   ],
+   "chapters": 52,
+   "words": 120792,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "writing-test-5",
+   "title": "Writing Test 5",
+   "series": null,
+   "order": null,
+   "byline": "Cormac Teague",
+   "genre": "Fantasy",
+   "tags": [
+    "Fantasy",
+    "Adventure"
+   ],
+   "blurb": "Heat needles my temples, boring deeper with every pulse of blood, until it feels as if some unseen medic is trying to trepan my skull with a blow-torch. Grit—powder-fine and unexpectedly cold—clings to my lips each time I gasp, and the air itself tastes scorched, metallic, faintly sweet, the way iro",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "Test wrting 5\\Check wirting 5 Rev A.docx"
+   ],
+   "chapters": 20,
+   "words": 95890,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "the-quiet-heroism-of-ordinary-days-3",
+   "title": "The Quiet Heroism of Ordinary Days",
+   "series": null,
+   "order": null,
+   "byline": "A. E. Voss",
+   "genre": "Fantasy",
+   "tags": [
+    "Fantasy",
+    "Adventure"
+   ],
+   "blurb": "The Tuesday I almost waved at Mara, the elevator doors sighed shut on my hesitation and took her down without me. It was a perfect little metaphor in brushed steel: polished, reflective, and not interested in waiting while I debated the courage-to-hand ratio of raising one arm for three seconds.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "Testing luck\\Scifi TL Rev A.docx"
+   ],
+   "chapters": 17,
+   "words": 85936,
+   "title_status": "from copyright page"
+  },
+  {
+   "slug": "the-vast-void",
+   "title": "The Vast Void",
+   "series": null,
+   "order": null,
+   "byline": "Dilys Langley",
+   "genre": "Science Fiction",
+   "tags": [
+    "Science Fiction"
+   ],
+   "blurb": "In the silent heart of the cosmos, beyond bustling clusters and galaxies radiant with swirling stars and vibrant nebulae, sprawls an enigmatic expanse— the Local Void. From an intangible vantage drifting serenely through the cosmic emptiness, the observer perceives not what fills this expanse but in",
+   "mature": false,
+   "nf": false,
+   "art": "stars",
+   "status": "ONGOING",
+   "files": [
+    "Th vast void\\The vast void  Rev Draft.docx"
+   ],
+   "chapters": 13,
+   "words": 37021,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "untitled-8",
+   "title": "?????",
+   "series": null,
+   "order": null,
+   "byline": "A. E. Voss",
+   "genre": "Fantasy",
+   "tags": [
+    "Fantasy",
+    "Adventure"
+   ],
+   "blurb": "It crashes through eyelids that feel too thin, floods retinas with a white ache so total that it eclipses any memory of darkness. For a moment the radiance is everything, a god without contours, and then pain arrives on its heels: diffused, glacial, threaded through every nerve like barbed wire drag",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "Thriller\\Thriller  Rev D.docx"
+   ],
+   "chapters": 23,
+   "words": 95601,
+   "title_status": "from copyright page"
+  },
+  {
+   "slug": "the-wide-present",
+   "title": "The Wide Present",
+   "series": null,
+   "order": null,
+   "byline": "Ian N. Rank",
+   "genre": "LitRPG",
+   "tags": [
+    "LitRPG",
+    "Progression"
+   ],
+   "blurb": "Callum Wright exhaled slowly as he surveyed the silent optics lab in the midnight hour. The wide expanse of the honeycomb steel optical table stretched before him, a matte black grid perforated with threaded holes in perfect rows.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "Time loaf\\Time loaf Rev E.docx"
+   ],
+   "chapters": 81,
+   "words": 176599,
+   "title_status": "from copyright page"
+  },
+  {
+   "slug": "a-time-to-mend",
+   "title": "A Time to Mend",
+   "series": null,
+   "order": null,
+   "byline": "Gavin Wynn",
+   "genre": "Romance",
+   "tags": [
+    "Romance"
+   ],
+   "blurb": "A late autumn sun hung low over the village of Charbury St. Mary, casting golden light across Margaret Havers’ tidy garden.",
+   "mature": false,
+   "nf": false,
+   "art": "city",
+   "status": "COMPLETE",
+   "files": [
+    "Time to mend\\Time to mend Rev A.docx"
+   ],
+   "chapters": 26,
+   "words": 85974,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "message-in-a-bottle-at-0-2c",
+   "title": "Message in a Bottle at 0.2c",
+   "series": null,
+   "order": null,
+   "byline": "Ian N. Rank",
+   "genre": "Science Fiction",
+   "tags": [
+    "Science Fiction"
+   ],
+   "blurb": "The cursor on Leo’s laptop blinked accusingly at the end of the phrase His brain refused to supply the next sentence. It had, at some point over the Indian Ocean, quietly powered down in protest.",
+   "mature": false,
+   "nf": false,
+   "art": "stars",
+   "status": "COMPLETE",
+   "files": [
+    "To the stars\\TTS Rev B.docx"
+   ],
+   "chapters": 26,
+   "words": 69567,
+   "title_status": "from copyright page"
+  },
+  {
+   "slug": "the-salt-road",
+   "title": "The Salt Road",
+   "series": null,
+   "order": null,
+   "byline": "Kendra Vale",
+   "genre": "Fantasy",
+   "tags": [
+    "Fantasy",
+    "Adventure"
+   ],
+   "blurb": "A steel-blue Toyota Prado 4WD crested the endless red dirt road at midday, heat rippling off the white salt flats in mirage ribbons. Claire Harding squinted through the windshield from the passenger seat, one hand holding down her fly-net hat against the wavering air that seeped through the window c",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "Vampire in Santorini\\Salt road Rev B.docx"
+   ],
+   "chapters": 20,
+   "words": 72195,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "vampire-in-santorini",
+   "title": "Vampire in Santorini",
+   "series": null,
+   "order": null,
+   "byline": "Calla Ashdown",
+   "genre": "Fiction",
+   "tags": [
+    "Fiction"
+   ],
+   "blurb": "Letter from Lucy Newcastle to her sister Margaret – June 6, 1877 15 Letter from Lucy Newcastle to her sister Margaret – June 12, 1877 28 Letter from Lucy Newcastle to her sister Margaret – June 25, 1877 Megalochori, Santorini June 25, 1877 44 Letter from Lucy Newcastle to her sister Margaret – June",
+   "mature": false,
+   "nf": false,
+   "art": "city",
+   "status": "COMPLETE",
+   "files": [
+    "Vampire in Santorini\\VIS Rev D.docx"
+   ],
+   "chapters": 0,
+   "words": 77499,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "untitled-web-wtn-rev-a-2nd-book-docx",
+   "title": "Untitled (Web WTN Rev A (2nd book).docx)",
+   "series": null,
+   "order": null,
+   "byline": "Kestrel Winslow",
+   "genre": "LitRPG",
+   "tags": [
+    "LitRPG",
+    "Progression"
+   ],
+   "blurb": "Eli pressed his back against the slimy cavern wall, chest heaving as he tried to steady his breath. The air in the goblins’ lair was damp and foul, reeking of moss and the coppery tang of blood.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "Web type novel\\WTN Rev A (2nd book).docx"
+   ],
+   "chapters": 0,
+   "words": 223306,
+   "title_status": "untitled"
+  },
+  {
+   "slug": "untitled-web-wtn-rev-a-docx",
+   "title": "Untitled (Web WTN Rev A.docx)",
+   "series": null,
+   "order": null,
+   "byline": "Keir Rowe",
+   "genre": "Fantasy",
+   "tags": [
+    "Fantasy",
+    "Adventure"
+   ],
+   "blurb": "I wake to the sound of distant traffic and the drip of water off the steel beams above. It's still dark, but neon glow from the city beyond filters through the gaps in the concrete, painting ribbons of electric blue across the puddles near my feet.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "ONGOING",
+   "files": [
+    "Web type novel\\WTN Rev A.docx"
+   ],
+   "chapters": 13,
+   "words": 52748,
+   "title_status": "untitled"
+  },
+  {
+   "slug": "runes-of-treason-the-skytop-gambit-2",
+   "title": "Runes of Treason: The Skytop Gambit",
+   "series": null,
+   "order": null,
+   "byline": "A. E. Voss",
+   "genre": "Fantasy",
+   "tags": [
+    "Fantasy",
+    "Adventure"
+   ],
+   "blurb": "It was a storm of white and black stacked together—snow in sheets, sky in slabs—until the world shrank to a narrow tunnel of light around the wreck. Everything beyond that tunnel might as well have been a myth.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "Where eagles dare\\WED Rev B.docx"
+   ],
+   "chapters": 20,
+   "words": 70705,
+   "title_status": "from copyright page"
+  },
+  {
+   "slug": "wish",
+   "title": "Wish",
+   "series": null,
+   "order": null,
+   "byline": "A. E. Voss",
+   "genre": "Fantasy",
+   "tags": [
+    "Fantasy",
+    "Adventure"
+   ],
+   "blurb": "Elliot Marks believed in the little rituals of a morning. In the gentle hush after sunrise, he shuffled into his modest kitchen with the same easygoing gait most people reserved for weekends.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "Wish\\Wish Rev A.docx"
+   ],
+   "chapters": 16,
+   "words": 81472,
+   "title_status": "from copyright page"
+  },
+  {
+   "slug": "untitled-writing-check",
+   "title": "Untitled (Writing check)",
+   "series": null,
+   "order": null,
+   "byline": "Hugo Ellery",
+   "genre": "LitRPG",
+   "tags": [
+    "LitRPG",
+    "Progression"
+   ],
+   "blurb": "Scorching heat pressed in waves, carrying the bitter tang of smoke and charred eucalyptus. An infernal roar drowned out every thought – flames devouring dry scrub with a crackling fury that shook the ground.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "Writing check\\WC Rev A.docx"
+   ],
+   "chapters": 21,
+   "words": 94438,
+   "title_status": "untitled"
+  },
+  {
+   "slug": "web-romance",
+   "title": "Web Romance",
+   "series": null,
+   "order": null,
+   "byline": "Clement Lovell",
+   "genre": "Fantasy",
+   "tags": [
+    "Fantasy",
+    "Adventure"
+   ],
+   "blurb": "While the gate’s ozone still stung Aurora Skywarden’s nose, she stepped off the glowing transit platform and into the heart of Arcadia Prime’s Aetherion Assembly Hall. The air hummed with residual static from her arrival—tiny blue sparks dancing along the ends of her dark hair.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "ONGOING",
+   "files": [
+    "web romance\\Web romance Rev A.docx"
+   ],
+   "chapters": 36,
+   "words": 35106,
+   "title_status": "set from your files"
+  }
+ ]
+}

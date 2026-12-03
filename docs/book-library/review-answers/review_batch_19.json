@@ -1,0 +1,267 @@
+[
+  {
+    "slug": "mind-games",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Thriller",
+    "extra_genres": [
+      "Mystery"
+    ],
+    "tags": [
+      "Espionage",
+      "Economics",
+      "Suspenseful",
+      "City",
+      "Technology",
+      "Fast-paced"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "181-mind-games.png",
+    "cover_notes": "Use a tense Casablanca gathering with Jules watching from a shadowed threshold and the financial stakes implied through the setting."
+  },
+  {
+    "slug": "genesis-a-modern-english-translation",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Non-fiction",
+    "extra_genres": [
+      "Faith and Spirituality",
+      "Education and Reference"
+    ],
+    "tags": [
+      "Old Testament",
+      "Biblical World",
+      "Religious History",
+      "Faith",
+      "Ancient World",
+      "Educational"
+    ],
+    "new_tags": [],
+    "content_warnings": [
+      "Religious Content"
+    ],
+    "cover_action": "create",
+    "cover_file": "182-genesis-a-modern-english-translation.png",
+    "cover_notes": "Use a restrained editorial still life of an ancient Hebrew text on a reader's desk."
+  },
+  {
+    "slug": "isaiah-the-holy-one-and-zion",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Historical Fiction",
+    "extra_genres": [
+      "Faith and Spirituality",
+      "Drama"
+    ],
+    "tags": [
+      "Old Testament",
+      "Biblical World",
+      "Biblical History",
+      "Faith",
+      "City",
+      "Ancient World"
+    ],
+    "new_tags": [],
+    "content_warnings": [
+      "Religious Content"
+    ],
+    "cover_action": "create",
+    "cover_file": "183-isaiah-the-holy-one-and-zion.png",
+    "cover_notes": "Show Isaiah listening to the widow in Jerusalem at dawn, with the dispute grounded in ordinary street life."
+  },
+  {
+    "slug": "revelation-the-lamb-and-the-new-jerusalem",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Historical Fiction",
+    "extra_genres": [
+      "Faith and Spirituality",
+      "Historical Fantasy"
+    ],
+    "tags": [
+      "Biblical World",
+      "Faith",
+      "Religious History",
+      "Island",
+      "Ancient World",
+      "Hopeful"
+    ],
+    "new_tags": [],
+    "content_warnings": [
+      "Religious Content"
+    ],
+    "cover_action": "create",
+    "cover_file": "184-revelation-the-lamb-and-the-new-jerusalem.png",
+    "cover_notes": "A solitary John on Patmos overlooking the sea gives a respectful opening image."
+  },
+  {
+    "slug": "private-dungeon-superhero",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "LitRPG",
+    "extra_genres": [
+      "Progression Fantasy",
+      "Comedy"
+    ],
+    "tags": [
+      "Dungeon",
+      "Superpowers",
+      "School",
+      "Training and Mentorship",
+      "Humorous",
+      "Skill System"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "185-private-dungeon-superhero.png",
+    "cover_notes": "Set a hidden dungeon opening against a university laboratory and give Noah the central silhouette."
+  },
+  {
+    "slug": "golden-garden-food-paradise",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Contemporary Fiction",
+    "extra_genres": [
+      "Comedy",
+      "Slice of Life"
+    ],
+    "tags": [
+      "City",
+      "Community",
+      "Business and Trade",
+      "Workplace",
+      "Humorous",
+      "Cross-cultural Relationships"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "186-golden-garden-food-paradise.png",
+    "cover_notes": "Use an active Penang hawker stall with Auntie Bee Lian at work and the food court beyond."
+  },
+  {
+    "slug": "canvas-of-secrets",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Historical Fiction",
+    "extra_genres": [
+      "Thriller",
+      "Mystery"
+    ],
+    "tags": [
+      "Espionage",
+      "Political Intrigue",
+      "City",
+      "Workplace",
+      "Suspenseful",
+      "Clever Protagonist"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "187-canvas-of-secrets.png",
+    "cover_notes": "Set a watched Renaissance workshop at the centre of the Florence courier mystery."
+  },
+  {
+    "slug": "cupid-and-psyche",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Urban Fantasy",
+    "extra_genres": [
+      "Romance",
+      "Romantic Comedy"
+    ],
+    "tags": [
+      "Myth Retelling",
+      "Social Media",
+      "Modern Day",
+      "Dating and Relationships",
+      "Female Lead",
+      "Identity"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "188-cupid-and-psyche.png",
+    "cover_notes": "Centre the public-facing lead in a livestream setup with a restrained mythic visual undercurrent."
+  },
+  {
+    "slug": "the-internet-gods",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Urban Fantasy",
+    "extra_genres": [
+      "Thriller",
+      "Drama"
+    ],
+    "tags": [
+      "Social Media",
+      "Modern Day",
+      "Technology",
+      "Female Lead",
+      "Social Commentary",
+      "Suspenseful"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "189-the-internet-gods.png",
+    "cover_notes": "Show Mira facing the camera while something impossible resolves in the light of the screen."
+  },
+  {
+    "slug": "a-random-tour-of-asia",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Comedy",
+    "extra_genres": [
+      "Contemporary Fiction",
+      "Slice of Life"
+    ],
+    "tags": [
+      "Exploration",
+      "Humorous",
+      "Friendship",
+      "Modern Day",
+      "Cross-cultural Relationships",
+      "City"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "190-a-random-tour-of-asia.png",
+    "cover_notes": "Show four friends navigating a lively Asian market with an unfolding journey implied behind them."
+  }
+]

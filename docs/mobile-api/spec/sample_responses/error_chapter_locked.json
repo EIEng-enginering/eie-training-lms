@@ -1,0 +1,9 @@
+{
+  "_httpStatus": 403,
+  "error": {
+    "code": "chapter_locked",
+    "message": "This chapter is not available to you.",
+    "retryAfterSeconds": null,
+    "details": null
+  }
+}

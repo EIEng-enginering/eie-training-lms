@@ -13,12 +13,13 @@ from typing import Any
 from pydantic import BaseModel, Field, ValidationError, model_validator
 
 from .base import CalculationModule
-from .qra_module import (
-    _estimate_source_term,
-    _run_dispersion_screening,
-    _run_explosion_screening,
-    _run_jet_fire_screening,
+from .consequence.scenario_service import (
+    evaluate_dispersion_outcome,
+    evaluate_explosion_outcome,
+    evaluate_jet_fire_outcome,
+    evaluate_pool_fire_outcome,
 )
+from .consequence.screening_kernels import estimate_source_term
 
 MODULE_VERSION = "v0.1.0"
 DATA_DIR = Path(__file__).resolve().parent / "fire_explosion_study_data"
@@ -55,7 +56,7 @@ LIMITATIONS = [
 VALID_REVIEW_STATUSES = {"draft", "accepted", "edited", "manual", "rejected"}
 VALID_PROVENANCE_MODES = {"source_draft", "manual", "edited"}
 VALID_REPORT_INTENTS = {"draft", "checked", "final", "issued"}
-VALID_CONSEQUENCE_MODES = {"dispersion", "jet_fire", "explosion"}
+VALID_CONSEQUENCE_MODES = {"dispersion", "jet_fire", "explosion", "pool_fire"}
 VALID_RELEASE_RATE_MODES = {"calculated", "manual"}
 VALID_ACTION_STATUSES = {"open", "in_progress", "closed", "deferred"}
 VALID_SOURCE_TYPES = {"docx", "pdf", "manual_note", "other"}
@@ -246,6 +247,16 @@ class FireExplosionScenario(BaseModel):
     jet_fire_threshold_kw_m2: float = 12.5
     explosion_overpressure_threshold_kpa: float = 7.0
     explosion_damage_radius_factor: float = 0.45
+    pool_fire_threshold_kw_m2: float = 12.5
+    # "" means not configured -- must be "bunded" or "unconfined"
+    # (consequence.screening_kernels.CONFINEMENT_MODES) before pool-fire
+    # screening can run for this scenario, even with "pool_fire" listed in
+    # consequence_modes (docs/consequence/POOL_FORMATION_MODEL_SCOPE.md,
+    # Decision 2 -- no sensible default exists).
+    pool_fire_confinement_mode: str = ""
+    pool_fire_bund_area_m2: float | None = None
+    pool_fire_bund_wall_height_m: float | None = None
+    pool_fire_unconfined_depth_m: float | None = None
     existing_barriers: list[str] = Field(default_factory=list)
     recommendations: list[str] = Field(default_factory=list)
     required_follow_up_studies: list[str] = Field(default_factory=list)
@@ -750,23 +761,15 @@ def _source_term_from_scenario(scenario: FireExplosionScenario, material: Hazard
             "release_duration_s": scenario.release_duration_s,
             "regime": material.phase,
         }
-    system = SimpleNamespace(
-        system_name=scenario.area_id or "Scenario area",
-        phase=scenario.release_kind,
-        operating_pressure_barg=scenario.operating_pressure_barg,
-        operating_temperature_c=scenario.operating_temperature_c,
-        inventory_kg=scenario.inventory_kg,
+    return estimate_source_term(
+        hole_mm=scenario.nominal_hole_mm,
+        material=material,
+        pressure_barg=scenario.operating_pressure_barg,
+        temperature_c=scenario.operating_temperature_c,
         release_height_m=scenario.release_height_m,
-    )
-    inventory = SimpleNamespace(
-        operating_pressure_barg=scenario.operating_pressure_barg,
-        operating_temperature_c=scenario.operating_temperature_c,
         inventory_kg=scenario.inventory_kg,
-        release_height_m=scenario.release_height_m,
         release_duration_s=scenario.release_duration_s,
     )
-    row_result = {"representative_hole_mm": scenario.nominal_hole_mm}
-    return _estimate_source_term(row_result, system, inventory, material)
 
 
 def _consequence_results_for_scenario(scenario: FireExplosionScenario, material: HazardousMaterial) -> dict[str, Any]:
@@ -779,47 +782,84 @@ def _consequence_results_for_scenario(scenario: FireExplosionScenario, material:
         "dispersion_result": None,
         "jet_fire_result": None,
         "explosion_result": None,
+        "pool_fire_result": None,
         "dominant_mode": "not_run",
         "dominant_radius_m": 0.0,
         "warnings": [],
     }
     target_ppm = scenario.target_concentration_ppm or material.flammable_endpoint_ppm or 25000.0
     if "dispersion" in scenario.consequence_modes:
-        dispersion = _run_dispersion_screening(material, source_term, weather, target_ppm)
-        results["dispersion_result"] = {
-            "target_concentration_ppm": target_ppm,
-            "distance_m": dispersion["distance_m"],
-            "max_centerline_concentration_ppm": dispersion["max_centerline_concentration_ppm"],
-            "cloud_width_m": dispersion["cloud_width_m"],
-            "cloud_height_m": dispersion["cloud_height_m"],
-        }
+        outcome = evaluate_dispersion_outcome(material, source_term, weather, target_ppm)
+        if outcome.status == "FAILED":
+            results["warnings"].append(f"Gas dispersion screening failed: {outcome.reason}")
+        else:
+            dispersion = outcome.result
+            results["dispersion_result"] = {
+                "target_concentration_ppm": target_ppm,
+                "distance_m": dispersion["distance_m"],
+                "max_centerline_concentration_ppm": dispersion["max_centerline_concentration_ppm"],
+                "cloud_width_m": dispersion["cloud_width_m"],
+                "cloud_height_m": dispersion["cloud_height_m"],
+            }
     if "jet_fire" in scenario.consequence_modes:
-        jet_fire = _run_jet_fire_screening(material, source_term, scenario.jet_fire_threshold_kw_m2)
-        results["jet_fire_result"] = {
-            "threshold_kw_m2": scenario.jet_fire_threshold_kw_m2,
-            "radius_m": jet_fire["radius_m"],
-            "max_selected_radiation_kw_m2": jet_fire["max_selected_radiation_kw_m2"],
-        }
+        outcome = evaluate_jet_fire_outcome(material, source_term, scenario.jet_fire_threshold_kw_m2)
+        if outcome.status == "FAILED":
+            results["warnings"].append(f"Jet fire screening failed: {outcome.reason}")
+        else:
+            jet_fire = outcome.result
+            results["jet_fire_result"] = {
+                "threshold_kw_m2": scenario.jet_fire_threshold_kw_m2,
+                "radius_m": jet_fire["radius_m"],
+                "max_selected_radiation_kw_m2": jet_fire["max_selected_radiation_kw_m2"],
+            }
     if "explosion" in scenario.consequence_modes:
         dispersion_seed = results["dispersion_result"] or {"distance_m": 0.0}
-        explosion = _run_explosion_screening(
+        outcome = evaluate_explosion_outcome(
             material,
             source_term,
             {"distance_m": dispersion_seed.get("distance_m", 0.0)},
             scenario.explosion_overpressure_threshold_kpa,
             scenario.explosion_damage_radius_factor,
         )
-        results["explosion_result"] = {
-            "radius_m": explosion["radius_m"],
-            "threshold_kpa": scenario.explosion_overpressure_threshold_kpa,
-            "peak_overpressure_kpa": explosion["peak_overpressure_kpa"],
-            "screening_basis": explosion.get("screening_basis"),
-        }
+        if outcome.status == "FAILED":
+            results["warnings"].append(f"Explosion screening failed: {outcome.reason}")
+        else:
+            explosion = outcome.result
+            results["explosion_result"] = {
+                "radius_m": explosion["radius_m"],
+                "threshold_kpa": scenario.explosion_overpressure_threshold_kpa,
+                "peak_overpressure_kpa": explosion["peak_overpressure_kpa"],
+                "screening_basis": explosion.get("screening_basis"),
+            }
+    if "pool_fire" in scenario.consequence_modes:
+        outcome = evaluate_pool_fire_outcome(
+            material, source_term, scenario.pool_fire_threshold_kw_m2,
+            confinement_mode=scenario.pool_fire_confinement_mode,
+            bund_area_m2=scenario.pool_fire_bund_area_m2,
+            bund_wall_height_m=scenario.pool_fire_bund_wall_height_m,
+            unconfined_depth_m=scenario.pool_fire_unconfined_depth_m,
+        )
+        if outcome.status == "NOT_APPLICABLE":
+            results["warnings"].append(f"Pool fire screening requested but {outcome.reason}")
+        elif outcome.status == "FAILED":
+            results["warnings"].append(f"Pool fire screening failed: {outcome.reason}")
+        else:
+            pool_fire = outcome.result
+            if pool_fire["bund_overflow"]:
+                results["warnings"].append("Pool fire screening: the bunded release exceeds the stated bund wall height (possible overflow).")
+            results["pool_fire_result"] = {
+                "threshold_kw_m2": scenario.pool_fire_threshold_kw_m2,
+                "radius_m": pool_fire["radius_m"],
+                "pool_area_m2": pool_fire["pool_area_m2"],
+                "confinement_mode": pool_fire["confinement_mode"],
+                "max_selected_radiation_kw_m2": pool_fire["max_selected_radiation_kw_m2"],
+            }
 
     dominant_pairs = [
         ("dispersion", safe_float((results["dispersion_result"] or {}).get("distance_m"), 0.0) or 0.0),
         ("jet_fire", safe_float((results["jet_fire_result"] or {}).get("radius_m"), 0.0) or 0.0),
         ("explosion", safe_float((results["explosion_result"] or {}).get("radius_m"), 0.0) or 0.0),
+        ("pool_fire", safe_float((results["pool_fire_result"] or {}).get("radius_m"), 0.0) or 0.0),
     ]
     dominant_mode, dominant_radius = max(dominant_pairs, key=lambda item: item[1])
     results["dominant_mode"] = dominant_mode if dominant_radius > 0 else "not_run"
@@ -842,6 +882,7 @@ def _scenario_summary_row(
     dispersion_result = consequence_result["dispersion_result"] or {}
     jet_fire_result = consequence_result["jet_fire_result"] or {}
     explosion_result = consequence_result["explosion_result"] or {}
+    pool_fire_result = consequence_result["pool_fire_result"] or {}
     return {
         "scenario_id": scenario.scenario_id,
         "scenario_title": scenario.scenario_title,
@@ -862,6 +903,7 @@ def _scenario_summary_row(
         "jet_fire_radius_m": jet_fire_result.get("radius_m"),
         "explosion_radius_m": explosion_result.get("radius_m"),
         "peak_overpressure_kpa": explosion_result.get("peak_overpressure_kpa"),
+        "pool_fire_radius_m": pool_fire_result.get("radius_m"),
         "dominant_mode": consequence_result["dominant_mode"],
         "dominant_radius_m": consequence_result["dominant_radius_m"],
         "required_follow_up_studies": list(scenario.required_follow_up_studies),
@@ -876,7 +918,7 @@ def _scenario_result_rows(
     payload: FireExplosionPayload,
     rows: list[FireExplosionScenario],
     source_lookup: dict[str, UploadedSourceRef],
-) -> tuple[list[dict[str, Any]], list[dict[str, Any]], list[dict[str, Any]], list[dict[str, Any]], list[str]]:
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]], list[dict[str, Any]], list[dict[str, Any]], list[dict[str, Any]], list[str]]:
     material_lookup = _material_lookup(payload)
     area_lookup = _area_lookup(payload)
     mode_lookup = _mode_lookup(payload)
@@ -884,6 +926,7 @@ def _scenario_result_rows(
     dispersion_rows: list[dict[str, Any]] = []
     jet_fire_rows: list[dict[str, Any]] = []
     explosion_rows: list[dict[str, Any]] = []
+    pool_fire_rows: list[dict[str, Any]] = []
     warnings: list[str] = []
 
     for row in rows:
@@ -934,9 +977,23 @@ def _scenario_result_rows(
                     "source_reference_ids": row.source_reference_ids,
                 }
             )
+        if consequence_result["pool_fire_result"]:
+            pool_fire_rows.append(
+                {
+                    "scenario_id": row.scenario_id,
+                    "scenario_title": row.scenario_title,
+                    "material_name": material.name,
+                    "threshold_kw_m2": consequence_result["pool_fire_result"]["threshold_kw_m2"],
+                    "radius_m": consequence_result["pool_fire_result"]["radius_m"],
+                    "pool_area_m2": consequence_result["pool_fire_result"]["pool_area_m2"],
+                    "confinement_mode": consequence_result["pool_fire_result"]["confinement_mode"],
+                    "max_selected_radiation_kw_m2": consequence_result["pool_fire_result"]["max_selected_radiation_kw_m2"],
+                    "source_reference_ids": row.source_reference_ids,
+                }
+            )
         warnings.extend(consequence_result.get("warnings", []))
 
-    return scenario_summaries, dispersion_rows, jet_fire_rows, explosion_rows, list(dict.fromkeys(warnings))
+    return scenario_summaries, dispersion_rows, jet_fire_rows, explosion_rows, pool_fire_rows, list(dict.fromkeys(warnings))
 
 
 def _required_follow_up_rows(rows: list[FireExplosionScenario]) -> list[dict[str, Any]]:
@@ -1051,13 +1108,14 @@ class FireExplosionStudyModule(CalculationModule):
         internal_status = _overall_status(findings)
         readiness_status = _project_readiness_status(internal_status, row_models)
         source_lookup = _build_source_lookup(source_refs)
-        scenario_summaries, dispersion_rows, jet_fire_rows, explosion_rows, calc_warnings = _scenario_result_rows(validated, row_models, source_lookup)
+        scenario_summaries, dispersion_rows, jet_fire_rows, explosion_rows, pool_fire_rows, calc_warnings = _scenario_result_rows(validated, row_models, source_lookup)
         action_register = _action_register_from_rows(row_models, validated.action_register)
         required_follow_up_rows = _required_follow_up_rows(row_models)
 
         highest_dispersion = max((safe_float(row.get("distance_m"), 0.0) or 0.0 for row in dispersion_rows), default=0.0)
         highest_jet_fire = max((safe_float(row.get("radius_m"), 0.0) or 0.0 for row in jet_fire_rows), default=0.0)
         highest_explosion = max((safe_float(row.get("radius_m"), 0.0) or 0.0 for row in explosion_rows), default=0.0)
+        highest_pool_fire = max((safe_float(row.get("radius_m"), 0.0) or 0.0 for row in pool_fire_rows), default=0.0)
         dominant_counter = Counter(row.get("dominant_mode") for row in scenario_summaries if safe_str(row.get("dominant_mode")))
         top_scenario = max(scenario_summaries, key=lambda row: safe_float(row.get("dominant_radius_m"), 0.0) or 0.0) if scenario_summaries else None
 
@@ -1073,6 +1131,7 @@ class FireExplosionStudyModule(CalculationModule):
             "dispersion_rows": dispersion_rows,
             "jet_fire_rows": jet_fire_rows,
             "explosion_rows": explosion_rows,
+            "pool_fire_rows": pool_fire_rows,
             "action_register": action_register,
             "validation_findings": findings,
             "required_follow_up_rows": required_follow_up_rows,
@@ -1122,6 +1181,7 @@ class FireExplosionStudyModule(CalculationModule):
             {"label": "Max dispersion distance", "value": highest_dispersion, "unit": "m"},
             {"label": "Max jet fire radius", "value": highest_jet_fire, "unit": "m"},
             {"label": "Max explosion radius", "value": highest_explosion, "unit": "m"},
+            {"label": "Max pool fire radius", "value": highest_pool_fire, "unit": "m"},
             {"label": "Required follow-up studies", "value": len(required_follow_up_rows), "unit": None},
         ]
         metrics = {
@@ -1133,9 +1193,11 @@ class FireExplosionStudyModule(CalculationModule):
             "dispersion_result_count": len(dispersion_rows),
             "jet_fire_result_count": len(jet_fire_rows),
             "explosion_result_count": len(explosion_rows),
+            "pool_fire_result_count": len(pool_fire_rows),
             "max_dispersion_distance_m": highest_dispersion,
             "max_jet_fire_radius_m": highest_jet_fire,
             "max_explosion_radius_m": highest_explosion,
+            "max_pool_fire_radius_m": highest_pool_fire,
             "required_follow_up_count": len(required_follow_up_rows),
             "draft_generation_used": used_generated_scenarios,
             "deterministic_authoritative": True,
@@ -1153,7 +1215,7 @@ class FireExplosionStudyModule(CalculationModule):
         log_lines = [
             f"Validated study basis with {len(source_refs)} source reference(s).",
             f"Prepared {len(row_models)} fire/explosion scenario row(s) and {len(action_register)} action row(s).",
-            f"Ran dispersion screening for {len(dispersion_rows)} scenario(s), jet-fire screening for {len(jet_fire_rows)} scenario(s), and explosion screening for {len(explosion_rows)} scenario(s).",
+            f"Ran dispersion screening for {len(dispersion_rows)} scenario(s), jet-fire screening for {len(jet_fire_rows)} scenario(s), explosion screening for {len(explosion_rows)} scenario(s), and pool-fire screening for {len(pool_fire_rows)} scenario(s).",
             "This release uses the portal's existing release-flow, gas-dispersion, jet-fire, and engineering explosion-screening methods for deterministic study assembly.",
         ]
         result_payload = {
@@ -1194,6 +1256,7 @@ class FireExplosionStudyModule(CalculationModule):
             "dispersion_rows": module_result.get("dispersion_rows", []),
             "jet_fire_rows": module_result.get("jet_fire_rows", []),
             "explosion_rows": module_result.get("explosion_rows", []),
+            "pool_fire_rows": module_result.get("pool_fire_rows", []),
             "action_register": module_result.get("action_register", []),
             "validation_findings": module_result.get("validation_findings", []),
             "required_follow_up_rows": module_result.get("required_follow_up_rows", []),

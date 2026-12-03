@@ -1,0 +1,256 @@
+[
+  {
+    "slug": "destiny-forged-book-1",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Epic Fantasy",
+    "extra_genres": [
+      "Progression Fantasy"
+    ],
+    "tags": [
+      "Coming of Age",
+      "Rune Magic",
+      "Magic System",
+      "Quest",
+      "Another World",
+      "Training and Mentorship"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "keep",
+    "cover_file": "",
+    "cover_notes": "A lone youth in violet mountain country fits the series opener; book number matches."
+  },
+  {
+    "slug": "destiny-forged-book-2",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Epic Fantasy",
+    "extra_genres": [
+      "Progression Fantasy"
+    ],
+    "tags": [
+      "Rune Magic",
+      "Magic System",
+      "War",
+      "Survival",
+      "Artifacts",
+      "Quest"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "keep",
+    "cover_file": "",
+    "cover_notes": "Runic working and scarred fortifications match the damaged-fortress opening and the series palette."
+  },
+  {
+    "slug": "destiny-forged-book-3",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Epic Fantasy",
+    "extra_genres": [
+      "Adventure"
+    ],
+    "tags": [
+      "Rune Magic",
+      "Magic System",
+      "Political Intrigue",
+      "Diplomacy",
+      "Kingdom",
+      "Epic Scale"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "keep",
+    "cover_file": "",
+    "cover_notes": "Castle landscape supports the gathering at Highmont; number and series treatment match."
+  },
+  {
+    "slug": "destiny-forged-book-4",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Epic Fantasy",
+    "extra_genres": [
+      "Adventure"
+    ],
+    "tags": [
+      "Rune Magic",
+      "Magic System",
+      "Exploration",
+      "Quest",
+      "Another World",
+      "Epic Scale"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "keep",
+    "cover_file": "",
+    "cover_notes": "A traveller entering unfamiliar mountain country suits the Zalhara opening; book number matches."
+  },
+  {
+    "slug": "artificially-yours",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Romance",
+    "extra_genres": [
+      "Science Fiction",
+      "Drama"
+    ],
+    "tags": [
+      "Artificial Intelligence",
+      "Dating and Relationships",
+      "Technology",
+      "Identity",
+      "Modern Day",
+      "Thought-provoking"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "keep",
+    "cover_file": "",
+    "cover_notes": "Human and luminous artificial figure convey the companionship premise without visual clutter."
+  },
+  {
+    "slug": "the-first-path",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Progression Fantasy",
+    "extra_genres": [
+      "Epic Fantasy",
+      "Adventure"
+    ],
+    "tags": [
+      "Magic System",
+      "Quest",
+      "Another World",
+      "Male Lead",
+      "Exploration",
+      "Survival"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "recreate",
+    "cover_file": "046-the-first-path.png",
+    "cover_notes": "Replacement artwork in the coordinated cyan and slate series palette. The Deepbound Saga branding and volume number are printed above the title."
+  },
+  {
+    "slug": "heart-of-the-deep",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Progression Fantasy",
+    "extra_genres": [
+      "Epic Fantasy",
+      "Adventure"
+    ],
+    "tags": [
+      "Magic System",
+      "Underground",
+      "Survival",
+      "Exploration",
+      "Quest",
+      "Male Lead"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "recreate",
+    "cover_file": "047-heart-of-the-deep.png",
+    "cover_notes": "Replacement artwork in the coordinated cyan and slate series palette. The Deepbound Saga branding and volume number are printed above the title."
+  },
+  {
+    "slug": "siege-of-deephearth",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Epic Fantasy",
+    "extra_genres": [
+      "Progression Fantasy"
+    ],
+    "tags": [
+      "War",
+      "Community",
+      "City",
+      "Base Building",
+      "Magic System",
+      "Survival"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "recreate",
+    "cover_file": "048-siege-of-deephearth.png",
+    "cover_notes": "Replacement artwork in the coordinated cyan and slate series palette. The Deepbound Saga branding and volume number are printed above the title."
+  },
+  {
+    "slug": "crown-and-conclave",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Epic Fantasy",
+    "extra_genres": [
+      "Progression Fantasy"
+    ],
+    "tags": [
+      "Court Politics",
+      "Political Intrigue",
+      "Royalty",
+      "City",
+      "Community",
+      "Magic System"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "recreate",
+    "cover_file": "049-crown-and-conclave.png",
+    "cover_notes": "Replacement artwork in the coordinated cyan and slate series palette. The Deepbound Saga branding and volume number are printed above the title."
+  },
+  {
+    "slug": "the-legendary-forge",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Progression Fantasy",
+    "extra_genres": [
+      "Epic Fantasy",
+      "Adventure"
+    ],
+    "tags": [
+      "Crafting",
+      "Magical Engineering",
+      "Magic System",
+      "War",
+      "Artifacts",
+      "Quest"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "recreate",
+    "cover_file": "050-the-legendary-forge.png",
+    "cover_notes": "Replacement artwork in the coordinated cyan and slate series palette. The Deepbound Saga branding and volume number are printed above the title."
+  }
+]

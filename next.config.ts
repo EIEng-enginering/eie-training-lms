@@ -1,8 +1,10 @@
 import type { NextConfig } from "next";
 
 const outputMode = process.env.NEXT_OUTPUT_MODE === "default" ? undefined : "standalone";
+// Output file tracing matches these globs anywhere in a traced path, so a broad "./storage/**/*"
+// also removed next/dist/server/async-storage/* and broke the standalone server. Keep each pattern
+// specific to a project folder.
 const standaloneTraceExcludes = [
-  "./storage/**/*",
   "./storage/private/**/*",
   "./storage/certificates/**/*",
   "./storage/dev-emails/**/*",

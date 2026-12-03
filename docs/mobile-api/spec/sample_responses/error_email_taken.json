@@ -1,0 +1,9 @@
+{
+  "_httpStatus": 409,
+  "error": {
+    "code": "email_taken",
+    "message": "An account with this email already exists.",
+    "retryAfterSeconds": null,
+    "details": null
+  }
+}

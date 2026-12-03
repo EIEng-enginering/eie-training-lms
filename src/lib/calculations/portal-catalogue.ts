@@ -127,6 +127,23 @@ export const portalCatalogue = [
     version: "v0.1.1",
     badge: "Active",
   },
+  {
+    slug: "process-thermodynamics",
+    name: "Process & Thermodynamics",
+    category: "Process Safety Calculations",
+    shortDescription: "AI-guided stream, thermodynamic, vessel, compression, line-inventory and heat-duty screening calculations with traceable deterministic outputs.",
+    version: "v0.1.0",
+    badge: "Development",
+  },
+  {
+    slug: "consequence",
+    name: "Integrated Consequence Scenario",
+    category: "Fire and Explosion Modelling",
+    shortDescription:
+      "Architectural proof-of-concept chaining release-flow, gas-dispersion, jet-fire, and (liquid-phase) pool-fire screening into one scenario through the shared calculation engine -- not a full QRA; flash fire, VCE, and toxic outcomes are not yet wired (see docs/consequence/).",
+    version: "v0.2.0",
+    badge: "Active",
+  },
 ] as const satisfies readonly PortalCatalogueEntry[];
 
 export function portalCatalogueCards(role?: Role): PortalCatalogueCard[] {

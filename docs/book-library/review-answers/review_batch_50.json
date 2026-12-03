@@ -1,0 +1,286 @@
+[
+  {
+    "slug": "babylon-rome-litrpg",
+    "title_ok": false,
+    "title_problem": "Working label or broad concept description.",
+    "new_title": "The Hunt of Zopyros and Megabyzos",
+    "title_options": [
+      "The Boar and the Hunter’s Son",
+      "A Lesson Beneath the Trees",
+      "When the Boar Charges"
+    ],
+    "title_reason": "A charging hog gives Zopyros moments to teach his son a lesson about fear.",
+    "genre": "Historical Fantasy",
+    "extra_genres": [
+      "LitRPG",
+      "Adventure"
+    ],
+    "tags": [
+      "Ancient World",
+      "Ancient History",
+      "Wilderness",
+      "Survival",
+      "Training and Mentorship",
+      "Warrior"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Show Zopyros and Megabyzos facing the charging hog, without gore. Replacement artwork pending."
+  },
+  {
+    "slug": "one-over-one-thiry-seven",
+    "title_ok": false,
+    "title_problem": "Working label or broad concept description.",
+    "new_title": "One Over One Hundred and Thirty-Seven",
+    "title_options": [
+      "The Fine-Structure Constant Explained",
+      "The Number Behind Electromagnetic Strength",
+      "Why 1/137 Matters"
+    ],
+    "title_reason": "The corrected number names the approximate inverse of the fine-structure constant.",
+    "genre": "Non-fiction",
+    "extra_genres": [
+      "Science and Technology",
+      "Education and Reference"
+    ],
+    "tags": [
+      "Quantum Physics",
+      "Mathematics",
+      "Popular Science",
+      "Philosophy of Science",
+      "Educational"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Use a clean physics jacket with restrained electromagnetic imagery. Replacement artwork pending."
+  },
+  {
+    "slug": "all-thing-testify",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Non-fiction",
+    "extra_genres": [
+      "Faith and Spirituality",
+      "Science and Technology"
+    ],
+    "tags": [
+      "Faith",
+      "Religious History",
+      "Thought-provoking",
+      "Educational",
+      "Philosophy of Science",
+      "Popular Science"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Use a respectful image of the natural world to connect science and faith. Replacement artwork pending."
+  },
+  {
+    "slug": "captin-m-a",
+    "title_ok": false,
+    "title_problem": "Working label or broad concept description.",
+    "new_title": "Valon’s Records by the Embers",
+    "title_options": [
+      "The Scribe at the Dying Fire",
+      "The Records Valon Guards",
+      "An Archive Beside the Campfire"
+    ],
+    "title_reason": "The scribe guards his people’s records beside the dying campfire.",
+    "genre": "Fantasy",
+    "extra_genres": [
+      "Epic Fantasy",
+      "Drama"
+    ],
+    "tags": [
+      "War",
+      "Community",
+      "Identity",
+      "Thought-provoking",
+      "Male Lead",
+      "Magic System"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Show Valon protecting written records by dying embers. Replacement artwork pending."
+  },
+  {
+    "slug": "captin-m-c",
+    "title_ok": false,
+    "title_problem": "Working label or broad concept description.",
+    "new_title": "Valon’s Vigil Before the Battle",
+    "title_options": [
+      "The Scribe Outside the Tent",
+      "The Sleeping Camp and the Scribe",
+      "The Records in the Quiet Tent"
+    ],
+    "title_reason": "Valon keeps watch beside the tent as his companions sleep.",
+    "genre": "Fantasy",
+    "extra_genres": [
+      "Epic Fantasy",
+      "Drama"
+    ],
+    "tags": [
+      "War",
+      "Community",
+      "Identity",
+      "Survival",
+      "Male Lead",
+      "Thought-provoking"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Show Valon’s night vigil beside the weathered tent. Replacement artwork pending."
+  },
+  {
+    "slug": "captin-m-d",
+    "title_ok": false,
+    "title_problem": "Working label or broad concept description.",
+    "new_title": "Valon and the History of the War",
+    "title_options": [
+      "The Fire Before the War",
+      "How the Camp Came to War",
+      "The Scribe at the Edge of War"
+    ],
+    "title_reason": "Valon reflects by the fire on the events that brought his people to war.",
+    "genre": "Epic Fantasy",
+    "extra_genres": [
+      "Drama",
+      "Adventure"
+    ],
+    "tags": [
+      "War",
+      "Community",
+      "Identity",
+      "Male Lead",
+      "Thought-provoking",
+      "Survival"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Use the solitary fire and encampment on the eve of conflict. Replacement artwork pending."
+  },
+  {
+    "slug": "captin-m",
+    "title_ok": false,
+    "title_problem": "Working label or broad concept description.",
+    "new_title": "The Runes of Brighthollow",
+    "title_options": [
+      "Morning at the Hall of Lumina",
+      "The Hall Above the Market",
+      "What Brighthollow Keeps Hidden"
+    ],
+    "title_reason": "The marketplace and the rune-lit Hall of Lumina establish Brighthollow’s ordinary morning.",
+    "genre": "Fantasy",
+    "extra_genres": [
+      "Mystery",
+      "Adventure"
+    ],
+    "tags": [
+      "Small Town",
+      "Rune Magic",
+      "Community",
+      "Magic System",
+      "Political Intrigue",
+      "Suspenseful"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Show Brighthollow’s market with the rune-lit Hall of Lumina beyond it. Replacement artwork pending."
+  },
+  {
+    "slug": "development-of-life",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Non-fiction",
+    "extra_genres": [
+      "Science and Technology",
+      "Education and Reference"
+    ],
+    "tags": [
+      "Biology",
+      "Climate and Environment",
+      "Popular Science",
+      "Educational",
+      "Philosophy of Science"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Use an early Earth environment with restrained imagery of the emergence of life. Replacement artwork pending."
+  },
+  {
+    "slug": "e-feid-equations",
+    "title_ok": false,
+    "title_problem": "Working label or broad concept description.",
+    "new_title": "How Matter Curves Spacetime",
+    "title_options": [
+      "Matter and the Geometry of Spacetime",
+      "Einstein’s Equations of Curvature",
+      "A Geometry for Gravity"
+    ],
+    "title_reason": "The book introduces the relationship between matter, energy and spacetime geometry.",
+    "genre": "Non-fiction",
+    "extra_genres": [
+      "Science and Technology",
+      "Education and Reference"
+    ],
+    "tags": [
+      "Relativity",
+      "Mathematics",
+      "Cosmology",
+      "Popular Science",
+      "Educational"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Use a simple abstract curvature motif, without fabricated notation. Replacement artwork pending."
+  },
+  {
+    "slug": "feynman-diagram",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Non-fiction",
+    "extra_genres": [
+      "Science and Technology",
+      "Education and Reference"
+    ],
+    "tags": [
+      "Quantum Physics",
+      "Mathematics",
+      "Popular Science",
+      "Educational",
+      "Philosophy of Science"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "create",
+    "cover_file": "",
+    "cover_notes": "Use a minimal decorative line-and-junction motif without presenting it as a calculation. Replacement artwork pending."
+  }
+]

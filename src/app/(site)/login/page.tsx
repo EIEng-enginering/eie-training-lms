@@ -9,13 +9,14 @@ export default async function LoginPage({
 }) {
   const params = await searchParams;
 
+  const fiction = params.redirectTo?.startsWith("/books") || params.redirectTo?.startsWith("/dashboard/author");
   return (
     <div className="container-shell grid gap-10 py-16 lg:grid-cols-[0.8fr_1.2fr]">
       <div className="space-y-6">
         <SectionHeading
-          eyebrow="Student Login"
-          title="Sign in to continue training."
-          description="Students, trainers, administrators, and super-admins all use the same secure credentials flow in Phase 1."
+          eyebrow={fiction ? "Books & Web Novels" : "Student Login"}
+          title={fiction ? "Sign in to EIE." : "Sign in to continue training."}
+          description={fiction ? "Use your EIE account to manage your reading library or publish fiction." : "Students, trainers, administrators, and super-admins all use the same secure credentials flow in Phase 1."}
         />
       </div>
       <div className="surface-card p-8">

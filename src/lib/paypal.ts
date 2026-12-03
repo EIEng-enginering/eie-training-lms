@@ -35,11 +35,13 @@ async function getPayPalAccessToken() {
   return payload.access_token;
 }
 
-export async function beginPayPalCheckout(input: { userId: string; productId: string }) {
+export async function beginPayPalCheckout(input: { userId: string; productId: string; allowMatureFiction?: boolean; fictionCouponCode?: string }) {
   const order = await createOrderForProduct({
     userId: input.userId,
     productId: input.productId,
     paymentMethod: PaymentMethod.PAYPAL,
+    allowMatureFiction: input.allowMatureFiction,
+    fictionCouponCode: input.fictionCouponCode,
   });
 
   try {

@@ -7,6 +7,7 @@ import { sendPasswordResetEmail, sendVerificationEmail } from "@/lib/email";
 import { hashPassword } from "@/lib/passwords";
 import { checkRateLimit } from "@/lib/rate-limit";
 import { createSecureToken, hashToken } from "@/lib/tokens";
+import { safeRedirect } from "@/lib/utils";
 import {
   forgotPasswordSchema,
   invitationAcceptSchema,
@@ -42,6 +43,9 @@ export async function loginAction(formData: FormData) {
   }
 
   const identifier = parsed.data.identifier;
+  const requested = safeRedirect(parsed.data.redirectTo, "/");
+  const returnTo = /^\/(?:books(?:\/|\?|$)|dashboard\/author(?:\?|$)|admin\/books(?:\?|$))/.test(requested)
+    ? requested : "/";
 
   enforceActionRateLimit(`login:${identifier}`, "/login");
 
@@ -67,7 +71,7 @@ export async function loginAction(formData: FormData) {
     await signIn("credentials", {
       identifier,
       password: parsed.data.password,
-      redirectTo: "/",
+      redirectTo: returnTo,
     });
   } catch (error) {
     if (error instanceof AuthError) {

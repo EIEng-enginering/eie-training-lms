@@ -80,6 +80,41 @@ export const api = {
     await downloadResponse(response, fallbackName ?? exportRecord.fileName);
   },
 
+  /**
+   * Integrated QRA report (Integrated QRA programme, Phase 9 --
+   * docs/consequence/INTEGRATED_QRA_PROGRAMME.md). Assembles an
+   * already-completed run's stored, deterministic output into a
+   * structured report -- never recalculates anything.
+   */
+  async getQraReport(runId: number | string): Promise<Record<string, unknown>> {
+    const response = await fetch(`/api/calculations/qra/report/${runId}`, { cache: "no-store" });
+    return readJson(response);
+  },
+
+  /**
+   * QRA Output Analyst (Integrated QRA programme, Phase 7 --
+   * docs/consequence/INTEGRATED_QRA_PROGRAMME.md). The AI never
+   * recomputes the run; this only requests a grounded, advisory
+   * interpretation of its already-stored deterministic output.
+   */
+  async interpretQraRun(runId: number | string): Promise<{
+    narrative: string;
+    mostImportantResult: string;
+    principalResultDrivers: string[];
+    majorAssumptions: string[];
+    noteworthyAnomalies: string[];
+    limitations: string[];
+    suggestedNextChecks: string[];
+    advisoryOnly: true;
+  }> {
+    const response = await fetch("/api/calculations/qra/ai/run-interpretation", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ runId }),
+    });
+    return readJson(response);
+  },
+
   async askModuleQuestion(question: string): Promise<{ answer: string; sourceType: "local-placeholder" }> {
     return {
       answer:

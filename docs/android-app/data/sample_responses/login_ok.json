@@ -1,0 +1,15 @@
+{
+  "accessToken": "SAMPLE.ACCESS.TOKEN",
+  "accessExpiresAt": "2026-12-02T05:16:00Z",
+  "refreshToken": "r1.SAMPLEREFRESHTOKEN",
+  "refreshExpiresAt": "2027-02-01T05:01:00Z",
+  "user": {
+    "id": "cmuser0001",
+    "displayName": "Sam Reader",
+    "username": "samr",
+    "email": "sam.reader@example.org",
+    "emailVerified": true,
+    "adultConfirmed": false,
+    "communityRestricted": false
+  }
+}

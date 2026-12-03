@@ -1,0 +1,16 @@
+{
+  "items": [
+    {
+      "chapterId": "cmchap0012",
+      "bookSlug": "the-lantern-road",
+      "bookTitle": "The Lantern Road",
+      "coverUrl": "https://example.org/api/mobile/v1/books/the-lantern-road/cover?v=a1b2c3&w=300",
+      "position": 13,
+      "chapterTitle": "Chapter 13 – Sample Title 13",
+      "releaseAt": "2026-12-01T00:00:00Z",
+      "unread": true
+    }
+  ],
+  "nextCursor": null,
+  "unreadCount": 1
+}

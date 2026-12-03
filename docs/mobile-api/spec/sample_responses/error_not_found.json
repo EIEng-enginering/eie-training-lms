@@ -1,0 +1,9 @@
+{
+  "_httpStatus": 404,
+  "error": {
+    "code": "not_found",
+    "message": "Not found.",
+    "retryAfterSeconds": null,
+    "details": null
+  }
+}

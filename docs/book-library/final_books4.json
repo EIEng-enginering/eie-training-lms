@@ -1,0 +1,2828 @@
+{
+ "books": [
+  {
+   "slug": "ai-takeover",
+   "title": "AI Takeover",
+   "series": null,
+   "order": null,
+   "byline": "Lorcan Drake",
+   "genre": "LitRPG",
+   "tags": [
+    "LitRPG",
+    "Progression"
+   ],
+   "blurb": "Lake Leman shimmered like tempered glass beneath the soft glow of Geneva’s spring dusk, its surface rippling with the goldandrose reflections of manor lights strung along the north shore. In an antique salon cantilevered over the lake—a stone aerie once owned by a Bourbon exile—twentyone men and wom",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "ONGOING",
+   "files": [
+    "AI take over\\AI take over Rev A.docx"
+   ],
+   "chapters": 17,
+   "words": 36252,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "adventure-2",
+   "title": "Adventure",
+   "series": null,
+   "order": null,
+   "byline": "Keir Draper",
+   "genre": "Fantasy",
+   "tags": [
+    "Fantasy",
+    "Adventure"
+   ],
+   "blurb": "As the sun dipped below the jagged peaks of the distant Quartz Mountains, long shadows stretched across the fertile plains of Ardalis. Rays of dying light gilded the tall grasses with a gentle glow, revealing the shifting palette of colors that heralded twilight.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "Adventure\\Adventure  Rev D(book 1).docx"
+   ],
+   "chapters": 126,
+   "words": 547087,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "alone",
+   "title": "Alone",
+   "series": null,
+   "order": null,
+   "byline": "Clement Marren",
+   "genre": "Fantasy",
+   "tags": [
+    "Fantasy",
+    "Adventure"
+   ],
+   "blurb": "As I lay sprawled under the warmth of my duvet, the morning was rudely announced by the damp, slobbery tongue of Xenos, my overzealous mut, plastering my face with affection. I let out a grumpy groan and tried to ward him off with a half-hearted push.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "Alone\\Alone Rev 0.docx"
+   ],
+   "chapters": 0,
+   "words": 62365,
+   "title_status": "working (from file name)"
+  },
+  {
+   "slug": "count-of-mc",
+   "title": "Count of MC",
+   "series": null,
+   "order": null,
+   "byline": "Ivy Alderidge",
+   "genre": "Fantasy",
+   "tags": [
+    "Fantasy",
+    "Adventure"
+   ],
+   "blurb": "On the twenty‐fourth day of the frostmoon in the Year of the Veiled Star, the sentry stationed atop the ancient spire of Notre‐Dame of the Aether—his vision clouded by strange and powerful omens—raised the signal flag. All eyes turned toward the horizon, where the three‐masted spellcruiser Pharagon",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "Count of MC\\COMC Rev A.docx"
+   ],
+   "chapters": 49,
+   "words": 143015,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "dirt-rotten-magic-books-1-10-omnibus",
+   "title": "Dirt Rotten Magic, Books 1-10 (omnibus)",
+   "series": "Dirt Rotten Magic",
+   "order": 1,
+   "byline": "Cordelia Reed",
+   "genre": "LitRPG",
+   "tags": [
+    "LitRPG",
+    "Progression"
+   ],
+   "blurb": "Dawn of Adventure: The Dungeon Master's Quests: Journey into Glory a LitRPG Series I stared at the man's face, trying to decipher the tangled web of thoughts hidden behind his bleary eyes. His features, contorted as if tossed repeatedly through a blender, told a story of wild nights and too many dru",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "Dirt rotten Magic (Not LPRLit)\\Rev 3 (expanding)\\DRM Rev 3 (Book 1 to 10)Editing(Not Lit Expanded).docx"
+   ],
+   "chapters": 102,
+   "words": 465733,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "dirt-rotten-magic-book-12",
+   "title": "Dirt Rotten Magic, Book 12",
+   "series": "Dirt Rotten Magic",
+   "order": 12,
+   "byline": "Cordelia Reed",
+   "genre": "LitRPG",
+   "tags": [
+    "LitRPG",
+    "Progression"
+   ],
+   "blurb": "Dawn of Adventure: The Dungeon Master's Quests: Journey into Glory a LitRPG Series Turning onto my back, I looked up from my prone position on the floor. With a worried expression, I looked around to see if anything other than the energy within the light was going to attack me.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "ONGOING",
+   "files": [
+    "Dirt rotten Magic (Not LPRLit)\\Rev 1 based on Old lit books\\Old Lit books\\Book 12\\DRM Rev 0 (book 12.docx"
+   ],
+   "chapters": 8,
+   "words": 38946,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "dirt-rotten-magic-book-13",
+   "title": "Dirt Rotten Magic, Book 13",
+   "series": "Dirt Rotten Magic",
+   "order": 13,
+   "byline": "Cordelia Reed",
+   "genre": "Romance",
+   "tags": [
+    "Romance"
+   ],
+   "blurb": "Dawn of Adventure: The Dungeon Master's Quests: Journey into Glory a LitRPG Series The darkness was all-encompassing as I held onto my wife's back as we sat on the dragon’s saddle. In the inky blackness that was the void that we had just been sucked into, the only reference I had that anything was r",
+   "mature": false,
+   "nf": false,
+   "art": "city",
+   "status": "ONGOING",
+   "files": [
+    "Dirt rotten Magic (Not LPRLit)\\Rev 1 based on Old lit books\\Old Lit books\\Book 13\\DRM Rev 0 (book 13).docx"
+   ],
+   "chapters": 9,
+   "words": 42284,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "dirt-rotten-magic-book-11",
+   "title": "Dirt Rotten Magic, Book 11",
+   "series": "Dirt Rotten Magic",
+   "order": 11,
+   "byline": "Cordelia Reed",
+   "genre": "Fantasy",
+   "tags": [
+    "Fantasy",
+    "Adventure"
+   ],
+   "blurb": "Dawn of Adventure: The Dungeon Master's Quests: Journey into Glory a LitRPG Series Wow, I thought, as I felt the pure joy of riding on the top of a dragon high in the sky. We had just started to fly away from the giant volcano that was spuing lava into the deep pit.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "ONGOING",
+   "files": [
+    "Dirt rotten Magic (Re edited)\\Book 11\\Rev 1\\DRM Rev Rev 1 (book 11)Ebook.docx"
+   ],
+   "chapters": 6,
+   "words": 43913,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "dirt-rotten-magic-book-14",
+   "title": "Dirt Rotten Magic, Book 14",
+   "series": "Dirt Rotten Magic",
+   "order": 14,
+   "byline": "Cordelia Reed",
+   "genre": "LitRPG",
+   "tags": [
+    "LitRPG",
+    "Progression"
+   ],
+   "blurb": "Dawn of Adventure: The Dungeon Master's Quests: Journey into Glory a LitRPG Series As if he had just stumbled into a horror movie, the detective's face took on a ghostly pallor as he listened to my friends talk about monstrous invasions like they were a Friday night ball game. The poor man, bless hi",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "ONGOING",
+   "files": [
+    "Dirt rotten Magic (Re edited)\\Book 14\\DRM Rev A (book 14).docx"
+   ],
+   "chapters": 12,
+   "words": 47798,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "dirt-rotten-magic-book-15",
+   "title": "Dirt Rotten Magic, Book 15",
+   "series": "Dirt Rotten Magic",
+   "order": 15,
+   "byline": "Cordelia Reed",
+   "genre": "LitRPG",
+   "tags": [
+    "LitRPG",
+    "Progression"
+   ],
+   "blurb": "Dawn of Adventure: The Dungeon Master's Quests: Journey into Glory a LitRPG Series As the cool tendrils of fresh air met my skin, my weary legs carried me from the bowels of another dungeon, blinking back into the sunlight. To the left, the steel and concrete monolith of another nuclear power statio",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "ONGOING",
+   "files": [
+    "Dirt rotten Magic (Re edited)\\Book 15\\DRM Rev 0 (book 15).docx"
+   ],
+   "chapters": 11,
+   "words": 43653,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "eternal-love",
+   "title": "Eternal Love",
+   "series": null,
+   "order": null,
+   "byline": "Cordelia Haldane",
+   "genre": "Science Fiction",
+   "tags": [
+    "Science Fiction"
+   ],
+   "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+   "mature": false,
+   "nf": false,
+   "art": "stars",
+   "status": "COMPLETE",
+   "files": [
+    "Eternal Love\\Rev 3\\Full book EL Rev 3 Ebook.docx"
+   ],
+   "chapters": 0,
+   "words": 74852,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "herodotus-book-1",
+   "title": "Herodotus, Book 1",
+   "series": "Herodotus Retold",
+   "order": 1,
+   "byline": "Perdita Penhale",
+   "genre": "Fantasy",
+   "tags": [
+    "Fantasy",
+    "Adventure"
+   ],
+   "blurb": "In a time veiled by the fog of ages, when empires ascended and crumbled like the ever-changing tide, and the actions of gods and mortals interwove the fabric of history, a man named Herodotus arose from the city of Halicarnassus. An inquisitive scholar and intrepid wanderer, he journeyed across the",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "HERODOTUS\\Book 1 Fiction\\H1 Rev A Editting (fiction book).docx"
+   ],
+   "chapters": 32,
+   "words": 95689,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "herodotus-the-persian-wars",
+   "title": "Herodotus: The Persian Wars",
+   "series": null,
+   "order": null,
+   "byline": "Dilys Fenwick",
+   "genre": "LitRPG",
+   "tags": [
+    "LitRPG",
+    "Progression"
+   ],
+   "blurb": "Once upon a time, in the ancient lands of Persia, wise scholars and historians recollected a tale of how a great quarrel began. They claimed that it was the Phoenicians who sparked the conflict, as they sailed from the distant Erythraian Sea to the shores of the Mediterranean.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "ONGOING",
+   "files": [
+    "HERODOTUS\\Book 1 Non fiction\\HERODOTUS Rev A Editting.docx"
+   ],
+   "chapters": 12,
+   "words": 57441,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "herodotus-book-2",
+   "title": "Herodotus, Book 2",
+   "series": "Herodotus Retold",
+   "order": 2,
+   "byline": "Perdita Penhale",
+   "genre": "Science Fiction",
+   "tags": [
+    "Science Fiction"
+   ],
+   "blurb": "In a time veiled by the fog of ages, when empires ascended and crumbled like the ever-changing tide, and the actions of gods and mortals interwove the fabric of history, a man named Herodotus arose from the city of Halicarnassus. An inquisitive scholar and intrepid wanderer, he journeyed across the",
+   "mature": false,
+   "nf": false,
+   "art": "stars",
+   "status": "COMPLETE",
+   "files": [
+    "HERODOTUS\\Book 2 Fiction\\H2 Rev A Editting (fiction book).docx"
+   ],
+   "chapters": 22,
+   "words": 61965,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "herodotus-editting",
+   "title": "HERODOTUS Editting",
+   "series": null,
+   "order": null,
+   "byline": "Juniper Stone",
+   "genre": "Romance",
+   "tags": [
+    "Romance"
+   ],
+   "blurb": "The Mysteries of the Nile: Ancient Scholars Debate the Source and Behavior of the Great River 14 Sacred Animals and Creatures in Ancient Egypt: From Crocodiles to Winged Serpents 33 The Blindness and Restoration of Pheros; Helen's Journey to Egypt and the Trojan War According to the Egyptian Priests",
+   "mature": false,
+   "nf": false,
+   "art": "city",
+   "status": "ONGOING",
+   "files": [
+    "HERODOTUS\\Book 2 non fictioin\\HERODOTUS Rev A Editting (Book 2).docx"
+   ],
+   "chapters": 0,
+   "words": 36407,
+   "title_status": "working (from file name)"
+  },
+  {
+   "slug": "herodotus-editting-2",
+   "title": "HERODOTUS Editting",
+   "series": null,
+   "order": null,
+   "byline": "Juniper Stone",
+   "genre": "Romance",
+   "tags": [
+    "Romance"
+   ],
+   "blurb": "The Humiliation and Tragic End of Psammenitos, and the Desecration of Amasis' Corpse by Cambyses. 9 Exotic Creatures and Resources of Arabia: From Winged Serpents to Cinnamon Harvested by Birds 40 In the days of old, when the world was young, and the empires of man stretched out like the branches of",
+   "mature": false,
+   "nf": false,
+   "art": "city",
+   "status": "ONGOING",
+   "files": [
+    "HERODOTUS\\Book 3 non fiction\\HERODOTUS Rev A Editting (Book 3).docx"
+   ],
+   "chapters": 0,
+   "words": 31491,
+   "title_status": "working (from file name)"
+  },
+  {
+   "slug": "herodotus-editting-3",
+   "title": "HERODOTUS Editting",
+   "series": null,
+   "order": null,
+   "byline": "Juniper Stone",
+   "genre": "Science Fiction",
+   "tags": [
+    "Science Fiction"
+   ],
+   "blurb": "Fluid Highways: Rivers of Scythia and their Influence on the Indigenous Cultures 17 Encounter of Cultures: The Amazons and the Scythians of the Sauromatai Tribe 34 Voyages in the Ancient Sands: A Study of Libyan Nomadic Cultures and Environments 54 A Tapestry of Traditions: The Diverse Cultures and",
+   "mature": false,
+   "nf": false,
+   "art": "stars",
+   "status": "ONGOING",
+   "files": [
+    "HERODOTUS\\Book 4 non fiction\\HERODOTUS Rev A Editting (Book 4).docx"
+   ],
+   "chapters": 0,
+   "words": 31948,
+   "title_status": "working (from file name)"
+  },
+  {
+   "slug": "herodotus-editting-4",
+   "title": "HERODOTUS Editting",
+   "series": null,
+   "order": null,
+   "byline": "Juniper Stone",
+   "genre": "Fantasy",
+   "tags": [
+    "Fantasy",
+    "Adventure"
+   ],
+   "blurb": "Rising Tensions: The Failed Conquest of Naxos and the Birth of Rebellion 14 A Tale of Two Brothers: The Convoluted Ascendancy and the Unfulfilled Ambition 16 A Journey to Athens: Aristagoras, the Gephyraians, and the Legacy of Letters 21 Kindling of Conflict: The Fire of Sardis and the Birth of the",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "ONGOING",
+   "files": [
+    "HERODOTUS\\Book 5 non fiction\\HERODOTUS Rev A Editting (Book 5).docx"
+   ],
+   "chapters": 0,
+   "words": 20003,
+   "title_status": "working (from file name)"
+  },
+  {
+   "slug": "herodotus-editting-5",
+   "title": "HERODOTUS Editting",
+   "series": null,
+   "order": null,
+   "byline": "Juniper Stone",
+   "genre": "Romance",
+   "tags": [
+    "Romance"
+   ],
+   "blurb": "I, Herodotus of Halicarnassus, sat in my dimly lit study, surrounded by towering shelves of dusty tomes and ancient scrolls. The faint scent of parchment and time-worn leather filled the air as I labored over the immense task before me.",
+   "mature": false,
+   "nf": false,
+   "art": "city",
+   "status": "ONGOING",
+   "files": [
+    "_converted/rechunk-herodotus-editting-5.md"
+   ],
+   "chapters": 0,
+   "words": 29027,
+   "title_status": "working (from file name)"
+  },
+  {
+   "slug": "herodotus-the-amazons",
+   "title": "Herodotus: The Amazons",
+   "series": null,
+   "order": null,
+   "byline": "Harriet Selwyn",
+   "genre": "Romance",
+   "tags": [
+    "Romance"
+   ],
+   "blurb": "Uncover the remarkable journey of the legendary Amazons, also known as the Oiorpata or \"slayers of men,\" in this thrilling narrative that takes us back to the times when Hellenes and Scythians ruled the ancient world. When a group of captured Amazon warriors overthrows their Hellenic captors during",
+   "mature": false,
+   "nf": false,
+   "art": "city",
+   "status": "ONGOING",
+   "files": [
+    "HERODOTUS\\Book Amazon\\H ammozon Rev A Editting (fiction book).docx"
+   ],
+   "chapters": 18,
+   "words": 41406,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "h1-editting-1",
+   "title": "H1 Editting 1",
+   "series": null,
+   "order": null,
+   "byline": "Phoebe Haldane",
+   "genre": "Fantasy",
+   "tags": [
+    "Fantasy",
+    "Adventure"
+   ],
+   "blurb": "Chapter: The Seeds of Enmity: The Abduction of Io and the Spiraling Cycle of Conflict 5 Chapter: Croesus Seeks Divine Guidance and Offers Lavish Sacrifices and Gifts to the Gods 27 Chapter: The Quest for Allies: Croesus Consults the Oracle and Seeks Powerful Greek Allies 31 Chapter: The Fall of King",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "ONGOING",
+   "files": [
+    "HERODOTUS\\SS\\H1 Rev Draft Editting (fiction book) #1.docx"
+   ],
+   "chapters": 7,
+   "words": 45584,
+   "title_status": "working (from file name)"
+  },
+  {
+   "slug": "icks",
+   "title": "Icks",
+   "series": null,
+   "order": null,
+   "byline": "Yarrow Sutter",
+   "genre": "LitRPG",
+   "tags": [
+    "LitRPG",
+    "Progression"
+   ],
+   "blurb": "The sound of the single shot echoed through the street, bouncing off the ornately carved facades of the grand stone building that loomed over the scene. The noise seemed to reverberate in the air, lingering long after the bullet had struck its target.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "ICKS\\ICKS\\ICKS book Rev A Editting.docx"
+   ],
+   "chapters": 4,
+   "words": 71738,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "intelligent",
+   "title": "Intelligent",
+   "series": null,
+   "order": null,
+   "byline": "Vesper Vale",
+   "genre": "LitRPG",
+   "tags": [
+    "LitRPG",
+    "Progression"
+   ],
+   "blurb": "I, Mark, stared at the thinly veiled light bulb dangling from the ceiling, flickering weakly against the gray cement walls of the halfway house room. I mulled over the question, wrestling with my memories: Was my transformation like a light bulb suddenly switching on, or was it more of a gradual cha",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "Inteligent\\Intellergent Rev A.docx"
+   ],
+   "chapters": 0,
+   "words": 183686,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "intervention",
+   "title": "Intervention",
+   "series": null,
+   "order": null,
+   "byline": "Alistair Alder",
+   "genre": "Fantasy",
+   "tags": [
+    "Fantasy",
+    "Adventure"
+   ],
+   "blurb": "Davo had not peered down the barrel of a gun in ages, and under the blazing midday sun that turned the market into a shimmering haze, he now wondered if this time might be his last. Sweat dripped from his brow in steady rivulets, stinging his eyes as fear pulsed through his veins.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "Intervention\\Intervention  Rev A.docx"
+   ],
+   "chapters": 60,
+   "words": 256567,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "long-life",
+   "title": "Long Life",
+   "series": null,
+   "order": null,
+   "byline": "Alistair Crowe",
+   "genre": "Science Fiction",
+   "tags": [
+    "Science Fiction"
+   ],
+   "blurb": "Dr. Emsworth Law stood before the bioreactor, a gleaming marvel of stainless steel and polished chrome, nestled in the heart of the university lab.",
+   "mature": false,
+   "nf": false,
+   "art": "stars",
+   "status": "COMPLETE",
+   "files": [
+    "Long life\\Long life Rev Editting (book 1).docx"
+   ],
+   "chapters": 0,
+   "words": 131709,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "low-intelligence",
+   "title": "Low Intelligence",
+   "series": "Low Intelligence",
+   "order": 1,
+   "byline": "Nerys Haldane",
+   "genre": "Science Fiction",
+   "tags": [
+    "Science Fiction"
+   ],
+   "blurb": "Rosa’s fingers left faint chalk smears on the paper as she thumbed through the day’s lesson plan. It was still dark outside, predawn gloom pressing against the classroom windows.",
+   "mature": false,
+   "nf": false,
+   "art": "stars",
+   "status": "COMPLETE",
+   "files": [
+    "Low intelligencs\\LI Rev B (Book 1).docx"
+   ],
+   "chapters": 37,
+   "words": 81123,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "redundant",
+   "title": "Redundant",
+   "series": null,
+   "order": null,
+   "byline": "Silas Wynn",
+   "genre": "LitRPG",
+   "tags": [
+    "LitRPG",
+    "Progression"
+   ],
+   "blurb": "Tom sat under the flat wash of the fluorescent lights, a lone figure in a windowless meeting room that smelled of recycled air and floor cleaner. In front of him, the HR bot waited with polite patience, its screen-face flickering with a neutral blue logo.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "Low intelligencs\\Redudent Rev A.docx"
+   ],
+   "chapters": 8,
+   "words": 74753,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "natural-birth",
+   "title": "Natural Birth",
+   "series": null,
+   "order": null,
+   "byline": "Clement Knox",
+   "genre": "Science Fiction",
+   "tags": [
+    "Science Fiction"
+   ],
+   "blurb": "Altair perched on the edge of the observation deck, his eyes widening in awe at the grand spectacle unfolding before him. Below, his home plate unfolded like a verdant jewel, with rich, emerald canopies weaving through a labyrinth of azure rivers and golden plains, a living mosaic that thrived benea",
+   "mature": false,
+   "nf": false,
+   "art": "stars",
+   "status": "ONGOING",
+   "files": [
+    "Natural Birth\\ss\\Natural Birrh Rev edditting (book 1) back up.docx"
+   ],
+   "chapters": 0,
+   "words": 59182,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "nine-circles",
+   "title": "Nine Circles",
+   "series": "Nine Circles",
+   "order": 1,
+   "byline": "Dorian Rook",
+   "genre": "Fantasy",
+   "tags": [
+    "Fantasy",
+    "Adventure"
+   ],
+   "blurb": "I, Durante, found myself wandering through the vast fields that surrounded my property. It was Maundy Thursday, just before the crack of dawn, with the sky still cloaked in a thick veil of darkness.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "ONGOING",
+   "files": [
+    "Nine Circles\\Nine Circles Rev 0 soft copy.docx"
+   ],
+   "chapters": 0,
+   "words": 41772,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "nine-circles-book-2",
+   "title": "Nine Circles, Book 2",
+   "series": "Nine Circles",
+   "order": 2,
+   "byline": "Dorian Rook",
+   "genre": "Fantasy",
+   "tags": [
+    "Fantasy",
+    "Adventure"
+   ],
+   "blurb": "I stood up slowly, letting the last traces of warmth from the sun seep into my bones. After the chilling depths of the underworld, the heat was like a balm to my weary soul, melting away the cold shadows that had clung to me since our descent.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "ONGOING",
+   "files": [
+    "Nine Circles\\2nd book\\Nine Circles Rev edit (book 2) .docx"
+   ],
+   "chapters": 0,
+   "words": 34567,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "the-aeneid-retelling",
+   "title": "The Aeneid (retelling)",
+   "series": null,
+   "order": null,
+   "byline": "Willa Sinclair",
+   "genre": "LitRPG",
+   "tags": [
+    "LitRPG",
+    "Progression"
+   ],
+   "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "Nine Circles\\Aeneid\\Aeneid Rev A.docx"
+   ],
+   "chapters": 0,
+   "words": 116669,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "aeneid",
+   "title": "Aeneid",
+   "series": null,
+   "order": null,
+   "byline": "Perdita Quinn",
+   "genre": "Romance",
+   "tags": [
+    "Romance"
+   ],
+   "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+   "mature": false,
+   "nf": false,
+   "art": "city",
+   "status": "COMPLETE",
+   "files": [
+    "Nine Circles\\Aeneid (2nd atempt)\\Aeneid Rev 0 (poetry version).docx"
+   ],
+   "chapters": 0,
+   "words": 68693,
+   "title_status": "working (from file name)"
+  },
+  {
+   "slug": "book-of-the-dead",
+   "title": "Book of the Dead",
+   "series": null,
+   "order": null,
+   "byline": "Zephyr Grey",
+   "genre": "Fantasy",
+   "tags": [
+    "Fantasy",
+    "Adventure"
+   ],
+   "blurb": "This chapter opens the ancient Egyptian Book of the Dead—a collection of sacred spells and prayers meant to guide the soul through death, resurrection, and into the afterlife, known as Amenta. On the day of his burial, a man called N, “the Victorious,” speaks these words to ensure his safe passage i",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "ONGOING",
+   "files": [
+    "Nine Circles\\Book of the Dead\\Book of the Dead Rev Draft.docx"
+   ],
+   "chapters": 28,
+   "words": 14188,
+   "title_status": "working (from file name)"
+  },
+  {
+   "slug": "old-book",
+   "title": "Old Book",
+   "series": null,
+   "order": null,
+   "byline": "Ursula Lockhart",
+   "genre": "Fantasy",
+   "tags": [
+    "Fantasy",
+    "Adventure"
+   ],
+   "blurb": "Bill was sitting in the small, cramped office cubicle that he had fought so hard to get from the managers of the engineering company he’d worked at for the past twenty years. It was mid-way through another day of battling with the people around him to get any work done in this bureaucratic nightmare",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "ONGOING",
+   "files": [
+    "Old Rev 1 Onwards\\Rev 2\\Old book Rev 2 soft book.docx"
+   ],
+   "chapters": 17,
+   "words": 48438,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "foundational-concepts-process-safety",
+   "title": "Foundational Concepts Process Safety",
+   "series": null,
+   "order": null,
+   "byline": "Keir Gresham",
+   "genre": "Non-fiction",
+   "tags": [
+    "Non-fiction"
+   ],
+   "blurb": "Foundational Concepts in Process Safety: A Comprehensive Guide to Ensuring Industrial Safety Excellence In today’s high-risk industrial environments, ensuring safety demands an intricate blend of technical knowledge, operational discipline, and a deep understanding of human factors. Foundational Con",
+   "mature": false,
+   "nf": true,
+   "art": "gateway",
+   "status": "COMPLETE",
+   "files": [
+    "_converted/rechunk-foundational-concepts-process-safety.md"
+   ],
+   "chapters": 0,
+   "words": 71397,
+   "title_status": "working (from file name)"
+  },
+  {
+   "slug": "fsa-analsyis",
+   "title": "FSA analsyis",
+   "series": null,
+   "order": null,
+   "byline": "Lyra Castell",
+   "genre": "Non-fiction",
+   "tags": [
+    "Non-fiction"
+   ],
+   "blurb": "The main objective of Formal Safety Assessment (FSA) methodologies is to provide a structured, transparent, and systematic approach to assessing and managing risks in high-risk industrial operations, particularly in offshore oil and gas environments. These methodologies ensure that risk management p",
+   "mature": false,
+   "nf": true,
+   "art": "gateway",
+   "status": "ONGOING",
+   "files": [
+    "_converted/rechunk-fsa-analsyis.md"
+   ],
+   "chapters": 10,
+   "words": 46171,
+   "title_status": "working (from file name)"
+  },
+  {
+   "slug": "hazop",
+   "title": "Hazop",
+   "series": null,
+   "order": null,
+   "byline": "Gideon Langley",
+   "genre": "Non-fiction",
+   "tags": [
+    "Non-fiction"
+   ],
+   "blurb": "In industries where safety is paramount, the Hazard and Operability Study (HAZOP) is an essential tool for identifying and mitigating potential risks in complex processes. Mastering HAZOP: A Comprehensive Guide to Hazard and Operability Studies provides an in-depth, step-by-step approach to conducti",
+   "mature": false,
+   "nf": true,
+   "art": "gateway",
+   "status": "ONGOING",
+   "files": [
+    "_converted/rechunk-hazop.md"
+   ],
+   "chapters": 0,
+   "words": 56870,
+   "title_status": "working (from file name)"
+  },
+  {
+   "slug": "sil-determination-workshop-methodology-draft",
+   "title": "SIL Determination workshop Methodology Draft",
+   "series": null,
+   "order": null,
+   "byline": "Dorothea Holloway",
+   "genre": "Non-fiction",
+   "tags": [
+    "Non-fiction"
+   ],
+   "blurb": "The determination of Safety Integrity Levels (SIL) plays a critical role in ensuring the safety and reliability of safety instrumented systems (SIS) across various industrial sectors, particularly in process industries such as oil and gas, chemical, and energy. SIL determination forms the backbone o",
+   "mature": false,
+   "nf": true,
+   "art": "gateway",
+   "status": "ONGOING",
+   "files": [
+    "_converted/rechunk-sil-determination-workshop-methodology-draft.md"
+   ],
+   "chapters": 11,
+   "words": 42740,
+   "title_status": "working (from file name)"
+  },
+  {
+   "slug": "untitled-rar-is-rev-a-docx",
+   "title": "Untitled (Rar Is Rev A.docx)",
+   "series": null,
+   "order": null,
+   "byline": "Wren Ford",
+   "genre": "Fantasy",
+   "tags": [
+    "Fantasy",
+    "Adventure"
+   ],
+   "blurb": "I came back to the world the way a match flares—one sharp hiss and suddenly everything was bright. Ferndamp loam cushioned the back of my skull, cool as the tiles of a city subway at midnight.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "ONGOING",
+   "files": [
+    "Rare chap\\Is Rev A.docx"
+   ],
+   "chapters": 23,
+   "words": 25629,
+   "title_status": "untitled"
+  },
+  {
+   "slug": "redem-book-2",
+   "title": "Redem, Book 2",
+   "series": "Redem",
+   "order": 2,
+   "byline": "Caspian Knox",
+   "genre": "Fantasy",
+   "tags": [
+    "Fantasy",
+    "Adventure"
+   ],
+   "blurb": "The alarm chirps at 04 : 20, a polite bird instead of yesterday’s drill sergeant ringtone. I roll from the quilt mound, toes brushing floorboards still warm from the night-long hum of the paraffin heater.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "Redem\\Redem Rev A (book 2) .docx"
+   ],
+   "chapters": 100,
+   "words": 98630,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "redem-book-3",
+   "title": "Redem, Book 3",
+   "series": "Redem",
+   "order": 3,
+   "byline": "Caspian Knox",
+   "genre": "Science Fiction",
+   "tags": [
+    "Science Fiction"
+   ],
+   "blurb": "A breeze much too warm for early spring curled around the courthouse steps, tugging at the loose strands of Lee Seo-yeon’s braid as she climbed the granite rise. Last night’s lantern-light still shimmered at the edges of her vision—copper sparks, crane silhouettes—but the morning smelled of printer",
+   "mature": false,
+   "nf": false,
+   "art": "stars",
+   "status": "COMPLETE",
+   "files": [
+    "Redem\\Redem Rev A (book 3) .docx"
+   ],
+   "chapters": 71,
+   "words": 69879,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "redem",
+   "title": "Redem",
+   "series": "Redem",
+   "order": 1,
+   "byline": "Caspian Knox",
+   "genre": "LitRPG",
+   "tags": [
+    "LitRPG",
+    "Progression"
+   ],
+   "blurb": "Rain patters against the taxi window like static on a dead channel, and Gangnam’s billboards smear neon fuchsia across the glass every time we slip under an overpass. The city relentlessly offers its beauty—perfume ads, LED angels, a twenty-meter-tall K-pop idol blowing a kiss—yet all I feel is the",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "Redem\\Redem Rev A.docx"
+   ],
+   "chapters": 95,
+   "words": 90993,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "return-of-the-god",
+   "title": "Return of the God",
+   "series": "Return of the God",
+   "order": 1,
+   "byline": "Lucan Holloway",
+   "genre": "Fantasy",
+   "tags": [
+    "Fantasy",
+    "Adventure"
+   ],
+   "blurb": "Darkness surrounded me, not the comforting darkness of night but a void so complete that it seemed to swallow my very essence. It was an oblivion as profound as the deepest corners of the cosmos, far from the twinkle of any star.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "Return Of the God\\Light\\RTG Book 1 Rev 0.docx"
+   ],
+   "chapters": 36,
+   "words": 126539,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "reverse-world-2nd-try",
+   "title": "Reverse World (2nd try)",
+   "series": null,
+   "order": null,
+   "byline": "Mara Lane",
+   "genre": "Fantasy",
+   "tags": [
+    "Fantasy",
+    "Adventure"
+   ],
+   "blurb": "Chapter 35: Day 34–35 – A Glimpse of Home and a New Dawn 528 Kei awoke to the sensation of cool grass against his fingertips and the distant echo of unfamiliar birdsong. His body felt numb and strangely light, as if he were floating just above the earth.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "Reverse World\\Reverse 2nd try Rev 0.docx"
+   ],
+   "chapters": 35,
+   "words": 163420,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "world",
+   "title": "World",
+   "series": null,
+   "order": null,
+   "byline": "Moira Ward",
+   "genre": "Fantasy",
+   "tags": [
+    "Fantasy",
+    "Adventure"
+   ],
+   "blurb": "I awoke, dear reader, to the intimate embrace of a steamer-trunk labelled FRAGILE—PORCELAIN BUTTER DISHES, HANDLE WITH PRAYER. One corner of said trunk pressed itself against my ribs with all the persistence of an officious aunt; another dug into the small of my back like a disgruntled badger.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "ONGOING",
+   "files": [
+    "Reverse World\\Reverse World Rev A.docx"
+   ],
+   "chapters": 19,
+   "words": 24389,
+   "title_status": "working (from file name)"
+  },
+  {
+   "slug": "untitled",
+   "title": "???",
+   "series": null,
+   "order": null,
+   "byline": "A. Morrow",
+   "genre": "Fantasy",
+   "tags": [
+    "Fantasy",
+    "Adventure"
+   ],
+   "blurb": "A copper tang of aether clings to my tongue, and the floor of the leytram hums softly beneath my boots. The air tastes faintly of ozone and distant rain as the carriage glides along a bright leyway toward the city’s Aureline Ward gate.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "ONGOING",
+   "files": [
+    "Reverse World\\Try 3\\Reverse 3nd try Rev A.docx"
+   ],
+   "chapters": 8,
+   "words": 19111,
+   "title_status": "from copyright page"
+  },
+  {
+   "slug": "ordinary-rare-2",
+   "title": "Ordinary Rare",
+   "series": null,
+   "order": null,
+   "byline": "A. Morrow",
+   "genre": "Fantasy",
+   "tags": [
+    "Fantasy",
+    "Adventure"
+   ],
+   "blurb": "The first thing I remember is the smell of wet leaves and the way light braided itself through the canopy—like spilled gold being tidy about it. Birds made a kind of question mark out of the morning, then left it hanging.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "Reverse World\\Try 4\\Reverse 4th try Rev A.docx"
+   ],
+   "chapters": 17,
+   "words": 149745,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "babylon-rome-litrpg",
+   "title": "Babylon (Rome LitRPG)",
+   "series": null,
+   "order": null,
+   "byline": "Imogen Whitlock",
+   "genre": "Fantasy",
+   "tags": [
+    "Fantasy",
+    "Adventure"
+   ],
+   "blurb": "The sun hung low in the sky, casting long shadows that danced across the ground as Zopyros and his son Megabyzos found themselves in the thick of an untamed wilderness. It was one of those moments where every sense is heightened, every sound magnified, and the line between life and death seemed as t",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "ONGOING",
+   "files": [
+    "Rome Litrpg\\Extra book 1\\Babylon Rev Editting.docx"
+   ],
+   "chapters": 0,
+   "words": 40469,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "one-over-one-thiry-seven",
+   "title": "One Over One Thiry Seven",
+   "series": "One Over One Thiry Seven",
+   "order": 1,
+   "byline": "Sable Wynn",
+   "genre": "Non-fiction",
+   "tags": [
+    "Non-fiction"
+   ],
+   "blurb": "Book 2: The Unbreakable Bond: Understanding the Strong Nuclear Force and Its Role in the Universe 39 Chapter 2: A Constant of Balance - Stability and Structure of Atoms 71 Book 4: Exploring the Higgs and Beyond: From the Vacuum Expectation Value to the Planck Scale 98 Book 5: Fundamental Building Bl",
+   "mature": false,
+   "nf": true,
+   "art": "gateway",
+   "status": "ONGOING",
+   "files": [
+    "_converted/rechunk-one-over-one-thiry-seven.md"
+   ],
+   "chapters": 61,
+   "words": 26126,
+   "title_status": "working (from file name)"
+  },
+  {
+   "slug": "all-thing-testify",
+   "title": "All Thing testify",
+   "series": "All Thing testify",
+   "order": 1,
+   "byline": "Everett Hale",
+   "genre": "Non-fiction",
+   "tags": [
+    "Non-fiction"
+   ],
+   "blurb": "All Things Testify of God is a profound and comprehensive multi-volume exploration of the interwoven testimonies of faith, science, and scripture. Written from the deeply reflective perspective of a member of The Church of Jesus Christ of Latter-day Saints, this series offers readers a journey into",
+   "mature": false,
+   "nf": true,
+   "art": "gateway",
+   "status": "COMPLETE",
+   "files": [
+    "Sci Books\\All thing testify\\All Thing testify Rev A.docx"
+   ],
+   "chapters": 0,
+   "words": 146479,
+   "title_status": "working (from file name)"
+  },
+  {
+   "slug": "captin-m-a",
+   "title": "Captin M A",
+   "series": "Captin M A",
+   "order": 1,
+   "byline": "Seraphine Holt",
+   "genre": "Comedy",
+   "tags": [
+    "Comedy"
+   ],
+   "blurb": "The last of the embers from the smoldering campfire cast a weak glow on the figure huddled by the tent, his mind still adrift in a sea of fractured memories. Had it only been a few hours since the final sparks of twilight faded from the western sky?",
+   "mature": false,
+   "nf": false,
+   "art": "city",
+   "status": "COMPLETE",
+   "files": [
+    "Sci Books\\Captain M\\Captin M Rev (fantasy) A.docx"
+   ],
+   "chapters": 0,
+   "words": 72654,
+   "title_status": "working (from file name)"
+  },
+  {
+   "slug": "captin-m-c",
+   "title": "Captin M C",
+   "series": "Captin M C",
+   "order": 1,
+   "byline": "Dorian Norwood",
+   "genre": "Fantasy",
+   "tags": [
+    "Fantasy",
+    "Adventure"
+   ],
+   "blurb": "The last of the embers from the smoldering campfire cast a faint, amber glow on the solitary figure huddled beside the weathered tent, his thoughts adrift in a tumultuous sea of fragmented memories. It had only been a few hours since the final hues of twilight dissolved into the inky veil of the wes",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "Sci Books\\Captain M\\Captin M Rev (fantasy) C.docx"
+   ],
+   "chapters": 0,
+   "words": 101756,
+   "title_status": "working (from file name)"
+  },
+  {
+   "slug": "captin-m-d",
+   "title": "Captin M D",
+   "series": "Captin M D",
+   "order": 1,
+   "byline": "Ivo Penhale",
+   "genre": "Fantasy",
+   "tags": [
+    "Fantasy",
+    "Adventure"
+   ],
+   "blurb": "The last of the embers from the smoldering campfire flickered in and out of life, casting a feeble, amber glow that danced across the worn canvas of a solitary, time-beaten tent. Beyond its tattered folds, an endlessly dark expanse of night stretched on, unfurling like a vast velvet cloak spangled w",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "Sci Books\\Captain M\\Captin M Rev (fantasy) D.docx"
+   ],
+   "chapters": 0,
+   "words": 142159,
+   "title_status": "working (from file name)"
+  },
+  {
+   "slug": "captin-m",
+   "title": "Captin M",
+   "series": "Captin M",
+   "order": 1,
+   "byline": "Wynne Shaw",
+   "genre": "Fantasy",
+   "tags": [
+    "Fantasy",
+    "Adventure"
+   ],
+   "blurb": "The first light of dawn crept hesitantly over the horizon, painting the sky with hues of lavender and gold. The tranquil village of Brighthollow lay nestled at the edge of Hollowglade, its thatched roofs and cobblestone streets shimmering under the soft embrace of morning.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "Sci Books\\Captain M\\New Folder\\Captin M Rev A.docx"
+   ],
+   "chapters": 89,
+   "words": 120661,
+   "title_status": "working (from file name)"
+  },
+  {
+   "slug": "development-of-life",
+   "title": "Development of life",
+   "series": "Development of life",
+   "order": 1,
+   "byline": "Florian Gresham",
+   "genre": "Non-fiction",
+   "tags": [
+    "Non-fiction"
+   ],
+   "blurb": "Current Biodiversity Landscape – Estimating Earth’s Species Richness and Ecological Webs and Interdependencies 628 Anthropocene Influences – Human-Led Evolutionary Pressures, Patterns of Extinction, and Conservation Challenges 636 Frontiers in Life's Exploration – Microbial Dark Matter and the Deep",
+   "mature": false,
+   "nf": true,
+   "art": "gateway",
+   "status": "COMPLETE",
+   "files": [
+    "Sci Books\\Development of life\\Development of life Rev A.docx"
+   ],
+   "chapters": 0,
+   "words": 194041,
+   "title_status": "working (from file name)"
+  },
+  {
+   "slug": "e-feid-equations",
+   "title": "E feid equations",
+   "series": "E feid equations",
+   "order": 1,
+   "byline": "Lenore Selwyn",
+   "genre": "Non-fiction",
+   "tags": [
+    "Non-fiction"
+   ],
+   "blurb": "Black Holes in Astrophysics, Understanding Quasars and Accretion Disks, and Observational Evidence of Black Holes 334 Astrophysical Processes: Energy Emissions in Extreme Environments and the Lifecycle of Stars 352 Dive into the intricate world of Einstein's Field Equations (EFE), where the interpla",
+   "mature": false,
+   "nf": true,
+   "art": "gateway",
+   "status": "ONGOING",
+   "files": [
+    "Sci Books\\Large Sci book\\E feid equations Rev A.docx"
+   ],
+   "chapters": 0,
+   "words": 27987,
+   "title_status": "working (from file name)"
+  },
+  {
+   "slug": "feynman-diagram",
+   "title": "Feynman diagram",
+   "series": "Feynman diagram",
+   "order": 1,
+   "byline": "Greer Pike",
+   "genre": "Non-fiction",
+   "tags": [
+    "Non-fiction"
+   ],
+   "blurb": "In the early days of quantum field theory, when the language of mathematics was the primary tool to navigate the perplexing world of subatomic particles, a revolutionary method emerged that would forever change the way physicists visualized complex interactions. This method, now known as Feynman dia",
+   "mature": false,
+   "nf": true,
+   "art": "gateway",
+   "status": "ONGOING",
+   "files": [
+    "Sci Books\\Fermi paradox\\Feynman diagram Rev Draft.docx"
+   ],
+   "chapters": 0,
+   "words": 30329,
+   "title_status": "working (from file name)"
+  },
+  {
+   "slug": "babylon",
+   "title": "Babylon",
+   "series": "Babylon",
+   "order": 1,
+   "byline": "Viggo Brook",
+   "genre": "LitRPG",
+   "tags": [
+    "LitRPG",
+    "Progression"
+   ],
+   "blurb": "Chapter 14: Evaluating Key References in Babylonian Studies: Significance, Credibility, and Impact 133 Babylon has long captivated the imagination of scholars, archaeologists, and curious minds alike. It is not merely an ancient city reduced to crumbling ruins; it is a dynamic symbol of human creati",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "ONGOING",
+   "files": [
+    "Sci Books\\History\\Babylon Rev Draft.docx"
+   ],
+   "chapters": 14,
+   "words": 39112,
+   "title_status": "working (from file name)"
+  },
+  {
+   "slug": "human-anatomy",
+   "title": "Human Anatomy",
+   "series": "Human Anatomy",
+   "order": 1,
+   "byline": "Gideon Dunmore",
+   "genre": "Non-fiction",
+   "tags": [
+    "Non-fiction"
+   ],
+   "blurb": "Studying human anatomy is a bit like exploring a vast, interconnected world that we all carry within ourselves. Even though we each reside in a body from the moment we are born, the precise details of how it is structured remain something of a marvel, often hidden behind layers of skin and centuries",
+   "mature": false,
+   "nf": true,
+   "art": "gateway",
+   "status": "COMPLETE",
+   "files": [
+    "Sci Books\\Human Anatomy\\Human Anatomy Rev Draft.docx"
+   ],
+   "chapters": 0,
+   "words": 241006,
+   "title_status": "working (from file name)"
+  },
+  {
+   "slug": "isaiah",
+   "title": "Isaiah",
+   "series": "Isaiah",
+   "order": 1,
+   "byline": "Juniper Carraway",
+   "genre": "Non-fiction",
+   "tags": [
+    "Non-fiction"
+   ],
+   "blurb": "The opening chapter of Isaiah presents a profound indictment of covenant Israel. This prophetic voice, speaking from the era of Kings Uzziah, Jotham, Ahaz, and Hezekiah (c.",
+   "mature": false,
+   "nf": true,
+   "art": "gateway",
+   "status": "ONGOING",
+   "files": [
+    "Sci Books\\Isaiah\\Isaiah Rev A.docx"
+   ],
+   "chapters": 0,
+   "words": 21479,
+   "title_status": "working (from file name)"
+  },
+  {
+   "slug": "abraham-lorentz-force",
+   "title": "Abraham Lorentz force",
+   "series": "Abraham Lorentz force",
+   "order": 1,
+   "byline": "Osric Holt",
+   "genre": "Non-fiction",
+   "tags": [
+    "Non-fiction"
+   ],
+   "blurb": "Chapter 3: The Non-Relativistic Abraham–Lorentz Force – Analyzing the classical self-force in low-speed regimes. Chapter 4: Relativistic Extensions and the Abraham–Lorentz–Dirac Equation – Extending the theory into the relativistic domain.",
+   "mature": false,
+   "nf": true,
+   "art": "gateway",
+   "status": "ONGOING",
+   "files": [
+    "Sci Books\\Large Sci book\\Abraham–Lorentz force Rev Draft.docx"
+   ],
+   "chapters": 22,
+   "words": 35199,
+   "title_status": "working (from file name)"
+  },
+  {
+   "slug": "untitled-sci-books",
+   "title": "Untitled (Sci Books)",
+   "series": null,
+   "order": null,
+   "byline": "Perdita Wick",
+   "genre": "Non-fiction",
+   "tags": [
+    "Non-fiction"
+   ],
+   "blurb": "Chapter 12: The 2024 U.S. Presidential Election: Analyzing Polling Inaccuracies: Did Polling Capture the Influence of Left-Wing Ideas in the Democratic Party?",
+   "mature": false,
+   "nf": true,
+   "art": "gateway",
+   "status": "COMPLETE",
+   "files": [
+    "_converted/rechunk-untitled-sci-books.md"
+   ],
+   "chapters": 84,
+   "words": 86737,
+   "title_status": "untitled"
+  },
+  {
+   "slug": "changing-consciousness",
+   "title": "Changing Consciousness",
+   "series": "Changing Consciousness",
+   "order": 1,
+   "byline": "Moira Castell",
+   "genre": "Non-fiction",
+   "tags": [
+    "Non-fiction"
+   ],
+   "blurb": "Ever wondered how consciousness can shift from ordinary wakefulness to states of heightened intuition, blissful meditation, or otherworldly visions? In this comprehensive volume, Changing Consciousness tackles the subject head-on, guiding readers through its fascinating history in global cultures, d",
+   "mature": false,
+   "nf": true,
+   "art": "gateway",
+   "status": "ONGOING",
+   "files": [
+    "_converted/rechunk-changing-consciousness.md"
+   ],
+   "chapters": 0,
+   "words": 39213,
+   "title_status": "working (from file name)"
+  },
+  {
+   "slug": "cosmic-extremes",
+   "title": "Cosmic Extremes",
+   "series": "Cosmic Extremes",
+   "order": 1,
+   "byline": "Perdita Ward",
+   "genre": "Non-fiction",
+   "tags": [
+    "Non-fiction"
+   ],
+   "blurb": "Chapter 11: Analysis and Evaluation of Key References in High-Energy Astrophysics and Stellar Physics 106 In our journey through the cosmos, we have gradually built a foundation for understanding the physics that governs the life cycles of stars, the pull of gravity, and the interplay between matter",
+   "mature": false,
+   "nf": true,
+   "art": "gateway",
+   "status": "ONGOING",
+   "files": [
+    "Sci Books\\Large Sci book\\Cosmic Extremes Rev Draft.docx"
+   ],
+   "chapters": 11,
+   "words": 31883,
+   "title_status": "working (from file name)"
+  },
+  {
+   "slug": "cosmological-defects",
+   "title": "Cosmological defects",
+   "series": "Cosmological defects",
+   "order": 1,
+   "byline": "Esme Alder",
+   "genre": "Non-fiction",
+   "tags": [
+    "Non-fiction"
+   ],
+   "blurb": "Chapter 13. Analysis and Evaluation of Key References in Cosmological Defect Research 132 Cosmology, at its most fundamental level, seeks to understand the origin, evolution, and ultimate fate of the universe.",
+   "mature": false,
+   "nf": true,
+   "art": "gateway",
+   "status": "ONGOING",
+   "files": [
+    "Sci Books\\Large Sci book\\Cosmological defects  Rev Draft.docx"
+   ],
+   "chapters": 13,
+   "words": 38547,
+   "title_status": "working (from file name)"
+  },
+  {
+   "slug": "einstein-field-equations",
+   "title": "Einstein Field Equations",
+   "series": "Einstein Field Equations",
+   "order": 1,
+   "byline": "Gavin Grey",
+   "genre": "Non-fiction",
+   "tags": [
+    "Non-fiction"
+   ],
+   "blurb": "Step into the profound universe of gravitation with Einstein Field Equations: Introduction to Einstein’s Legacy, a comprehensive and meticulously crafted exploration of one of the most influential pillars of modern physics. Spanning from the foundational insights of Einstein’s original work to the l",
+   "mature": false,
+   "nf": true,
+   "art": "gateway",
+   "status": "ONGOING",
+   "files": [
+    "Sci Books\\Large Sci book\\Einstein Field Equations Rev Draft.docx"
+   ],
+   "chapters": 0,
+   "words": 36673,
+   "title_status": "working (from file name)"
+  },
+  {
+   "slug": "entropic-gravity",
+   "title": "Entropic Gravity",
+   "series": "Entropic Gravity",
+   "order": 1,
+   "byline": "Sable Verrall",
+   "genre": "Non-fiction",
+   "tags": [
+    "Non-fiction"
+   ],
+   "blurb": "Analyzing the Significance, Credibility, and Prominence of Key References in Gravitational and Statistical Physics 117 In our journey to understand the universe, gravity has long been a familiar yet enigmatic force. For centuries, we have conceptualized it as the invisible glue that holds the cosmos",
+   "mature": false,
+   "nf": true,
+   "art": "gateway",
+   "status": "ONGOING",
+   "files": [
+    "Sci Books\\Large Sci book\\Entropic Gravity  Rev Draft.docx"
+   ],
+   "chapters": 0,
+   "words": 35490,
+   "title_status": "working (from file name)"
+  },
+  {
+   "slug": "entropy-and-the-arrow-of-time",
+   "title": "Entropy and the arrow of time",
+   "series": "Entropy and the arrow of time",
+   "order": 1,
+   "byline": "Tobiah Rook",
+   "genre": "Non-fiction",
+   "tags": [
+    "Non-fiction"
+   ],
+   "blurb": "Before we begin, it is worth recalling a simple thought experiment that ties together these ideas. Imagine you have a deck of cards that is fresh out of the box.",
+   "mature": false,
+   "nf": true,
+   "art": "gateway",
+   "status": "ONGOING",
+   "files": [
+    "_converted/rechunk-entropy-and-the-arrow-of-time.md"
+   ],
+   "chapters": 12,
+   "words": 36967,
+   "title_status": "working (from file name)"
+  },
+  {
+   "slug": "fermi-paradox",
+   "title": "Fermi paradox",
+   "series": "Fermi paradox",
+   "order": 1,
+   "byline": "Ottilie Alderidge",
+   "genre": "Non-fiction",
+   "tags": [
+    "Non-fiction"
+   ],
+   "blurb": "Why does the universe seem so silent if it harbors countless stars and planets? In The Fermi Paradox, a comprehensive and thought-provoking exploration, readers journey from the paradox’s humble beginnings—when Enrico Fermi posed his famous question “Where is everybody?”—to the cutting-edge technolo",
+   "mature": false,
+   "nf": true,
+   "art": "gateway",
+   "status": "ONGOING",
+   "files": [
+    "_converted/rechunk-fermi-paradox.md"
+   ],
+   "chapters": 4,
+   "words": 39190,
+   "title_status": "working (from file name)"
+  },
+  {
+   "slug": "interstellar-travel",
+   "title": "Interstellar travel",
+   "series": "Interstellar travel",
+   "order": 1,
+   "byline": "Rafe Oakes",
+   "genre": "Non-fiction",
+   "tags": [
+    "Non-fiction"
+   ],
+   "blurb": "Interstellar travel has long captivated the human imagination. From the earliest myths of flying chariots to modern science fiction masterpieces that envision journeys across vast cosmic gulfs, the idea of venturing beyond our own Solar System is as much a reflection of our collective dreams as it i",
+   "mature": false,
+   "nf": true,
+   "art": "gateway",
+   "status": "ONGOING",
+   "files": [
+    "_converted/rechunk-interstellar-travel.md"
+   ],
+   "chapters": 17,
+   "words": 39516,
+   "title_status": "working (from file name)"
+  },
+  {
+   "slug": "the-large-book-volume-1",
+   "title": "The Large Book, Volume 1",
+   "series": "The Large Book",
+   "order": 1,
+   "byline": "Ambrose Alder",
+   "genre": "Non-fiction",
+   "tags": [
+    "Non-fiction"
+   ],
+   "blurb": "The Unbreakable Bond: Understanding the Strong Nuclear Force and Its Role in the Universe 149 Exploring the Higgs and Beyond: From the Vacuum Expectation Value to the Planck Scale Chat 180 Electrodynamics is a cornerstone of modern physics, providing the theoretical framework through which we unders",
+   "mature": false,
+   "nf": true,
+   "art": "gateway",
+   "status": "COMPLETE",
+   "files": [
+    "Sci Books\\Large Sci book\\Large book  Vol 1 Rev Draft.docx"
+   ],
+   "chapters": 0,
+   "words": 190187,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "the-large-book-volume-10",
+   "title": "The Large Book, Volume 10",
+   "series": "The Large Book",
+   "order": 10,
+   "byline": "Ambrose Alder",
+   "genre": "Non-fiction",
+   "tags": [
+    "Non-fiction"
+   ],
+   "blurb": "Throughout the history of science, certain revolutions have reshaped our understanding of reality. From classical mechanics to quantum physics, each shift in perspective has broadened the horizons of knowledge, compelling generations of thinkers to question long-held assumptions about nature and its",
+   "mature": false,
+   "nf": true,
+   "art": "gateway",
+   "status": "ONGOING",
+   "files": [
+    "Sci Books\\Large Sci book\\Large book  Vol 10 Rev Draft.docx"
+   ],
+   "chapters": 0,
+   "words": 48112,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "the-large-book-volume-11",
+   "title": "The Large Book, Volume 11",
+   "series": "The Large Book",
+   "order": 11,
+   "byline": "Ambrose Alder",
+   "genre": "Non-fiction",
+   "tags": [
+    "Non-fiction"
+   ],
+   "blurb": "The digital dating landscape has transformed the way individuals seek connection and intimacy, provoking a host of complex and often contradictory emotions. At its core lies a dilemma that is both profound and paradoxical: while technological advances promise unprecedented connectivity, they concurr",
+   "mature": false,
+   "nf": true,
+   "art": "gateway",
+   "status": "COMPLETE",
+   "files": [
+    "Sci Books\\Large Sci book\\Large book  Vol 11 Rev Draft.docx"
+   ],
+   "chapters": 0,
+   "words": 129428,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "the-large-book-volume-2",
+   "title": "The Large Book, Volume 2",
+   "series": "The Large Book",
+   "order": 2,
+   "byline": "Ambrose Alder",
+   "genre": "Non-fiction",
+   "tags": [
+    "Non-fiction"
+   ],
+   "blurb": "A Universe Built on Numbers: A Single Chapter Exploration of a Mathematical Cosmos 6 Topology and the Shape of the Universe: From Loops to Infinite Planes 379 A Vast Exploration: Emptiness from the Quantum Realm to the Cosmic Expanse 704 A Universe Built on Numbers: A Single Chapter Exploration of a",
+   "mature": false,
+   "nf": true,
+   "art": "gateway",
+   "status": "COMPLETE",
+   "files": [
+    "Sci Books\\Large Sci book\\Large book  Vol 2 Rev Draft.docx"
+   ],
+   "chapters": 0,
+   "words": 217892,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "the-large-book-volume-3",
+   "title": "The Large Book, Volume 3",
+   "series": "The Large Book",
+   "order": 3,
+   "byline": "Ambrose Alder",
+   "genre": "Non-fiction",
+   "tags": [
+    "Non-fiction"
+   ],
+   "blurb": "Rise of Prokaryotes: A Deep Exploration of Archean Earth as a Cradle for Life 50 A Planet Transformed: The Rise of Oxygen and the Making of Earth’s Biosphere 65 The story of Earth’s habitability begins with a profound observation: our planet hosts a breathtaking diversity of life across landscapes a",
+   "mature": false,
+   "nf": true,
+   "art": "gateway",
+   "status": "COMPLETE",
+   "files": [
+    "Sci Books\\Large Sci book\\Large book  Vol 3 Rev Draft.docx"
+   ],
+   "chapters": 0,
+   "words": 80076,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "the-large-book-volume-4",
+   "title": "The Large Book, Volume 4",
+   "series": "The Large Book",
+   "order": 4,
+   "byline": "Ambrose Alder",
+   "genre": "Non-fiction",
+   "tags": [
+    "Non-fiction"
+   ],
+   "blurb": "Over the centuries, humanity’s fascination with its own physical structure has spawned countless investigations, paradigm-shifting discoveries, and enduring debates. Far from being a mere academic exercise, the study of anatomy underpins every domain of health care, helping clinicians and researcher",
+   "mature": false,
+   "nf": true,
+   "art": "gateway",
+   "status": "ONGOING",
+   "files": [
+    "Sci Books\\Large Sci book\\Large book  Vol 4 Rev Draft.docx"
+   ],
+   "chapters": 0,
+   "words": 56507,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "the-large-book-volume-5",
+   "title": "The Large Book, Volume 5",
+   "series": "The Large Book",
+   "order": 5,
+   "byline": "Ambrose Alder",
+   "genre": "Non-fiction",
+   "tags": [
+    "Non-fiction"
+   ],
+   "blurb": "A Comprehensive Exploration of American Political Polling: From Historical Roots to Future Directions 25 A Comprehensive Exploration of the United States Two-Party System: Origins, Dynamics, and Prospects 65 A Transformative Election: Donald Trump’s Takeover of the Republican Party and the 2016 Pres",
+   "mature": false,
+   "nf": true,
+   "art": "gateway",
+   "status": "COMPLETE",
+   "files": [
+    "Sci Books\\Large Sci book\\Large book  Vol 5 Rev Draft.docx"
+   ],
+   "chapters": 0,
+   "words": 64026,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "the-large-book-volume-6",
+   "title": "The Large Book, Volume 6",
+   "series": "The Large Book",
+   "order": 6,
+   "byline": "Ambrose Alder",
+   "genre": "Non-fiction",
+   "tags": [
+    "Non-fiction"
+   ],
+   "blurb": "Empires of the Cradle: A Comprehensive History of Ancient Mesopotamian Kingdoms and Empires Journey into the heart of the ancient world with \"Empires of the Cradle,\" a sweeping narrative that traverses the monumental rise and fall of the civilizations that once dominated Mesopotamia and its surround",
+   "mature": false,
+   "nf": true,
+   "art": "gateway",
+   "status": "COMPLETE",
+   "files": [
+    "Sci Books\\Large Sci book\\Large book  Vol 6 Rev Draft.docx"
+   ],
+   "chapters": 0,
+   "words": 79115,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "the-large-book-volume-8",
+   "title": "The Large Book, Volume 8",
+   "series": "The Large Book",
+   "order": 8,
+   "byline": "Ambrose Alder",
+   "genre": "Non-fiction",
+   "tags": [
+    "Non-fiction"
+   ],
+   "blurb": "Embark on an intellectual odyssey through the vast landscape of mathematics with Mathematical Mastery: A Comprehensive Journey from Foundations to Future Innovations. This monumental work offers an all-encompassing exploration of mathematical thought, seamlessly weaving together the timeless eleganc",
+   "mature": false,
+   "nf": true,
+   "art": "gateway",
+   "status": "COMPLETE",
+   "files": [
+    "Sci Books\\Large Sci book\\Large book  Vol 8 Rev Draft.docx"
+   ],
+   "chapters": 0,
+   "words": 164807,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "the-large-book-volume-9",
+   "title": "The Large Book, Volume 9",
+   "series": "The Large Book",
+   "order": 9,
+   "byline": "Ambrose Alder",
+   "genre": "Non-fiction",
+   "tags": [
+    "Non-fiction"
+   ],
+   "blurb": "Python is more than just a programming language; it is a philosophy that emphasizes readability, simplicity, and versatility. Developed by Guido van Rossum in the late 1980s and officially released in 1991, Python was designed to bridge the gap between code complexity and developer productivity.",
+   "mature": false,
+   "nf": true,
+   "art": "gateway",
+   "status": "ONGOING",
+   "files": [
+    "Sci Books\\Large Sci book\\Large book  Vol 9 Rev Draft.docx"
+   ],
+   "chapters": 0,
+   "words": 47503,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "mathematical-cosmos",
+   "title": "Mathematical Cosmos",
+   "series": "Mathematical Cosmos",
+   "order": 1,
+   "byline": "Vesper Holt",
+   "genre": "Non-fiction",
+   "tags": [
+    "Non-fiction"
+   ],
+   "blurb": "Mathematical Cosmos: The Unreasonable Effectiveness of Mathematics is a groundbreaking exploration of the deep and often surprising interplay between abstract mathematics and the fabric of our universe. Spanning from the foundational notions of mathematical existence to the latest theories in cosmol",
+   "mature": false,
+   "nf": true,
+   "art": "gateway",
+   "status": "ONGOING",
+   "files": [
+    "Sci Books\\Large Sci book\\Mathematical Cosmos Rev Draft.docx"
+   ],
+   "chapters": 0,
+   "words": 37515,
+   "title_status": "working (from file name)"
+  },
+  {
+   "slug": "planks-length-and-below",
+   "title": "Planks length and below",
+   "series": "Planks length and below",
+   "order": 1,
+   "byline": "Alaric Tarrant",
+   "genre": "Non-fiction",
+   "tags": [
+    "Non-fiction"
+   ],
+   "blurb": "At the turn of the 20th century, physics was in a state of excitement and confusion. Classical physics, governed by Newton's laws and Maxwell's equations, had successfully explained many natural phenomena.",
+   "mature": false,
+   "nf": true,
+   "art": "gateway",
+   "status": "ONGOING",
+   "files": [
+    "_converted/rechunk-planks-length-and-below.md"
+   ],
+   "chapters": 12,
+   "words": 43560,
+   "title_status": "working (from file name)"
+  },
+  {
+   "slug": "reimagining-space-and-time",
+   "title": "Reimagining Space and Time",
+   "series": "Reimagining Space and Time",
+   "order": 1,
+   "byline": "Gideon Abbott",
+   "genre": "Non-fiction",
+   "tags": [
+    "Non-fiction"
+   ],
+   "blurb": "Analyzing the Significance, Credibility, and Impact of Seminal References in the Study of Space and Time 144 In the landscape of modern physics, the very notions of space and time have undergone a radical transformation. In this chapter, we embark on an intellectual journey to explore how our fundam",
+   "mature": false,
+   "nf": true,
+   "art": "gateway",
+   "status": "ONGOING",
+   "files": [
+    "Sci Books\\Large Sci book\\Reimagining Space and Time Rev Draft.docx"
+   ],
+   "chapters": 0,
+   "words": 41224,
+   "title_status": "working (from file name)"
+  },
+  {
+   "slug": "untitled-sci-books-2",
+   "title": "Untitled (Sci Books)",
+   "series": null,
+   "order": null,
+   "byline": "Perdita Wick",
+   "genre": "Non-fiction",
+   "tags": [
+    "Non-fiction"
+   ],
+   "blurb": "Book 3: The Psychology of Physical Attractiveness: Beyond the 1 to 10 Scale 201 Appendix: Methodology for Evaluating Personal Attractiveness on a 1 to 10 Scale 272 Appendix: Methodology for Evaluating Personal Attractiveness on a Scale from 1 to 10 Using Internet-Popular Criteria 279 In today's rapi",
+   "mature": false,
+   "nf": true,
+   "art": "gateway",
+   "status": "COMPLETE",
+   "files": [
+    "_converted/rechunk-untitled-sci-books-2.md"
+   ],
+   "chapters": 65,
+   "words": 143314,
+   "title_status": "untitled"
+  },
+  {
+   "slug": "the-holographic-principle",
+   "title": "The holographic principle",
+   "series": "The holographic principle",
+   "order": 1,
+   "byline": "Stellan Hale",
+   "genre": "Non-fiction",
+   "tags": [
+    "Non-fiction"
+   ],
+   "blurb": "Chapter 10: A Case Study: Entropic Gravity—Rethinking the Fundamental Nature of Gravity 51 The holographic principle is a bold idea that challenges our most basic intuitions about reality. It proposes that all the information contained within a volume of space can be encoded on the boundary of that",
+   "mature": false,
+   "nf": true,
+   "art": "gateway",
+   "status": "ONGOING",
+   "files": [
+    "Sci Books\\The holigraphic principle\\The holographic principle Rev Draft.docx"
+   ],
+   "chapters": 15,
+   "words": 19936,
+   "title_status": "working (from file name)"
+  },
+  {
+   "slug": "the-standard-model",
+   "title": "The Standard model",
+   "series": "The Standard model",
+   "order": 1,
+   "byline": "Oren Crewe",
+   "genre": "Non-fiction",
+   "tags": [
+    "Non-fiction"
+   ],
+   "blurb": "To explore the universe on its most fundamental level, scientists have developed a framework that describes the tiniest building blocks of matter and the forces governing them. This framework, known as the Standard Model of particle physics, is a remarkable achievement in science and has shaped our",
+   "mature": false,
+   "nf": true,
+   "art": "gateway",
+   "status": "COMPLETE",
+   "files": [
+    "_converted/rechunk-the-standard-model.md"
+   ],
+   "chapters": 0,
+   "words": 85886,
+   "title_status": "working (from file name)"
+  },
+  {
+   "slug": "the-stong-nuclear-force",
+   "title": "The stong nuclear force",
+   "series": "The stong nuclear force",
+   "order": 1,
+   "byline": "Odette Haldane",
+   "genre": "Non-fiction",
+   "tags": [
+    "Non-fiction"
+   ],
+   "blurb": "Chapter: 7 The Role of the Strong Force in Particle Decay and Stability 68 Chapter: 19 The Structure of Atomic Nuclei and Its Stable States: The Mathematical Principles of the Shell in Stable States 168 Chapter: 22 The Role of the Strong Force in Cosmology and the Early Universe 193 To understand th",
+   "mature": false,
+   "nf": true,
+   "art": "gateway",
+   "status": "ONGOING",
+   "files": [
+    "_converted/rechunk-the-stong-nuclear-force.md"
+   ],
+   "chapters": 1,
+   "words": 46367,
+   "title_status": "working (from file name)"
+  },
+  {
+   "slug": "the-vision-of-cosmic-visualization",
+   "title": "The Vision of Cosmic Visualization",
+   "series": "The Vision of Cosmic Visualization",
+   "order": 1,
+   "byline": "Sable Tennant",
+   "genre": "Non-fiction",
+   "tags": [
+    "Non-fiction"
+   ],
+   "blurb": "The Vision of Cosmic Visualization invites you on a transformative journey through the cosmos, blending history, theory, and cutting-edge technology to reveal the universe in unprecedented detail. This comprehensive work takes readers—from advanced graduate students to established researchers—on an",
+   "mature": false,
+   "nf": true,
+   "art": "gateway",
+   "status": "ONGOING",
+   "files": [
+    "Sci Books\\Large Sci book\\The Vision of Cosmic Visualization Rev Draft.docx"
+   ],
+   "chapters": 0,
+   "words": 35124,
+   "title_status": "working (from file name)"
+  },
+  {
+   "slug": "time-and-massless-particle",
+   "title": "Time and massless particle",
+   "series": "Time and massless particle",
+   "order": 1,
+   "byline": "Garrett Reed",
+   "genre": "Non-fiction",
+   "tags": [
+    "Non-fiction"
+   ],
+   "blurb": "In the ever-evolving journey of understanding the universe, few concepts have captivated the minds of scientists as profoundly as time and the behavior of massless particles. In previous chapters, we have laid the groundwork for discussing the intricacies of spacetime, quantum fields, and the fundam",
+   "mature": false,
+   "nf": true,
+   "art": "gateway",
+   "status": "ONGOING",
+   "files": [
+    "Sci Books\\Large Sci book\\Time and massless particle  Rev Draft.docx"
+   ],
+   "chapters": 0,
+   "words": 33251,
+   "title_status": "working (from file name)"
+  },
+  {
+   "slug": "vaccum-energy",
+   "title": "Vaccum Energy",
+   "series": "Vaccum Energy",
+   "order": 1,
+   "byline": "Harriet Holt",
+   "genre": "Non-fiction",
+   "tags": [
+    "Non-fiction"
+   ],
+   "blurb": "Vacuum Energy is a comprehensive journey into one of the most fascinating and elusive phenomena in modern physics. From its very inception, the book introduces readers to the enigmatic concept of vacuum energy and lays out the Fundamentals of the Quantum Vacuum, inviting you to explore how even “emp",
+   "mature": false,
+   "nf": true,
+   "art": "gateway",
+   "status": "ONGOING",
+   "files": [
+    "Sci Books\\Large Sci book\\Vaccum Energy Rev Draft.docx"
+   ],
+   "chapters": 0,
+   "words": 30020,
+   "title_status": "working (from file name)"
+  },
+  {
+   "slug": "untitled-sci-books-3",
+   "title": "Untitled (Sci Books)",
+   "series": null,
+   "order": null,
+   "byline": "Perdita Wick",
+   "genre": "Non-fiction",
+   "tags": [
+    "Non-fiction"
+   ],
+   "blurb": "The world today is experiencing a profound evolution in how we view and interact with concepts of gender. Roles that were once rigidly defined by tradition and biology are being reexamined, reshaped, and, in some cases, dismantled altogether.",
+   "mature": false,
+   "nf": true,
+   "art": "gateway",
+   "status": "ONGOING",
+   "files": [
+    "Sci Books\\WAM\\WAM Rev A.docx"
+   ],
+   "chapters": 19,
+   "words": 41585,
+   "title_status": "untitled"
+  },
+  {
+   "slug": "what-is-consciousness",
+   "title": "What is Consciousness",
+   "series": "What is Consciousness",
+   "order": 1,
+   "byline": "Maren Pike",
+   "genre": "Non-fiction",
+   "tags": [
+    "Non-fiction"
+   ],
+   "blurb": "Consciousness has long been both a mystery and a source of fascination for thinkers across disciplines. From ancient philosophers contemplating the essence of the human mind to modern neuroscientists scanning our brains in real time, the effort to unravel consciousness spans millennia.",
+   "mature": false,
+   "nf": true,
+   "art": "gateway",
+   "status": "COMPLETE",
+   "files": [
+    "Sci Books\\What is Consciousness\\What is Consciousness Rev A.docx"
+   ],
+   "chapters": 16,
+   "words": 61188,
+   "title_status": "working (from file name)"
+  },
+  {
+   "slug": "fantasty-fiction-book-2nd-try-mr",
+   "title": "Fantasty fiction book 2nd try MR",
+   "series": "Fantasty fiction book 2nd try MR",
+   "order": 1,
+   "byline": "Silas Marren",
+   "genre": "Fantasy",
+   "tags": [
+    "Fantasy",
+    "Adventure"
+   ],
+   "blurb": "Arinthall sprawled like a wounded beast under the pall of a heavy, smoke-laden sky. The air tasted of rust and soot, a sharp contrast to the faint notes of a street musician’s lute wafting through the chaos.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "ONGOING",
+   "files": [
+    "Sci Books\\Life in the millennial\\Fantasty fiction book 2nd try MR Rev A.docx"
+   ],
+   "chapters": 6,
+   "words": 16715,
+   "title_status": "working (from file name)"
+  },
+  {
+   "slug": "fantasty-fiction-book-mr",
+   "title": "Fantasty fiction book MR",
+   "series": "Fantasty fiction book MR",
+   "order": 1,
+   "byline": "Cordelia Carraway",
+   "genre": "Romance",
+   "tags": [
+    "Romance"
+   ],
+   "blurb": "A lone sliver of pale-blue light streaked across the eastern horizon, heralding the arrival of a new day in the drought-stricken outskirts of Zarim, a remote village perched at the edge of a vast, cracked plain. Once, local legends claimed the dusty winds carried whispers of forest spirits who broug",
+   "mature": false,
+   "nf": false,
+   "art": "city",
+   "status": "COMPLETE",
+   "files": [
+    "Sci Books\\Life in the millennial\\Fantasty fiction book MR Rev A.docx"
+   ],
+   "chapters": 15,
+   "words": 64031,
+   "title_status": "working (from file name)"
+  },
+  {
+   "slug": "life-in-the-millennial-fiction-boo",
+   "title": "Life in the millennial fiction boo",
+   "series": "Life in the millennial fiction boo",
+   "order": 1,
+   "byline": "Keir Jessop",
+   "genre": "Romance",
+   "tags": [
+    "Romance"
+   ],
+   "blurb": "A single streak of light cut through the dawn sky, illuminating the outskirts of a dusty, drought-stricken village in sub-Saharan Africa. The land stretched as far as the eye could see, all cracked earth and sparse vegetation, the dryness of the soil mirrored by the tense expressions on the villager",
+   "mature": false,
+   "nf": false,
+   "art": "city",
+   "status": "COMPLETE",
+   "files": [
+    "Sci Books\\Life in the millennial\\Life in the millennial fiction boo Rev Draft.docx"
+   ],
+   "chapters": 16,
+   "words": 80407,
+   "title_status": "working (from file name)"
+  },
+  {
+   "slug": "marriage-and-family-c",
+   "title": "Marriage and Family C",
+   "series": "Marriage and Family C",
+   "order": 1,
+   "byline": "Alaric Alderidge",
+   "genre": "Non-fiction",
+   "tags": [
+    "Non-fiction"
+   ],
+   "blurb": "Marriage and intimate relationships have long been recognized as foundational institutions across human societies. Far beyond personal unions, marriage has historically served as a multifaceted social contract—integrating economic, political, familial, and religious dimensions.",
+   "mature": false,
+   "nf": true,
+   "art": "gateway",
+   "status": "COMPLETE",
+   "files": [
+    "_converted/rechunk-marriage-and-family-c.md"
+   ],
+   "chapters": 0,
+   "words": 436666,
+   "title_status": "working (from file name)"
+  },
+  {
+   "slug": "musk",
+   "title": "Musk",
+   "series": "Musk",
+   "order": 1,
+   "byline": "Cassius Abbott",
+   "genre": "Non-fiction",
+   "tags": [
+    "Non-fiction"
+   ],
+   "blurb": "\"Elon Musk’s Role in Shaping U.S. Government Policy: A Critical Analysis\" is a groundbreaking exploration of the transformative—and at times controversial—intersection of private-sector innovation and public governance.",
+   "mature": false,
+   "nf": true,
+   "art": "gateway",
+   "status": "ONGOING",
+   "files": [
+    "_converted/rechunk-musk.md"
+   ],
+   "chapters": 0,
+   "words": 38283,
+   "title_status": "working (from file name)"
+  },
+  {
+   "slug": "usaid",
+   "title": "Usaid",
+   "series": "Usaid",
+   "order": 1,
+   "byline": "Silas Grey",
+   "genre": "Non-fiction",
+   "tags": [
+    "Non-fiction"
+   ],
+   "blurb": "USAID? offers a comprehensive, fact-based exploration of the United States Agency for International Development, charting its evolution from a Cold War countermeasure to a leading instrument of global development and U.S.",
+   "mature": false,
+   "nf": true,
+   "art": "gateway",
+   "status": "ONGOING",
+   "files": [
+    "Sci Books\\Political\\USAID Rev Draft.docx"
+   ],
+   "chapters": 0,
+   "words": 34642,
+   "title_status": "working (from file name)"
+  },
+  {
+   "slug": "gaming-dd",
+   "title": "Gaming DD",
+   "series": "Gaming DD",
+   "order": 1,
+   "byline": "Imogen Ashcroft",
+   "genre": "Non-fiction",
+   "tags": [
+    "Non-fiction"
+   ],
+   "blurb": "Online dating isn’t a game of luck; it’s a game of strategy. If you think it’s enough to slap up a couple of decent selfies, write a cliché bio, and wait for your inbox to blow up, think again.",
+   "mature": false,
+   "nf": true,
+   "art": "gateway",
+   "status": "ONGOING",
+   "files": [
+    "_converted/rechunk-gaming-dd.md"
+   ],
+   "chapters": 0,
+   "words": 23034,
+   "title_status": "working (from file name)"
+  },
+  {
+   "slug": "temple-and-the-cosmos",
+   "title": "Temple and the Cosmos",
+   "series": "Temple and the Cosmos",
+   "order": 1,
+   "byline": "Leander Lowe",
+   "genre": "Non-fiction",
+   "tags": [
+    "Non-fiction"
+   ],
+   "blurb": "Temples have long been a focal point of human spirituality, serving as profound symbols of humanity’s desire to connect the tangible with the transcendent. These structures, far more than architectural marvels, have embodied the universal yearning to bridge the mortal world with the eternal realms.",
+   "mature": false,
+   "nf": true,
+   "art": "gateway",
+   "status": "COMPLETE",
+   "files": [
+    "Sci Books\\Temple and the Cosmos\\Temple and the Cosmos Rev Draft.docx"
+   ],
+   "chapters": 69,
+   "words": 101370,
+   "title_status": "working (from file name)"
+  },
+  {
+   "slug": "untitled-sci-book-4-rev-a-docx",
+   "title": "Untitled (Sci Book 4 Rev A.docx)",
+   "series": null,
+   "order": null,
+   "byline": "Milo Blake",
+   "genre": "Fantasy",
+   "tags": [
+    "Fantasy",
+    "Adventure"
+   ],
+   "blurb": "Act I – December in Chicago: A Gritty Beginning for a Logistics Savant 6 Act I – December in Chicago: A Gritty Beginning for a Logistics Savant The morning began with the medicinal smell of bleach and oatmeal—a mixture that clung to the halls of the residential program where I had lived for far too",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "ONGOING",
+   "files": [
+    "Sci Books\\Time and the present\\Book 4 Rev A.docx"
+   ],
+   "chapters": 0,
+   "words": 23957,
+   "title_status": "untitled"
+  },
+  {
+   "slug": "chronarchy",
+   "title": "Chronarchy",
+   "series": "Chronarchy",
+   "order": 1,
+   "byline": "Blythe Brandt",
+   "genre": "Non-fiction",
+   "tags": [
+    "Non-fiction"
+   ],
+   "blurb": "Adrian Thorne’s world narrows to the red pulse of sirens and the rattle of the gurney's wheels. He vaults out of the ambulance before it’s fully stopped, boots hitting pavement.",
+   "mature": false,
+   "nf": true,
+   "art": "gateway",
+   "status": "COMPLETE",
+   "files": [
+    "Sci Books\\Time and the present\\Chronarchy Rev A.docx"
+   ],
+   "chapters": 52,
+   "words": 92311,
+   "title_status": "working (from file name)"
+  },
+  {
+   "slug": "combined",
+   "title": "Combined",
+   "series": "Combined",
+   "order": 1,
+   "byline": "Ivy Ellery",
+   "genre": "LitRPG",
+   "tags": [
+    "LitRPG",
+    "Progression"
+   ],
+   "blurb": "I grip the overhead strap as the tram shudders around a curve, and the whole car sways in unison. Bodies lean left then right in a practiced dance—a two-step of commuters syncing without a word.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "Sci Books\\Time and the present\\Combined Rev C.docx"
+   ],
+   "chapters": 27,
+   "words": 81387,
+   "title_status": "working (from file name)"
+  },
+  {
+   "slug": "dimensional",
+   "title": "Dimensional",
+   "series": "Dimensional",
+   "order": 1,
+   "byline": "Rhea Kingsley",
+   "genre": "Non-fiction",
+   "tags": [
+    "Non-fiction"
+   ],
+   "blurb": "Jax tightened the strap of the black fitness tracker around his wrist, feeling his pulse steady against the sensor. The Alta Ridge University quad bustled with hundreds of students weaving between club tables and orientation booths.",
+   "mature": false,
+   "nf": true,
+   "art": "gateway",
+   "status": "ONGOING",
+   "files": [
+    "Sci Books\\Time and the present\\Dimensional  Rev A.docx"
+   ],
+   "chapters": 8,
+   "words": 22391,
+   "title_status": "working (from file name)"
+  },
+  {
+   "slug": "space-and-dimensions",
+   "title": "Space and dimensions",
+   "series": "Space and dimensions",
+   "order": 1,
+   "byline": "Tobiah Ellery",
+   "genre": "Non-fiction",
+   "tags": [
+    "Non-fiction"
+   ],
+   "blurb": "Chapter 12: Expanding the Mind’s Eye – 4D and Curved Spaces in VR 59 We decide what counts as “direction,” what we will call “near,” and what we mean by “between.” With a soft stroke of chalk across an empty slate, we inherit an entire world: on a line, there is only before and after; on a plane, th",
+   "mature": false,
+   "nf": true,
+   "art": "gateway",
+   "status": "ONGOING",
+   "files": [
+    "Sci Books\\Time and the present\\Space and dimensions Rev A.docx"
+   ],
+   "chapters": 15,
+   "words": 20747,
+   "title_status": "working (from file name)"
+  },
+  {
+   "slug": "space",
+   "title": "Space",
+   "series": "Space",
+   "order": 1,
+   "byline": "Perdita Haldane",
+   "genre": "Non-fiction",
+   "tags": [
+    "Non-fiction"
+   ],
+   "blurb": "I stand under the dripping awning of the Monroe Street L station, hood up against the drizzle, scanning the night crowd for an easy mark. Chicago glows around me in a blur of neon and rain.",
+   "mature": false,
+   "nf": true,
+   "art": "gateway",
+   "status": "ONGOING",
+   "files": [
+    "Sci Books\\Time and the present\\Space Rev A.docx"
+   ],
+   "chapters": 23,
+   "words": 48532,
+   "title_status": "working (from file name)"
+  },
+  {
+   "slug": "a-moment-in-time",
+   "title": "A Moment in Time",
+   "series": "A Moment in Time",
+   "order": 1,
+   "byline": "‘Beyond The Atom’",
+   "genre": "Science Fiction",
+   "tags": [
+    "Science Fiction"
+   ],
+   "blurb": "Act I: A Moment in Time: From Our Felt “Now” to Physics’ Spacetime 6 Chapter 3: Clocks in the Head – How the Brain Keeps Time 16 Chapter 5: Civilizing the Second – How We Define and Keep Time 29 Chapter 6: From Newton’s Flow to Einstein’s Spacetime – The Evolution of “Now” in Physics 35 Chapter 7: O",
+   "mature": false,
+   "nf": false,
+   "art": "stars",
+   "status": "ONGOING",
+   "files": [
+    "Sci Books\\Time and the present\\Time and the present Rev A.docx"
+   ],
+   "chapters": 20,
+   "words": 30988,
+   "title_status": "from copyright page"
+  },
+  {
+   "slug": "super-ordinary",
+   "title": "Super Ordinary",
+   "series": null,
+   "order": null,
+   "byline": "Clement Marlowe",
+   "genre": "Science Fiction",
+   "tags": [
+    "Science Fiction"
+   ],
+   "blurb": "The blue, sparkling, vibrant field surrounding the train’s metal alloy door flashed for a few seconds, indicating that the pressurized doors were about to close. As the doors began to slide shut, I couldn't help but think about the quantum field mechanics that were at play.",
+   "mature": false,
+   "nf": false,
+   "art": "stars",
+   "status": "COMPLETE",
+   "files": [
+    "Super Ordinary\\SO Rev Rev A (edditting).docx"
+   ],
+   "chapters": 0,
+   "words": 77299,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "survival-part-1",
+   "title": "Survival, Part 1",
+   "series": "Survival",
+   "order": 1,
+   "byline": "Calla Hale",
+   "genre": "LitRPG",
+   "tags": [
+    "LitRPG",
+    "Progression"
+   ],
+   "blurb": "Dawn of Adventure: The Dungeon Master's Quests: Journey into Glory a LitRPG Series The stabbing pain was the first sensation I felt. Then it was slowly replaced by an itching, burning sensation all across my face.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "ONGOING",
+   "files": [
+    "Survival\\Book 1\\Rev 1\\Survival Rev 1  (Part 1) ebook.docx"
+   ],
+   "chapters": 15,
+   "words": 58954,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "survival-part-2",
+   "title": "Survival, Part 2",
+   "series": "Survival",
+   "order": 2,
+   "byline": "Calla Hale",
+   "genre": "LitRPG",
+   "tags": [
+    "LitRPG",
+    "Progression"
+   ],
+   "blurb": "Dawn of Adventure: The Dungeon Master's Quests: Journey into Glory a LitRPG Series As Strider rushed into the campsite, his barks piercing the peaceful atmosphere, the group of elves sprang to their feet, their expressions immediately shifting from calm to concerned. The first thing that caught my a",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "ONGOING",
+   "files": [
+    "Survival\\Book 2\\Survival Rev A  (Part 2)Editting.docx"
+   ],
+   "chapters": 8,
+   "words": 46984,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "untitled-t-book",
+   "title": "Untitled (T book)",
+   "series": null,
+   "order": null,
+   "byline": "Tobias Langley",
+   "genre": "Romance",
+   "tags": [
+    "Romance"
+   ],
+   "blurb": "“So when are you two thinking about having a baby, Jessie?” questioned Angie with a mean, a spirited-looking smirk on her face that was plastered in makeup. With a hint of annoyance in her expression, Jessie took a sip of her sparkling spring water from the fluted glass with a sinking feeling inside",
+   "mature": false,
+   "nf": false,
+   "art": "city",
+   "status": "ONGOING",
+   "files": [
+    "T\\T book Draft.docx"
+   ],
+   "chapters": 20,
+   "words": 58228,
+   "title_status": "untitled"
+  },
+  {
+   "slug": "shadows-and-spells-of-the-subura",
+   "title": "Shadows and Spells of the Subura",
+   "series": "Rome Funny Series",
+   "order": 1,
+   "byline": "Oren Harrow",
+   "genre": "Fantasy",
+   "tags": [
+    "Fantasy",
+    "Adventure"
+   ],
+   "blurb": "Chapter Innovations and Aspirations: Forging a Path in the Heart of Rome 197 My name’s Lucius Vero. I’m just a kid, but you wouldn’t know it from how I have to hustle in the Subura.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "T Funny\\Ref\\Rome Rev 0 (book 1).docx"
+   ],
+   "chapters": 32,
+   "words": 156053,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "rome-funny-series-book-2",
+   "title": "Rome Funny Series, Book 2",
+   "series": "Rome Funny Series",
+   "order": 2,
+   "byline": "Oren Harrow",
+   "genre": "Fantasy",
+   "tags": [
+    "Fantasy",
+    "Adventure"
+   ],
+   "blurb": "As I, Lucius Vero, perched atop my horse—a magnificent beast that had become mine over the recent winter months—I couldn't help but let a broad smile spread across my face. The feeling of the sturdy saddle beneath me, the gentle rhythm of the horse's gait, and the crisp winter air brushing against m",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "ONGOING",
+   "files": [
+    "T Funny\\Ref\\Rome Rev edit (book 2).docx"
+   ],
+   "chapters": 0,
+   "words": 25250,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "the-four",
+   "title": "The Four",
+   "series": "The Four",
+   "order": 1,
+   "byline": "Imogen Knox",
+   "genre": "Science Fiction",
+   "tags": [
+    "Science Fiction"
+   ],
+   "blurb": "Jack raced through the teeming streets with a sense of wild urgency, his gaze locked onto the scene unfolding ahead. He noticed a strikingly glossy red car weaving through traffic, as if dancing to its own rhythm.",
+   "mature": false,
+   "nf": false,
+   "art": "stars",
+   "status": "COMPLETE",
+   "files": [
+    "The Four\\The four Rev edit (book 1).docx"
+   ],
+   "chapters": 40,
+   "words": 102145,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "the-four-book-2",
+   "title": "The Four, Book 2",
+   "series": "The Four",
+   "order": 2,
+   "byline": "Imogen Knox",
+   "genre": "Fantasy",
+   "tags": [
+    "Fantasy",
+    "Adventure"
+   ],
+   "blurb": "Jack stood on guard, scanning the large clearing with the small shelter they'd left behind. The light of dawn gradually crept over the camp, casting a serene glow.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "The Four\\Book 2\\The four Rev Edit (book 2).docx"
+   ],
+   "chapters": 24,
+   "words": 80339,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "civilization-hackers",
+   "title": "Civilization Hackers",
+   "series": "The Nanotechnology Mind Saga",
+   "order": 1,
+   "byline": "Gideon Cross",
+   "genre": "Science Fiction",
+   "tags": [
+    "Science Fiction"
+   ],
+   "blurb": "I heaved a big sigh, feeling a little bit of that cold sweat trickling down my back as the white-yellow natural light strips above me flickered to life. It was a sight, alright.",
+   "mature": false,
+   "nf": false,
+   "art": "stars",
+   "status": "COMPLETE",
+   "files": [
+    "The Nanotechnology Mind Saga (Civilization Hackers)\\The Unknown Labyrinth\\Rev 2\\UL Rev 2 edditing.docx"
+   ],
+   "chapters": 34,
+   "words": 123890,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "the-nanotechnology-mind-saga-book-2",
+   "title": "The Nanotechnology Mind Saga, Book 2",
+   "series": "The Nanotechnology Mind Saga",
+   "order": 2,
+   "byline": "Gideon Cross",
+   "genre": "LitRPG",
+   "tags": [
+    "LitRPG",
+    "Progression"
+   ],
+   "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "The Nanotechnology Mind Saga (Civilization Hackers)\\The userpur\\Rev 5\\Full book WD Rev 5.docx"
+   ],
+   "chapters": 0,
+   "words": 133246,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "the-necessitas-series-book-2",
+   "title": "The Necessitas Series, Book 2",
+   "series": "The Necessitas Series",
+   "order": 2,
+   "byline": "Isidore Bellamy",
+   "genre": "LitRPG",
+   "tags": [
+    "LitRPG",
+    "Progression"
+   ],
+   "blurb": "Thomas felt a hard push from the rough gloved hands forcing him onto the helicopter’s hard metal floor. His bottom hit a protruding metal rod on the floor that made him shout in pain.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "The Necessitas Series\\Rev 3 Books one and two\\Book 2\\Full book NCMOI Rev 2 ebook Book 2editing.docx"
+   ],
+   "chapters": 18,
+   "words": 73288,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "the-necessitas-series-book-1",
+   "title": "The Necessitas Series, Book 1",
+   "series": "The Necessitas Series",
+   "order": 1,
+   "byline": "Isidore Bellamy",
+   "genre": "Fantasy",
+   "tags": [
+    "Fantasy",
+    "Adventure"
+   ],
+   "blurb": "The characters and events portrayed in this book are fictitious. Any similarity to real persons, living or dead, is coincidental and not intended by the author.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "The Necessitas Series\\Rev 3 Books one and two\\Book 1\\Full book NCMOI Rev 3 ebook Book 1and 2.docx"
+   ],
+   "chapters": 0,
+   "words": 123446,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "the-prince-modern-retelling",
+   "title": "The Prince (modern retelling)",
+   "series": null,
+   "order": null,
+   "byline": "Kestrel Calloway",
+   "genre": "LitRPG",
+   "tags": [
+    "LitRPG",
+    "Progression"
+   ],
+   "blurb": "In the dimly lit, decrepit heart of the city, where buildings stood like wounded soldiers in various states of decay, Marcus found himself encircled by a motley crew of menacing figures. The night had swallowed up the neighborhood, leaving only the flickering glow of a few stubborn streetlights to c",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "ONGOING",
+   "files": [
+    "The Prince\\The Prince Rev 0.docx"
+   ],
+   "chapters": 0,
+   "words": 57255,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "the-west-wing-working-title",
+   "title": "The West Wing (working title)",
+   "series": null,
+   "order": null,
+   "byline": "Fenella Pike",
+   "genre": "Fantasy",
+   "tags": [
+    "Fantasy",
+    "Adventure"
+   ],
+   "blurb": "A Chapter 4: Oval-Office Press Conference: Trump and Musk vs. the Courts 29 A Chapter 5: First Wave of Agency Blueprints Leaks: Whistle-Blowers Claim Lifesaving Programs Face Elimination 37 The sun had not yet pushed through the winter haze when the Oval Office lights blazed on at 6:07 a.m.",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "ONGOING",
+   "files": [
+    "Tr West Wing\\T west wing Rev A.docx"
+   ],
+   "chapters": 3,
+   "words": 10544,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "tpe-editting-draft-2",
+   "title": "TPE Editting Draft 2",
+   "series": null,
+   "order": null,
+   "byline": "Lenore Strand",
+   "genre": "Romance",
+   "tags": [
+    "Romance"
+   ],
+   "blurb": "After the Persian expedition had seized the generals and killed the accompanying captains and soldiers, the Greeks found themselves in a state of great confusion and despair. They were surrounded by hostile tribes and cities, with no one willing to provide them with a market.",
+   "mature": false,
+   "nf": false,
+   "art": "city",
+   "status": "ONGOING",
+   "files": [
+    "_converted/rechunk-tpe-editting-draft-2.md"
+   ],
+   "chapters": 1,
+   "words": 37667,
+   "title_status": "working (from file name)"
+  },
+  {
+   "slug": "the-education-of-cyrus-retelling",
+   "title": "The Education of Cyrus (retelling)",
+   "series": null,
+   "order": null,
+   "byline": "Gavin Knox",
+   "genre": "Fantasy",
+   "tags": [
+    "Fantasy",
+    "Adventure"
+   ],
+   "blurb": "In the days of old, when the world was young, and empires rose and fell, there lived a Greek soldier and philosopher named Xenophon. He took up his quill to tell the tale of an epic journey across the vast Persian Empire, a tale that would come to be known as \"Anabasis\" or \"The Persian Expedition.\"",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "COMPLETE",
+   "files": [
+    "Xenophon TPE\\TPE Rev A Editting .docx"
+   ],
+   "chapters": 22,
+   "words": 77050,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "the-twilight-of-glamour",
+   "title": "The Twilight of Glamour",
+   "series": null,
+   "order": null,
+   "byline": "Delphine Hargreave",
+   "genre": "Fantasy",
+   "tags": [
+    "Fantasy",
+    "Adventure"
+   ],
+   "blurb": "Donna Williams found herself perched on a high, plush bar stool, her gaze lingering on the delicate swirl of her drink—a vibrant, fruity concoction that seemed almost too beautiful to consume. The bar, a masterpiece of upscale thematic design nestled in the pulsating heart of the city, hummed with a",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "ONGOING",
+   "files": [
+    "companion\\ss\\Companion Rev  edit back up.docx"
+   ],
+   "chapters": 0,
+   "words": 34847,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "the-day-of-the-viper-earlier-version",
+   "title": "The Day of the Viper (earlier version)",
+   "series": null,
+   "order": null,
+   "byline": "Nell Yardley",
+   "genre": "Thriller",
+   "tags": [
+    "Thriller",
+    "Mystery"
+   ],
+   "blurb": "The studio lights died away, leaving only the curved wall of holoscreens that wrapped the anchor’s desk like a nocturnal aquarium. In the sudden semi-darkness the temperature seemed to drop a degree, the air-recyclers sighing as though the building itself were holding its breath.",
+   "mature": false,
+   "nf": false,
+   "art": "stars",
+   "status": "COMPLETE",
+   "files": [
+    "jackal\\The Day of the Viper Rev B.docx"
+   ],
+   "chapters": 30,
+   "words": 74844,
+   "title_status": "set from your files"
+  },
+  {
+   "slug": "the-day-of-the-viper-rewrite",
+   "title": "The Day of the Viper (rewrite)",
+   "series": null,
+   "order": null,
+   "byline": "Xanthe Ford",
+   "genre": "LitRPG",
+   "tags": [
+    "LitRPG",
+    "Progression"
+   ],
+   "blurb": "The galaxy sprawls before me—an electro-luminescent tapestry of data-rich nodes, each one pulsing with the stored memories of a billion souls. To most, the Celestine Dominion’s star-lanes are romantic cartography; to me they are executable code, an exquisitely intricate algorithm forever oscillating",
+   "mature": false,
+   "nf": false,
+   "art": "mountains",
+   "status": "ONGOING",
+   "files": [
+    "jackal\\The Day of the Viper Rev D (rewrite).docx"
+   ],
+   "chapters": 45,
+   "words": 46894,
+   "title_status": "set from your files"
+  }
+ ]
+}

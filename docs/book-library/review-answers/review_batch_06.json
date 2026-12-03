@@ -1,0 +1,257 @@
+[
+  {
+    "slug": "journey-to-saruun",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Epic Fantasy",
+    "extra_genres": [
+      "Progression Fantasy",
+      "Adventure"
+    ],
+    "tags": [
+      "Empire",
+      "Exploration",
+      "Quest",
+      "Magic System",
+      "Gods and Religion",
+      "Male Lead"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "recreate",
+    "cover_file": "051-journey-to-saruun.png",
+    "cover_notes": "Replacement artwork in the coordinated cyan and slate series palette. The Deepbound Saga branding and volume number are printed above the title."
+  },
+  {
+    "slug": "city-of-a-thousand-lamps",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Epic Fantasy",
+    "extra_genres": [
+      "Progression Fantasy",
+      "Adventure"
+    ],
+    "tags": [
+      "Empire",
+      "City",
+      "Exploration",
+      "Cross-cultural Relationships",
+      "Magic System",
+      "Male Lead"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "recreate",
+    "cover_file": "052-city-of-a-thousand-lamps.png",
+    "cover_notes": "Replacement artwork in the coordinated cyan and slate series palette. The Deepbound Saga branding and volume number are printed above the title."
+  },
+  {
+    "slug": "chains-of-the-sun",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Epic Fantasy",
+    "extra_genres": [
+      "Progression Fantasy"
+    ],
+    "tags": [
+      "Empire",
+      "Resistance",
+      "Magic System",
+      "Political Intrigue",
+      "Male Lead",
+      "Quest"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "recreate",
+    "cover_file": "053-chains-of-the-sun.png",
+    "cover_notes": "Replacement artwork in the coordinated cyan and slate series palette. The Deepbound Saga branding and volume number are printed above the title."
+  },
+  {
+    "slug": "war-of-the-underrealms",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Epic Fantasy",
+    "extra_genres": [
+      "Progression Fantasy"
+    ],
+    "tags": [
+      "War",
+      "Underground",
+      "Epic Scale",
+      "Resistance",
+      "Magic System",
+      "Survival"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "recreate",
+    "cover_file": "054-war-of-the-underrealms.png",
+    "cover_notes": "Replacement artwork in the coordinated cyan and slate series palette. The Deepbound Saga branding and volume number are printed above the title."
+  },
+  {
+    "slug": "the-dark-part-of-the-soul",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Fantasy",
+    "extra_genres": [
+      "Mystery",
+      "Drama"
+    ],
+    "tags": [
+      "Identity",
+      "Dark",
+      "Suspenseful",
+      "Personal Growth",
+      "Multiple Perspectives",
+      "Grief and Loss"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "keep",
+    "cover_file": "",
+    "cover_notes": "The dark mirror suggests memory and the troubled relationship with the past; lettering matches."
+  },
+  {
+    "slug": "the-empty-mind",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Thriller",
+    "extra_genres": [
+      "Science Fiction",
+      "Mystery"
+    ],
+    "tags": [
+      "Identity",
+      "Near Future",
+      "City",
+      "Survival",
+      "Suspenseful",
+      "Male Lead"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "keep",
+    "cover_file": "",
+    "cover_notes": "A man down in a rain-darkened alley illustrates the opening directly; title matches."
+  },
+  {
+    "slug": "daniel-rooke-book-1",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Science Fiction",
+    "extra_genres": [
+      "Thriller",
+      "Progression Fantasy"
+    ],
+    "tags": [
+      "Near Future",
+      "Neuroscience",
+      "Technology",
+      "Engineering",
+      "Clever Protagonist",
+      "Identity"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "keep",
+    "cover_file": "",
+    "cover_notes": "The signal-like lights suggest enhancement and anomaly without disclosing plot; numbered title matches."
+  },
+  {
+    "slug": "the-argument-we-became",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Contemporary Fiction",
+    "extra_genres": [
+      "Drama"
+    ],
+    "tags": [
+      "Social Media",
+      "Social Commentary",
+      "Modern Day",
+      "Identity",
+      "Multiple Perspectives",
+      "Thought-provoking"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "keep",
+    "cover_file": "",
+    "cover_notes": "The facing chairs and line between them communicate division without taking sides; title matches."
+  },
+  {
+    "slug": "developing-intelligence-book-1",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Science Fiction",
+    "extra_genres": [
+      "Drama"
+    ],
+    "tags": [
+      "Artificial Intelligence",
+      "Technology",
+      "Personal Growth",
+      "Thought-provoking",
+      "Community",
+      "Identity"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "keep",
+    "cover_file": "",
+    "cover_notes": "The red network motif communicates an emergent second intelligence; lettering and book number match."
+  },
+  {
+    "slug": "developing-intelligence-book-2",
+    "title_ok": true,
+    "title_problem": "",
+    "new_title": "",
+    "title_options": [],
+    "title_reason": "",
+    "genre": "Science Fiction",
+    "extra_genres": [
+      "Drama"
+    ],
+    "tags": [
+      "Artificial Intelligence",
+      "Technology",
+      "Community",
+      "Identity",
+      "Social Commentary",
+      "Thought-provoking"
+    ],
+    "new_tags": [],
+    "content_warnings": [],
+    "cover_action": "keep",
+    "cover_file": "",
+    "cover_notes": "A new viewpoint inside the established red network treatment suits the expansion into institutions; lettering matches."
+  }
+]

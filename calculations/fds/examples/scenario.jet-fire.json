@@ -1,0 +1,58 @@
+{
+  "schemaVersion": "1.0",
+  "title": "Example simple jet fire (prescribed-HRR approximation)",
+  "scenarioType": "PRESCRIBED_SURFACE_FIRE",
+  "domain": {
+    "xMin": 0.0,
+    "xMax": 6.0,
+    "yMin": 0.0,
+    "yMax": 6.0,
+    "zMin": 0.0,
+    "zMax": 8.0
+  },
+  "mesh": {
+    "requestedCellSizeM": 0.2
+  },
+  "simulation": {
+    "tEndS": 30.0,
+    "dtHrrS": 0.5,
+    "dtDevcS": 0.5
+  },
+  "reaction": {
+    "fuel": "PROPANE",
+    "sootYield": 0.01
+  },
+  "fire": {
+    "id": "JET_FIRE_SOURCE",
+    "surfaceBounds": [2.75, 3.25, 2.75, 3.25, 0.0, 0.0],
+    "hrrpuaKwM2": 2000.0,
+    "ramp": [
+      {"timeS": 0.0, "fraction": 0.0},
+      {"timeS": 2.0, "fraction": 1.0},
+      {"timeS": 30.0, "fraction": 1.0}
+    ]
+  },
+  "obstructions": [],
+  "openings": [
+    {"id": "OPEN_XMAX", "type": "FULL_FACE", "face": "XMAX"},
+    {"id": "OPEN_YMAX", "type": "FULL_FACE", "face": "YMAX"},
+    {"id": "OPEN_ZMAX", "type": "FULL_FACE", "face": "ZMAX"}
+  ],
+  "devices": [
+    {"id": "TEMP_PLUME", "quantity": "TEMPERATURE", "xyz": [3.0, 3.0, 4.0]},
+    {"id": "HF_TARGET_WALL", "quantity": "GAUGE HEAT FLUX", "xyz": [0.0, 3.0, 1.5], "ior": 1}
+  ],
+  "slices": [
+    {"id": "TEMP_MID_Y", "quantity": "TEMPERATURE", "planeAxis": "Y", "planeValue": 3.0, "vector": false}
+  ],
+  "assumptions": [
+    "V1 of this module only supports PRESCRIBED_SURFACE_FIRE (a prescribed HRR/HRRPUA on a boundary surface). A real jet fire is a momentum-driven, directional turbulent diffusion flame from a pressurised release -- entrainment, flame length correlation, and release direction/momentum are NOT modeled here. This scenario approximates a jet fire as a small, high-HRRPUA ground-level source with a fast ramp to steady state (2 s), which is a common simplification for screening the far-field radiant heat flux from a fire of a given total heat release rate, not a substitute for a dedicated jet-fire flame-length/trajectory model.",
+    "hrrpuaKwM2 x fire area = 2000 kW/m^2 x 0.25 m^2 = 500 kW total prescribed heat release rate; adjust to match the specific leak/release case being screened.",
+    "The GAUGE HEAT FLUX target on the XMIN wall represents an indicative nearby structure/target at 1.5 m height; replace with the actual target location and IOR orientation for a specific study."
+  ],
+  "provenance": [
+    {"path": "reaction.fuel", "status": "USER_SUPPLIED", "requiredForRun": true},
+    {"path": "fire.hrrpuaKwM2", "status": "USER_SUPPLIED", "requiredForRun": true, "note": "Example value only -- derive from the actual release rate/fuel for a real assessment."},
+    {"path": "fire.ramp", "status": "ASSUMED_USER_APPROVED", "requiredForRun": false, "note": "Fast ramp-to-steady approximates near-instantaneous jet fire ignition."}
+  ]
+}
