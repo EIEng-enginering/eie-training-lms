@@ -7,10 +7,11 @@ import { notFound, redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/prisma";
 import { checkRateLimit } from "@/lib/rate-limit";
-import { requireRole, requireUser } from "@/lib/session";
+import { getActiveSessionUser, requireRole, requireUser } from "@/lib/session";
 import { getPrivateUploadDir, resolvePrivatePath, writePrivateFile } from "@/lib/storage";
 import { slugify } from "@/lib/utils";
-import { accessibleBook, canReadChapter, matureCookie, publicBookUrl, releasedChapters } from "./access";
+import { accessibleBook, matureCookie, publicBookUrl } from "./access";
+import { CoreError, createComment, createReport, toggleShelfState, upsertReview, writeProgress } from "./core";
 import { analyseManuscript, chapterLimit, countWords, type Draft } from "./manuscript";
 import { CONTENT_WARNINGS, MAX_EXTRA_GENRES, MAX_TAGS } from "./taxonomy";
 import { cleanBookTaxonomy } from "./terms";
@@ -319,15 +320,7 @@ export async function toggleShelf(slug: string, kind: "following" | "saved") {
   limit(user.id, "shelf", 30);
   const book = await accessibleBook(slug);
   if (!book || (kind !== "following" && kind !== "saved")) notFound();
-  const key = { userId: user.id, bookId: book.id };
-  await prisma.$transaction(async (tx) => {
-    await tx.$queryRaw`SELECT id FROM "User" WHERE id = ${user.id} FOR UPDATE`;
-    const current = await tx.fictionShelf.findUnique({ where: { userId_bookId: key } });
-    const values = kind === "following"
-      ? { following: !current?.following, followedAt: current?.following ? null : new Date() }
-      : { saved: !current?.saved };
-    await tx.fictionShelf.upsert({ where: { userId_bookId: key }, create: { ...key, ...values }, update: values });
-  });
+  await toggleShelfState(user.id, book.id, kind);
   refresh();
 }
 
@@ -336,15 +329,13 @@ export async function saveProgress(slug: string, position: number, offset?: unkn
   limit(user.id, "progress", 45);
   const book = await accessibleBook(slug);
   if (!book) notFound();
-  const chapter = await prisma.fictionChapter.findFirst({
-    where: { ...releasedChapters(), bookId: book.id, position }, select: { id: true, position: true },
-  });
-  if (!chapter || !await canReadChapter(user.id, book, chapter)) notFound();
-  const key = { userId: user.id, bookId: book.id };
-  const lastOffset = typeof offset === "number" && Number.isFinite(offset) ? Math.max(0, Math.min(1000, Math.round(offset))) : 0;
-  const progress = { lastPosition: position, lastOffset, seenAt: new Date() };
-  // Library pages render per request, so progress saves do not revalidate and re-render the reader.
-  await prisma.fictionShelf.upsert({ where: { userId_bookId: key }, create: { ...key, ...progress }, update: progress });
+  try {
+    // Library pages render per request, so progress saves do not revalidate and re-render the reader.
+    await writeProgress(user.id, book, position, offset);
+  } catch (error) {
+    if (error instanceof CoreError) notFound();
+    throw error;
+  }
 }
 
 export async function markAlertsRead() {
@@ -368,9 +359,13 @@ export async function postComment(slug: string, position: number, data: FormData
   limit(user.id, "comment", 8);
   const book = await accessibleBook(slug);
   if (!book) notFound();
-  const chapter = await prisma.fictionChapter.findFirst({ where: { ...releasedChapters(), bookId: book.id, position } });
-  if (!chapter || !await canReadChapter(user.id, book, chapter)) notFound();
-  await prisma.fictionComment.create({ data: { chapterId: chapter.id, userId: user.id, body: field(data, "comment", 2000) } });
+  const body = field(data, "comment", 2000);
+  try {
+    await createComment(user.id, book, position, body);
+  } catch (error) {
+    if (error instanceof CoreError) notFound();
+    throw error;
+  }
   revalidatePath(publicBookUrl(slug, position));
 }
 
@@ -388,8 +383,12 @@ export async function postReview(slug: string, data: FormData) {
     overall: score("overall"), story: score("story"), style: score("style"), grammar: score("grammar"),
     characters: score("characters"), body: field(data, "review", 3000, true),
   };
-  const key = { userId: user.id, bookId: book.id };
-  await prisma.fictionReview.upsert({ where: { userId_bookId: key }, create: { ...key, ...review }, update: review });
+  try {
+    await upsertReview(user.id, book.id, review);
+  } catch (error) {
+    if (error instanceof CoreError) notFound();
+    throw error;
+  }
   refresh();
 }
 
@@ -398,21 +397,22 @@ export async function reportFiction(slug: string, target: "book" | "chapter" | "
   limit(user.id, "report", 5);
   const book = await accessibleBook(slug);
   if (!book) notFound();
-  const visibleChapter = { ...releasedChapters(), bookId: book.id };
   const reason = field(data, "reason", 1200);
-  if (target === "chapter" && !await prisma.fictionChapter.findFirst({ where: { ...visibleChapter, id } })) notFound();
-  if (target === "comment" && !await prisma.fictionComment.findFirst({ where: { id, hidden: false, chapter: visibleChapter } })) notFound();
-  if (target === "review" && !await prisma.fictionReview.findFirst({ where: { userId: id, bookId: book.id, hidden: false } })) notFound();
-  await prisma.fictionReport.create({ data: {
-    userId: user.id, bookId: book.id, reason, commentId: target === "comment" ? id : null,
-    chapterId: target === "chapter" ? id : null, reviewUserId: target === "review" ? id : null,
-  } });
+  try {
+    await createReport(user.id, book.id, target, id, reason);
+  } catch (error) {
+    if (error instanceof CoreError) notFound();
+    throw error;
+  }
   refresh();
 }
 
 export async function confirmMature(data: FormData) {
   if (!data.has("confirm")) return;
   (await cookies()).set(matureCookie, "confirmed", { httpOnly: true, sameSite: "lax", secure: process.env.NODE_ENV === "production", path: "/", maxAge: 60 * 60 * 24 * 30 });
+  // a signed-in reader's confirmation is kept on the account too, so it also applies in the Android app
+  const viewer = await getActiveSessionUser();
+  if (viewer) await prisma.user.updateMany({ where: { id: viewer.id, adultConfirmedAt: null }, data: { adultConfirmedAt: new Date() } });
   redirect("/books/browse");
 }
 

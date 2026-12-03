@@ -456,3 +456,16 @@ Future paid sales require both the environment switch and the matching admin
 capability switch. Configure prices per title. Enable author earnings and payouts
 separately. Keep live payments disabled until sandbox and deployment checks
 are complete. The fiction policies at `/books/policy` are drafts.
+
+## Mobile API for the Android app (EIE Books)
+
+The Books section has a JSON API for the native Android app at `/api/mobile/v1` (39 operations plus two the app already calls, `updates/read-one` and `downloads/status`). It reuses the same access rules as the website (`src/lib/fiction/access.ts` and `core.ts`), so a reader gets exactly what the website would show them.
+
+Setup steps added by this feature:
+
+1. `npx prisma migrate deploy` applies `20261206000000_mobile_api_v1`. It is additive only: `User.adultConfirmedAt`, two columns on `FictionShelf`, and the `Mobile*` tables.
+2. Set `MOBILE_JWT_SECRET` (32+ random characters) in your `.env` or hosting settings. Without it the sign-in endpoints refuse to work. See the mobile block in `.env.example` for every setting.
+3. A signed-in reader's 18+ confirmation is now also stored on the account (`adultConfirmedAt`), and the website treats it as confirmed.
+4. Run `node --import tsx scripts/mobile-api-smoke.mts http://localhost:3000` against a running site to walk the whole reader journey (it creates one throwaway reader: local or staging only).
+
+Details, error codes, runbook and the list of deviations from the original contract: `docs/mobile-api/MOBILE_API.md`. The contract itself: `docs/mobile-api/spec/openapi_mobile_v1.yaml`. Tests: `src/lib/mobile/*.test.ts` (database tests need `FICTION_TEST_DATABASE_URL`).

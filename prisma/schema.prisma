@@ -258,6 +258,9 @@ model User {
   accountStatus             AccountStatus              @default(ACTIVE)
   authVersion               Int                        @default(0)
   emailVerifiedAt           DateTime?
+  adultConfirmedAt          DateTime?
+  mobileDevices             MobileDevice[]
+  mobileAlertReads          MobileAlertRead[]
   lastLoginAt               DateTime?
   createdAt                 DateTime                   @default(now())
   updatedAt                 DateTime                   @updatedAt
@@ -1509,6 +1512,8 @@ model FictionShelf {
   lastOffset Int?
   alertsReadAt DateTime?
   seenAt DateTime @default(now())
+  shelfAt DateTime?
+  removedAt DateTime?
   @@id([userId, bookId])
   @@index([userId, seenAt])
   @@index([bookId, following])
@@ -1669,4 +1674,85 @@ model FictionRead {
   @@id([bookId, position, visitor, day])
   @@index([bookId, day])
   @@index([day])
+}
+
+// ---- Mobile API v1 (Android app) ----
+model MobileDevice {
+  id            String               @id @default(cuid())
+  userId        String
+  user          User                 @relation(fields: [userId], references: [id], onDelete: Cascade)
+  deviceId      String
+  name          String?
+  platform      String               @default("android")
+  appVersion    String?
+  fcmToken      String?
+  pushEnabled   Boolean              @default(true)
+  locale        String?
+  timezone      String?
+  lastSeenAt    DateTime             @default(now())
+  createdAt     DateTime             @default(now())
+  revokedAt     DateTime?
+  refreshTokens MobileRefreshToken[]
+
+  @@unique([userId, deviceId])
+  @@index([fcmToken])
+}
+
+model MobileRefreshToken {
+  id          String       @id @default(cuid())
+  deviceRowId String
+  device      MobileDevice @relation(fields: [deviceRowId], references: [id], onDelete: Cascade)
+  familyId    String
+  tokenHash   String       @unique
+  expiresAt   DateTime
+  usedAt      DateTime?
+  revokedAt   DateTime?
+  createdAt   DateTime     @default(now())
+
+  @@index([familyId])
+  @@index([deviceRowId])
+}
+
+model MobileIdempotency {
+  id          String   @id @default(cuid())
+  scope       String
+  key         String
+  requestHash String
+  status      Int
+  response    Json?
+  createdAt   DateTime @default(now())
+  expiresAt   DateTime
+
+  @@unique([scope, key])
+  @@index([expiresAt])
+}
+
+model MobileAlertRead {
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  chapterId String
+  readAt    DateTime @default(now())
+
+  @@id([userId, chapterId])
+}
+
+model FictionPushLog {
+  userId    String
+  chapterId String
+  sentAt    DateTime @default(now())
+
+  @@id([userId, chapterId])
+}
+
+// Proof that a device actually downloaded a chapter (needed before /downloads/status will say anything about it).
+model MobileDownload {
+  deviceId  String
+  chapterId String
+  bookId    String
+  position  Int
+  userId    String?
+  at        DateTime @default(now())
+
+  @@id([deviceId, chapterId])
+  @@index([bookId])
 }
