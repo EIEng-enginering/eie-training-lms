@@ -704,6 +704,7 @@ components:
         unreadCount: { type: integer }
     ReviewInput:
       type: object
+      nullable: true
       required: [overall, story, style, grammar, characters]
       properties:
         overall: { type: integer, minimum: 1, maximum: 5 }
@@ -716,6 +717,7 @@ components:
       allOf:
         - { $ref: "#/components/schemas/ReviewInput" }
         - type: object
+          nullable: true
           properties: { userId: { type: string }, displayName: { type: string }, createdAt: { type: string, format: date-time } }
     ReviewPage:
       type: object
@@ -728,7 +730,7 @@ components:
             distribution: { type: object, additionalProperties: { type: integer } }
         items: { type: array, items: { $ref: "#/components/schemas/Review" } }
         nextCursor: { type: string, nullable: true }
-        mine: { oneOf: [{ $ref: "#/components/schemas/Review" }, { type: object, nullable: true, maxProperties: 0 }], nullable: true }
+        mine: { allOf: [{ $ref: "#/components/schemas/Review" }], nullable: true }
     Comment:
       type: object
       properties: { id: { type: string }, displayName: { type: string }, body: { type: string }, createdAt: { type: string, format: date-time } }
