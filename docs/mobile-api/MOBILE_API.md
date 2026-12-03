@@ -20,6 +20,22 @@ The Android app (EIE Books) talks to the website through JSON endpoints under `/
 | Android app against this server on an emulator or phone | **NOT RUN** (the Android toolchain is not installed on this PC yet) |
 | Staging deploy, phone, Firebase, Play | **NOT RUN** (needs the owner, see `MOBILE_API_PLAN.md` section 6) |
 
+## Live deployment record
+
+The mobile API went live on training.eieng.com.au on 3 Dec 2026 (the live App Service is `eieng-training-staging-ant15v`; there is no separate staging site yet).
+
+| Step | Detail |
+|---|---|
+| Database backup | `live_eietraining_before_mobile_api_2026-12-03.dump` (taken before the migration) |
+| Migration | `20261206000000_mobile_api_v1`, additive only, applied with `prisma migrate deploy` (it was the only one pending) |
+| App settings added | `MOBILE_JWT_SECRET` (generated, never displayed or stored in the repository), `MOBILE_JWT_KID=k1`, `MOBILE_MIN_APP_VERSION=1.0.0`, `MOBILE_LATEST_APP_VERSION=1.0.0` |
+| Unchanged | `ENABLE_FICTION_COMMERCE` (unset, so payments stay off), PayPal, FDS and calculation settings, DNS, certificates |
+| Package | built from commit `f91c136` in a clean folder with its own `node_modules`; contains the 37 mobile route files, `assetlinks.json` and no `.env` |
+| Firewall | a temporary database rule was opened for the backup and migration and deleted afterwards (the three original rules remain) |
+| Rollback | redeploy the previous package (`live_package_2026-12-02_ROLLBACK.zip`); the new tables and columns are simply unused. See "Rollback" below to remove them |
+| Checks on the live site (read-only) | config, taxonomy, browse (547 public books for a guest), book detail, chapter text, cover image, hidden duplicate is 404, library needs sign-in, a bad token is 401, the login path reaches the database, downloads status, assetlinks, account-deletion page, and the existing website pages |
+| Not done on the live site | creating an account (the smoke script refuses the production address), push notifications, App Links association (`MOBILE_ANDROID_PACKAGE` and `MOBILE_ANDROID_SHA256_CERTS` are not set, so `assetlinks.json` is an empty list), Play release |
+
 ## Settings (names only; values go in `.env` or the hosting Configuration blade)
 
 | Name | Meaning | Default |
